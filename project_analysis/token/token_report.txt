@@ -1,0 +1,21 @@
+RAPORT: ZLICZANIE I ESTYMACJA TOKENÓW W ZBIORACH DANYCH (JSONL)
+Uwaga: Użyto uniwersalnego szacowania (1 token ≈ 3.5 znaku), które dobrze
+oddaje zużycie tokenów w j. polskim przez modele oparte o LPE/BPE (Llama/Mistral/EuroLLM).
+======================================================================
+
+Plik: requirement_pipeline\datasets\jsonl\dataset_rynek.jsonl
+- Liczba próbek (par QA): 2454
+- Przybliżona liczba tokenów: 416 630
+- Max długość tokenów w 1 próbce (instrukcja + odpowiedź): 299
+- UWAGA: Żadna próbka nie przekracza 400 tokenów.
+----------------------------------------------------------------------
+Plik: requirement_pipeline\datasets\jsonl_with_context\dataset_rynek_with_req.jsonl
+- Liczba próbek (par QA): 2454
+- Przybliżona liczba tokenów: 732 353
+- Max długość tokenów w 1 próbce (instrukcja + odpowiedź): 448
+- UWAGA: Próbki przekraczające 400 tokenów (linijki): 28, 79, 166, 480, 593, 632, 634, 645, 998, 1392, 1394, 1459, 1727, 2103, 2104
+----------------------------------------------------------------------
+
+PODSUMOWANIE CAŁKOWITE:
+Łączna liczba próbek: 4908
+Łączna liczba tokenów we wszystkich plikach: 1 148 983
