@@ -12,15 +12,15 @@ load_dotenv(os.path.join(os.path.dirname(__file__), '..', '..', '.env'))
 
 API_KEY = os.getenv("OPENAI_API_KEY", "")
 
-PLIK_WEJSCIOWY_JSON = os.path.join(os.path.dirname(__file__), '..', 'requirements', 'req_opieka.json')
+#PLIK_WEJSCIOWY_JSON = os.path.join(os.path.dirname(__file__), '..', 'requirements', 'req_opieka.json')
 #PLIK_WEJSCIOWY_JSON = os.path.join(os.path.dirname(__file__), '..', 'requirements', 'req_rynek.json')
-#PLIK_WEJSCIOWY_JSON = os.path.join(os.path.dirname(__file__), '..', 'requirements', 'req_uokik.json')
+PLIK_WEJSCIOWY_JSON = os.path.join(os.path.dirname(__file__), '..', 'requirements', 'req_uokik.json')
 
 DATASETS_DIR = os.path.join(os.path.dirname(__file__), '..', 'qa_data')
 
-PLIK_WYNIKOWY_QA = os.path.join(DATASETS_DIR, 'dataset_opieka.txt')
+#PLIK_WYNIKOWY_QA = os.path.join(DATASETS_DIR, 'dataset_opieka.txt')
 #PLIK_WYNIKOWY_QA = os.path.join(DATASETS_DIR, 'dataset_rynek.txt')
-#PLIK_WYNIKOWY_QA = os.path.join(DATASETS_DIR, 'dataset_uokik.txt')
+PLIK_WYNIKOWY_QA = os.path.join(DATASETS_DIR, 'dataset_uokik.txt')
 
 NAZWA_MODELU = os.getenv("OPENAI_MODEL_NAME", "")
 
@@ -136,7 +136,7 @@ def generuj_qa_z_fragmentu(klient, fragment_tekstu):
 def main():
     """Główna funkcja uruchamiająca skrypt."""
     if not API_KEY:
-        print("❌ Proszę wprowadzić swój klucz API w zmiennej API_KEY.")
+        print("Blad: Proszę wprowadzić swój klucz API w zmiennej API_KEY.")
         return
 
     klient = OpenAI(api_key=API_KEY)
@@ -146,7 +146,7 @@ def main():
         print("Nie znaleziono żadnych fragmentów do przetworzenia. Zamykanie programu.")
         return
         
-    print(f"\n📄 Znaleziono {len(fragmenty)} fragmentów do przetworzenia.\n")
+    print(f"\nZnaleziono {len(fragmenty)} fragmentów do przetworzenia.\n")
 
     os.makedirs(DATASETS_DIR, exist_ok=True)
 
@@ -183,7 +183,7 @@ def main():
             # Opóźnienie, aby uniknąć przekroczenia limitów zapytań API
             time.sleep(1.5)
 
-    print(f"\n✅ Gotowe! Dane zapisano do pliku: {PLIK_WYNIKOWY_QA}")
+    print(f"\nGotowe! Dane zapisano do pliku: {PLIK_WYNIKOWY_QA}")
 
 if __name__ == "__main__":
     main()

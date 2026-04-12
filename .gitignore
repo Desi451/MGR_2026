@@ -1,6 +1,8 @@
-# Modele wytrenowane (duże pliki binarne)
-model_training/bielik/model_rynek_v1/
-
+# Modele wytrenowane i checkpointy (duże pliki binarne)
+model_opieka_v*/
+model_rynek_v*/
+model_uokik_v*/
+checkpoint-*/
 # Environment variables (secrets)
 .env
 

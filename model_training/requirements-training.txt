@@ -1,0 +1,13 @@
+# Zależności fine-tuningu / testów (torch, transformers, PEFT, RAG).
+# Zainstaluj w tym samym venv co wybrany interpreter w Cursorze:
+#   pip install -r model_training/requirements-training.txt
+torch>=2.0
+transformers>=4.40
+datasets
+accelerate
+peft
+bitsandbytes
+sentence-transformers
+faiss-cpu
+tqdm
+tensorboard

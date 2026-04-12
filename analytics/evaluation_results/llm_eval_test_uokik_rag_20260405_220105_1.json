@@ -1,0 +1,2086 @@
+{
+  "evaluation_metadata": {
+    "source_file": "D:/MGR_2026/model_training/bielik/test_results/test_uokik_rag_20260405_220105.json",
+    "evaluation_date": "2026-04-06T00:15:28.299713",
+    "model_used_for_evaluation": "qwen-3-235b-a22b-instruct-2507",
+    "evaluation_scale": "5-point scale (1-5)"
+  },
+  "evaluations": [
+    {
+      "question_id": 1,
+      "original_question": "Jakie zalety ma zgłaszanie problemów za pomocą poczty elektronicznej w sytuacji niedostępności narzędzia do zgłoszeń?",
+      "similarity_score": 0.9439,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera część kluczowych elementów z oczekiwanej odpowiedzi, takich jak dostępność e-maila w przypadku awarii systemu i brak konieczności używania dedykowanego narzędzia. Jednak pomija istotne aspekty takie jak archiwizacja, śledzenie zgłoszeń i prostota dla użytkowników nieznających zaawansowanych funkcji.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o archiwizacji i śledzeniu zgłoszeń",
+          "pominięcie prostoty użytkowania bez znajomości narzędzia"
+        ],
+        "strengths": [
+          "wskazanie przydatności e-maila w awarii systemu",
+          "personalizacja komunikacji",
+          "uwaga dotycząca bezpieczeństwa danych"
+        ]
+      },
+      "timestamp": "2026-04-06T00:15:29.076855"
+    },
+    {
+      "question_id": 2,
+      "original_question": "Jakie są główne korzyści z integracji Biuletynu Informacji Publicznej (BIP) z główną stroną internetową?",
+      "similarity_score": 0.9642,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym spełnienie wymogów prawnych, ułatwienie dostępu do informacji, zwiększenie transparentności i korzyści dla obywateli. Dodatkowo wprowadza wartościowe elementy nieobecne w oryginale (zarządzanie treściami, historia zmian), które nie są sprzeczne, ale rozszerzają kontekst.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Pominięcie bezpośredniego wzmiankowania \"użytkowników odwiedzających stronę główną\" oraz \"ułatwienia korzystania z publicznie dostępnych danych i dokumentów\" – drugorzędne braki merytoryczne."
+        ],
+        "strengths": [
+          "Kompleksowe ujęcie korzyści z integracji",
+          "zachowanie zgodności merytorycznej",
+          "dodatkowe trafne argumenty wspierające główną tezę."
+        ]
+      },
+      "timestamp": "2026-04-06T00:15:35.849908"
+    },
+    {
+      "question_id": 3,
+      "original_question": "Dlaczego informacje o postępowaniach antymonopolowych są istotne dla mediów korzystających z platformy UOKiK?",
+      "similarity_score": 0.9707,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym znaczenie informacji antymonopolowych dla mediów, rolę UOKiK, wpływ na transparentność i świadomość społeczną. Brakuje jednak bezpośredniego odniesienia do fuzji i przejęć oraz nieco słabsze ujęcie aspektu tworzenia artykułów i analiz jako podstawy dziennikarskiej pracy.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak bezpośredniego wzmiankowania fuzji i przejęć",
+          "lekko ogólnikowe sformułowanie na temat tworzenia treści dziennikarskich"
+        ],
+        "strengths": [
+          "dobra ogólna zgodność merytoryczna",
+          "poprawne odzwierciedlenie roli UOKiK",
+          "jasne uzasadnienie znaczenia informacji dla mediów i społeczeństwa"
+        ]
+      },
+      "timestamp": "2026-04-06T00:15:42.663730"
+    },
+    {
+      "question_id": 4,
+      "original_question": "Dlaczego ważne jest umożliwienie użytkownikowi zamknięcia paska informacyjnego o plikach cookies?",
+      "similarity_score": 0.9207,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź porusza aspekt UX związany z możliwością zamknięcia paska cookies, co częściowo pokrywa się z oczekiwaną odpowiedzią. Jednak pomija kluczowe elementy: zgodność z regulacjami prywatności, możliwość zarządzania preferencjami dotyczącymi cookies oraz wyrażanie lub odmowę zgody.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wzmianki o zgodności z regulacjami",
+          "brak informacji o zarządzaniu preferencjami cookies",
+          "pominięcie aspektu wyrażania/odmowy zgody"
+        ],
+        "strengths": [
+          "Poprawne ujęcie wpływu na doświadczenie użytkownika",
+          "zwrócono uwagę na redukcję frustracji i płynność interakcji"
+        ]
+      },
+      "timestamp": "2026-04-06T00:15:49.970347"
+    },
+    {
+      "question_id": 5,
+      "original_question": "Jakie strategie zabezpieczeń warto wdrożyć w systemie zarządzania dostępem do repozytorium plików, aby chronić zasoby przed nieautoryzowanym dostępem?",
+      "similarity_score": 0.9564,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów, takich jak autoryzacja, uwierzytelnianie, silne hasła, monitorowanie, RBAC i audyt. Jednak pominięte zostały istotne aspekty: autentykacja dwuetapowa, szyfrowanie danych (w spoczynku i transmisji), rotacja kluczy, ograniczenia czasowe dostępu oraz testy penetracyjne.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak autentykacji dwuetapowej",
+          "szyfrowania danych",
+          "rotacji kluczy",
+          "ograniczeń czasowych",
+          "testów penetracyjnych"
+        ],
+        "strengths": [
+          "Poprawne wskazanie RBAC",
+          "autoryzacji",
+          "monitorowania i silnych haseł"
+        ]
+      },
+      "timestamp": "2026-04-06T00:15:56.656655"
+    },
+    {
+      "question_id": 6,
+      "original_question": "Jak system powinien reagować w przypadku usunięcia oryginalnej wersji zdjęcia z repozytorium?",
+      "similarity_score": 0.9484,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera kluczowe elementy: zachowanie miniaturki po usunięciu oryginału i zapewnienie ciągłości wyświetlania treści. Pominięto jednak jawne wspomnienie o konieczności automatycznego sprawdzania istnienia miniaturki oraz mechanizmu monitorowania i zarządzania nimi – te elementy są zastąpione ogólnym powiadamianiem o zmianach, co jest dodatkiem, nie zamiennikiem.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak jawnego mechanizmu sprawdzania istnienia miniaturki; brak wspomnienia o zarządzaniu miniaturkami"
+        ],
+        "strengths": [
+          "Zachowana zgodność merytoryczna w zakresie spójności wyświetlania; dodano wartościowy element powiadamiania użytkowników"
+        ]
+      },
+      "timestamp": "2026-04-06T00:16:03.298005"
+    },
+    {
+      "question_id": 7,
+      "original_question": "Jakie mechanizmy bezpieczeństwa należy uwzględnić podczas składania zamówienia publikacji?",
+      "similarity_score": 0.9418,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym szyfrowanie danych (HTTPS/SSL), mechanizmy anty-spamowe (captcha jako przykład), oraz dodatkowe zabezpieczenia (dwuetapowe uwierzytelnianie analogiczne do weryfikacji tożsamości). Brakuje jednak jawnego wzmiankowania monitorowania podejrzanej aktywności i konkretnego odniesienia do weryfikacji e-mailowej jako metody potwierdzenia tożsamości.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak jawnej weryfikacji tożsamości (np. potwierdzenie e-mail)",
+          "brak monitorowania podejrzanej aktywności"
+        ],
+        "strengths": [
+          "wzmianka o HTTPS",
+          "szyfrowaniu danych",
+          "captcha",
+          "ograniczeniu prób logowania",
+          "dwuetapowym uwierzytelnianiu",
+          "audytach bezpieczeństwa"
+        ]
+      },
+      "timestamp": "2026-04-06T00:16:09.954349"
+    },
+    {
+      "question_id": 8,
+      "original_question": "Jak można zoptymalizować wydajność rejestracji zmian na podstronach modułu BIP?",
+      "similarity_score": 0.9432,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak buforowanie i optymalizacja zapytań, ale pomija konkretne mechanizmy z oczekiwanej odpowiedzi – batchowe zapisy zmian, indeksy na kluczowych polach oraz optymalizację struktury bazy danych pod kątem zapisów. Zamiast tego wprowadza dodatkowe, nie wspomniane rozwiązania (np. Apache Kafka, skalowanie), które, choć merytorycznie poprawne, nie odpowiadają dokładnie na to, co zawiera oczekiwana odpowiedź.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o batchowym zapisie zmian",
+          "brak optymalizacji struktury bazy danych pod zapisy",
+          "brak implementacji indeksów na kluczowych polach"
+        ],
+        "strengths": [
+          "wspomnienie buforowania danych",
+          "ogólna refleksja nad optymalizacją zapytań",
+          "uwaga na skalowalność i monitorowanie wydajności"
+        ]
+      },
+      "timestamp": "2026-04-06T00:16:16.693843"
+    },
+    {
+      "question_id": 9,
+      "original_question": "Dlaczego ustalenie warunków zaliczenia testów jest istotne dla procesu testowania oprogramowania?",
+      "similarity_score": 0.9668,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi: jasność kryteriów zaliczenia, unikanie nieporozumień, spójność oceny działania systemu. Brakuje jednak wyraźnego podkreślenia, że warunki zaliczenia zapewniają **jasność dla wszystkich stron zaangażowanych w testowanie**, co jest istotnym elementem w oczekiwanej odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak jasnego wskazania na wszystkie strony zaangażowane w proces testowania"
+        ],
+        "strengths": [
+          "dobra rozwinięta argumentacja",
+          "precyzyjne sformułowania",
+          "zachowana logika i zgodność merytoryczna"
+        ]
+      },
+      "timestamp": "2026-04-06T00:16:23.426768"
+    },
+    {
+      "question_id": 10,
+      "original_question": "Jakie korzyści przynosi możliwość dostępu do artykułów jako oddzielnej strony portalu?",
+      "similarity_score": 0.9528,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak dostępność artykułów na oddzielnej stronie i korzyści dla użytkownika, ale pomija istotny aspekt SEO, który jest wyraźnie podkreślony w odpowiedzi oczekiwanej. Dodatkowo, wprowadza nowe elementy (np. sortowanie, filtrowanie, promowanie treści), które nie są obecne w treści wzorcowej, co odbiega od merytoryki.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o SEO",
+          "dodanie nieistniejących w oryginale funkcji (filtrowanie",
+          "promowanie)"
+        ],
+        "strengths": [
+          "zachowana ogólna idea oddzielnej strony artykułów i korzyści dla użytkownika"
+        ]
+      },
+      "timestamp": "2026-04-06T00:16:30.355167"
+    },
+    {
+      "question_id": 11,
+      "original_question": "Jakie technologie lub narzędzia mogą pomóc w monitorowaniu logów zabezpieczeń oraz szybkiej reakcji na podejrzane aktywności?",
+      "similarity_score": 0.9332,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym SIEM i analizę logów, a także wspomina o wykrywaniu nietypowych zachowań. Pominięto jednak konkretnie UEBA (User and Entity Behavior Analytics), co stanowi drugorzędny brak merytoryczny, ale nie narusza ogólnego sensu i wartości informacyjnej.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o UEBA"
+        ],
+        "strengths": [
+          "dokładne przedstawienie funkcji SIEM",
+          "dodanie IDS/IPS i monitorowania sieciowego jako uzupełniających technologii"
+        ]
+      },
+      "timestamp": "2026-04-06T00:16:36.887989"
+    },
+    {
+      "question_id": 12,
+      "original_question": "Jakie kroki należy podjąć w przypadku wykrycia błędów lub ostrzeżeń związanych z arkuszem styli CSS podczas testu CSS v3 Validation Service?",
+      "similarity_score": 0.9579,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów: analizę błędów, ich korektę oraz ponowne testowanie. Brakuje jednak wzmianki o zgodności z WCAG 2.1 i optymalizacji dostępności, co jest istotnym, choć nie krytycznym uogólnieniem.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o WCAG 2.1 i optymalizacji dostępności"
+        ],
+        "strengths": [
+          "jasne wskazanie kroków postępowania",
+          "poprawna struktura i logika działania po wykryciu błędów"
+        ]
+      },
+      "timestamp": "2026-04-06T00:16:43.669329"
+    },
+    {
+      "question_id": 13,
+      "original_question": "Dlaczego istotne jest, aby newsletter zawierał potwierdzenie subskrypcji?",
+      "similarity_score": 0.9676,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera większość kluczowych elementów: potwierdzenie dobrowolności zgody, wpływ na jakość bazy i doświadczenia użytkowników, wspomina o legalności działań marketingowych, co częściowo pokrywa wymogi RODO. Brakuje jednak wyraźnego odniesienia do RODO jako takiego oraz jawnego wskazania, że potwierdzenie daje użytkownikowi pewność poprawnego dodania adresu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wyraźnego odniesienia do RODO",
+          "brak informacji o pewności poprawnego dodania adresu e-mail"
+        ],
+        "strengths": [
+          "dobra argumentacja dotycząca legalności i jakości bazy subskrybentów",
+          "trafne wskazanie aspektów użytkownika i dostarczalności wiadomości"
+        ]
+      },
+      "timestamp": "2026-04-06T00:16:50.292878"
+    },
+    {
+      "question_id": 14,
+      "original_question": "Jakie elementy powinny być uwzględnione w formularzu kontaktowym dla pracownika UOKiK?",
+      "similarity_score": 0.9189,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów wymienionych w oczekiwanej odpowiedzi, w tym pola na dane kontaktowe, temat, treść wiadomości oraz mechanizm potwierdzenia wysłania. Brakuje jednak jawnego wzmiankowania numeru telefonu jako opcjonalnego pola, co stanowi pominięcie drugorzędne.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak jawnego wskazania opcjonalności numeru telefonu"
+        ],
+        "strengths": [
+          "kompleksowe uwzględnienie pól formularza",
+          "dodanie wartościowych elementów jak kategoria zapytania i załączniki",
+          "poprawne odzwierciedlenie mechanizmu potwierdzenia wysłania"
+        ]
+      },
+      "timestamp": "2026-04-06T00:16:56.822794"
+    },
+    {
+      "question_id": 15,
+      "original_question": "Jakie elementy powinny być uwzględnione podczas tworzenia struktury menu głównego i dodatkowych?",
+      "similarity_score": 0.9282,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak hierarchia elementów i spójność wizualna, ale pomija istotny aspekt: różnicowanie ważności treści między menu głównym a dodatkowym (kluczowe vs. mniej istotne funkcje). Zamiast tego wprowadza elementy nieobecne w oczekiwanej odpowiedzi – responsywność i SEO – które, choć wartościowe, nie są jej merytorycznym rdzeniem.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak podkreślenia różnicy w ważności treści między menu głównym a dodatkowym",
+          "dodanie nieistotnych treści (responsywność",
+          "SEO)"
+        ],
+        "strengths": [
+          "wspomnienie hierarchii i spójności wizualnej"
+        ]
+      },
+      "timestamp": "2026-04-06T00:17:04.094560"
+    },
+    {
+      "question_id": 16,
+      "original_question": "Jakie mogą być potencjalne problemy związane z odtwarzaniem plików multimedialnych na platformie?",
+      "similarity_score": 0.9421,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, takich jak brak obsługi formatów przez przeglądarki, wydajność odtwarzania i problemy techniczne. Pominięto jednak istotny aspekt: konieczność zapewnienia kompatybilności z różnymi systemami operacyjnymi oraz wspomnienie o braku kodeków i ograniczeniach wielkości plików, co stanowi niewielki, ale istotny brak merytoryczny.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wspomnienia o kodekach",
+          "brak kompatybilności z systemami operacyjnymi",
+          "pominięcie ograniczeń wielkości plików"
+        ],
+        "strengths": [
+          "dobra analiza problemów przeglądarkowych",
+          "wzmianka o wydajności i optymalizacji",
+          "uwzględnienie konfliktów z wtyczkami i uprawnieniami"
+        ]
+      },
+      "timestamp": "2026-04-06T00:17:10.664535"
+    },
+    {
+      "question_id": 17,
+      "original_question": "Jakie technologie mogą być wykorzystane do stworzenia responsywnej galerii ze zdjęciami?",
+      "similarity_score": 0.9399,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera ogólny kontekst technologiczny (HTML, CSS, JavaScript, biblioteki), ale pomija kluczowe elementy takie jak konkretne komponenty do galerii (np. react-image-gallery), CSS Grid/Flexbox, Bootstrap Carousel oraz aspekty optymalizacji obrazów (WebP, lazy loading, kompresja). Wspomnienie SEO jest dodatkowym, nieobecnym w oczekiwanej odpowiedzi elementem, ale nie wprowadza błędu faktograficznego.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak szczegółów dotyczących konkretnych rozwiązań do galerii",
+          "brak omówienia optymalizacji obrazów",
+          "brak wzmianki o CSS Grid/Flexbox lub Bootstrap Carousel"
+        ],
+        "strengths": [
+          "wspomnienie jQuery",
+          "React",
+          "Angular jako narzędzi",
+          "ogólna poprawność tematyczna",
+          "zgodność z kierunkiem technologicznym"
+        ]
+      },
+      "timestamp": "2026-04-06T00:17:17.265296"
+    },
+    {
+      "question_id": 18,
+      "original_question": "Jakie są podstawowe mechanizmy obronne, które mogą być konfigurowane w panelu administracyjnym systemu?",
+      "similarity_score": 0.949,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera część kluczowych mechanizmów z oczekiwanej (np. dwuetapowa weryfikacja, filtrowanie ruchu), ale pomija istotne elementy takie jak IDS, IPS, antywirus, oprogramowanie antymalware'owe i VPN. Zamiast nich wprowadza mechanizmy nie wymienione w odpowiedzi oczekiwanej (banowanie, logowanie zdarzeń, zarządzanie uprawnieniami), co oznacza znaczące merytoryczne odchylenie.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak IDS",
+          "IPS",
+          "antywirusa",
+          "oprogramowania antymalware'owego",
+          "VPN; dodanie nieodpowiednich mechanizmów (np. banowanie",
+          "logowanie zdarzeń)"
+        ],
+        "strengths": [
+          "poprawne wskazanie dwuetapowej weryfikacji i filtrowania ruchu sieciowego",
+          "ogólnie trafny kontekst zabezpieczeń systemowych"
+        ]
+      },
+      "timestamp": "2026-04-06T00:17:23.905040"
+    },
+    {
+      "question_id": 19,
+      "original_question": "Jakie są potencjalne korzyści z uczestnictwa administratora systemu w szkoleniu z obsługi systemu?",
+      "similarity_score": 0.9652,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym zwiększenie kompetencji, lepsze zrozumienie funkcjonalności, rozwiązywanie problemów, efektywność i bezpieczeństwo. Brakuje jednak precyzyjnego odniesienia do zarządzania przypisanymi funkcjonalnościami i ich precyzyjnej administracji, co jest istotnym, choć nie krytycznym uzupełnieniem.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak odniesienia do zarządzania przypisanymi funkcjonalnościami"
+        ],
+        "strengths": [
+          "kompleksowe ujęcie korzyści z szkolenia",
+          "zachowana logika i zgodność merytoryczna"
+        ]
+      },
+      "timestamp": "2026-04-06T00:17:30.766595"
+    },
+    {
+      "question_id": 20,
+      "original_question": "Jakie funkcjonalności powinna mieć sekcja multimedialna, aby zapewnić użytkownikom wygodne przeglądanie treści?",
+      "similarity_score": 0.9543,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak sortowanie, filtrowanie i łatwość przeglądania multimediów, ale pomija istotne aspekty związane z jakością odtwarzania wideo, kontrolą głośności, opcjami pełnoekranowymi, udostępnianiem w mediach społecznościowych, powiększaniem zdjęć czy opcjami pobierania. Brakuje również konkretnej wzmianki o wsparciu dla różnych formatów multimediów.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o jakości odtwarzania wideo",
+          "kontrolach odtwarzania (głośność",
+          "pełny ekran)",
+          "udostępnianiu w mediach społecznościowych",
+          "funkcjach dla zdjęć (pobieranie",
+          "powiększanie)",
+          "wsparciu formatów"
+        ],
+        "strengths": [
+          "wspomniane sortowanie",
+          "filtrowanie",
+          "tagowanie",
+          "responsywność",
+          "dostępność na różnych urządzeniach i przeglądarkach"
+        ]
+      },
+      "timestamp": "2026-04-06T00:17:37.574372"
+    },
+    {
+      "question_id": 21,
+      "original_question": "Jakie mogą być potencjalne wyzwania związane z czytaniem dokumentacji technicznej dla użytkownika?",
+      "similarity_score": 0.9227,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym trudności związane z językiem technicznym, złożonością treści i problemami z nawigacją. Brakuje jednak wzmianki o braku aktualizacji dokumentacji oraz o niejasnych lub sprzecznych informacjach, co stanowi pominięcie drugorzędne.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o braku aktualizacji dokumentacji",
+          "brak odniesienia do sprzecznych informacji"
+        ],
+        "strengths": [
+          "dobra reprezentacja trudności językowych i złożoności technicznej",
+          "dodanie aspektu responsywności i czytelności elektronicznej dokumentacji"
+        ]
+      },
+      "timestamp": "2026-04-06T00:17:44.255678"
+    },
+    {
+      "question_id": 22,
+      "original_question": "Dlaczego warto zastosować pole tekstowe wieloliniowe w formularzu zamiast jednoliniowego?**",
+      "similarity_score": 0.9627,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera większość kluczowych elementów: możliwość wprowadzania dłuższych tekstów, swobodne formatowanie, lepsza czytelność, przydatność w formularzach. Brakuje jednak jawnego odniesienia do konkretnych przypadków użycia takich jak „opis problemu”, „komentarze” lub „formularze zgłoszeniowe” oraz bezpośredniego podkreślenia wpływu na doświadczenie użytkownika (UX), co jest istotnym, choć nie krytycznym uzupełnieniem.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak jawnego podkreślenia lepszego doświadczenia użytkownika (UX) i konkretnych przykładów zastosowań (np. formularze zgłoszeniowe",
+          "komentarze)"
+        ],
+        "strengths": [
+          "poprawna merytoryka",
+          "jasne porównanie z polem jednoliniowym",
+          "wskazanie możliwości formatowania i zwiększonej użyteczności"
+        ]
+      },
+      "timestamp": "2026-04-06T00:17:51.006718"
+    },
+    {
+      "question_id": 23,
+      "original_question": "Jakie są typowe kroki, które należy podjąć podczas aktualizacji systemu do nowszej wersji systemu operacyjnego?",
+      "similarity_score": 0.9477,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera kluczowe elementy takie jak kopia zapasowa, kompatybilność oprogramowania, aktualizacja sterowników i testy po aktualizacji, ale pomija istotne kroki: brak wyraźnego wskazania na konieczność testowania integralności danych i wydajności, brak wzmianki o wdrożeniu na produkcję po testach, oraz niejasno opisany proces aktualizacji (np. reinstalacja zamiast aktualizacji w miejscu). Pominięte zostały również szczegółowe aspekty dostosowania konfiguracji i zależności aplikacji.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o wdrożeniu na produkcję po testach",
+          "pominięcie weryfikacji integralności danych i wydajności",
+          "uogólnienie procesu jako reinstalacji zamiast aktualizacji"
+        ],
+        "strengths": [
+          "wyraźne podkreślenie potrzeby kopii zapasowej",
+          "uwzględnienie kompatybilności oprogramowania i testów funkcjonalnych po aktualizacji"
+        ]
+      },
+      "timestamp": "2026-04-06T00:17:57.700522"
+    },
+    {
+      "question_id": 24,
+      "original_question": "Jakie są obowiązujące standardy dostępności, których należy przestrzegać podczas tworzenia aplikacji zwiększonej dostępności?",
+      "similarity_score": 0.9445,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź zawiera błąd faktograficzny — wymieniono nieistniejący standard \"ATACOME\", co stanowi poważną nieprawidłowość. Pomimo odwołania do WCAG i ogólnych zasad dostępności, pominięto kluczowe aspekty: cztery zasady WCAG (percepcyjność, operowalność, zrozumiałość, robustność), a także szczegółowe wyjaśnienie, jak aplikacja powinna działać dla różnych niepełnosprawności i technologii asystujących.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "błąd faktograficzny (ATACOME)",
+          "pominięcie czterech zasad WCAG",
+          "brak szczegółów nt. interakcji z urządzeniami wejściowymi i technologiami asystującymi"
+        ],
+        "strengths": [
+          "odwołanie do WCAG",
+          "wspomnienie o alternatywnym tekście",
+          "czytnikach ekranowych i przepisach prawnych"
+        ]
+      },
+      "timestamp": "2026-04-06T00:18:04.467713"
+    },
+    {
+      "question_id": 25,
+      "original_question": "Jak system powinien zarządzać zdjęciami w oryginalnym rozmiarze w kontekście optymalizacji wydajności?",
+      "similarity_score": 0.9374,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym buforowanie, kompresję obrazów i optymalizację wydajności. Pominięto jednak istotny element dotyczący lazy loadingu, co stanowi uogólnienie, ale nie poważny brak merytoryczny.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wspomnienia o lazy loadingu"
+        ],
+        "strengths": [
+          "dobra implementacja koncepcji kompresji",
+          "cache'owania i dynamicznego generowania miniatur",
+          "dodatkowo wartościowe rozszerzenie o monitorowanie zasobów"
+        ]
+      },
+      "timestamp": "2026-04-06T00:18:11.016403"
+    },
+    {
+      "question_id": 26,
+      "original_question": "Dlaczego istotne jest wyświetlanie komunikatu o braku wsparcia dla systemu operacyjnego spoza listy obsługiwanych?",
+      "similarity_score": 0.9854,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera większość kluczowych elementów: znaczenie komunikatu dla stabilności i bezpieczeństwa, unikanie problemów z niekompatybilnością, świadomość ryzyka i możliwość podjęcia decyzji przez użytkownika. Brakuje jednak wyraźnego podkreślenia, że systemy spoza listy nie są przetestowane, co jest istotnym merytorycznie elementem w oczekiwanej odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wyraźnego wzmiankowania braku testowania systemów spoza listy pod kątem kompatybilności"
+        ],
+        "strengths": [
+          "Dobra struktura",
+          "jasne przekazanie ryzyka",
+          "zachowanie ogólnego sensu i celu komunikatu"
+        ]
+      },
+      "timestamp": "2026-04-06T00:18:17.586660"
+    },
+    {
+      "question_id": 27,
+      "original_question": "Jakie są potencjalne konsekwencje ignorowania testów bezpieczeństwa w procesie tworzenia aplikacji?",
+      "similarity_score": 0.9379,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym konsekwencje ignorowania testów bezpieczeństwa, takie jak ataki hakerskie, wycieki danych, straty finansowe i reputacyjne. Brakuje jednak konkretnego wzmiankowania o atakach typu ransomware oraz zniszczeniu aplikacji, co stanowi pominięcie drugorzędne, nie wpływające krytycznie na ogólną poprawność.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak ataku typu ransomware",
+          "brak zniszczenia aplikacji"
+        ],
+        "strengths": [
+          "kompleksowe ujęcie konsekwencji",
+          "poprawna struktura",
+          "zachowana logika i zgodność merytoryczna"
+        ]
+      },
+      "timestamp": "2026-04-06T00:18:24.135476"
+    },
+    {
+      "question_id": 28,
+      "original_question": "Jakie elementy interaktywne mogą ułatwić użytkownikowi korzystanie z paska notyfikacyjnego?",
+      "similarity_score": 0.9015,
+      "evaluation": {
+        "level": 2,
+        "justification": "Wygenerowana odpowiedź omawia ogólną interaktywność paska notyfikacyjnego, ale pomija kluczowy kontekst zarządzania plikami cookies i konkretne elementy interaktywne takie jak animacje przycisków, podpowiedzi po najechaniu czy tutorial. Zamiast tego proponuje funkcje nieobecne w oczekiwanej odpowiedzi, np. przewijanie czy ukrywanie paska, co odbiega od merytoryki.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o animacjach przycisków",
+          "podpowiedziach po najechaniu",
+          "tutorialu; dodanie niezwiązanych funkcji jak scrollowanie czy ukrywanie paska"
+        ],
+        "strengths": [
+          "ogólna refleksja nad interaktywnością i responsywnością paska"
+        ]
+      },
+      "timestamp": "2026-04-06T00:18:31.442226"
+    },
+    {
+      "question_id": 29,
+      "original_question": "Jakie kroki powinien podjąć Wykonawca w przypadku zgłoszenia chęci zlecania dodatkowych prac przez Zamawiającego?",
+      "similarity_score": 0.9323,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera kluczowe elementy związane z analizą zakresu dodatkowych prac, konsultacją z Zamawiającym oraz koniecznością formalizacji zmian (aneks). Jednak pomija konkretne wymagania dotyczące 300 roboczogodzin i obowiązku informowania o zmianach w harmonogramie lub kosztach, co jest istotnym brakiem merytorycznym.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak informacji o progu 300 roboczogodzin",
+          "brak wymogu transparentnego rozliczenia zgodnie z umową"
+        ],
+        "strengths": [
+          "jasne wskazanie potrzeby analizy wpływu na harmonogram i koszty",
+          "poprawna procedura formalizacji zmian poprzez aneks"
+        ]
+      },
+      "timestamp": "2026-04-06T00:18:38.000843"
+    },
+    {
+      "question_id": 30,
+      "original_question": "Jakie są potencjalne wyzwania związane z zarządzaniem polami formularza przez administratora modułu?",
+      "similarity_score": 0.9367,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak spójność danych między polami formularza, ale pomija istotne aspekty związane z wpływem zmian na istniejące dane i procesy, konieczność testów integracyjnych oraz dokumentacji dla administratora. Zamiast tego wprowadza nowe, nieobecne w oczekiwanej odpowiedzi elementy (np. RODO, XSS, SQL Injection, monitorowanie pól), które, choć merytorycznie trafne, nie odpowiadają na to, co było wymagane.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o testach integracyjnych",
+          "brak wskazania na wpływ zmian na istniejące dane/procesy",
+          "brak dokumentacji dla administratora"
+        ],
+        "strengths": [
+          "zachowana ogólna tematyka wyzwań związanych z zarządzaniem polami formularza",
+          "poprawna wzmianka o spójności danych"
+        ]
+      },
+      "timestamp": "2026-04-06T00:18:44.697834"
+    },
+    {
+      "question_id": 31,
+      "original_question": "Jakie są kluczowe zasady i wytyczne dotyczące zgodności systemu z WCAG 2.1?",
+      "similarity_score": 0.9405,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera większość kluczowych elementów związanych z WCAG 2.1, takich jak kontrast kolorów, skalowalność tekstu, dostępność dla czytników ekranowych, opisy alternatywne, nawigacja klawiaturą. Brakuje jednak wyraźnego odniesienia do czterech głównych zasad WCAG (percepcja, operowalność, zrozumiałość, zgodność technologiczna), które są istotne merytorycznie.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wyraźnego wskazania czterech zasad WCAG (POUR)"
+        ],
+        "strengths": [
+          "dokładne wskazanie konkretnych wymagań technicznych i funkcjonalnych związanych z dostępnością"
+        ]
+      },
+      "timestamp": "2026-04-06T00:18:51.438710"
+    },
+    {
+      "question_id": 32,
+      "original_question": "Dlaczego ważne jest automatyczne generowanie nowej daty po zmianie roku przy elemencie \"Copyright\"?",
+      "similarity_score": 0.9862,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera większość kluczowych elementów: automatyczne generowanie daty, eliminacja błędów ludzkich, aktualność informacji, znaczenie dla spójności i profesjonalizmu. Brakuje jednak wyraźnego wzmiankowania o \"zapobieganiu zapomnieniu lub opóźnieniom w aktualizacji\" oraz \"profesjonalnym podejściu do zarządzania treściami\", co stanowi pominięcie drugorzędne.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wyraźnego podkreślenia eliminacji ryzyka zapomnienia aktualizacji i aspektu zarządzania treściami jako elementu profesjonalizmu"
+        ],
+        "strengths": [
+          "Dobre ujęcie znaczenia automatyzacji",
+          "poprawna argumentacja dotycząca błędów ludzkich i aktualności danych",
+          "zachowana merytoryczna spójność"
+        ]
+      },
+      "timestamp": "2026-04-06T00:18:58.026855"
+    },
+    {
+      "question_id": 33,
+      "original_question": "Jakie mechanizmy powinny być wdrożone, aby zapewnić spójność danych pomiędzy polami formularza a bazą danych?",
+      "similarity_score": 0.9374,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym walidację danych (klient/serwer), sprawdzanie formatu, oraz istotność transakcji dla spójności danych. Brakuje jednak wyraźnego wskazania na walidację po stronie serwera jako koniecznej i nie wspomina się o obsługi różnych scenariuszy walidacji (wymagalność, unikalność), co stanowi pominięcie drugorzędne.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wyraźnego podkreślenia walidacji po stronie serwera",
+          "pominięcie scenariuszy walidacji (np. unikalność",
+          "wymagalność)"
+        ],
+        "strengths": [
+          "wspomnienie walidacji formatu",
+          "transakcji",
+          "kontroli dostępu jako dodatkowego aspektu bezpieczeństwa"
+        ]
+      },
+      "timestamp": "2026-04-06T00:19:05.331521"
+    },
+    {
+      "question_id": 34,
+      "original_question": "Jakie ograniczenia dotyczące wielkości plików należy uwzględnić podczas dodawania materiałów multimedialnych?",
+      "similarity_score": 0.9543,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera większość kluczowych elementów: określenie maksymalnego rozmiaru pliku, komunikaty o błędach i informacje zwrotne dla użytkownika. Brakuje jednak konkretnych wartości limitów (np. 100MB dla wideo, 20MB dla audio) oraz jawnego wzmiankowania mechanizmów walidacji plików przed przesłaniem, co stanowi pominięcie drugorzędne.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak konkretnych limitów rozmiarów plików",
+          "brak jawnego wskazania mechanizmów walidacji przed przesłaniem"
+        ],
+        "strengths": [
+          "zwrócono uwagę na zapobieganie przeciążeniu serwera",
+          "limit jednoczesnych przesłań",
+          "komunikaty o błędach i informacje zwrotne dla użytkownika"
+        ]
+      },
+      "timestamp": "2026-04-06T00:19:11.938782"
+    },
+    {
+      "question_id": 35,
+      "original_question": "Jakie techniki lub mechanizmy mogą być wykorzystane do natychmiastowego odzwierciedlania zmian w elementach \"klikalnych\" na stronie internetowej?",
+      "similarity_score": 0.8995,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera kluczowe elementy takie jak AJAX i buforowanie, które są zgodne z oczekiwaną odpowiedzią. Jednak pomija istotne techniki jak WebSockets, invalidacja cache'u oraz ogólną implementację logiki frontendowej, co stanowi kilka kluczowych braków.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak WebSockets",
+          "brak invalidacji cache'u",
+          "brak wzmianki o logice frontend do aktualizacji widoku"
+        ],
+        "strengths": [
+          "poprawne wskazanie AJAX i buforowania",
+          "dobra spójność merytoryczna w zakresie asynchroniczności"
+        ]
+      },
+      "timestamp": "2026-04-06T00:19:18.486840"
+    },
+    {
+      "question_id": 36,
+      "original_question": "Dlaczego zarządzanie wersjami językowymi jest istotne podczas tworzenia struktur menu?",
+      "similarity_score": 0.9306,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera większość kluczowych elementów: personalizacja treści dla różnych grup odbiorców, spójność komunikacji, doświadczenie użytkownika, ułatwienie korzystania z systemu przez użytkowników z różnych regionów. Brakuje jednak wzmianki o możliwości wyłączenia wersji językowej w kontekście korekty błędów lub aktualizacji treści – elementu obecnego w odpowiedzi oczekiwanej.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o wyłączaniu wersji językowej dla korekt/aktualizacji"
+        ],
+        "strengths": [
+          "dobra ogólna zgodność merytoryczna",
+          "trafne podkreślenie wpływu na UX i pozycjonowanie",
+          "jasne uzasadnienie znaczenia zarządzania wersjami językowymi"
+        ]
+      },
+      "timestamp": "2026-04-06T00:19:25.252870"
+    },
+    {
+      "question_id": 37,
+      "original_question": "Jakie potencjalne problemy mogą wystąpić podczas importu danych z pliku zewnętrznego do rejestru?",
+      "similarity_score": 0.9672,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym niezgodność formatu danych, błędy strukturalne, walidację i obsługę błędów. Brakuje jednak wzmianki o problemach z uprawnieniami dostępu do pliku zewnętrznego oraz optymalizacji procesu importu dla dużych plików, co stanowi pominięcie dwóch mniej dominantnych, ale istotnych aspektów.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o uprawnieniach dostępu",
+          "brak optymalizacji procesu importu dla dużych plików"
+        ],
+        "strengths": [
+          "dobra identyfikacja problemów formatu i struktury danych",
+          "jasne podkreślenie potrzeby walidacji i obsługi błędów"
+        ]
+      },
+      "timestamp": "2026-04-06T00:19:31.932225"
+    },
+    {
+      "question_id": 38,
+      "original_question": "Jakie elementy powinny być uwzględnione podczas definiowania uprawnień dostępu do sekcji Biuletynu Informacji Publicznej?",
+      "similarity_score": 0.9175,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera istotne elementy związane z rolami użytkowników, indywidualnymi uprawnieniami i bezpieczeństwem, ale pomija kluczowe aspekty takie jak poziomy dostępu (odczyt, zapis, modyfikacja, usuwanie), konkretne akcje użytkowników (np. publikowanie, zarządzanie komentarzami) oraz elastyczność reguł dostępu. Zachowana jest ogólna zgodność tematyczna, jednak brakuje około 40% kluczowych elementów.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak poziomów dostępu (odczyt",
+          "zapis itd.)",
+          "brak konkretnych akcji użytkowników (np. publikowanie",
+          "modyfikacja dokumentów)",
+          "brak wspomnienia o hierarchii struktury BIP (podstrony",
+          "kategorie)"
+        ],
+        "strengths": [
+          "uwzględnienie hierarchii ról",
+          "wspomnienie o indywidualnych uprawnieniach",
+          "dodanie aspektu audytu i monitorowania"
+        ]
+      },
+      "timestamp": "2026-04-06T00:19:38.648937"
+    },
+    {
+      "question_id": 39,
+      "original_question": "Jakie elementy powinny być uwzględnione w strukturze modułu nawigacyjnego dla portalu internetowego?",
+      "similarity_score": 0.9345,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera większość głównych kategorii tematycznych (Strona główna, O nas, Produkty/Usługi, Blog, Kontakt) oraz dodatkowe istotne podstrony (FAQ, Regulamin, Polityka prywatności), co wskazuje na zrozumienie struktury nawigacyjnej. Jednak pominięto kluczowe elementy funkcjonalne wymienione w odpowiedzi oczekiwanej: wyszukiwarkę, przycisk powrotu do góry, menu hamburger, breadcrumbs i powiązania z mediami społecznymi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wzmianki o elementach funkcjonalnych: wyszukiwarce",
+          "breadcrumbs",
+          "menu hamburger",
+          "przycisku powrotu do góry",
+          "linkach do mediów społecznościowych"
+        ],
+        "strengths": [
+          "Wymienione główne sekcje portalu",
+          "dodanie istotnych podstron (FAQ",
+          "Regulamin",
+          "Polityka prywatności)",
+          "podkreślenie czytelności i spójności wizualnej"
+        ]
+      },
+      "timestamp": "2026-04-06T00:19:46.291082"
+    },
+    {
+      "question_id": 40,
+      "original_question": "Jakie elementy powinny być uwzględnione podczas generowania pliku PDF z treści strony internetowej?",
+      "similarity_score": 0.9522,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak spójność formatowania, układ, obrazki i tabele, ale pomija istotne aspekty wymienione w odpowiedzi oczekiwanej, takie jak responsywność, konwersja elementów interaktywnych (linki, formularze) i optymalizacja rozmiaru pliku. Zamiast tego wprowadza dodatkowe, nieuwzględnione w oryginale funkcje (komentarze, zakładki, spis treści), co nie stanowi błędu faktograficznego, ale odbiega od merytorycznego zakresu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o responsywności",
+          "brak konwersji elementów interaktywnych",
+          "brak optymalizacji rozmiaru pliku"
+        ],
+        "strengths": [
+          "zachowanie spójności wizualnej",
+          "uwzględnienie układu",
+          "marginesów",
+          "tabel",
+          "list i obrazków",
+          "wzmianka o dostosowaniu do formatu A4"
+        ]
+      },
+      "timestamp": "2026-04-06T00:19:53.006371"
+    },
+    {
+      "question_id": 41,
+      "original_question": "Jakie elementy powinny być uwzględnione podczas szkolenia z obsługi systemu dla administratora obszaru?",
+      "similarity_score": 0.9535,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, takich jak zarządzanie użytkownikami, uprawnieniami, monitorowanie, rozwiązywanie problemów oraz najlepsze praktyki. Brakuje jednak wyraźnego odniesienia do procedur bezpieczeństwa, standardów branżowych i wsparcia technicznego, co stanowi pominięcie drugorzędne, ale nie poważny brak.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak odniesienia do procedur bezpieczeństwa",
+          "standardów branżowych",
+          "wsparcia technicznego"
+        ],
+        "strengths": [
+          "szczegółowe omówienie zarządzania użytkownikami",
+          "uprawnieniami",
+          "praktycznych ćwiczeń",
+          "symulacji awarii i narzędzi analitycznych"
+        ]
+      },
+      "timestamp": "2026-04-06T00:19:59.651982"
+    },
+    {
+      "question_id": 42,
+      "original_question": "Jakie elementy powinny być uwzględnione w nowej warstwie jako pasek z notyfikacjami?",
+      "similarity_score": 0.9271,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak czytelność komunikatów i interaktywność (zamykanie komunikatu), ale pomija istotne aspekty wymienione w odpowiedzi oczekiwanej – brak wzmianki o dacie i godzinie notyfikacji oraz możliwości oznaczenia jako przeczytane lub przekierowania do szczegółów. Zachowano ogólny sens funkcjonalności paska, ale pominięto 2-3 kluczowe wymagania.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak daty i godziny notyfikacji",
+          "brak opcji oznaczenia jako przeczytane",
+          "brak przekierowania do szczegółów"
+        ],
+        "strengths": [
+          "czytelność komunikatów",
+          "możliwość zamknięcia komunikatu",
+          "spójność wizualna z interfejsem"
+        ]
+      },
+      "timestamp": "2026-04-06T00:20:06.226865"
+    },
+    {
+      "question_id": 43,
+      "original_question": "Jakie są typowe funkcjonalności oferowane przez systemy CMS?",
+      "similarity_score": 0.9203,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera większość kluczowych funkcjonalności CMS wymienionych w odpowiedzi oczekiwanej, w tym zarządzanie treścią, użytkownikami, wersjonowaniem, SEO, mediami i integracjami. Brakuje jednak wyraźnego wzmiankowania o edytorze WYSIWYG, wsparciu wielojęzycznym, personalizacji treści i responsywności, co stanowi pominięcie kilku istotnych, choć nie krytycznych, elementów.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak edytora WYSIWYG",
+          "brak wspomnienia o wsparciu wielojęzycznym",
+          "brak personalizacji treści",
+          "brak responsywności"
+        ],
+        "strengths": [
+          "dokładne wymienienie funkcji takich jak zarządzanie użytkownikami",
+          "wersjonowaniem",
+          "SEO",
+          "integracjami i mediami"
+        ]
+      },
+      "timestamp": "2026-04-06T00:20:13.387218"
+    },
+    {
+      "question_id": 44,
+      "original_question": "Jakie kroki należy podjąć po zatwierdzeniu zmian na środowisku testowym przed ich wdrożeniem na środowisku produkcyjnym?",
+      "similarity_score": 0.9395,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera kluczowe elementy związane z testowaniem i wdrożeniem zmian, ale pomija wymóg szczegółowych testów funkcjonalnych, integracyjnych i wydajnościowych po wdrożeniu na środowisko produkcyjne, skupiając się na testach przed wdrożeniem. Brakuje też jasnego odniesienia do kontrolowanego procesu wdrażania zgodnie z planem, co jest istotnym elementem oczekiwanej odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak szczegółowych testów po wdrożeniu",
+          "pominięcie testów wydajnościowych",
+          "słabsze ujęcie procesu kontrolowanego wdrażania"
+        ],
+        "strengths": [
+          "poprawne odzwierciedlenie konieczności testów integracyjnych i akceptacyjnych",
+          "uwzględnienie backupu i monitorowania po wdrożeniu"
+        ]
+      },
+      "timestamp": "2026-04-06T00:20:20.062071"
+    },
+    {
+      "question_id": 45,
+      "original_question": "Dlaczego ważne jest zapewnienie bufora technicznego w systemie podczas dłuższych działań?",
+      "similarity_score": 0.9486,
+      "evaluation": {
+        "level": 2,
+        "justification": "Wygenerowana odpowiedź skupia się na aspektach UX (animacje ładowania, powiadomienia), podczas gdy oczekiwana odpowiedź dotyczy mechanizmów technicznych buforowania (wielowątkowość, operacje asynchroniczne, optymalizacja algorytmów). Pominięto kluczowe elementy techniczne, co prowadzi do znaczącego braku zgodności merytorycznej.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Pominięcie wielowątkowości",
+          "asynchronicznych operacji",
+          "optymalizacji algorytmów; błędne skupienie na elementach UI zamiast mechanizmów buforowania"
+        ],
+        "strengths": []
+      },
+      "timestamp": "2026-04-06T00:20:26.772346"
+    },
+    {
+      "question_id": 46,
+      "original_question": "Jakie kategorie publikacji powinny być uwzględnione w mechanizmie filtrowania modułu do obsługi zamówień?",
+      "similarity_score": 0.9083,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź wygenerowana zawiera istotne pominięcie kluczowych kategorii z oczekiwanej odpowiedzi, takich jak czasopisma, artykuły naukowe, raporty czy materiały szkoleniowe. Zamiast tego proponuje kategorie bardziej skupione na typach książek (np. komiksy, książki dla dzieci), co zmienia kontekst merytoryczny. Choć ogólna idea filtrowania publikacji jest zachowana, brakuje precyzyjnego odniesienia do specyficznych cech ułatwiających sortowanie.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak czasopism",
+          "artykułów naukowych",
+          "raportów",
+          "materiałów szkoleniowych; zbyt wąskie ujęcie kategorii publikacji"
+        ],
+        "strengths": [
+          "zachowana ogólna koncepcja filtrowania publikacji",
+          "podkreślenie ułatwienia wyszukiwania dla użytkowników"
+        ]
+      },
+      "timestamp": "2026-04-06T00:20:33.479914"
+    },
+    {
+      "question_id": 47,
+      "original_question": "Jakie potencjalne problemy mogą wystąpić przy definiowaniu konfigurowalnych pól dla rejestrów?",
+      "similarity_score": 0.962,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym spójność danych, kontrolę dostępu, wydajność i skalowalność. Brakuje jednak jawnego wzmiankowania o wersjonowaniu pól, audycie zmian oraz dokumentacji dla administratorów, co stanowi pominięcie trzech mniej krytycznych, ale istotnych aspektów.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wersjonowania pól",
+          "brak audytu zmian",
+          "brak dokumentacji dla administratorów"
+        ],
+        "strengths": [
+          "dobra ogólna zgodność merytoryczna",
+          "trafne wskazanie wyzwań związanych z wydajnością",
+          "bezpieczeństwem i skalowalnością"
+        ]
+      },
+      "timestamp": "2026-04-06T00:20:40.051829"
+    },
+    {
+      "question_id": 48,
+      "original_question": "Jakie funkcjonalności powinny być dostępne w panelu zarządzania treścią portalu dla administratora?",
+      "similarity_score": 0.9343,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera większość funkcjonalności związanych z zarządzaniem treścią (dodawanie, edycja, usuwanie, kategorie, tagi, kontrola zmian), ale pomija kluczowe elementy z oczekiwanej odpowiedzi: brak wspomnienia o intuicyjnym i responsywnym interfejsie, planowaniu publikacji oraz zarządzaniu hierarchią treści. Te pominięcia stanowią istotne braki merytoryczne, choć ogólny kontekst funkcjonalności CMS jest zachowany.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wspomnienia o responsywności i intuicyjności interfejsu",
+          "brak planowania publikacji",
+          "brak zarządzania hierarchią treści"
+        ],
+        "strengths": [
+          "dokładne odzwierciedlenie funkcji edycyjnych",
+          "wspomnienie o tagach",
+          "kategoriach",
+          "meta danych i audycie zmian"
+        ]
+      },
+      "timestamp": "2026-04-06T00:20:46.696383"
+    },
+    {
+      "question_id": 49,
+      "original_question": "Jak można skutecznie prezentować wyniki testów bezpieczeństwa w raporcie dla administratora systemu?",
+      "similarity_score": 0.9716,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym klarowność prezentacji, wykorzystanie wizualizacji, kontekstualizację wyników i rekomendacje naprawcze. Brakuje jednak konkretnego wskazania na używanie kolorystyki do zaznaczania stopnia ryzyka oraz sugestii opatrywania wyników krótkim opisem/interpretacją — te elementy są częściowo uogólnione, ale nie w sposób pełny.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o kolorystyce do zaznaczania ryzyka",
+          "ogólnikowe przedstawienie interpretacji wyników"
+        ],
+        "strengths": [
+          "jasne przedstawienie form wizualizacji",
+          "uwzględnienie kontekstu i rekomendacji naprawczych"
+        ]
+      },
+      "timestamp": "2026-04-06T00:20:53.434243"
+    },
+    {
+      "question_id": 50,
+      "original_question": "Jakie dane powinny być wymagane podczas procesu rejestracji użytkownika na portalu?",
+      "similarity_score": 0.9547,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera część kluczowych elementów z oczekiwanej, takich jak imię, nazwisko, e-mail i hasło, ale pomija potwierdzenie hasła oraz mechanizm potwierdzenia e-maila przez link aktywacyjny. Nie wspomina również o polityce prywatności i zgodzie na przetwarzanie danych, co są istotnymi elementami z punktu widzenia zgodności z przepisami.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak potwierdzenia hasła",
+          "brak potwierdzenia e-maila",
+          "brak informacji o polityce prywatności i zgodzie na przetwarzanie danych"
+        ],
+        "strengths": [
+          "prawidłowe wymienienie podstawowych danych osobowych",
+          "dodanie kontekstu użytkowego (np. nazwa użytkownika)"
+        ]
+      },
+      "timestamp": "2026-04-06T00:21:00.069381"
+    },
+    {
+      "question_id": 51,
+      "original_question": "Dlaczego ważne jest uzgodnienie terminu usunięcia awarii z zamawiającym?",
+      "similarity_score": 0.9785,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, takich jak transparentność, unikanie nieporozumień, zaufanie, planowanie napraw i minimalizacja skutków przestoju. Brakuje jednak wyraźnego podkreślenia znaczenia **ustalenia konkretnego terminu** jako mechanizmu zapewniającego jasność harmonogramu, co jest ważnym, choć nie krytycznym pominięciem.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wyraźnego nacisku na konkretny termin jako kluczowy element harmonogramu"
+        ],
+        "strengths": [
+          "dobra ogólna zgodność merytoryczna",
+          "zachowana logika argumentacji",
+          "jasne wyrażenie korzyści współpracy"
+        ]
+      },
+      "timestamp": "2026-04-06T00:21:06.994528"
+    },
+    {
+      "question_id": 52,
+      "original_question": "Jakie są korzyści wynikające z regularnej aktualizacji komponentów aplikacji?",
+      "similarity_score": 0.9843,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, takich jak poprawa bezpieczeństwa, wydajności i aktualizacji z nowymi standardami. Brakuje jednak jawnego wzmiankowania o redukcji ryzyka utraty wsparcia dla starszych wersji oraz dostępu do nowych funkcji — są one częściowo zastąpione ogólniejszymi stwierdzeniami o trendach i integracji.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak jawnej wzmianki o utracie wsparcia i nowych funkcjach"
+        ],
+        "strengths": [
+          "poprawa bezpieczeństwa",
+          "wydajności",
+          "zgodność z nowymi technologiami i standardami"
+        ]
+      },
+      "timestamp": "2026-04-06T00:21:13.706086"
+    },
+    {
+      "question_id": 53,
+      "original_question": "Jakie potencjalne problemy mogą wystąpić przy konfigurowaniu modułu nawigacyjnego z możliwością ukrywania elementów strony?",
+      "similarity_score": 0.9583,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym konieczność zapewnienia spójności i czytelności nawigacji, unikanie dezorientacji użytkowników oraz intuicyjność procesu konfiguracji dla administratorów. Brakuje jednak bezpośredniego wskazania na potrzebę odpowiednich oznaczeń ukrytych sekcji, co jest istotnym, choć nie krytycznym pominięciem.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o odpowiednich oznaczeniach ukrytych sekcji"
+        ],
+        "strengths": [
+          "dobra rozwinięta analiza wyzwań",
+          "zachowana kompletność głównych tematów",
+          "naturalne sformułowania"
+        ]
+      },
+      "timestamp": "2026-04-06T00:21:20.327721"
+    },
+    {
+      "question_id": 54,
+      "original_question": "Jakie kroki powinny być uwzględnione w procedurze wdrożenia systemu?",
+      "similarity_score": 0.9564,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, takich jak analiza wymagań, planowanie, testy integracyjne, szkolenie użytkowników i etap poimplementacyjny (monitorowanie). Brakuje jednak wyraźnego wzmiankowania o specyfikacji technicznej, ocenie post-implementacyjnej jako osobnym etapie oraz ustalaniu zespołu i harmonogramu w kontekście organizacyjnym.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak specyfikacji technicznej",
+          "pominięcie oceny post-implementacyjnej jako kluczowego kroku",
+          "uogólnienie aspektów organizacyjnych (zespołu",
+          "harmonogramu)"
+        ],
+        "strengths": [
+          "kompleksowe ujęcie etapów wdrożenia",
+          "jasna struktura",
+          "poprawna kolejność działań",
+          "uwzględnienie testów i szkoleń"
+        ]
+      },
+      "timestamp": "2026-04-06T00:21:26.976642"
+    },
+    {
+      "question_id": 55,
+      "original_question": "Jak system powinien reagować w sytuacji, gdy kilka banerów jest przypisanych do tego samego miejsca na stronie i mają nakładające się okresy wyświetlania?",
+      "similarity_score": 0.9487,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera ogólny opis logiki priorytetyzacji i wspomina o potrzebie spójności, ale pomija kluczowe, konkretne metody priorytetyzacji wymienione w odpowiedzi oczekiwanej (cykliczna rotacja, losowy wybór, wybór na podstawie wagi). Brakuje również istotnego elementu dotyczącego monitorowania statystyk wyświetleń i kliknięć oraz optymalizacji kampanii.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak konkretnych metod priorytetyzacji (rotacja",
+          "losowanie",
+          "wagi)",
+          "brak wzmianki o analizie statystyk i optymalizacji kampanii."
+        ],
+        "strengths": [
+          "Wskazanie potrzeby zastosowania logiki decyzyjnej i kryteriów wyboru banera",
+          "zachowanie ogólnego sensu problemu konfliktu wyświetlania."
+        ]
+      },
+      "timestamp": "2026-04-06T00:21:33.585207"
+    },
+    {
+      "question_id": 56,
+      "original_question": "Dlaczego sortowanie plików multimedialnych według daty dodania jest istotne dla użytkowników?",
+      "similarity_score": 0.9772,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak śledzenie najnowszych materiałów i ułatwienie zarządzania treścią, ale pomija istotny aspekt: zastosowanie funkcji w kontekście regularnie aktualizowanych stron (np. blogi, galerie, platformy streamingowe), co jest kluczowym elementem oczekiwanej odpowiedzi. Dodatkowo wprowadza nieobecne w oryginale elementy, jak „monitorowanie postępu prac” czy „zmiany wprowadzone przez innych autorów”, które są kontekstowo zbliżone, ale nie odpowiadają dokładnie merytoryce.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak podania konkretnych przykładów zastosowań (blogi",
+          "galerie",
+          "platformy streamingowe)",
+          "dodanie nieistotnych treści o monitorowaniu postępu prac i zmian autorów"
+        ],
+        "strengths": [
+          "zachowana ogólna idea ułatwienia zarządzania plikami i śledzenia nowości",
+          "dobra struktura i spójność logiczna"
+        ]
+      },
+      "timestamp": "2026-04-06T00:21:40.489010"
+    },
+    {
+      "question_id": 57,
+      "original_question": "Dlaczego zarządzanie meta-danymi SEO jest istotne podczas tworzenia nowej strony lub podstrony w systemie CMS?",
+      "similarity_score": 0.946,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera kluczowe informacje o znaczeniu meta-danych SEO dla pozycjonowania, zrozumienia treści przez roboty wyszukiwarek oraz zwiększenia widoczności i ruchu. Pominięto jednak konkretne wymienienie pól meta tytuł, opis i słowa kluczowe, co stanowi niewielki, ale istotny brak merytoryczny.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak szczegółowego wskazania pól meta (tytuł",
+          "opis",
+          "słowa kluczowe)"
+        ],
+        "strengths": [
+          "poprawne przekazanie roli meta-danych SEO",
+          "trafne wyjaśnienie wpływu na pozycjonowanie i dostępność treści"
+        ]
+      },
+      "timestamp": "2026-04-06T00:21:47.230209"
+    },
+    {
+      "question_id": 58,
+      "original_question": "Dlaczego aktualizacja dokumentacji po poprawieniu błędu jest istotna dla ciągłości informacji dotyczących systemu?",
+      "similarity_score": 0.9679,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, takich jak znaczenie aktualizacji dokumentacji dla spójności informacji, wsparcie dla zespołu i nowych członków, oraz zapobieganie błędom. Brakuje jednak wyraźnego podkreślenia analizy przyczyn błędu i historii zmian jako narzędzia do unikania powtórzeń błędów, co jest istotnym, choć nie krytycznym uzupełnieniem.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wyraźnego nawiązania do analizy przyczyn błędu i historii zmian"
+        ],
+        "strengths": [
+          "jasne uzasadnienie roli dokumentacji dla nowych członków zespołu",
+          "podkreślenie znaczenia spójności i dostępu do aktualnych danych"
+        ]
+      },
+      "timestamp": "2026-04-06T00:21:53.827077"
+    },
+    {
+      "question_id": 59,
+      "original_question": "Jakie rozwiązania techniczne mogą zapewnić zachowanie miniatury zdjęcia po usunięciu oryginalnego pliku graficznego z repozytorium?",
+      "similarity_score": 0.9388,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera kluczowe elementy takie jak przechowywanie miniatur w osobnym miejscu i mechanizmy backupu, co pokrywa się z oczekiwaną odpowiedzią. Pominięte zostały jednak ważne aspekty: brak wzmianki o automatycznym odnawianiu powiązań i monitorowaniu integralności miniatur, co stanowi istotne braki merytoryczne.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o monitorowaniu integralności miniatur",
+          "brak mechanizmów automatycznego odnawiania powiązań"
+        ],
+        "strengths": [
+          "przechowywanie miniatur niezależnie od oryginałów",
+          "wspomnienie o backupie",
+          "automatyczne generowanie miniatur"
+        ]
+      },
+      "timestamp": "2026-04-06T00:22:00.882544"
+    },
+    {
+      "question_id": 60,
+      "original_question": "Dlaczego natychmiastowa widoczność zmian dla użytkowników jest istotna w module FAQ?",
+      "similarity_score": 0.9707,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera większość kluczowych elementów: natychmiastowa widoczność zmian, spójność informacji, szybka aktualizacja treści, wpływ na doświadczenie użytkownika i zadowolenie. Brakuje jednak wyraźnego odniesienia do roli administratora w reagowaniu na bieżące potrzeby oraz bezpośredniego podkreślenia wpływu na zaufanie użytkowników i wartość dodaną modułu FAQ.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak odniesienia do roli administratora",
+          "niepełne odzwierciedlenie wpływu na zaufanie użytkowników i wartość dodaną modułu"
+        ],
+        "strengths": [
+          "dobra reprezentacja korzyści użytkownika końcowego",
+          "jasne sformułowanie wpływu na doświadczenie i zadowolenie"
+        ]
+      },
+      "timestamp": "2026-04-06T00:22:07.534766"
+    },
+    {
+      "question_id": 61,
+      "original_question": "Jakie informacje należy uwzględnić podczas konfigurowania tagów OpenGraph dla optymalizacji widoczności portalu?",
+      "similarity_score": 0.9445,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź zawiera większość kluczowych elementów związanych z tagami OpenGraph, takimi jak tytuł, URL, opis i obrazek, ale pomija istotny tag `og:type` oraz nie precyzuje nazw tagów w formacie `og:`, co jest istotne merytorycznie. Dodatkowo, użycie słowa \"ikona\" zamiast \"obrazek\" (og:image) może prowadzić do nieporozumienia, choć nie jest to błąd faktograficzny.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak precyzji w nazwach tagów (np. brak prefiksu og:)",
+          "pominięcie og:type",
+          "użycie nieścisłego terminu \"ikona\""
+        ],
+        "strengths": [
+          "poprawne wskazanie znaczenia tytułu",
+          "URL-a",
+          "opisu i obrazka",
+          "uwzględnienie aspektów wizualnych i użytkowych"
+        ]
+      },
+      "timestamp": "2026-04-06T00:22:15.139318"
+    },
+    {
+      "question_id": 62,
+      "original_question": "Jak zapewnić bezpieczeństwo i integralność danych w rejestrze zmian na podstronie modułu BIP?",
+      "similarity_score": 0.9633,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów: autoryzacja i uwierzytelnianie, logowanie operacji, śledzenie użytkowników, zabezpieczenie przed nieautoryzowanym dostępem. Brakuje jednak wspomnienia o regularnym tworzeniu kopii zapasowych, co jest istotnym elementem oczekiwanej odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o kopiach zapasowych"
+        ],
+        "strengths": [
+          "precyzyjne odwzorowanie mechanizmów bezpieczeństwa",
+          "uwierzytelniania i audytu"
+        ]
+      },
+      "timestamp": "2026-04-06T00:22:21.760156"
+    },
+    {
+      "question_id": 63,
+      "original_question": "Jakie są konsekwencje braku opisu alternatywnego dla elementów graficznych na stronie internetowej?",
+      "similarity_score": 0.9648,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów: dostępność dla osób z niepełnosprawnościami wzrokowymi i użytkowników czytników ekranowych oraz wpływ braku opisów alternatywnych na SEO. Brakuje jednak precyzyjnego wskazania, że wyszukiwarki nie są w stanie \"zrozumieć treści wizualnych\", co jest istotnym merytorycznie uzupełnieniem mechanizmu SEO.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak dokładnego odniesienia do niemożności zrozumienia treści wizualnych przez wyszukiwarki"
+        ],
+        "strengths": [
+          "Poprawne wskazanie grupy docelowej (osoby z niepełnosprawnościami wzrokowymi",
+          "czytniki ekranowe)",
+          "trafne powiązanie z dostępnością i pozycjonowaniem",
+          "brak błędów faktograficznych"
+        ]
+      },
+      "timestamp": "2026-04-06T00:22:28.481372"
+    },
+    {
+      "question_id": 64,
+      "original_question": "Jakie są konsekwencje dla systemu, gdy problemy nie są rozwiązywane w terminie 3 dni robocze?",
+      "similarity_score": 0.9249,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym destabilizację systemu, przestoje, utratę zaufania użytkowników i negatywne konsekwencje. Dodatkowo wprowadza istotne, choć nie wymienione w oryginale aspekty, takie jak utrata danych i bezpieczeństwo.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Pominięcie kosztów naprawy skutków nierozwiązanych problemów"
+        ],
+        "strengths": [
+          "Kompleksowe ujęcie skutków",
+          "dobre wzbogacenie o aspekty czasu i harmonogramu",
+          "zachowana logika przyczynowo-skutkowa"
+        ]
+      },
+      "timestamp": "2026-04-06T00:22:35.247938"
+    },
+    {
+      "question_id": 65,
+      "original_question": "Dlaczego sugestie wyszukiwania powinny być dopasowane do wprowadzonych znaków, a nie oparte na ogólnych popularnych frazach?",
+      "similarity_score": 0.9335,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym korzyści płynące z precyzyjnych sugestii, personalizację, szybsze odnajdywanie treści i negatywne skutki ogólnych sugestii. Brakuje jednak wyraźnego podkreślenia wpływu na satysfakcję użytkownika i doświadczenie związane z wyszukiwaniem, co stanowi pominięcie drugorzędne.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wyraźnego odniesienia do satysfakcji użytkownika i ogólnego doświadczenia (UX) związanego z wyszukiwaniem"
+        ],
+        "strengths": [
+          "dobra precyzja merytoryczna",
+          "poprawne zrozumienie mechanizmu personalizacji",
+          "trafne wskazanie korzyści i potencjalnych problemów z ogólnymi sugestiami"
+        ]
+      },
+      "timestamp": "2026-04-06T00:22:41.853253"
+    },
+    {
+      "question_id": 66,
+      "original_question": "Jakie informacje powinny być uwzględnione w panelu zarządzania zamówieniami dla administratora modułu?",
+      "similarity_score": 0.9592,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym numer zamówienia, status, datę złożenia, dane klienta, szczegóły produktów i opcje filtrowania/sortowania. Brakuje jednak jawnego wzmiankowania historii zmian statusów oraz szczegółowego rozkładu danych zamawiającego (np. imię, nazwisko, adres e-mail, telefon jako osobne elementy) – to pominięcie jest drugorzędne, ale istotne.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o historii zmian statusów",
+          "niepełna specyfikacja danych zamawiającego"
+        ],
+        "strengths": [
+          "kompleksowe przedstawienie funkcjonalności panelu",
+          "dokładne opisanie filtrowania i sortowania",
+          "dodanie wartościowych funkcji jak edycja",
+          "komentarze",
+          "priorytety"
+        ]
+      },
+      "timestamp": "2026-04-06T00:22:48.574770"
+    },
+    {
+      "question_id": 67,
+      "original_question": "Jakie informacje powinny być prezentowane w widoku pojedynczego artykułu/dokumentu?",
+      "similarity_score": 0.9516,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym tytuł, autora, datę publikacji, tagi, kategorie, przyciski do akcji (udostępnianie) oraz aspekty związane z czytelnością (responsywny design). Brakuje jednak jawnego wzmiankowania krótkiego opisu/streszczenia treści i przycisków takich jak „dodawanie do ulubionych” czy „pobieranie pliku”, co stanowi pominięcie drugorzędne.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak streszczenia/opisu artykułu",
+          "brak przycisków „dodaj do ulubionych” i „pobierz plik”"
+        ],
+        "strengths": [
+          "kompleksowe wypunktowanie metadanych",
+          "dodanie liczby wyświetleń i ocen użytkowników",
+          "uwzględnienie responsywności i interakcji (komentarze",
+          "opinie)"
+        ]
+      },
+      "timestamp": "2026-04-06T00:22:55.402899"
+    },
+    {
+      "question_id": 68,
+      "original_question": "Jakie elementy powinny być uwzględnione na automatycznie generowanej mapie strony?",
+      "similarity_score": 0.9241,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów związanych z zawartością mapy strony, takich jak główne sekcje i podstrony, ale pomija istotne aspekty wymienione w odpowiedzi oczekiwanej – brak wzmianki o hierarchicznej strukturze, czytelności, aktualności zmian, dacie aktualizacji oraz wskazówkach użytkowych. Te pominięcia stanowią 2-3 kluczowe braki, co uzasadnia ocenę na poziomie dobrym, ale nie bardzo dobrym.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak hierarchicznej struktury",
+          "brak informacji o aktualności zmian/dacie aktualizacji",
+          "brak wskazówek użytkowych"
+        ],
+        "strengths": [
+          "wymienienie kluczowych sekcji witryny",
+          "uwzględnienie wersji językowych",
+          "podkreślenie roli nawigacji"
+        ]
+      },
+      "timestamp": "2026-04-06T00:23:02.049179"
+    },
+    {
+      "question_id": 69,
+      "original_question": "Jakie korzyści niesie integracja z rozwiązaniami SIEM w kontekście monitorowania aktywności użytkowników systemu?",
+      "similarity_score": 0.9617,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym zbieranie i analizę danych, wykrywanie zagrożeń, zgodność z przepisami oraz wsparcie dla audytów. Brakuje jednak precyzyjnego wskazania korelacji danych z różnych źródeł i generowania alertów w czasie rzeczywistym – są to elementy drugorzędne w kontekście ogólnego przekazu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak korelacji danych z różnych źródeł",
+          "brak wspomnienia o agregacji danych i generowaniu alertów w czasie rzeczywistym"
+        ],
+        "strengths": [
+          "poprawne przedstawienie roli SIEM w monitorowaniu",
+          "bezpieczeństwie",
+          "zgodności i audycie"
+        ]
+      },
+      "timestamp": "2026-04-06T00:23:08.815300"
+    },
+    {
+      "question_id": 70,
+      "original_question": "Dlaczego ważne jest uzgodnienie harmonogramu realizacji zamówienia z zamawiającym?",
+      "similarity_score": 0.9856,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym znaczenie uzgodnienia harmonogramu dla komunikacji, unikania nieporozumień, dostosowania do zmian i wpływu na sukces projektu. Brakuje jednak wzmianki o zwiększaniu zaufania i zaangażowania uczestników, co jest istotnym, choć nie krytycznym uzupełnieniem.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wspomnienia o zwiększaniu zaufania i zaangażowania uczestników projektu"
+        ],
+        "strengths": [
+          "dobra komunikacja kluczowych korzyści merytorycznych",
+          "poprawna struktura i spójność z oczekiwaną odpowiedzią"
+        ]
+      },
+      "timestamp": "2026-04-06T00:23:15.426500"
+    },
+    {
+      "question_id": 71,
+      "original_question": "Jak zapobiec przypadkowemu przemieszczeniu elementu podczas przeciągania myszką?",
+      "similarity_score": 0.9385,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym potwierdzenie zmiany kolejności i mechanizmy zapobiegające przypadkowym przemieszczeniom. Brakuje jednak wspomnienia o obszarze bezpiecznym i opcji cofania zmian, co stanowi pominięcie dwóch istotnych, choć nie krytycznych, elementów.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak opcji cofania zmian",
+          "brak wzmianki o obszarze bezpiecznym"
+        ],
+        "strengths": [
+          "dodanie potwierdzenia zmiany kolejności",
+          "interaktywne wskazówki wizualne",
+          "mechanizm powrotu elementu do pierwotnej lokalizacji"
+        ]
+      },
+      "timestamp": "2026-04-06T00:23:21.960070"
+    },
+    {
+      "question_id": 72,
+      "original_question": "Jakie kroki należy podjąć, aby dostosować system do nowszych wersji silnika bazy danych?",
+      "similarity_score": 0.9551,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera kluczowe elementy związane z analizą zgodności i testowaniem, ale pomija istotne aspekty takie jak sprawdzenie kompatybilności funkcji, testy wydajnościowe oraz konieczność backupu danych przed aktualizacją. Wymienione są za to migracja danych i wsparcie techniczne, które nie występowały w odpowiedzi oczekiwanej, co stanowi uzupełnienie, ale nie zastępuje pominiętych elementów.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak backupu danych",
+          "brak testów wydajnościowych",
+          "brak sprawdzenia wsparcia dla używanych funkcji"
+        ],
+        "strengths": [
+          "analiza zgodności",
+          "testowanie funkcjonalności",
+          "wspomnienie o konieczności dostosowania konfiguracji"
+        ]
+      },
+      "timestamp": "2026-04-06T00:23:28.602199"
+    },
+    {
+      "question_id": 73,
+      "original_question": "Czy istnieje konieczność optymalizacji wyświetlania materiałów multimedialnych na stronie po dodaniu ich do modułu?",
+      "similarity_score": 0.9396,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź zawiera kluczowe elementy związane z optymalizacją multimedialną, takie jak responsywność, kompresja i buforowanie, ale pomija istotne aspekty z oczekiwanej odpowiedzi – m.in. lazy loading, CDN, cache'owanie zasobów oraz skalowanie zdjęć i wideo. Wzmianka o WebGL i VidEncoder jest nieadekwatna kontekstowo i niepotrzebnie specyficzna, co wprowadza błąd merytoryczny.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak lazy loading",
+          "brak CDN",
+          "brak skalowania materiałów",
+          "nieadekwatne technologie (WebGL",
+          "VidEncoder)"
+        ],
+        "strengths": [
+          "optymalizacja ładowania",
+          "kompresja",
+          "responsywność",
+          "personalizacja ustawień"
+        ]
+      },
+      "timestamp": "2026-04-06T00:23:35.243868"
+    },
+    {
+      "question_id": 74,
+      "original_question": "Jakie mogą być potencjalne wyzwania związane z opracowaniem raportu nadzoru autorskiego po zakończeniu okresu stabilizacji?",
+      "similarity_score": 0.9331,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, takich jak konieczność zebrania informacji o przeprowadzonych pracach, zapewnienie spójności danych i zaangażowanie ekspertów. Brakuje jednak wyraźnego wskazania na retrospektywne sprecyzowanie działań przy braku dokumentacji oraz na trudności związane z identyfikacją zmian w przepisach prawa wymagających konsultacji prawniczych – są one tylko częściowo odzwierciedlone.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak systematycznej dokumentacji",
+          "trudności z analizą zmian w przepisach prawa wymagających konsultacji z ekspertami prawnymi"
+        ],
+        "strengths": [
+          "kompleksowe podejście do zbierania informacji",
+          "wskazanie na konieczność spójności danych i rekomendacji",
+          "uwzględnienie roli ekspertów w weryfikacji raportu"
+        ]
+      },
+      "timestamp": "2026-04-06T00:23:41.923450"
+    },
+    {
+      "question_id": 75,
+      "original_question": "Jakie czynności powinien podjąć Wykonawca w przypadku konieczności zmiany w systemie w celu usunięcia przyczyn problemów w terminie 3 dni robocze?",
+      "similarity_score": 0.95,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak identyfikacja zmian, konsultacja z Zamawiającym i 3-dniowy termin. Jednak pomija kluczowe aspekty: analizę wpływu zmian na system, ocenę skutków ubocznych oraz konieczność weryfikacyjnych testów potwierdzających stabilność systemu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak analizy wpływu zmian na system",
+          "brak wzmianki o testach weryfikacyjnych",
+          "pominięcie konsultacji akceptacji skutków ubocznych"
+        ],
+        "strengths": [
+          "identyfikacja zakresu zmian",
+          "konsultacja priorytetów z Zamawiającym",
+          "uwzględnienie 3-dniowego terminu realizacji"
+        ]
+      },
+      "timestamp": "2026-04-06T00:23:48.557505"
+    },
+    {
+      "question_id": 76,
+      "original_question": "Jakie konkretne dane liczbowe powinny być zawarte w raportach dotyczących odsłon poszczególnych stron?",
+      "similarity_score": 0.964,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak liczba unikalnych odwiedzin, średni czas na stronie, wskaźnik odrzuceń, dane demograficzne i porównanie okresów. Brakuje jednak istotnych informacji: URL stron, całkowita liczba odsłon, procentowy udział w ruchu, źródła ruchu, ścieżki nawigacyjne oraz możliwości filtrowania danych.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak URL",
+          "całkowitej liczby odsłon",
+          "procentowego udziału w ruchu",
+          "źródeł ruchu",
+          "ścieżek nawigacyjnych",
+          "możliwości filtrowania danych"
+        ],
+        "strengths": [
+          "dane demograficzne",
+          "porównanie okresów",
+          "średni czas na stronie",
+          "wskaźnik odrzuceń"
+        ]
+      },
+      "timestamp": "2026-04-06T00:23:55.159521"
+    },
+    {
+      "question_id": 77,
+      "original_question": "Jakie techniki można zastosować, aby zoptymalizować szybkość reakcji systemu na akcje użytkownika?",
+      "similarity_score": 0.9416,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, takich jak cache'owanie danych, optymalizacja zapytań, przetwarzanie asynchroniczne i redukcja zapytań do bazy. Brakuje jednak konkretnych przykładów technik front-endowych (lazy loading, code splitting) oraz wzmianki o narzędziach do monitorowania i profilowania wydajności, co stanowi pominięcie drugorzędne.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o lazy loading",
+          "code splitting i narzędziach do monitorowania wydajności"
+        ],
+        "strengths": [
+          "poprawne przedstawienie cache'owania",
+          "optymalizacji zapytań SQL",
+          "asynchronicznych operacji i ogólnych zasad optymalizacji"
+        ]
+      },
+      "timestamp": "2026-04-06T00:24:02.516049"
+    },
+    {
+      "question_id": 78,
+      "original_question": "Jakie mechanizmy powinny być wdrożone w celu zapewnienia spójności i bezpieczeństwa zmiany statusów zamówienia?",
+      "similarity_score": 0.9493,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym autoryzację, logowanie zmian i bezpieczeństwo dostępu. Brakuje jednak jawnej wzmianki o potwierdzeniach zmiany statusu (np. dialogu potwierdzającego), co jest istotnym elementem z oryginalnej odpowiedzi. Pominięcie to nie wprowadza błędu faktograficznego, ale stanowi uogólnienie.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak jawnej wzmianki o mechanizmie potwierdzenia zmiany statusu (np. dialog \"czy na pewno?\")"
+        ],
+        "strengths": [
+          "kompleksowe podejście do bezpieczeństwa",
+          "logowania",
+          "walidacji i przywracania stanu; poprawna implementacja koncepcji autoryzacji i monitorowania"
+        ]
+      },
+      "timestamp": "2026-04-06T00:24:09.119204"
+    },
+    {
+      "question_id": 79,
+      "original_question": "Czy istnieją potencjalne problemy z implementacją szyfrowania TLS 1.3 między modułami, komponentami i bazą danych?",
+      "similarity_score": 0.9601,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym kompatybilność systemów, aktualizacje oprogramowania, zarządzanie certyfikatami i konieczność ich monitorowania. Brakuje jednak wyraźnego podkreślenia konieczności **bezpiecznego zarządzania certyfikatami** oraz **regularnej aktualizacji protokołów** jako osobnego, kluczowego aspektu (a nie tylko certyfikatów), co stanowi pominięcie drugorzędne.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak bezpiecznego zarządzania certyfikatami jako osobnego elementu",
+          "niepełne odzwierciedlenie potrzeby aktualizacji protokołów"
+        ],
+        "strengths": [
+          "kompleksowe odzwierciedlenie wyzwań technicznych",
+          "dobra struktura",
+          "poprawna faktografia"
+        ]
+      },
+      "timestamp": "2026-04-06T00:24:15.815118"
+    },
+    {
+      "question_id": 80,
+      "original_question": "Dlaczego import danych z pliku zewnętrznego jest istotny dla procesu definiowania konfigurowalnych pól dla rejestrów?",
+      "similarity_score": 0.9585,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera większość kluczowych elementów: szybki i efektywny import danych, eliminacja ręcznego wprowadzania, dostosowanie struktury danych do potrzeb użytkowników, przyspieszenie konfiguracji. Brakuje jednak wspomnienia o skalowalności systemu oraz możliwości importu konkretnych formatów plików (csv, xls), co stanowi pominięcie drugorzędne, ale istotne w kontekście kompletności.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o skalowalności i konkretnych formatach plików (csv",
+          "xls)"
+        ],
+        "strengths": [
+          "dobra reprezentacja głównych korzyści importu danych",
+          "jasne sformułowanie wpływu na elastyczność i konfigurację systemu"
+        ]
+      },
+      "timestamp": "2026-04-06T00:24:22.432162"
+    },
+    {
+      "question_id": 81,
+      "original_question": "Jak zapewnić intuicyjne przeciąganie myszką i ustawianie kolejności elementów w module?",
+      "similarity_score": 0.9314,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak efekty wizualne i UX podczas przeciągania, ale pomija konieczność implementacji mechanizmu „przeciągnij i upuść” oraz nie wspomina o podświetlaniu obszarów docelowych – oba są kluczowe w oczekiwanej odpowiedzi. Zachowano ogólny sens, ale brakuje istotnych szczegółów merytorycznych.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak implementacji mechanizmu „przeciągnij i upuść”",
+          "brak podświetlenia obszarów docelowych"
+        ],
+        "strengths": [
+          "dobre wskazanie efektów wizualnych",
+          "podgląd kolejności",
+          "responsywność interfejsu"
+        ]
+      },
+      "timestamp": "2026-04-06T00:24:29.112964"
+    },
+    {
+      "question_id": 82,
+      "original_question": "Jakie informacje powinny być rejestrowane podczas dodawania nowego zgłoszenia w narzędziu do zgłoszeń?",
+      "similarity_score": 0.9604,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera wszystkie kluczowe elementy wymienione w oczekiwanej odpowiedzi, jednak nie precyzuje szczegółów dotyczących danych osoby zgłaszającej (np. imię, nazwisko, e-mail), ograniczając się do ogólnego sformułowania „identyfikacja użytkownika”. Dodatkowo wprowadza elementy dodatkowe (priorytet, załączniki), które nie są błędem, ale nie występują w oryginale.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak szczegółowego opisu danych osoby zgłaszającej (np. imię",
+          "nazwisko",
+          "e-mail)"
+        ],
+        "strengths": [
+          "Kompletność głównych elementów: data i godzina",
+          "temat",
+          "status",
+          "osoba zgłaszająca",
+          "osoba obsługująca; zachowana struktura i sens"
+        ]
+      },
+      "timestamp": "2026-04-06T00:24:36.150994"
+    },
+    {
+      "question_id": 83,
+      "original_question": "Jakie informacje powinny być zawarte w raporcie potwierdzającym pomyślną migrację danych?",
+      "similarity_score": 0.9696,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów, takich jak lista przeniesionych danych, daty migracji, błędy i ostrzeżenia, podsumowanie sukcesu. Brakuje jednak istotnych informacji z oczekiwanej odpowiedzi: nie ma mowy o zgodności struktury i relacji danych między systemami oraz szczegółach transformacji danych, co stanowi poważne pominięcie. Dodatkowo, wprowadzone elementy (np. zabezpieczenia, dane kontaktowe) są wartościowe, ale nie były wymagane.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak informacji o zgodności struktury i relacji danych",
+          "brak szczegółów dotyczących transformacji danych"
+        ],
+        "strengths": [
+          "szczegółowa lista elementów raportu",
+          "uwzględnienie czasu migracji",
+          "błędów",
+          "podsumowania i kontaktów"
+        ]
+      },
+      "timestamp": "2026-04-06T00:24:42.861872"
+    },
+    {
+      "question_id": 84,
+      "original_question": "Jakie korzyści niesie ze sobą możliwość publikowania zdjęć w oryginalnym rozmiarze na stronie portalu?",
+      "similarity_score": 0.979,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera większość kluczowych elementów: prezentacja zdjęć w pełnej jakości, istotność dla grafik, produktów i fotografii, pozytywny wpływ na odbiór treści. Brakuje jednak konkretnego wskazania grup użytkowników takich jak artyści czy sklepy internetowe oraz bezpośredniego powiązania z zaangażowaniem czy sprzedażą, co stanowi pominięcie drugorzędne.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wzmianki o sprzedaży i zaangażowaniu",
+          "niepełne wymienienie grup docelowych (np. artyści",
+          "sklepy)"
+        ],
+        "strengths": [
+          "Dobra jakość językowa",
+          "poprawne przekazanie głównego przesłania",
+          "trafne przykłady zastosowań (produktów",
+          "fotografii)"
+        ]
+      },
+      "timestamp": "2026-04-06T00:24:49.613946"
+    },
+    {
+      "question_id": 85,
+      "original_question": "Jakie techniki automatycznego generowania elementów menu możemy zastosować po zmianach w strukturze modułu \"Zarządzanie strukturą\"?",
+      "similarity_score": 0.9281,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak dynamiczne generowanie menu na podstawie danych z bazy lub pliku konfiguracyjnego, co pokrywa się z oczekiwaną odpowiedzią. Brakuje jednak istotnego elementu dotyczącego podejścia event-driven i synchronizacji struktury z menu, co stanowi poważne pominięcie. Zamiast tego wprowadzono aspekt responsywności, który nie był częścią oczekiwanej treści i nie jest bezpośrednio związany z synchronizacją po zmianach strukturalnych.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o podejściu event-driven",
+          "brak uwagi o synchronizacji danych między strukturą a menu",
+          "dodanie niezwiązanego tematu responsywności"
+        ],
+        "strengths": [
+          "wspomnienie dynamicznego generowania menu na podstawie danych",
+          "użycie bibliotek do generowania menu",
+          "ogólna zgodność tematyczna"
+        ]
+      },
+      "timestamp": "2026-04-06T00:24:56.704415"
+    },
+    {
+      "question_id": 86,
+      "original_question": "Dlaczego istotne jest poprawne przekonwertowanie treści ze sformatowanych plików biurowych do edytora WYSIWYG?",
+      "similarity_score": 0.9848,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów: zachowanie formatowania, efektywność pracy redaktora, unikanie utraty informacji. Brakuje jednak jawnego wzmiankowania o oszczędności czasu i możliwości kontynuowania edycji bez ręcznego formatowania, co jest istotne, ale nie krytyczne dla ogólnego sensu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wyraźnego podkreślenia oszczędności czasu i eliminacji ręcznego formatowania"
+        ],
+        "strengths": [
+          "Dobre ujęcie znaczenia zachowania układu i formatowania",
+          "poprawna argumentacja dotycząca efektywności i integralności treści"
+        ]
+      },
+      "timestamp": "2026-04-06T00:25:03.295000"
+    },
+    {
+      "question_id": 87,
+      "original_question": "Jak zapewnić bezpieczeństwo zdjęć dodawanych do galerii w systemie?",
+      "similarity_score": 0.9435,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera istotne elementy związane z autoryzacją użytkowników i bezpieczeństwem, ale pomija kluczowe aspekty takie jak walidacja typów plików, skanowanie na wirusy i ograniczenie rozmiaru plików, które są wymienione w oczekiwanej odpowiedzi. Zamiast tego wprowadza elementy nieobecne w oryginale – szyfrowanie danych i monitorowanie aktywności – co nie stanowi błędu faktograficznego, ale odbiega od zakresu treści.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak walidacji typów plików",
+          "brak skanowania na wirusy",
+          "brak ograniczenia rozmiaru plików"
+        ],
+        "strengths": [
+          "autoryzacja użytkowników",
+          "ogólna ochrona bezpieczeństwa",
+          "wspomnienie reakcji na podejrzane działania"
+        ]
+      },
+      "timestamp": "2026-04-06T00:25:09.891981"
+    },
+    {
+      "question_id": 88,
+      "original_question": "Jakie funkcjonalności powinny być dostępne przy zarządzaniu modułami systemu?",
+      "similarity_score": 0.9504,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera część kluczowych elementów z oczekiwanej odpowiedzi, takich jak dodawanie, usuwanie i konfiguracja uprawnień, ale pomija istotne aspekty: zarządzanie zależnościami między modułami, przypisywanie uprawnień grupom, monitorowanie historii zmian oraz automatyzację procesów. Brakuje również modyfikacji modułów (edycja), co jest ważnym elementem.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak zarządzania zależnościami modułów",
+          "brak automatyzacji procesów (harmonogramowanie",
+          "powiadomienia)",
+          "brak wspomnienia o grupach uprawnień",
+          "brak monitorowania historii zmian"
+        ],
+        "strengths": [
+          "dodawanie i usuwanie modułów",
+          "konfiguracja uprawnień",
+          "monitorowanie użytkowania",
+          "backup i przywracanie danych"
+        ]
+      },
+      "timestamp": "2026-04-06T00:25:16.696379"
+    },
+    {
+      "question_id": 89,
+      "original_question": "Jakie dane powinny być zawarte w plikach importowanych dotyczących stacji i hurtowni paliw?",
+      "similarity_score": 0.9809,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów wymienionych w oczekiwanej odpowiedzi, w tym nazwę, adres, dane kontaktowe, godziny otwarcia, rodzaj paliwa, usługi dodatkowe, lokalizację geograficzną. Brakuje jedynie jawnego wzmiankowania unikalnych identyfikatorów i informacji o dostępności dla osób niepełnosprawnych, co stanowi pominięcie dwóch elementów drugorzędnych w kontekście ogólnego zakresu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak unikalnych identyfikatorów",
+          "brak informacji o dostępności dla osób niepełnosprawnych"
+        ],
+        "strengths": [
+          "kompleksowe odzwierciedlenie kluczowych danych",
+          "dobra struktura",
+          "trafne uzupełnienie o współrzędne geograficzne i kontekst wizualizacji mapy"
+        ]
+      },
+      "timestamp": "2026-04-06T00:25:23.396836"
+    },
+    {
+      "question_id": 90,
+      "original_question": "Dlaczego umożliwienie aktywacji/dezaktywacji elementów w module jest istotne dla użytkownika?",
+      "similarity_score": 0.9676,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów: dostosowanie interfejsu do potrzeb użytkownika, ukrywanie elementów, poprawa przejrzystości i użyteczności, korzyści w kontekście dużych modułów. Brakuje jednak wyraźnego wzmiankowania o „redukcji bałaganu” jako takim celu oraz bezpośredniego powiązania z „lepszą efektywnością pracy”, co jest pominięciem drugorzędne, ale istotnym.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wyraźnego podkreślenia wpływu na efektywność pracy i redukcję bałaganu w interfejsie"
+        ],
+        "strengths": [
+          "Dobra reprezentacja personalizacji interfejsu",
+          "jasne uzasadnienie korzyści dla użytkownika",
+          "trafne odniesienie do dużych modułów z wieloma opcjami"
+        ]
+      },
+      "timestamp": "2026-04-06T00:25:30.115456"
+    },
+    {
+      "question_id": 91,
+      "original_question": "Jakie formaty plików multimedialnych powinny być obsługiwane przez system podmiany pliku?",
+      "similarity_score": 0.9571,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera większość formatów multimedialnych z oczekiwanej odpowiedzi, ale pomija wspomnienie dokumentów multimedialnych (PDF) oraz nie odnosi się do formatów bezstratnej kompresji (np. FLAC, PNG) i wysokiej jakości plików, co są kluczowymi elementami. Dodatkowo, dodanie formatów niestandardowych nie jest sprzeczne, ale rozszerza zakres poza oczekiwany.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wspomnienia o PDF",
+          "brak odniesienia do bezstratnej kompresji (FLAC)",
+          "pominięcie aspektu wysokiej jakości plików"
+        ],
+        "strengths": [
+          "poprawne wymienienie większości formatów wideo",
+          "audio i grafiki",
+          "zachowana ogólna koncepcja wsparcia dla popularnych formatów"
+        ]
+      },
+      "timestamp": "2026-04-06T00:25:36.707925"
+    },
+    {
+      "question_id": 92,
+      "original_question": "Jak zapewnić bezpieczeństwo danych zawartych w dziennikach systemowych?",
+      "similarity_score": 0.9625,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera większość kluczowych elementów: szyfrowanie danych, ograniczenie dostępu, monitorowanie aktywności, mechanizmy kontroli dostępu (uwierzytelnianie). Brakuje jednak jawnego wzmiankowania o logowaniu akcji na dziennikach oraz regularnych audytach, które są istotne w oczekiwanej odpowiedzi. Są to pominięcia drugorzędne w kontekście ogólnego przekazu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak jawnej wzmianki o logowaniu akcji na dziennikach",
+          "brak wzmianki o regularnych audytach"
+        ],
+        "strengths": [
+          "kompleksowe podejście do bezpieczeństwa dzienników",
+          "wskazanie szyfrowania",
+          "kontroli dostępu i monitorowania",
+          "propozycja uwierzytelniania dwuetapowego i archiwizacji"
+        ]
+      },
+      "timestamp": "2026-04-06T00:25:43.309046"
+    },
+    {
+      "question_id": 93,
+      "original_question": "Jakie informacje powinny być zawarte w szczegółowym opisie API systemu?",
+      "similarity_score": 0.937,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów wymienionych w oczekiwanej odpowiedzi, takich jak metody HTTP, parametry, autoryzacja, przykłady użycia i limity. Brakuje jednak jawnego wskazania formatów danych (np. JSON, XML) oraz konkretnych informacji o limitach zapytań (na minutę/godzinę), co stanowi pominięcie drugorzędne.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak jawnej wzmianki o formatach danych (JSON/XML)",
+          "brak szczegółu nt. limitów zapytań (na minutę/godzinę)"
+        ],
+        "strengths": [
+          "kompleksowe ujęcie operacji",
+          "parametrów",
+          "autoryzacji",
+          "przykładów",
+          "błędów",
+          "wersjonowania i wsparcia technicznego"
+        ]
+      },
+      "timestamp": "2026-04-06T00:25:50.079647"
+    },
+    {
+      "question_id": 94,
+      "original_question": "Jakie mogą być potencjalne problemy związane z nadaniem użytkownikowi roli administratora systemu?",
+      "similarity_score": 0.9359,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym ryzyko nadmiaru uprawnień, konieczność audytu i monitorowania aktywności administratorów. Brakuje jednak bezpośredniego wskazania na problemy z przejrzystością i identyfikacją odpowiedzialności za działania, co jest istotnym, choć nie krytycznym uogólnieniem.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wyraźnego odniesienia do problemu przejrzystości i trudności w identyfikacji odpowiedzialnych za działania w systemie"
+        ],
+        "strengths": [
+          "Wzmianka o transparentności",
+          "dokumentacji",
+          "audytach",
+          "monitorowaniu i szkoleniach – pokrywa główne aspekty zarządzania rolami administratorów"
+        ]
+      },
+      "timestamp": "2026-04-06T00:25:58.020276"
+    },
+    {
+      "question_id": 95,
+      "original_question": "Jakie są potencjalne wyzwania związane z przeglądaniem i analizą dużych ilości logów systemowych?",
+      "similarity_score": 0.9408,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym zarządzanie logami, archiwizację, ochronę danych i dostęp do logów. Brakuje jednak wzmianki o rotacji logów oraz o narzędziach do wizualizacji i wyszukiwania danych, co stanowi pominięcie drugorzędne, nie wpływające krytycznie na ogólną zgodność merytoryczną.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o rotacji logów i narzędziach do wizualizacji danych"
+        ],
+        "strengths": [
+          "dobra reprezentacja aspektów przechowywania",
+          "ochrony i filtrowania logów",
+          "poprawna struktura i logika"
+        ]
+      },
+      "timestamp": "2026-04-06T00:26:04.683225"
+    },
+    {
+      "question_id": 96,
+      "original_question": "Jakie informacje powinny być uwzględnione podczas usuwania konta użytkownika z systemu?",
+      "similarity_score": 0.9394,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera istotne elementy związane z potwierdzeniem usunięcia, informowaniem o konsekwencjach i zabezpieczeniem danych, ale pomija kluczowe aspekty takie jak zanonimizowanie danych, nieodwracalność procesu oraz analiza zależności systemowych (np. powiązania z treścią czy innymi użytkownikami). Te pominięcia dotyczą istotnych części oczekiwanej odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak analizy zależności systemowych",
+          "brak wzmianki o zanonimizowaniu danych",
+          "pominięcie nieodwracalności procesu"
+        ],
+        "strengths": [
+          "wzmianka o potwierdzeniu usunięcia",
+          "informacja o konsekwencjach",
+          "uwzględnienie zabezpieczenia danych po usunięciu"
+        ]
+      },
+      "timestamp": "2026-04-06T00:26:12.148098"
+    },
+    {
+      "question_id": 97,
+      "original_question": "Dlaczego istotne jest logowanie poprzez połączenie szyfrowane w kontekście bezpieczeństwa danych użytkownika?",
+      "similarity_score": 0.9773,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera większość kluczowych elementów: szyfrowanie SSL/TLS, poufność danych, ochrona przed przechwyceniem, ataki typu Man-in-the-Middle, ryzyko podsłuchu i modyfikacji komunikacji. Brakuje jednak jawnego wzmiankowania o integralności danych oraz dokładniejszego opisu roli certyfikatu w weryfikacji serwera, co jest istotne merytorycznie, ale nie stanowi poważnego błędu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wyraźnego podkreślenia roli certyfikatu SSL/TLS w weryfikacji tożsamości serwera",
+          "pominięcie pojęcia integralności danych"
+        ],
+        "strengths": [
+          "poprawne wskazanie mechanizmu szyfrowania",
+          "jasne wyjaśnienie zagrożeń MITM",
+          "dobra ogólna zgodność merytoryczna"
+        ]
+      },
+      "timestamp": "2026-04-06T00:26:18.885495"
+    },
+    {
+      "question_id": 98,
+      "original_question": "Jak zapewnić intuicyjność korzystania z interaktywnej mapy prezentującej stacje paliw?",
+      "similarity_score": 0.9182,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź zawiera część kluczowych elementów z oczekiwanej odpowiedzi, takich jak responsywność mapy, możliwość przybliżania, oddalania i przesuwania. Brakuje jednak istotnych informacji o ikonach, kolorach oznaczających typy i status stacji paliw oraz o interaktywnych okienkach z danymi i recenzjami użytkowników.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak ikon i kolorów oznaczających typy i status stacji",
+          "brak informacji o okienkach z recenzjami użytkowników"
+        ],
+        "strengths": [
+          "wspomniana intuicyjność",
+          "nawigacja",
+          "przybliżanie/oddalanie",
+          "podpowiedzi dla nowych użytkowników"
+        ]
+      },
+      "timestamp": "2026-04-06T00:26:25.567129"
+    },
+    {
+      "question_id": 99,
+      "original_question": "Jakie mechanizmy powinny być dostępne w systemie do zarządzania zgłoszeniami?",
+      "similarity_score": 0.9536,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź zawiera większość kluczowych funkcjonalności wymienionych w oczekiwanej odpowiedzi, w tym tworzenie zgłoszeń, przypisywanie, śledzenie postępu, powiadomienia i generowanie raportów. Brakuje jednak jawnego wzmiankowania przeglądania listy zgłoszeń z filtrowaniem i sortowaniem oraz edycji istniejących zgłoszeń, co stanowi pominięcie drugorzędne, nie wpływające krytycznie na ogólną zgodność.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak jawnej wzmianki o przeglądaniu listy zgłoszeń z filtrowaniem i sortowaniem",
+          "brak edycji zgłoszeń"
+        ],
+        "strengths": [
+          "dokładne odwzorowanie funkcjonalności przypisywania",
+          "śledzenia statusu",
+          "powiadomień",
+          "raportów i dodatkowych funkcji jak załączniki czy integracje"
+        ]
+      },
+      "timestamp": "2026-04-06T00:26:32.175999"
+    },
+    {
+      "question_id": 100,
+      "original_question": "Jakie są korzyści wdrażania zmian na środowisku testowym przed produkcją?",
+      "similarity_score": 0.9787,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera większość kluczowych elementów: testowanie w kontrolowanych warunkach, minimalizacja ryzyka błędów w produkcji, wykrywanie problemów przed wpływem na użytkowników, ocena wydajności i stabilności. Brakuje jednak wyraźnego wskazania na testy jednostkowe i integracyjne, które są wymienione w odpowiedzi oczekiwanej – jest to pominięcie drugorzędne, ale istotne merytorycznie.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o testach jednostkowych i integracyjnych"
+        ],
+        "strengths": [
+          "dobra ogólna zgodność merytoryczna",
+          "jasne uzasadnienie korzyści",
+          "zachowana logika i kompletność przekazu"
+        ]
+      },
+      "timestamp": "2026-04-06T00:26:38.818082"
+    }
+  ],
+  "statistics": {
+    "total_evaluated": 100,
+    "valid_evaluations": 100,
+    "failed_evaluations": 0,
+    "average_level": 3.57,
+    "distribution": {
+      "level_5_excellent": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "level_4_very_good": {
+        "count": 59,
+        "percentage": 59.0
+      },
+      "level_3_good": {
+        "count": 39,
+        "percentage": 39.0
+      },
+      "level_2_satisfactory": {
+        "count": 2,
+        "percentage": 2.0
+      },
+      "level_1_poor": {
+        "count": 0,
+        "percentage": 0.0
+      }
+    },
+    "factual_conflicts": {
+      "count": 1,
+      "percentage": 1.0
+    },
+    "performance_thresholds": {
+      "above_4": 59.0,
+      "above_3": 98.0,
+      "below_3": 2.0
+    }
+  }
+}

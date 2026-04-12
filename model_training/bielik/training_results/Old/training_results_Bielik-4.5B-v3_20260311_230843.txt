@@ -1,24 +1,24 @@
 Wyniki treningu dla Bielik-4.5B-v3
-Data i czas: 2026-03-07 19:38:12
+Data i czas: 2026-03-11 23:08:43
 
 Metryki treningu:
 ----------------
-Końcowa strata treningowa: 1.0395
-Czas trwania treningu: 2188.56 sekund
-Próbki na sekundę: 2.02
+Końcowa strata treningowa: 1.0336
+Czas trwania treningu: 2192.71 sekund
+Próbki na sekundę: 2.01
 
 Straty w interwałach:
 --------------------
-10% (Krok 20): Strata treningowa = 1.1769, Strata walidacyjna = N/A
-20% (Krok 30): Strata treningowa = 1.1188, Strata walidacyjna = 1.1345
-30% (Krok 50): Strata treningowa = 1.0828, Strata walidacyjna = 1.0746
-40% (Krok 60): Strata treningowa = 1.0777, Strata walidacyjna = 1.0746
-50% (Krok 70): Strata treningowa = 1.0482, Strata walidacyjna = 1.0497
-60% (Krok 90): Strata treningowa = 0.9410, Strata walidacyjna = 1.0405
-70% (Krok 100): Strata treningowa = 0.9761, Strata walidacyjna = 1.0405
-80% (Krok 120): Strata treningowa = 0.9376, Strata walidacyjna = 1.0255
-90% (Krok 130): Strata treningowa = 0.9280, Strata walidacyjna = 1.0208
-100% (Krok 138): Strata treningowa = 0.9280, Strata walidacyjna = 1.0208
+10% (Krok 20): Strata treningowa = 1.1703, Strata walidacyjna = N/A
+20% (Krok 30): Strata treningowa = 1.1134, Strata walidacyjna = 1.1308
+30% (Krok 50): Strata treningowa = 1.0763, Strata walidacyjna = 1.0692
+40% (Krok 60): Strata treningowa = 1.0703, Strata walidacyjna = 1.0692
+50% (Krok 70): Strata treningowa = 1.0420, Strata walidacyjna = 1.0451
+60% (Krok 90): Strata treningowa = 0.9358, Strata walidacyjna = 1.0329
+70% (Krok 100): Strata treningowa = 0.9703, Strata walidacyjna = 1.0329
+80% (Krok 120): Strata treningowa = 0.9324, Strata walidacyjna = 1.0196
+90% (Krok 130): Strata treningowa = 0.9236, Strata walidacyjna = 1.0144
+100% (Krok 138): Strata treningowa = 0.9236, Strata walidacyjna = 1.0144
 
 Par ampamity modelu LoRA:
 --------------------------

@@ -11,18 +11,32 @@ import numpy as np
 # --- Ścieżki do modeli i danych ---
 # Model do tworzenia embeddingów dla RAG
 EMBEDDING_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-# Oryginalny dataset treningowy (pytania i odpowiedzi)
-ORIGINAL_TRAIN_DATASET_PATH = "datasets/datasets_train/opieka/dataset_opieka_final.jsonl"
-# Dataset dla RAG (baza wiedzy)
-RAG_KNOWLEDGE_BASE_PATH = "datasets/FunReq/req_opieka_cleaned.json" 
 
-# --- Ścieżka do nowego, wyjściowego pliku .jsonl ---
-OUTPUT_DATASET_PATH = "datasets/datasets_rag/dataset_opieka_rag.jsonl"
+# --- Zestaw domyślnych ścieżek dla poszczególnych baz danych ---
+
+# DLA RYNEK:
+# ORIGINAL_TRAIN_DATASET_PATH = "d:/MGR_2026/requirement_pipeline/datasets/jsonl/dataset_rynek.jsonl"
+# RAG_KNOWLEDGE_BASE_PATH = "d:/MGR_2026/requirement_pipeline/requirements/req_rynek.json" 
+# OUTPUT_DATASET_PATH = "d:/MGR_2026/requirement_pipeline/datasets/jsonl_with_context/dataset_rynek_rag.jsonl"
+# FAISS_INDEX_PATH = "d:/MGR_2026/RAG/rynek/preprocessing_faiss_index.bin"
+# DOC_CHUNKS_PATH = "d:/MGR_2026/RAG/rynek/preprocessing_doc_chunks.json"
+
+# DLA OPIEKA:
+# ORIGINAL_TRAIN_DATASET_PATH = "d:/MGR_2026/requirement_pipeline/datasets/jsonl/dataset_opieka.jsonl"
+# RAG_KNOWLEDGE_BASE_PATH = "d:/MGR_2026/requirement_pipeline/requirements/req_opieka.json"
+# OUTPUT_DATASET_PATH = "d:/MGR_2026/requirement_pipeline/datasets/jsonl_with_context/dataset_opieka_rag.jsonl"
+# FAISS_INDEX_PATH = "d:/MGR_2026/RAG/opieka/preprocessing_faiss_index.bin"
+# DOC_CHUNKS_PATH = "d:/MGR_2026/RAG/opieka/preprocessing_doc_chunks.json"
+
+# DLA UOKiK:
+ORIGINAL_TRAIN_DATASET_PATH = "d:/MGR_2026/requirement_pipeline/datasets/jsonl/dataset_uokik.jsonl"
+RAG_KNOWLEDGE_BASE_PATH = "d:/MGR_2026/requirement_pipeline/requirements/req_uokik.json"
+OUTPUT_DATASET_PATH = "d:/MGR_2026/requirement_pipeline/datasets/jsonl_with_context/dataset_uokik_rag.jsonl"
+FAISS_INDEX_PATH = "d:/MGR_2026/RAG/uokik/preprocessing_faiss_index.bin"
+DOC_CHUNKS_PATH = "d:/MGR_2026/RAG/uokik/preprocessing_doc_chunks.json"
 
 # --- Parametry RAG ---
-TOP_K_RETRIEVER = 5  # Pobieramy 5 kandydatów, potem wybieramy najlepszy
-FAISS_INDEX_PATH = "datasets/RAG_data/opieka/preprocessing_faiss_index.bin"
-DOC_CHUNKS_PATH = "datasets/RAG_data/opieka/preprocessing_doc_chunks.json"
+TOP_K_RETRIEVER = 3  # Pobieramy 5 kandydatów, potem wybieramy najlepszy
 
 # --- System message (pusty/None = bez system promptu) ---
 SYSTEM_MESSAGE = ""
@@ -44,10 +58,10 @@ class RAGRetriever:
         Każde wymaganie (user_story + acceptance_criteria) jest traktowane jako jeden chunk.
         Nie dzielimy wymagań na mniejsze części, aby uniknąć ich nakładania się.
         """
-        print(f"Przygotowuję {len(documents)} wymagań jako chunks (każde wymaganie = 1 chunk)...")
-        # Każdy dokument to już jedno pełne wymaganie, więc zwracamy je bez dzielenia
+        print(f"Przygotowuję {len(documents)} fragmentów jako chunks...")
+        # Dokumenty zostały już podzielone pojedynczo w _load_documents_from_json, więc je tylko zwracamy
         all_chunks = [doc for doc in documents if doc.strip()]
-        print(f"Utworzono {len(all_chunks)} chunks (każdy chunk = jedno wymaganie).")
+        print(f"Utworzono {len(all_chunks)} chunks (każdy chunk to 1 historyjka + 1 kryterium).")
         return all_chunks
 
     def _load_documents_from_json(self, file_path: str) -> List[str]:
@@ -60,14 +74,16 @@ class RAGRetriever:
                     print(f"BŁĄD: Oczekiwano, że plik JSON {file_path} będzie zawierał listę obiektów.")
                     return []
                 for data in json_data:
-                    user_story = data.get("user_story", "")
-                    acceptance_criteria = data.get("acceptance_criteria", [])
-                    full_text = f"Historyjka użytkownika: {user_story}\n"
+                    user_story = data.get("historia_uzytkownika", "")
+                    acceptance_criteria = data.get("kryteria_akceptacji", [])
                     if acceptance_criteria:
-                        criteria_text = "\n- ".join(acceptance_criteria)
-                        full_text += f"Kryteria akceptacji:\n- {criteria_text}"
-                    if full_text.strip() and user_story:
-                        documents.append(full_text.strip())
+                        for criterion in acceptance_criteria:
+                            full_text = f"Historyjka użytkownika: {user_story}\nKryterium akceptacji:\n- {criterion}"
+                            if full_text.strip() and user_story:
+                                documents.append(full_text.strip())
+                    else:
+                        if user_story:
+                            documents.append(f"Historyjka użytkownika: {user_story}")
             print(f"Przetworzono {len(documents)} dokumentów RAG.")
             return documents
         except FileNotFoundError:

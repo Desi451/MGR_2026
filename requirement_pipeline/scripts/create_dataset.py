@@ -5,12 +5,12 @@ from tqdm import tqdm
 
 # --- KONFIGURACJA ---
 # Ustaw ścieżkę do pliku wejściowego (jedyne, wszechstronne źródło prawdy)
-INPUT_FILE = os.path.join(os.path.dirname(__file__), '..', 'qa_data', 'dataset_rynek.txt')
+INPUT_FILE = os.path.join(os.path.dirname(__file__), '..', 'qa_data', 'dataset_uokik.txt')
 
 # Ustaw ścieżki do plików wyjściowych (każdy wideo w osobnym folderze)
-OUTPUT_JSONL_FILE = os.path.join(os.path.dirname(__file__), '..', 'datasets', 'jsonl', 'dataset_rynek.jsonl')
-OUTPUT_JSONL_CTX_FILE = os.path.join(os.path.dirname(__file__), '..', 'datasets', 'jsonl_with_context', 'dataset_rynek_with_req.jsonl')
-OUTPUT_TXT_FILE = os.path.join(os.path.dirname(__file__), '..', 'datasets', 'txt', 'dataset_rynek_cleaned.txt')
+OUTPUT_JSONL_FILE = os.path.join(os.path.dirname(__file__), '..', 'datasets', 'jsonl', 'dataset_uokik.jsonl')
+OUTPUT_JSONL_CTX_FILE = os.path.join(os.path.dirname(__file__), '..', 'datasets', 'jsonl_with_context', 'dataset_uokik_with_req.jsonl')
+OUTPUT_TXT_FILE = os.path.join(os.path.dirname(__file__), '..', 'datasets', 'txt', 'dataset_uokik_cleaned.txt')
 
 # Dodatkowy tekst, który zostanie dołączony na końcu każdego pytania.
 # Możesz go łatwo zmienić w tym miejscu.

@@ -1,0 +1,508 @@
+======================================================================
+RAPORT EWALUACJI LLM-AS-A-JUDGE
+======================================================================
+Zestaw testowy: D:/MGR_2026/model_training/bielik/test_results/test_uokik_rag_20260405_220105.json
+Średnia ocena na skali 1-5: 3.570
+Sprzeczności faktograficzne: 1
+Prawidłowe wysokie oceny (≥4): 59.0%
+
+ID Pykania: 1 | Sim_Score: 0.9439
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera część kluczowych elementów z oczekiwanej odpowiedzi, takich jak dostępność e-maila w przypadku awarii systemu i brak konieczności używania dedykowanego narzędzia. Jednak pomija istotne aspekty takie jak archiwizacja, śledzenie zgłoszeń i prostota dla użytkowników nieznających zaawansowanych funkcji.
+----------------------------------------
+ID Pykania: 2 | Sim_Score: 0.9642
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym spełnienie wymogów prawnych, ułatwienie dostępu do informacji, zwiększenie transparentności i korzyści dla obywateli. Dodatkowo wprowadza wartościowe elementy nieobecne w oryginale (zarządzanie treściami, historia zmian), które nie są sprzeczne, ale rozszerzają kontekst.
+----------------------------------------
+ID Pykania: 3 | Sim_Score: 0.9707
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym znaczenie informacji antymonopolowych dla mediów, rolę UOKiK, wpływ na transparentność i świadomość społeczną. Brakuje jednak bezpośredniego odniesienia do fuzji i przejęć oraz nieco słabsze ujęcie aspektu tworzenia artykułów i analiz jako podstawy dziennikarskiej pracy.
+----------------------------------------
+ID Pykania: 4 | Sim_Score: 0.9207
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź porusza aspekt UX związany z możliwością zamknięcia paska cookies, co częściowo pokrywa się z oczekiwaną odpowiedzią. Jednak pomija kluczowe elementy: zgodność z regulacjami prywatności, możliwość zarządzania preferencjami dotyczącymi cookies oraz wyrażanie lub odmowę zgody.
+----------------------------------------
+ID Pykania: 5 | Sim_Score: 0.9564
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów, takich jak autoryzacja, uwierzytelnianie, silne hasła, monitorowanie, RBAC i audyt. Jednak pominięte zostały istotne aspekty: autentykacja dwuetapowa, szyfrowanie danych (w spoczynku i transmisji), rotacja kluczy, ograniczenia czasowe dostępu oraz testy penetracyjne.
+----------------------------------------
+ID Pykania: 6 | Sim_Score: 0.9484
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera kluczowe elementy: zachowanie miniaturki po usunięciu oryginału i zapewnienie ciągłości wyświetlania treści. Pominięto jednak jawne wspomnienie o konieczności automatycznego sprawdzania istnienia miniaturki oraz mechanizmu monitorowania i zarządzania nimi – te elementy są zastąpione ogólnym powiadamianiem o zmianach, co jest dodatkiem, nie zamiennikiem.
+----------------------------------------
+ID Pykania: 7 | Sim_Score: 0.9418
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym szyfrowanie danych (HTTPS/SSL), mechanizmy anty-spamowe (captcha jako przykład), oraz dodatkowe zabezpieczenia (dwuetapowe uwierzytelnianie analogiczne do weryfikacji tożsamości). Brakuje jednak jawnego wzmiankowania monitorowania podejrzanej aktywności i konkretnego odniesienia do weryfikacji e-mailowej jako metody potwierdzenia tożsamości.
+----------------------------------------
+ID Pykania: 8 | Sim_Score: 0.9432
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak buforowanie i optymalizacja zapytań, ale pomija konkretne mechanizmy z oczekiwanej odpowiedzi – batchowe zapisy zmian, indeksy na kluczowych polach oraz optymalizację struktury bazy danych pod kątem zapisów. Zamiast tego wprowadza dodatkowe, nie wspomniane rozwiązania (np. Apache Kafka, skalowanie), które, choć merytorycznie poprawne, nie odpowiadają dokładnie na to, co zawiera oczekiwana odpowiedź.
+----------------------------------------
+ID Pykania: 9 | Sim_Score: 0.9668
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi: jasność kryteriów zaliczenia, unikanie nieporozumień, spójność oceny działania systemu. Brakuje jednak wyraźnego podkreślenia, że warunki zaliczenia zapewniają **jasność dla wszystkich stron zaangażowanych w testowanie**, co jest istotnym elementem w oczekiwanej odpowiedzi.
+----------------------------------------
+ID Pykania: 10 | Sim_Score: 0.9528
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak dostępność artykułów na oddzielnej stronie i korzyści dla użytkownika, ale pomija istotny aspekt SEO, który jest wyraźnie podkreślony w odpowiedzi oczekiwanej. Dodatkowo, wprowadza nowe elementy (np. sortowanie, filtrowanie, promowanie treści), które nie są obecne w treści wzorcowej, co odbiega od merytoryki.
+----------------------------------------
+ID Pykania: 11 | Sim_Score: 0.9332
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym SIEM i analizę logów, a także wspomina o wykrywaniu nietypowych zachowań. Pominięto jednak konkretnie UEBA (User and Entity Behavior Analytics), co stanowi drugorzędny brak merytoryczny, ale nie narusza ogólnego sensu i wartości informacyjnej.
+----------------------------------------
+ID Pykania: 12 | Sim_Score: 0.9579
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów: analizę błędów, ich korektę oraz ponowne testowanie. Brakuje jednak wzmianki o zgodności z WCAG 2.1 i optymalizacji dostępności, co jest istotnym, choć nie krytycznym uogólnieniem.
+----------------------------------------
+ID Pykania: 13 | Sim_Score: 0.9676
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera większość kluczowych elementów: potwierdzenie dobrowolności zgody, wpływ na jakość bazy i doświadczenia użytkowników, wspomina o legalności działań marketingowych, co częściowo pokrywa wymogi RODO. Brakuje jednak wyraźnego odniesienia do RODO jako takiego oraz jawnego wskazania, że potwierdzenie daje użytkownikowi pewność poprawnego dodania adresu.
+----------------------------------------
+ID Pykania: 14 | Sim_Score: 0.9189
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów wymienionych w oczekiwanej odpowiedzi, w tym pola na dane kontaktowe, temat, treść wiadomości oraz mechanizm potwierdzenia wysłania. Brakuje jednak jawnego wzmiankowania numeru telefonu jako opcjonalnego pola, co stanowi pominięcie drugorzędne.
+----------------------------------------
+ID Pykania: 15 | Sim_Score: 0.9282
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak hierarchia elementów i spójność wizualna, ale pomija istotny aspekt: różnicowanie ważności treści między menu głównym a dodatkowym (kluczowe vs. mniej istotne funkcje). Zamiast tego wprowadza elementy nieobecne w oczekiwanej odpowiedzi – responsywność i SEO – które, choć wartościowe, nie są jej merytorycznym rdzeniem.
+----------------------------------------
+ID Pykania: 16 | Sim_Score: 0.9421
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, takich jak brak obsługi formatów przez przeglądarki, wydajność odtwarzania i problemy techniczne. Pominięto jednak istotny aspekt: konieczność zapewnienia kompatybilności z różnymi systemami operacyjnymi oraz wspomnienie o braku kodeków i ograniczeniach wielkości plików, co stanowi niewielki, ale istotny brak merytoryczny.
+----------------------------------------
+ID Pykania: 17 | Sim_Score: 0.9399
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera ogólny kontekst technologiczny (HTML, CSS, JavaScript, biblioteki), ale pomija kluczowe elementy takie jak konkretne komponenty do galerii (np. react-image-gallery), CSS Grid/Flexbox, Bootstrap Carousel oraz aspekty optymalizacji obrazów (WebP, lazy loading, kompresja). Wspomnienie SEO jest dodatkowym, nieobecnym w oczekiwanej odpowiedzi elementem, ale nie wprowadza błędu faktograficznego.
+----------------------------------------
+ID Pykania: 18 | Sim_Score: 0.9490
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera część kluczowych mechanizmów z oczekiwanej (np. dwuetapowa weryfikacja, filtrowanie ruchu), ale pomija istotne elementy takie jak IDS, IPS, antywirus, oprogramowanie antymalware'owe i VPN. Zamiast nich wprowadza mechanizmy nie wymienione w odpowiedzi oczekiwanej (banowanie, logowanie zdarzeń, zarządzanie uprawnieniami), co oznacza znaczące merytoryczne odchylenie.
+----------------------------------------
+ID Pykania: 19 | Sim_Score: 0.9652
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym zwiększenie kompetencji, lepsze zrozumienie funkcjonalności, rozwiązywanie problemów, efektywność i bezpieczeństwo. Brakuje jednak precyzyjnego odniesienia do zarządzania przypisanymi funkcjonalnościami i ich precyzyjnej administracji, co jest istotnym, choć nie krytycznym uzupełnieniem.
+----------------------------------------
+ID Pykania: 20 | Sim_Score: 0.9543
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak sortowanie, filtrowanie i łatwość przeglądania multimediów, ale pomija istotne aspekty związane z jakością odtwarzania wideo, kontrolą głośności, opcjami pełnoekranowymi, udostępnianiem w mediach społecznościowych, powiększaniem zdjęć czy opcjami pobierania. Brakuje również konkretnej wzmianki o wsparciu dla różnych formatów multimediów.
+----------------------------------------
+ID Pykania: 21 | Sim_Score: 0.9227
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym trudności związane z językiem technicznym, złożonością treści i problemami z nawigacją. Brakuje jednak wzmianki o braku aktualizacji dokumentacji oraz o niejasnych lub sprzecznych informacjach, co stanowi pominięcie drugorzędne.
+----------------------------------------
+ID Pykania: 22 | Sim_Score: 0.9627
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera większość kluczowych elementów: możliwość wprowadzania dłuższych tekstów, swobodne formatowanie, lepsza czytelność, przydatność w formularzach. Brakuje jednak jawnego odniesienia do konkretnych przypadków użycia takich jak „opis problemu”, „komentarze” lub „formularze zgłoszeniowe” oraz bezpośredniego podkreślenia wpływu na doświadczenie użytkownika (UX), co jest istotnym, choć nie krytycznym uzupełnieniem.
+----------------------------------------
+ID Pykania: 23 | Sim_Score: 0.9477
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera kluczowe elementy takie jak kopia zapasowa, kompatybilność oprogramowania, aktualizacja sterowników i testy po aktualizacji, ale pomija istotne kroki: brak wyraźnego wskazania na konieczność testowania integralności danych i wydajności, brak wzmianki o wdrożeniu na produkcję po testach, oraz niejasno opisany proces aktualizacji (np. reinstalacja zamiast aktualizacji w miejscu). Pominięte zostały również szczegółowe aspekty dostosowania konfiguracji i zależności aplikacji.
+----------------------------------------
+ID Pykania: 24 | Sim_Score: 0.9445
+Ocena LLM: 3/5
+Zgodność faktograficzna: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera błąd faktograficzny — wymieniono nieistniejący standard "ATACOME", co stanowi poważną nieprawidłowość. Pomimo odwołania do WCAG i ogólnych zasad dostępności, pominięto kluczowe aspekty: cztery zasady WCAG (percepcyjność, operowalność, zrozumiałość, robustność), a także szczegółowe wyjaśnienie, jak aplikacja powinna działać dla różnych niepełnosprawności i technologii asystujących.
+----------------------------------------
+ID Pykania: 25 | Sim_Score: 0.9374
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym buforowanie, kompresję obrazów i optymalizację wydajności. Pominięto jednak istotny element dotyczący lazy loadingu, co stanowi uogólnienie, ale nie poważny brak merytoryczny.
+----------------------------------------
+ID Pykania: 26 | Sim_Score: 0.9854
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera większość kluczowych elementów: znaczenie komunikatu dla stabilności i bezpieczeństwa, unikanie problemów z niekompatybilnością, świadomość ryzyka i możliwość podjęcia decyzji przez użytkownika. Brakuje jednak wyraźnego podkreślenia, że systemy spoza listy nie są przetestowane, co jest istotnym merytorycznie elementem w oczekiwanej odpowiedzi.
+----------------------------------------
+ID Pykania: 27 | Sim_Score: 0.9379
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym konsekwencje ignorowania testów bezpieczeństwa, takie jak ataki hakerskie, wycieki danych, straty finansowe i reputacyjne. Brakuje jednak konkretnego wzmiankowania o atakach typu ransomware oraz zniszczeniu aplikacji, co stanowi pominięcie drugorzędne, nie wpływające krytycznie na ogólną poprawność.
+----------------------------------------
+ID Pykania: 28 | Sim_Score: 0.9015
+Ocena LLM: 2/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź omawia ogólną interaktywność paska notyfikacyjnego, ale pomija kluczowy kontekst zarządzania plikami cookies i konkretne elementy interaktywne takie jak animacje przycisków, podpowiedzi po najechaniu czy tutorial. Zamiast tego proponuje funkcje nieobecne w oczekiwanej odpowiedzi, np. przewijanie czy ukrywanie paska, co odbiega od merytoryki.
+----------------------------------------
+ID Pykania: 29 | Sim_Score: 0.9323
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera kluczowe elementy związane z analizą zakresu dodatkowych prac, konsultacją z Zamawiającym oraz koniecznością formalizacji zmian (aneks). Jednak pomija konkretne wymagania dotyczące 300 roboczogodzin i obowiązku informowania o zmianach w harmonogramie lub kosztach, co jest istotnym brakiem merytorycznym.
+----------------------------------------
+ID Pykania: 30 | Sim_Score: 0.9367
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak spójność danych między polami formularza, ale pomija istotne aspekty związane z wpływem zmian na istniejące dane i procesy, konieczność testów integracyjnych oraz dokumentacji dla administratora. Zamiast tego wprowadza nowe, nieobecne w oczekiwanej odpowiedzi elementy (np. RODO, XSS, SQL Injection, monitorowanie pól), które, choć merytorycznie trafne, nie odpowiadają na to, co było wymagane.
+----------------------------------------
+ID Pykania: 31 | Sim_Score: 0.9405
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera większość kluczowych elementów związanych z WCAG 2.1, takich jak kontrast kolorów, skalowalność tekstu, dostępność dla czytników ekranowych, opisy alternatywne, nawigacja klawiaturą. Brakuje jednak wyraźnego odniesienia do czterech głównych zasad WCAG (percepcja, operowalność, zrozumiałość, zgodność technologiczna), które są istotne merytorycznie.
+----------------------------------------
+ID Pykania: 32 | Sim_Score: 0.9862
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera większość kluczowych elementów: automatyczne generowanie daty, eliminacja błędów ludzkich, aktualność informacji, znaczenie dla spójności i profesjonalizmu. Brakuje jednak wyraźnego wzmiankowania o "zapobieganiu zapomnieniu lub opóźnieniom w aktualizacji" oraz "profesjonalnym podejściu do zarządzania treściami", co stanowi pominięcie drugorzędne.
+----------------------------------------
+ID Pykania: 33 | Sim_Score: 0.9374
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym walidację danych (klient/serwer), sprawdzanie formatu, oraz istotność transakcji dla spójności danych. Brakuje jednak wyraźnego wskazania na walidację po stronie serwera jako koniecznej i nie wspomina się o obsługi różnych scenariuszy walidacji (wymagalność, unikalność), co stanowi pominięcie drugorzędne.
+----------------------------------------
+ID Pykania: 34 | Sim_Score: 0.9543
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera większość kluczowych elementów: określenie maksymalnego rozmiaru pliku, komunikaty o błędach i informacje zwrotne dla użytkownika. Brakuje jednak konkretnych wartości limitów (np. 100MB dla wideo, 20MB dla audio) oraz jawnego wzmiankowania mechanizmów walidacji plików przed przesłaniem, co stanowi pominięcie drugorzędne.
+----------------------------------------
+ID Pykania: 35 | Sim_Score: 0.8995
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera kluczowe elementy takie jak AJAX i buforowanie, które są zgodne z oczekiwaną odpowiedzią. Jednak pomija istotne techniki jak WebSockets, invalidacja cache'u oraz ogólną implementację logiki frontendowej, co stanowi kilka kluczowych braków.
+----------------------------------------
+ID Pykania: 36 | Sim_Score: 0.9306
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera większość kluczowych elementów: personalizacja treści dla różnych grup odbiorców, spójność komunikacji, doświadczenie użytkownika, ułatwienie korzystania z systemu przez użytkowników z różnych regionów. Brakuje jednak wzmianki o możliwości wyłączenia wersji językowej w kontekście korekty błędów lub aktualizacji treści – elementu obecnego w odpowiedzi oczekiwanej.
+----------------------------------------
+ID Pykania: 37 | Sim_Score: 0.9672
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym niezgodność formatu danych, błędy strukturalne, walidację i obsługę błędów. Brakuje jednak wzmianki o problemach z uprawnieniami dostępu do pliku zewnętrznego oraz optymalizacji procesu importu dla dużych plików, co stanowi pominięcie dwóch mniej dominantnych, ale istotnych aspektów.
+----------------------------------------
+ID Pykania: 38 | Sim_Score: 0.9175
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera istotne elementy związane z rolami użytkowników, indywidualnymi uprawnieniami i bezpieczeństwem, ale pomija kluczowe aspekty takie jak poziomy dostępu (odczyt, zapis, modyfikacja, usuwanie), konkretne akcje użytkowników (np. publikowanie, zarządzanie komentarzami) oraz elastyczność reguł dostępu. Zachowana jest ogólna zgodność tematyczna, jednak brakuje około 40% kluczowych elementów.
+----------------------------------------
+ID Pykania: 39 | Sim_Score: 0.9345
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość głównych kategorii tematycznych (Strona główna, O nas, Produkty/Usługi, Blog, Kontakt) oraz dodatkowe istotne podstrony (FAQ, Regulamin, Polityka prywatności), co wskazuje na zrozumienie struktury nawigacyjnej. Jednak pominięto kluczowe elementy funkcjonalne wymienione w odpowiedzi oczekiwanej: wyszukiwarkę, przycisk powrotu do góry, menu hamburger, breadcrumbs i powiązania z mediami społecznymi.
+----------------------------------------
+ID Pykania: 40 | Sim_Score: 0.9522
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak spójność formatowania, układ, obrazki i tabele, ale pomija istotne aspekty wymienione w odpowiedzi oczekiwanej, takie jak responsywność, konwersja elementów interaktywnych (linki, formularze) i optymalizacja rozmiaru pliku. Zamiast tego wprowadza dodatkowe, nieuwzględnione w oryginale funkcje (komentarze, zakładki, spis treści), co nie stanowi błędu faktograficznego, ale odbiega od merytorycznego zakresu.
+----------------------------------------
+ID Pykania: 41 | Sim_Score: 0.9535
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, takich jak zarządzanie użytkownikami, uprawnieniami, monitorowanie, rozwiązywanie problemów oraz najlepsze praktyki. Brakuje jednak wyraźnego odniesienia do procedur bezpieczeństwa, standardów branżowych i wsparcia technicznego, co stanowi pominięcie drugorzędne, ale nie poważny brak.
+----------------------------------------
+ID Pykania: 42 | Sim_Score: 0.9271
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak czytelność komunikatów i interaktywność (zamykanie komunikatu), ale pomija istotne aspekty wymienione w odpowiedzi oczekiwanej – brak wzmianki o dacie i godzinie notyfikacji oraz możliwości oznaczenia jako przeczytane lub przekierowania do szczegółów. Zachowano ogólny sens funkcjonalności paska, ale pominięto 2-3 kluczowe wymagania.
+----------------------------------------
+ID Pykania: 43 | Sim_Score: 0.9203
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera większość kluczowych funkcjonalności CMS wymienionych w odpowiedzi oczekiwanej, w tym zarządzanie treścią, użytkownikami, wersjonowaniem, SEO, mediami i integracjami. Brakuje jednak wyraźnego wzmiankowania o edytorze WYSIWYG, wsparciu wielojęzycznym, personalizacji treści i responsywności, co stanowi pominięcie kilku istotnych, choć nie krytycznych, elementów.
+----------------------------------------
+ID Pykania: 44 | Sim_Score: 0.9395
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera kluczowe elementy związane z testowaniem i wdrożeniem zmian, ale pomija wymóg szczegółowych testów funkcjonalnych, integracyjnych i wydajnościowych po wdrożeniu na środowisko produkcyjne, skupiając się na testach przed wdrożeniem. Brakuje też jasnego odniesienia do kontrolowanego procesu wdrażania zgodnie z planem, co jest istotnym elementem oczekiwanej odpowiedzi.
+----------------------------------------
+ID Pykania: 45 | Sim_Score: 0.9486
+Ocena LLM: 2/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź skupia się na aspektach UX (animacje ładowania, powiadomienia), podczas gdy oczekiwana odpowiedź dotyczy mechanizmów technicznych buforowania (wielowątkowość, operacje asynchroniczne, optymalizacja algorytmów). Pominięto kluczowe elementy techniczne, co prowadzi do znaczącego braku zgodności merytorycznej.
+----------------------------------------
+ID Pykania: 46 | Sim_Score: 0.9083
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź wygenerowana zawiera istotne pominięcie kluczowych kategorii z oczekiwanej odpowiedzi, takich jak czasopisma, artykuły naukowe, raporty czy materiały szkoleniowe. Zamiast tego proponuje kategorie bardziej skupione na typach książek (np. komiksy, książki dla dzieci), co zmienia kontekst merytoryczny. Choć ogólna idea filtrowania publikacji jest zachowana, brakuje precyzyjnego odniesienia do specyficznych cech ułatwiających sortowanie.
+----------------------------------------
+ID Pykania: 47 | Sim_Score: 0.9620
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym spójność danych, kontrolę dostępu, wydajność i skalowalność. Brakuje jednak jawnego wzmiankowania o wersjonowaniu pól, audycie zmian oraz dokumentacji dla administratorów, co stanowi pominięcie trzech mniej krytycznych, ale istotnych aspektów.
+----------------------------------------
+ID Pykania: 48 | Sim_Score: 0.9343
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość funkcjonalności związanych z zarządzaniem treścią (dodawanie, edycja, usuwanie, kategorie, tagi, kontrola zmian), ale pomija kluczowe elementy z oczekiwanej odpowiedzi: brak wspomnienia o intuicyjnym i responsywnym interfejsie, planowaniu publikacji oraz zarządzaniu hierarchią treści. Te pominięcia stanowią istotne braki merytoryczne, choć ogólny kontekst funkcjonalności CMS jest zachowany.
+----------------------------------------
+ID Pykania: 49 | Sim_Score: 0.9716
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym klarowność prezentacji, wykorzystanie wizualizacji, kontekstualizację wyników i rekomendacje naprawcze. Brakuje jednak konkretnego wskazania na używanie kolorystyki do zaznaczania stopnia ryzyka oraz sugestii opatrywania wyników krótkim opisem/interpretacją — te elementy są częściowo uogólnione, ale nie w sposób pełny.
+----------------------------------------
+ID Pykania: 50 | Sim_Score: 0.9547
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera część kluczowych elementów z oczekiwanej, takich jak imię, nazwisko, e-mail i hasło, ale pomija potwierdzenie hasła oraz mechanizm potwierdzenia e-maila przez link aktywacyjny. Nie wspomina również o polityce prywatności i zgodzie na przetwarzanie danych, co są istotnymi elementami z punktu widzenia zgodności z przepisami.
+----------------------------------------
+ID Pykania: 51 | Sim_Score: 0.9785
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, takich jak transparentność, unikanie nieporozumień, zaufanie, planowanie napraw i minimalizacja skutków przestoju. Brakuje jednak wyraźnego podkreślenia znaczenia **ustalenia konkretnego terminu** jako mechanizmu zapewniającego jasność harmonogramu, co jest ważnym, choć nie krytycznym pominięciem.
+----------------------------------------
+ID Pykania: 52 | Sim_Score: 0.9843
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, takich jak poprawa bezpieczeństwa, wydajności i aktualizacji z nowymi standardami. Brakuje jednak jawnego wzmiankowania o redukcji ryzyka utraty wsparcia dla starszych wersji oraz dostępu do nowych funkcji — są one częściowo zastąpione ogólniejszymi stwierdzeniami o trendach i integracji.
+----------------------------------------
+ID Pykania: 53 | Sim_Score: 0.9583
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym konieczność zapewnienia spójności i czytelności nawigacji, unikanie dezorientacji użytkowników oraz intuicyjność procesu konfiguracji dla administratorów. Brakuje jednak bezpośredniego wskazania na potrzebę odpowiednich oznaczeń ukrytych sekcji, co jest istotnym, choć nie krytycznym pominięciem.
+----------------------------------------
+ID Pykania: 54 | Sim_Score: 0.9564
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, takich jak analiza wymagań, planowanie, testy integracyjne, szkolenie użytkowników i etap poimplementacyjny (monitorowanie). Brakuje jednak wyraźnego wzmiankowania o specyfikacji technicznej, ocenie post-implementacyjnej jako osobnym etapie oraz ustalaniu zespołu i harmonogramu w kontekście organizacyjnym.
+----------------------------------------
+ID Pykania: 55 | Sim_Score: 0.9487
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera ogólny opis logiki priorytetyzacji i wspomina o potrzebie spójności, ale pomija kluczowe, konkretne metody priorytetyzacji wymienione w odpowiedzi oczekiwanej (cykliczna rotacja, losowy wybór, wybór na podstawie wagi). Brakuje również istotnego elementu dotyczącego monitorowania statystyk wyświetleń i kliknięć oraz optymalizacji kampanii.
+----------------------------------------
+ID Pykania: 56 | Sim_Score: 0.9772
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak śledzenie najnowszych materiałów i ułatwienie zarządzania treścią, ale pomija istotny aspekt: zastosowanie funkcji w kontekście regularnie aktualizowanych stron (np. blogi, galerie, platformy streamingowe), co jest kluczowym elementem oczekiwanej odpowiedzi. Dodatkowo wprowadza nieobecne w oryginale elementy, jak „monitorowanie postępu prac” czy „zmiany wprowadzone przez innych autorów”, które są kontekstowo zbliżone, ale nie odpowiadają dokładnie merytoryce.
+----------------------------------------
+ID Pykania: 57 | Sim_Score: 0.9460
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera kluczowe informacje o znaczeniu meta-danych SEO dla pozycjonowania, zrozumienia treści przez roboty wyszukiwarek oraz zwiększenia widoczności i ruchu. Pominięto jednak konkretne wymienienie pól meta tytuł, opis i słowa kluczowe, co stanowi niewielki, ale istotny brak merytoryczny.
+----------------------------------------
+ID Pykania: 58 | Sim_Score: 0.9679
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, takich jak znaczenie aktualizacji dokumentacji dla spójności informacji, wsparcie dla zespołu i nowych członków, oraz zapobieganie błędom. Brakuje jednak wyraźnego podkreślenia analizy przyczyn błędu i historii zmian jako narzędzia do unikania powtórzeń błędów, co jest istotnym, choć nie krytycznym uzupełnieniem.
+----------------------------------------
+ID Pykania: 59 | Sim_Score: 0.9388
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera kluczowe elementy takie jak przechowywanie miniatur w osobnym miejscu i mechanizmy backupu, co pokrywa się z oczekiwaną odpowiedzią. Pominięte zostały jednak ważne aspekty: brak wzmianki o automatycznym odnawianiu powiązań i monitorowaniu integralności miniatur, co stanowi istotne braki merytoryczne.
+----------------------------------------
+ID Pykania: 60 | Sim_Score: 0.9707
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera większość kluczowych elementów: natychmiastowa widoczność zmian, spójność informacji, szybka aktualizacja treści, wpływ na doświadczenie użytkownika i zadowolenie. Brakuje jednak wyraźnego odniesienia do roli administratora w reagowaniu na bieżące potrzeby oraz bezpośredniego podkreślenia wpływu na zaufanie użytkowników i wartość dodaną modułu FAQ.
+----------------------------------------
+ID Pykania: 61 | Sim_Score: 0.9445
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera większość kluczowych elementów związanych z tagami OpenGraph, takimi jak tytuł, URL, opis i obrazek, ale pomija istotny tag `og:type` oraz nie precyzuje nazw tagów w formacie `og:`, co jest istotne merytorycznie. Dodatkowo, użycie słowa "ikona" zamiast "obrazek" (og:image) może prowadzić do nieporozumienia, choć nie jest to błąd faktograficzny.
+----------------------------------------
+ID Pykania: 62 | Sim_Score: 0.9633
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów: autoryzacja i uwierzytelnianie, logowanie operacji, śledzenie użytkowników, zabezpieczenie przed nieautoryzowanym dostępem. Brakuje jednak wspomnienia o regularnym tworzeniu kopii zapasowych, co jest istotnym elementem oczekiwanej odpowiedzi.
+----------------------------------------
+ID Pykania: 63 | Sim_Score: 0.9648
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów: dostępność dla osób z niepełnosprawnościami wzrokowymi i użytkowników czytników ekranowych oraz wpływ braku opisów alternatywnych na SEO. Brakuje jednak precyzyjnego wskazania, że wyszukiwarki nie są w stanie "zrozumieć treści wizualnych", co jest istotnym merytorycznie uzupełnieniem mechanizmu SEO.
+----------------------------------------
+ID Pykania: 64 | Sim_Score: 0.9249
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym destabilizację systemu, przestoje, utratę zaufania użytkowników i negatywne konsekwencje. Dodatkowo wprowadza istotne, choć nie wymienione w oryginale aspekty, takie jak utrata danych i bezpieczeństwo.
+----------------------------------------
+ID Pykania: 65 | Sim_Score: 0.9335
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym korzyści płynące z precyzyjnych sugestii, personalizację, szybsze odnajdywanie treści i negatywne skutki ogólnych sugestii. Brakuje jednak wyraźnego podkreślenia wpływu na satysfakcję użytkownika i doświadczenie związane z wyszukiwaniem, co stanowi pominięcie drugorzędne.
+----------------------------------------
+ID Pykania: 66 | Sim_Score: 0.9592
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym numer zamówienia, status, datę złożenia, dane klienta, szczegóły produktów i opcje filtrowania/sortowania. Brakuje jednak jawnego wzmiankowania historii zmian statusów oraz szczegółowego rozkładu danych zamawiającego (np. imię, nazwisko, adres e-mail, telefon jako osobne elementy) – to pominięcie jest drugorzędne, ale istotne.
+----------------------------------------
+ID Pykania: 67 | Sim_Score: 0.9516
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym tytuł, autora, datę publikacji, tagi, kategorie, przyciski do akcji (udostępnianie) oraz aspekty związane z czytelnością (responsywny design). Brakuje jednak jawnego wzmiankowania krótkiego opisu/streszczenia treści i przycisków takich jak „dodawanie do ulubionych” czy „pobieranie pliku”, co stanowi pominięcie drugorzędne.
+----------------------------------------
+ID Pykania: 68 | Sim_Score: 0.9241
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów związanych z zawartością mapy strony, takich jak główne sekcje i podstrony, ale pomija istotne aspekty wymienione w odpowiedzi oczekiwanej – brak wzmianki o hierarchicznej strukturze, czytelności, aktualności zmian, dacie aktualizacji oraz wskazówkach użytkowych. Te pominięcia stanowią 2-3 kluczowe braki, co uzasadnia ocenę na poziomie dobrym, ale nie bardzo dobrym.
+----------------------------------------
+ID Pykania: 69 | Sim_Score: 0.9617
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym zbieranie i analizę danych, wykrywanie zagrożeń, zgodność z przepisami oraz wsparcie dla audytów. Brakuje jednak precyzyjnego wskazania korelacji danych z różnych źródeł i generowania alertów w czasie rzeczywistym – są to elementy drugorzędne w kontekście ogólnego przekazu.
+----------------------------------------
+ID Pykania: 70 | Sim_Score: 0.9856
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym znaczenie uzgodnienia harmonogramu dla komunikacji, unikania nieporozumień, dostosowania do zmian i wpływu na sukces projektu. Brakuje jednak wzmianki o zwiększaniu zaufania i zaangażowania uczestników, co jest istotnym, choć nie krytycznym uzupełnieniem.
+----------------------------------------
+ID Pykania: 71 | Sim_Score: 0.9385
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym potwierdzenie zmiany kolejności i mechanizmy zapobiegające przypadkowym przemieszczeniom. Brakuje jednak wspomnienia o obszarze bezpiecznym i opcji cofania zmian, co stanowi pominięcie dwóch istotnych, choć nie krytycznych, elementów.
+----------------------------------------
+ID Pykania: 72 | Sim_Score: 0.9551
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera kluczowe elementy związane z analizą zgodności i testowaniem, ale pomija istotne aspekty takie jak sprawdzenie kompatybilności funkcji, testy wydajnościowe oraz konieczność backupu danych przed aktualizacją. Wymienione są za to migracja danych i wsparcie techniczne, które nie występowały w odpowiedzi oczekiwanej, co stanowi uzupełnienie, ale nie zastępuje pominiętych elementów.
+----------------------------------------
+ID Pykania: 73 | Sim_Score: 0.9396
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera kluczowe elementy związane z optymalizacją multimedialną, takie jak responsywność, kompresja i buforowanie, ale pomija istotne aspekty z oczekiwanej odpowiedzi – m.in. lazy loading, CDN, cache'owanie zasobów oraz skalowanie zdjęć i wideo. Wzmianka o WebGL i VidEncoder jest nieadekwatna kontekstowo i niepotrzebnie specyficzna, co wprowadza błąd merytoryczny.
+----------------------------------------
+ID Pykania: 74 | Sim_Score: 0.9331
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, takich jak konieczność zebrania informacji o przeprowadzonych pracach, zapewnienie spójności danych i zaangażowanie ekspertów. Brakuje jednak wyraźnego wskazania na retrospektywne sprecyzowanie działań przy braku dokumentacji oraz na trudności związane z identyfikacją zmian w przepisach prawa wymagających konsultacji prawniczych – są one tylko częściowo odzwierciedlone.
+----------------------------------------
+ID Pykania: 75 | Sim_Score: 0.9500
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak identyfikacja zmian, konsultacja z Zamawiającym i 3-dniowy termin. Jednak pomija kluczowe aspekty: analizę wpływu zmian na system, ocenę skutków ubocznych oraz konieczność weryfikacyjnych testów potwierdzających stabilność systemu.
+----------------------------------------
+ID Pykania: 76 | Sim_Score: 0.9640
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak liczba unikalnych odwiedzin, średni czas na stronie, wskaźnik odrzuceń, dane demograficzne i porównanie okresów. Brakuje jednak istotnych informacji: URL stron, całkowita liczba odsłon, procentowy udział w ruchu, źródła ruchu, ścieżki nawigacyjne oraz możliwości filtrowania danych.
+----------------------------------------
+ID Pykania: 77 | Sim_Score: 0.9416
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, takich jak cache'owanie danych, optymalizacja zapytań, przetwarzanie asynchroniczne i redukcja zapytań do bazy. Brakuje jednak konkretnych przykładów technik front-endowych (lazy loading, code splitting) oraz wzmianki o narzędziach do monitorowania i profilowania wydajności, co stanowi pominięcie drugorzędne.
+----------------------------------------
+ID Pykania: 78 | Sim_Score: 0.9493
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym autoryzację, logowanie zmian i bezpieczeństwo dostępu. Brakuje jednak jawnej wzmianki o potwierdzeniach zmiany statusu (np. dialogu potwierdzającego), co jest istotnym elementem z oryginalnej odpowiedzi. Pominięcie to nie wprowadza błędu faktograficznego, ale stanowi uogólnienie.
+----------------------------------------
+ID Pykania: 79 | Sim_Score: 0.9601
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym kompatybilność systemów, aktualizacje oprogramowania, zarządzanie certyfikatami i konieczność ich monitorowania. Brakuje jednak wyraźnego podkreślenia konieczności **bezpiecznego zarządzania certyfikatami** oraz **regularnej aktualizacji protokołów** jako osobnego, kluczowego aspektu (a nie tylko certyfikatów), co stanowi pominięcie drugorzędne.
+----------------------------------------
+ID Pykania: 80 | Sim_Score: 0.9585
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera większość kluczowych elementów: szybki i efektywny import danych, eliminacja ręcznego wprowadzania, dostosowanie struktury danych do potrzeb użytkowników, przyspieszenie konfiguracji. Brakuje jednak wspomnienia o skalowalności systemu oraz możliwości importu konkretnych formatów plików (csv, xls), co stanowi pominięcie drugorzędne, ale istotne w kontekście kompletności.
+----------------------------------------
+ID Pykania: 81 | Sim_Score: 0.9314
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak efekty wizualne i UX podczas przeciągania, ale pomija konieczność implementacji mechanizmu „przeciągnij i upuść” oraz nie wspomina o podświetlaniu obszarów docelowych – oba są kluczowe w oczekiwanej odpowiedzi. Zachowano ogólny sens, ale brakuje istotnych szczegółów merytorycznych.
+----------------------------------------
+ID Pykania: 82 | Sim_Score: 0.9604
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera wszystkie kluczowe elementy wymienione w oczekiwanej odpowiedzi, jednak nie precyzuje szczegółów dotyczących danych osoby zgłaszającej (np. imię, nazwisko, e-mail), ograniczając się do ogólnego sformułowania „identyfikacja użytkownika”. Dodatkowo wprowadza elementy dodatkowe (priorytet, załączniki), które nie są błędem, ale nie występują w oryginale.
+----------------------------------------
+ID Pykania: 83 | Sim_Score: 0.9696
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów, takich jak lista przeniesionych danych, daty migracji, błędy i ostrzeżenia, podsumowanie sukcesu. Brakuje jednak istotnych informacji z oczekiwanej odpowiedzi: nie ma mowy o zgodności struktury i relacji danych między systemami oraz szczegółach transformacji danych, co stanowi poważne pominięcie. Dodatkowo, wprowadzone elementy (np. zabezpieczenia, dane kontaktowe) są wartościowe, ale nie były wymagane.
+----------------------------------------
+ID Pykania: 84 | Sim_Score: 0.9790
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera większość kluczowych elementów: prezentacja zdjęć w pełnej jakości, istotność dla grafik, produktów i fotografii, pozytywny wpływ na odbiór treści. Brakuje jednak konkretnego wskazania grup użytkowników takich jak artyści czy sklepy internetowe oraz bezpośredniego powiązania z zaangażowaniem czy sprzedażą, co stanowi pominięcie drugorzędne.
+----------------------------------------
+ID Pykania: 85 | Sim_Score: 0.9281
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera część kluczowych elementów, takich jak dynamiczne generowanie menu na podstawie danych z bazy lub pliku konfiguracyjnego, co pokrywa się z oczekiwaną odpowiedzią. Brakuje jednak istotnego elementu dotyczącego podejścia event-driven i synchronizacji struktury z menu, co stanowi poważne pominięcie. Zamiast tego wprowadzono aspekt responsywności, który nie był częścią oczekiwanej treści i nie jest bezpośrednio związany z synchronizacją po zmianach strukturalnych.
+----------------------------------------
+ID Pykania: 86 | Sim_Score: 0.9848
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów: zachowanie formatowania, efektywność pracy redaktora, unikanie utraty informacji. Brakuje jednak jawnego wzmiankowania o oszczędności czasu i możliwości kontynuowania edycji bez ręcznego formatowania, co jest istotne, ale nie krytyczne dla ogólnego sensu.
+----------------------------------------
+ID Pykania: 87 | Sim_Score: 0.9435
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera istotne elementy związane z autoryzacją użytkowników i bezpieczeństwem, ale pomija kluczowe aspekty takie jak walidacja typów plików, skanowanie na wirusy i ograniczenie rozmiaru plików, które są wymienione w oczekiwanej odpowiedzi. Zamiast tego wprowadza elementy nieobecne w oryginale – szyfrowanie danych i monitorowanie aktywności – co nie stanowi błędu faktograficznego, ale odbiega od zakresu treści.
+----------------------------------------
+ID Pykania: 88 | Sim_Score: 0.9504
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera część kluczowych elementów z oczekiwanej odpowiedzi, takich jak dodawanie, usuwanie i konfiguracja uprawnień, ale pomija istotne aspekty: zarządzanie zależnościami między modułami, przypisywanie uprawnień grupom, monitorowanie historii zmian oraz automatyzację procesów. Brakuje również modyfikacji modułów (edycja), co jest ważnym elementem.
+----------------------------------------
+ID Pykania: 89 | Sim_Score: 0.9809
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów wymienionych w oczekiwanej odpowiedzi, w tym nazwę, adres, dane kontaktowe, godziny otwarcia, rodzaj paliwa, usługi dodatkowe, lokalizację geograficzną. Brakuje jedynie jawnego wzmiankowania unikalnych identyfikatorów i informacji o dostępności dla osób niepełnosprawnych, co stanowi pominięcie dwóch elementów drugorzędnych w kontekście ogólnego zakresu.
+----------------------------------------
+ID Pykania: 90 | Sim_Score: 0.9676
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów: dostosowanie interfejsu do potrzeb użytkownika, ukrywanie elementów, poprawa przejrzystości i użyteczności, korzyści w kontekście dużych modułów. Brakuje jednak wyraźnego wzmiankowania o „redukcji bałaganu” jako takim celu oraz bezpośredniego powiązania z „lepszą efektywnością pracy”, co jest pominięciem drugorzędne, ale istotnym.
+----------------------------------------
+ID Pykania: 91 | Sim_Score: 0.9571
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość formatów multimedialnych z oczekiwanej odpowiedzi, ale pomija wspomnienie dokumentów multimedialnych (PDF) oraz nie odnosi się do formatów bezstratnej kompresji (np. FLAC, PNG) i wysokiej jakości plików, co są kluczowymi elementami. Dodatkowo, dodanie formatów niestandardowych nie jest sprzeczne, ale rozszerza zakres poza oczekiwany.
+----------------------------------------
+ID Pykania: 92 | Sim_Score: 0.9625
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera większość kluczowych elementów: szyfrowanie danych, ograniczenie dostępu, monitorowanie aktywności, mechanizmy kontroli dostępu (uwierzytelnianie). Brakuje jednak jawnego wzmiankowania o logowaniu akcji na dziennikach oraz regularnych audytach, które są istotne w oczekiwanej odpowiedzi. Są to pominięcia drugorzędne w kontekście ogólnego przekazu.
+----------------------------------------
+ID Pykania: 93 | Sim_Score: 0.9370
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów wymienionych w oczekiwanej odpowiedzi, takich jak metody HTTP, parametry, autoryzacja, przykłady użycia i limity. Brakuje jednak jawnego wskazania formatów danych (np. JSON, XML) oraz konkretnych informacji o limitach zapytań (na minutę/godzinę), co stanowi pominięcie drugorzędne.
+----------------------------------------
+ID Pykania: 94 | Sim_Score: 0.9359
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym ryzyko nadmiaru uprawnień, konieczność audytu i monitorowania aktywności administratorów. Brakuje jednak bezpośredniego wskazania na problemy z przejrzystością i identyfikacją odpowiedzialności za działania, co jest istotnym, choć nie krytycznym uogólnieniem.
+----------------------------------------
+ID Pykania: 95 | Sim_Score: 0.9408
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych elementów z oczekiwanej odpowiedzi, w tym zarządzanie logami, archiwizację, ochronę danych i dostęp do logów. Brakuje jednak wzmianki o rotacji logów oraz o narzędziach do wizualizacji i wyszukiwania danych, co stanowi pominięcie drugorzędne, nie wpływające krytycznie na ogólną zgodność merytoryczną.
+----------------------------------------
+ID Pykania: 96 | Sim_Score: 0.9394
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera istotne elementy związane z potwierdzeniem usunięcia, informowaniem o konsekwencjach i zabezpieczeniem danych, ale pomija kluczowe aspekty takie jak zanonimizowanie danych, nieodwracalność procesu oraz analiza zależności systemowych (np. powiązania z treścią czy innymi użytkownikami). Te pominięcia dotyczą istotnych części oczekiwanej odpowiedzi.
+----------------------------------------
+ID Pykania: 97 | Sim_Score: 0.9773
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera większość kluczowych elementów: szyfrowanie SSL/TLS, poufność danych, ochrona przed przechwyceniem, ataki typu Man-in-the-Middle, ryzyko podsłuchu i modyfikacji komunikacji. Brakuje jednak jawnego wzmiankowania o integralności danych oraz dokładniejszego opisu roli certyfikatu w weryfikacji serwera, co jest istotne merytorycznie, ale nie stanowi poważnego błędu.
+----------------------------------------
+ID Pykania: 98 | Sim_Score: 0.9182
+Ocena LLM: 3/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera część kluczowych elementów z oczekiwanej odpowiedzi, takich jak responsywność mapy, możliwość przybliżania, oddalania i przesuwania. Brakuje jednak istotnych informacji o ikonach, kolorach oznaczających typy i status stacji paliw oraz o interaktywnych okienkach z danymi i recenzjami użytkowników.
+----------------------------------------
+ID Pykania: 99 | Sim_Score: 0.9536
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera większość kluczowych funkcjonalności wymienionych w oczekiwanej odpowiedzi, w tym tworzenie zgłoszeń, przypisywanie, śledzenie postępu, powiadomienia i generowanie raportów. Brakuje jednak jawnego wzmiankowania przeglądania listy zgłoszeń z filtrowaniem i sortowaniem oraz edycji istniejących zgłoszeń, co stanowi pominięcie drugorzędne, nie wpływające krytycznie na ogólną zgodność.
+----------------------------------------
+ID Pykania: 100 | Sim_Score: 0.9787
+Ocena LLM: 4/5
+Zgodność faktograficzna: ✅ OK
+Uzasadnienie: Odpowiedź zawiera większość kluczowych elementów: testowanie w kontrolowanych warunkach, minimalizacja ryzyka błędów w produkcji, wykrywanie problemów przed wpływem na użytkowników, ocena wydajności i stabilności. Brakuje jednak wyraźnego wskazania na testy jednostkowe i integracyjne, które są wymienione w odpowiedzi oczekiwanej – jest to pominięcie drugorzędne, ale istotne merytorycznie.
+----------------------------------------

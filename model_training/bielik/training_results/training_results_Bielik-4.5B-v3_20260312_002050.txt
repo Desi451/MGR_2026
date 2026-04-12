@@ -1,0 +1,52 @@
+Wyniki treningu dla Bielik-4.5B-v3
+Data i czas: 2026-03-12 00:20:50
+
+Metryki treningu:
+----------------
+Końcowa strata treningowa: 0.9540
+Czas trwania treningu: 4305.06 sekund
+Próbki na sekundę: 2.18
+
+Straty w interwałach:
+--------------------
+10% (Krok 30): Strata treningowa = 1.1377, Strata walidacyjna = N/A
+20% (Krok 60): Strata treningowa = 1.0701, Strata walidacyjna = 1.1028
+30% (Krok 90): Strata treningowa = 1.0215, Strata walidacyjna = 1.0344
+40% (Krok 120): Strata treningowa = 0.9086, Strata walidacyjna = 1.0028
+50% (Krok 150): Strata treningowa = 0.9215, Strata walidacyjna = 0.9903
+60% (Krok 180): Strata treningowa = 0.9099, Strata walidacyjna = 0.9758
+70% (Krok 210): Strata treningowa = 0.8061, Strata walidacyjna = 0.9649
+80% (Krok 240): Strata treningowa = 0.7969, Strata walidacyjna = 0.9739
+90% (Krok 270): Strata treningowa = 0.7885, Strata walidacyjna = 0.9683
+
+Par ampamity modelu LoRA:
+--------------------------
+Trainowalnych parametrów: 49,889,280 (2.00% wszystkich)
+Wszystkich parametrów: 2,495,039,488
+
+Konfiguracja modelu:
+--------------------
+Model: speakleash/Bielik-4.5B-v3
+Ranga LoRA (r): 16
+Alpha LoRA: 32
+Dropout LoRA: 0.1
+Moduły docelowe: q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj
+Zbiór danych: d:/MGR_2026/requirement_pipeline/datasets/jsonl_with_context/dataset_opieka_with_req.jsonl
+
+System Prompt:
+--------------
+Używanie system prompt: TAK
+System prompt: Jesteś asystentem administracyjnym specjalizującym się w obsłudze systemu Opieka Urzędu Miasta Krakowa. Twoim zadaniem jest udzielanie precyzyjnych, rzeczowych odpowiedzi na pytania dotyczące procedur administracyjnych, obsługi spraw i wymagań funkcjonalnych systemu.
+
+Konfiguracja treningu:
+---------------------
+Rozmiar batcha (trening): 4
+Rozmiar batcha (ewaluacja): 4
+Współczynnik uczenia: 0.0001
+Liczba epok: 3
+Kroki akumulacji gradientu: 8
+Kroki rozgrzewki (warmup): 45
+Zanikanie wagi (weight decay): 0.05
+Maksymalna długość sekwencji: 512
+
+Katalog wyjściowy: d:/MGR_2026/model_training/bielik/model_opieka_v1

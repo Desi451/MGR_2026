@@ -1,23 +1,24 @@
 Wyniki treningu dla Bielik-4.5B-v3
-Data i czas: 2026-03-07 17:00:20
+Data i czas: 2026-04-01 23:04:49
 
 Metryki treningu:
 ----------------
-Końcowa strata treningowa: 0.9002
-Czas trwania treningu: 3211.79 sekund
-Próbki na sekundę: 2.06
+Końcowa strata treningowa: 0.9688
+Czas trwania treningu: 4356.15 sekund
+Próbki na sekundę: 2.03
 
 Straty w interwałach:
 --------------------
-10% (Krok 30): Strata treningowa = 1.0949, Strata walidacyjna = 1.1165
-20% (Krok 50): Strata treningowa = 1.0654, Strata walidacyjna = 1.0598
-30% (Krok 70): Strata treningowa = 1.0292, Strata walidacyjna = 1.0405
-40% (Krok 90): Strata treningowa = 0.8756, Strata walidacyjna = 1.0398
-50% (Krok 110): Strata treningowa = 0.8844, Strata walidacyjna = 1.0292
-60% (Krok 130): Strata treningowa = 0.8487, Strata walidacyjna = 1.0155
-70% (Krok 150): Strata treningowa = 0.7163, Strata walidacyjna = 1.0089
-80% (Krok 170): Strata treningowa = 0.6923, Strata walidacyjna = 1.0512
-90% (Krok 190): Strata treningowa = 0.6779, Strata walidacyjna = 1.0447
+10% (Krok 30): Strata treningowa = 1.1198, Strata walidacyjna = N/A
+20% (Krok 60): Strata treningowa = 1.0871, Strata walidacyjna = 1.1042
+30% (Krok 90): Strata treningowa = 0.9823, Strata walidacyjna = 1.0595
+40% (Krok 120): Strata treningowa = 0.9771, Strata walidacyjna = 1.0403
+50% (Krok 140): Strata treningowa = 0.9642, Strata walidacyjna = 1.0231
+60% (Krok 170): Strata treningowa = 0.9091, Strata walidacyjna = 1.0201
+70% (Krok 200): Strata treningowa = 0.9002, Strata walidacyjna = 1.0150
+80% (Krok 230): Strata treningowa = 0.8437, Strata walidacyjna = 1.0106
+90% (Krok 250): Strata treningowa = 0.8555, Strata walidacyjna = 1.0140
+100% (Krok 276): Strata treningowa = 0.8604, Strata walidacyjna = 1.0132
 
 Par ampamity modelu LoRA:
 --------------------------
@@ -29,7 +30,7 @@ Konfiguracja modelu:
 Model: speakleash/Bielik-4.5B-v3
 Ranga LoRA (r): 16
 Alpha LoRA: 32
-Dropout LoRA: 0.05
+Dropout LoRA: 0.1
 Moduły docelowe: q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj
 Zbiór danych: d:/MGR_2026/requirement_pipeline/datasets/jsonl_with_context/dataset_rynek_with_req.jsonl
 
@@ -42,10 +43,10 @@ Konfiguracja treningu:
 ---------------------
 Rozmiar batcha (trening): 4
 Rozmiar batcha (ewaluacja): 4
-Współczynnik uczenia: 0.0002
-Liczba epok: 3
+Współczynnik uczenia: 5e-05
+Liczba epok: 4
 Kroki akumulacji gradientu: 8
-Kroki rozgrzewki (warmup): 30
+Kroki rozgrzewki (warmup): 15
 Zanikanie wagi (weight decay): 0.05
 Maksymalna długość sekwencji: 512
 
