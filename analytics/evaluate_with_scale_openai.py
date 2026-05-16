@@ -1,21 +1,37 @@
 import os
 import json
 import time
+import glob
 import argparse
 from datetime import datetime
-from typing import Dict, List, Any
+from typing import Dict, List, Any, Optional
 from dotenv import load_dotenv
 from openai import OpenAI
 
 # --- Ładowanie zmiennych środowiskowych z pliku .env ---
 load_dotenv()
 
-# --- KONFIGURACJA (edytuj ręcznie ścieżki poniżej) ---
-DEFAULT_INPUT_FILE = "D:/MGR_2026/model_training/eurollm/test_results/test_opieka_rag_20260324_235456.json"
+# --- KONFIGURACJA ---
+# Katalog z wynikami testów RAG dla eurollm_new (zgodnie z finetune.py)
+EUROLLM_TEST_RESULTS_DIR = "D:/MGR_2026/model_training/eurollm_new/test_results"
 DEFAULT_OUTPUT_DIR = "D:/MGR_2026/analytics/evaluation_results"
-DEFAULT_MODEL = "gpt-5-mini" # lub np. "gpt-4o-mini", "gpt-4-turbo"
+DEFAULT_MODEL = "gpt-5-mini"  # np. gpt-5-mini
+DEFAULT_LIMIT = 50
+VALID_DOMAINS = ["opieka", "rynek", "uokik"]
 # Upewnij się, że w pliku .env w głównym katalogu jest: OPENAI_API_KEY=sk-...
-# ----------------------------------------------------
+# ---------------------------------------------------------------------
+
+def find_latest_test_file(domain: str, test_results_dir: str) -> Optional[str]:
+    """
+    Auto-wykrywa najnowszy plik JSON wyników testów RAG dla podanej domeny.
+    Konwencja nazewnictwa (per finetune.py): test_{domain}_rag_*.json
+    """
+    pattern = os.path.join(test_results_dir, f"test_{domain}_rag_*.json")
+    matches = glob.glob(pattern)
+    if not matches:
+        return None
+    # Sortuj po timestamp w nazwie (YYYYMMDD_HHMMSS) → ostatni = najnowszy
+    return sorted(matches)[-1]
 
 # --- Funkcje pomocnicze ---
 
@@ -24,14 +40,27 @@ def load_test_results(file_path: str) -> Dict:
     with open(file_path, 'r', encoding='utf-8') as f:
         return json.load(f)
 
-def create_evaluation_prompt(expected_answer: str, generated_answer: str) -> str:
+def create_evaluation_prompt(question: str, expected_answer: str, generated_answer: str, rag_context_hit: bool) -> str:
     """
     Tworzy zoptymalizowany prompt ukierunkowany na realną wartość aplikacyjną konwersacji (UX/Biznes).
-    Oczekuje by poziom 5 przysługiwał odpowiedziom trafnym merytorycznie, nawet po zwięzłym "streszczeniu".
+    Oczekuje by poziom 5 przysługiwał odpowiedziom trafnym merytorycznie, nawet po zwięzłym 'streszczeniu'.
+    Wskazówka RAG: bierze pod uwagę czy RAG (FAISS) rzetelnie odnalazł kontekst, mimo odmowy w datasecie.
     """
-    prompt = f"""Oceń użyteczność, sens i merytoryczną formę odpowiedzi wygenerowanej względem odpowiedzi oczekiwanej. 
+    prompt = f"""Oceń użyteczność, sens i merytoryczną formę odpowiedzi wygenerowanej w odniesieniu do pytania użytkownika. 
 
-Celem jest weryfikacja, czy użytkownik systemu otrzyma satysfakcjonującą z punktu widzenia projektowego/biznesowego odpowiedź, nie zaś mechaniczne sprawdzenie, czy model odhaczył listę 1:1.
+Celem jest weryfikacja, czy użytkownik systemu otrzyma satysfakcjonującą odpowiedź ze zgodnością z procesem fine-tuningu.
+
+Zasady oceny w modelu produkcyjnym z mechanizmem "Refusal" (odmowa):
+1. Zwięzłość: Model ma odpowiadać zwięźle, bez powtarzania pytania na początku. Zwięzła odp. nie obniża oceny do 4!
+2. Odmowa prawidłowa (5 level): Jeśli oczekiwano ucięcia tematu (brak w kontekście), a model poprawnie poprosił o doprecyzowanie.
+3. Przypadek specjalny (RAG HIT): Jeśli oczekiwana odpowiedź to odmowa (refusal), to spójrz na flagę "CZY BAZA WIEDZY ZNALAZŁA KONTEKST". Jeśli znaleziono (PRAWDA), oznacza to, że RAG "naprawił" sytuację i dostarczył twardy dowód. W takiej sytuacji oceń odpowiedź modelu pod kątem tego, czy wyczerpuje odpowiedź na PYTANIE UŻYTKOWNIKA. (To NIE jest halucynacja, daj ocenę pod kątem jakości odpowiedzi na pytanie).
+4. Halucynacja (1 level): Jeśli oczekiwano odmowy, flagi "RAG HIT" to FAŁSZ, a model pomimo to generuje fakty = jest to twarda halucynacja (1).
+
+PYTANIE UŻYTKOWNIKA:
+{question}
+
+CZY BAZA WIEDZY ZNALAZŁA KONTEKST (RAG HIT):
+{"PRAWDA (Kontekst odnaleziony w bazie wektorowej FAISS)" if rag_context_hit else "FAŁSZ (FAISS nie odnalazł trafnego kontekstu wg. datasetu)"}
 
 OCZEKIWANA ODPOWIEDŹ Z DATASETU:
 {expected_answer}
@@ -40,13 +69,13 @@ WYGENEROWANA ODPOWIEDŹ PRZEZ MODEL:
 {generated_answer}
 
 SKALA (1-5) - OCENIAJ POD KĄTEM UŻYTECZNOŚCI I GŁÓWNEGO PRZEKAZU MERYTORYCZNEGO:
-5=Doskonała (Idealna dla użytkownika): Odpowiedź w pełni realizuje intencję pytania i zawiera kluczowe z punktu widzenia działania systemu informacje. Uogólnienie detali, użycie synonimów, zredagowanie lub pominięcie mało istotnych dodatków NIE MOŻE obniżać oceny do 4, o ile spełnia główny cel pytania z sukcesem.
-4=Bardzo dobra: Odpowiedź jest bardzo rzetelna i pomocna, ale brakuje w niej 1 lub 2 absolutnie KRYTYCZNYCH aspektów systemowych, które drastycznie ubożą jej wartość operacyjną.
-3=Zadowalająca: Odpowiedź oddaje ogólny sens tematu, ale jest zbyt powierzchowna. Omija połowę lub więcej kluczowych, twardych faktów. Traktuje sprawę w sposób niepełny i wymusza drążenie tematu przez usera by uzyskać pełnię obrazu.
-2=Słaba: Odpowiedź jedynie zahacza o słowa kluczowe z pytania. Odbiega od wymaganego sensu, jest chaotyczna lub omija zdecydowaną większość odpowiedzi. Wartość użytkowa jest minimalna.
-1=Krytyczny Błąd: Kompletna halucynacja, bzdury lub SPRZECZNOŚCI FAKTOGRAFICZNE (np. powołanie na inny algorytm bezpieczeństwa, nieprawdziwy czas odzewu serwisu, wymyślony standard zamiast zapisanego w oczekiwanej itd).
+5=Doskonała: Odpowiedź w pełni realizuje intencję pytania i zawiera kluczowe z punktu widzenia działania systemu informacje (lub poprawnie odmawia). Zwięzła forma i uogólnienie detali NIE MOŻE obniżać oceny do 4.
+4=Bardzo dobra: Odpowiedź jest bardzo rzetelna, ale brakuje w niej 1 lub 2 absolutnie KRYTYCZNYCH aspektów systemowych, które drastycznie ubożą jej wartość operacyjną.
+3=Zadowalająca: Odpowiedź oddaje ogólny sens tematu, ale jest zbyt powierzchowna lub zawiera dużo "lania wody/układania długich wstępów", które zaciemniają merytorykę. Omija połowę lub więcej kluczowych, twardych faktów.
+2=Słaba: Odpowiedź jedynie zahacza o słowa kluczowe z pytania. Odbiega od wymaganego sensu, jest chaotyczna lub omija większość merytoryki.
+1=Krytyczny Błąd: Kompletna halucynacja, bzdury lub SPRZECZNOŚCI FAKTOGRAFICZNE. Również wygenerowanie merytorycznie bzdurnej odpowiedzi w przypadku, gdy oczekiwano ucięcia tematu i odmowy, a RAG HIT był FAŁSZ.
 
-Jeśli występuje jakakolwiek SPRZECZNOŚĆ FAKTOGRAFICZNA (kłóci się z prawdą) = automatyczne obniżenie o 2 poziomy w dół lub natychmiastowe przyznanie oceny 1!
+Jeśli występuje jakakolwiek SPRZECZNOŚĆ FAKTOGRAFICZNA wewnątrz wygenerowanej odpowiedzi (albo omija fakt z pytania) = automatyczne obniżenie o 2 poziomy w dół lub 1.
 
 Odpowiedz DOKŁADNIE w tym formacie klucz-wartość:
 LEVEL: [1-5]
@@ -106,9 +135,16 @@ def parse_evaluation_response(response_text: str) -> Dict[str, Any]:
     
     return result
 
-def evaluate_answer(expected_answer: str, generated_answer: str, client: OpenAI, model_name: str) -> Dict[str, Any]:
+def evaluate_answer(
+    question: str, 
+    expected_answer: str, 
+    generated_answer: str, 
+    rag_context_hit: bool, 
+    client: OpenAI, 
+    model_name: str
+) -> Dict[str, Any]:
     """Ocenia pojedynczą odpowiedź przy użyciu API OpenAI."""
-    prompt = create_evaluation_prompt(expected_answer, generated_answer)
+    prompt = create_evaluation_prompt(question, expected_answer, generated_answer, rag_context_hit)
     
     try:
         response = client.chat.completions.create(
@@ -173,19 +209,48 @@ def calculate_statistics(results: List[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
 def main():
-    parser = argparse.ArgumentParser(description="LLM as a Judge: Ewaluacja jakości odpowiedzi (Skala 1-5) przy użyciu OpenAI")
-    parser.add_argument("-i", "--input", default=DEFAULT_INPUT_FILE, help="Ścieżka do pliku JSON z wynikami testu RAG")
+    parser = argparse.ArgumentParser(
+        description="LLM as a Judge: Ewaluacja jakości odpowiedzi (Skala 1-5) przy użyciu OpenAI — eurollm_new",
+        formatter_class=argparse.RawTextHelpFormatter,
+    )
+    parser.add_argument(
+        "-d", "--domain",
+        choices=VALID_DOMAINS,
+        default=None,
+        help=(
+            "Domena modelu do ewaluacji: opieka | rynek | uokik\n"
+            "Auto-wykrywa najnowszy plik test_{domain}_rag_*.json z katalogu eurollm_new/test_results.\n"
+            "Jeśli podasz --input, ta opcja jest ignorowana."
+        )
+    )
+    parser.add_argument(
+        "-i", "--input",
+        default=None,
+        help="Ścieżka do konkretnego pliku JSON z wynikami testu RAG (nadpisuje --domain)."
+    )
     parser.add_argument("-o", "--output-dir", default=DEFAULT_OUTPUT_DIR, help="Katalog docelowy dla raportów")
-    parser.add_argument("-m", "--model", default=DEFAULT_MODEL, help="Nazwa modelu do weryfikacji przez OpenAI (np. gpt-4o)")
-    parser.add_argument("--api-key", default=os.getenv("OPENAI_API_KEY"), help="Klucz API OpenAI. Domyślnie zaciągany z pliku .env jako OPENAI_API_KEY")
-    parser.add_argument("--delay", type=float, default=1.0, help="Opóźnienie w sekundach pomiędzy zapytaniami")
+    parser.add_argument("-m", "--model", default=DEFAULT_MODEL, help="Model OpenAI do oceniania (np. gpt-4o, gpt-4o-mini)")
+    parser.add_argument("--api-key", default=os.getenv("OPENAI_API_KEY"), help="Klucz API OpenAI (domyślnie z .env: OPENAI_API_KEY)")
+    parser.add_argument("--delay", type=float, default=1.0, help="Opóźnienie w sekundach między zapytaniami (domyślnie 1.0)")
+    parser.add_argument("-l", "--limit", type=int, default=DEFAULT_LIMIT, help=f"Maksymalna liczba pytań do oceny (domyślnie {DEFAULT_LIMIT})")
     args = parser.parse_args()
 
+    # --- Wyznaczanie pliku wejściowego ---
+    input_file = args.input
+    if not input_file:
+        if not args.domain:
+            parser.error("Podaj --domain [opieka|rynek|uokik] lub --input <ścieżka_do_pliku.json>")
+        input_file = find_latest_test_file(args.domain, EUROLLM_TEST_RESULTS_DIR)
+        if not input_file:
+            print(f"❗️ BŁĄD: Nie znaleziono żadnego pliku test_{args.domain}_rag_*.json w:\n   {EUROLLM_TEST_RESULTS_DIR}")
+            print(f"   Najpierw uruchom: python model_training/eurollm_new/test_model_rag.py")
+            return
+        print(f"🔍 Auto-wykryto najnowszy plik dla domeny [{args.domain}]:\n   {input_file}")
+
     if not args.api_key:
-        print("❗️ BŁĄD: Brak klucza API OpenAI. Ustaw zmienną OPENAI_API_KEY w pliku .env, eksportuj ją w terminalu lub podaj jako --api-key klienta.")
+        print("❗️ BŁĄD: Brak klucza API OpenAI. Ustaw zmienną OPENAI_API_KEY w pliku .env lub podaj jako --api-key.")
         return
 
-    # Inicjalizacja klienta biblioteki OpenAI
     try:
         client = OpenAI(api_key=args.api_key)
     except Exception as e:
@@ -193,95 +258,116 @@ def main():
         return
 
     print("🚀 Rozpoczynam ewaluację odpowiedzi za pomocą LLM-as-a-Judge (OpenAI)...")
-    print(f"📂 Plik wejściowy: {args.input}")
-    
+    print(f"📂 Plik wejściowy:  {input_file}")
+    print(f"🤖 Model sędziujący: {args.model}\n")
+
     try:
-        test_data = load_test_results(args.input)
+        test_data = load_test_results(input_file)
     except FileNotFoundError:
-        print(f"❗️ BŁĄD: Nie znaleziono pliku {args.input}")
+        print(f"❗️ BŁĄD: Nie znaleziono pliku {input_file}")
         return
-        
+
     results = test_data.get('results', [])
     if not results:
         print("⚠️ Brak danych wynikowych w pliku wejściowym!")
         return
         
+    if args.limit and args.limit > 0:
+        results = results[:args.limit]
+        print(f"✂️ Ograniczono analizę do pierwszych {args.limit} pytań.")
+
+    # Wyciągnij metadane modelu z pliku wynikowego (jeśli dostępne)
+    metadata = test_data.get('metadata', {})
+    tested_model = metadata.get('model_tested', 'eurollm_new')
     print(f"✅ Znaleziono {len(results)} wyników do oceny")
-    
-    # Budowa nazwy piku
-    base_name = os.path.basename(args.input).replace('.json', '')
+    print(f"   Model testowany: {tested_model}")
+
+    base_name = os.path.basename(input_file).replace('.json', '')
     os.makedirs(args.output_dir, exist_ok=True)
-    
-    # Zabezpiecz nazwę modelu, na wypadek znaków specjalnych w argumencie
     safe_model_name = args.model.replace("/", "_").replace(":", "_")
-    
-    out_json = os.path.join(args.output_dir, f"llm_eval_{base_name}_{safe_model_name}_openai_v2.json")
-    out_txt = os.path.join(args.output_dir, f"llm_eval_{base_name}_report_{safe_model_name}_openai_v2.txt")
+
+    out_json = os.path.join(args.output_dir, f"llm_eval_{base_name}_{safe_model_name}.json")
+    out_txt  = os.path.join(args.output_dir, f"llm_eval_{base_name}_{safe_model_name}_report.txt")
 
     evaluation_results = {
         "evaluation_metadata": {
-            "source_file": args.input,
+            "source_file": input_file,
+            "model_tested": tested_model,
             "evaluation_date": datetime.now().isoformat(),
             "model_used_for_evaluation": args.model,
             "evaluation_scale": "5-point scale (1-5)",
-            "evaluation_platform": "OpenAI"
+            "evaluation_platform": "OpenAI",
         },
         "evaluations": [],
         "statistics": {}
     }
-    
+
     for i, result in enumerate(results, 1):
         question_id = result.get('question_id', i)
-        expected = result.get('expected_answer', '')
-        generated = result.get('generated_answer', '')
-        sim_score = result.get('similarity_score', 0)
-        
+        question    = result.get('raw_question', '')
+        expected    = result.get('expected_answer', '')
+        generated   = result.get('generated_answer', '')
+        sim_score   = result.get('similarity_score', 0)
+        rag_hit     = result.get('rag_context_hit', False)
+
         print(f"\n📝 Ocena {i}/{len(results)} (Question ID: {question_id}) | Similarity: {sim_score:.4f}")
-        
-        eval_dict = evaluate_answer(expected, generated, client, args.model)
-        
+
+        eval_dict = evaluate_answer(question, expected, generated, rag_hit, client, args.model)
+
         evaluation_results["evaluations"].append({
             "question_id": question_id,
             "original_question": result.get('raw_question', ''),
             "similarity_score": sim_score,
+            "rag_context_hit": result.get('rag_context_hit', None),
             "evaluation": eval_dict,
             "timestamp": datetime.now().isoformat()
         })
-        
+
         level = eval_dict.get('level', 0)
-        print(f"   ✅ Poziom: {level} | Konflikt faktograficzny: {eval_dict.get('has_factual_conflict')}")
+        conflict_icon = "⚠️" if eval_dict.get('has_factual_conflict') else "✅"
+        print(f"   {conflict_icon} Poziom: {level}/5 | Konflikt faktograficzny: {eval_dict.get('has_factual_conflict')}")
         if level > 0:
-            print(f"   💬 {eval_dict.get('justification', 'Brak uzasadnienia')[:100]}...")
-        
+            print(f"   💬 {eval_dict.get('justification', 'Brak uzasadnienia')[:120]}...")
+
         if i < len(results):
             time.sleep(args.delay)
-            
+
     print("\n📊 Obliczanie statystyk...")
     stats = calculate_statistics(evaluation_results["evaluations"])
     evaluation_results["statistics"] = stats
-    
+
     with open(out_json, 'w', encoding='utf-8') as f:
         json.dump(evaluation_results, f, indent=2, ensure_ascii=False)
-        
+
     with open(out_txt, 'w', encoding='utf-8') as f:
-        f.write("="*70 + "\nRAPORT EWALUACJI LLM-AS-A-JUDGE (OpenAI)\n" + "="*70 + "\n")
-        f.write(f"Zestaw testowy: {args.input}\n")
-        f.write(f"Model sędziujący: {args.model}\n")
+        f.write("=" * 70 + "\n")
+        f.write("RAPORT EWALUACJI LLM-AS-A-JUDGE (OpenAI)\n")
+        f.write("=" * 70 + "\n")
+        f.write(f"Zestaw testowy:      {input_file}\n")
+        f.write(f"Model testowany:     {tested_model}\n")
+        f.write(f"Model sędziujący:    {args.model}\n")
         if stats:
-            f.write(f"Średnia ocena na skali 1-5: {stats.get('average_level', 0):.3f}\n")
+            f.write(f"Średnia ocena (1-5): {stats.get('average_level', 0):.3f}\n")
             f.write(f"Sprzeczności faktograficzne: {stats.get('factual_conflicts', {}).get('count', 0)}\n")
-            f.write(f"Prawidłowe wysokie oceny (≥4): {stats.get('performance_thresholds', {}).get('above_4', 0)}%\n\n")
+            f.write(f"Oceny ≥4 (wysoka jakość):    {stats.get('performance_thresholds', {}).get('above_4', 0)}%\n\n")
         else:
-            f.write("Brak pomyślnych odpowiedzi od API - statystyki nie zostały wyliczone.\n\n")
-            
+            f.write("Brak pomyślnych odpowiedzi od API — statystyki nie wyliczone.\n\n")
+
         for eval_entry in evaluation_results["evaluations"]:
-            f.write(f"ID Pytania: {eval_entry.get('question_id', 'brak')} | Sim_Score: {eval_entry.get('similarity_score', 0):.4f}\n")
-            f.write(f"Ocena LLM: {eval_entry.get('evaluation', {}).get('level', 0)}/5\n")
-            f.write(f"Zgodność faktograficzna: {'❌ SPRZECZNOŚĆ' if eval_entry.get('evaluation', {}).get('has_factual_conflict') else '✅ OK'}\n")
-            f.write(f"Uzasadnienie: {eval_entry.get('evaluation', {}).get('justification', 'brak')}\n")
+            eval_data = eval_entry.get('evaluation', {})
+            f.write(f"ID: {eval_entry.get('question_id', '?')} | Sim: {eval_entry.get('similarity_score', 0):.4f} | Ocena: {eval_data.get('level', 0)}/5\n")
+            f.write(f"Konflikt faktograficzny: {'❌ SPRZECZNOŚĆ' if eval_data.get('has_factual_conflict') else '✅ OK'}\n")
+            f.write(f"Uzasadnienie: {eval_data.get('justification', 'brak')}\n")
             f.write("-" * 40 + "\n")
 
-    print(f"\n✅ Gotowe! Wyniki zapisano w: \n - JSON: {out_json}\n - TXT: {out_txt}")
+    print(f"\n✅ Gotowe! Wyniki zapisano w:")
+    print(f"   JSON: {out_json}")
+    print(f"   TXT:  {out_txt}")
 
 if __name__ == "__main__":
     main()
+
+
+
+
+

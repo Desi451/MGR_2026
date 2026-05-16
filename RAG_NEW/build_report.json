@@ -1,0 +1,13 @@
+{
+  "model": "intfloat/multilingual-e5-large",
+  "index_type": "IndexFlatIP",
+  "domains": [
+    {
+      "domain": "rynek",
+      "chunks": 295,
+      "dim": 1024,
+      "precision_at_k": null,
+      "top_k": 5
+    }
+  ]
+}

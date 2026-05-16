@@ -1,0 +1,1992 @@
+{
+  "evaluation_metadata": {
+    "source_file": "D:/MGR_2026/model_training/eurollm_new/test_results\\test_uokik_rag_20260420_235325.json",
+    "model_tested": "d:/MGR_2026/model_training/eurollm_new/model_uokik_v2",
+    "evaluation_date": "2026-04-21T00:06:22.985696",
+    "model_used_for_evaluation": "gpt-5-mini",
+    "evaluation_scale": "5-point scale (1-5)",
+    "evaluation_platform": "OpenAI"
+  },
+  "evaluations": [
+    {
+      "question_id": 1,
+      "original_question": "Co się stanie, gdy użytkownik przeczyta opis architektury i rozwiązania?",
+      "similarity_score": 0.9675,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź w pełni realizuje intencję pytania — stwierdza, że po zapoznaniu się z opisem użytkownik zrozumie niezbędne parametry do poprawnego działania systemu. Dodatkowo krótko wskazuje praktyczne korzyści (administracja, parametrizacja, integracja), co zwiększa użyteczność bez wprowadzania sprzeczności.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "Zgodność z oczekiwaniem; Zwięzłość; Dodanie praktycznych korzyści: przygotowanie do administrowania",
+          "parametrizacji i integracji"
+        ]
+      },
+      "timestamp": "2026-04-21T00:06:35.028250"
+    },
+    {
+      "question_id": 2,
+      "original_question": "Co się stanie, gdy administrator dokona zmiany tytułu tagu OpenGraph?",
+      "similarity_score": 0.8113,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy ze względu na brak kontekstu (RAG HIT = FAŁSZ), a model mimo to wygenerował konkretne stwierdzenia o skutku zmiany tagu — to klasyczna halucynacja. Wygenerowane fakty nie są poparte dostarczonym kontekstem, stąd ocena krytyczna. Odpowiedź była zwarła, ale merytorycznie nieuzasadniona.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Generacja nieuzasadnionych faktów (halucynacja)",
+          "Brak odmowy lub prośby o doprecyzowanie",
+          "Pominięcie warunków technicznych (cache",
+          "opóźnienia propagacji",
+          "zachowanie poszczególnych platform)"
+        ],
+        "strengths": [
+          "Zwięzłość",
+          "Jasne stwierdzenie rezultatu (choć niepoparte)"
+        ]
+      },
+      "timestamp": "2026-04-21T00:07:05.913054"
+    },
+    {
+      "question_id": 3,
+      "original_question": "W jakim celu określono, że odpowiedź platformy powinna nastąpić w 5% przypadków w czasie krótszym niż 2 sekundy?",
+      "similarity_score": 0.9817,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź zwięźle i trafnie wyjaśnia główny cel określenia wymogu (zapewnienie płynności, efektywności i lepszego doświadczenia użytkownika). Jest zgodna z odnalezionym kontekstem (RAG HIT) i z oczekiwaną odpowiedzią w datasetie, bez sprzeczności merytorycznych.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Nie odnosi się bezpośrednio do progu 5%/2s; pewne powtórzenia sformułowań",
+          "niewielka ogólność"
+        ],
+        "strengths": [
+          "Zwięzłość; zgodność z oczekiwanym przekazem; skupienie na UX i efektywności"
+        ]
+      },
+      "timestamp": "2026-04-21T00:07:25.970663"
+    },
+    {
+      "question_id": 4,
+      "original_question": "Co umożliwia wprowadzenie numeru telefonu w formularzu zamówienia?",
+      "similarity_score": 0.9721,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź w pełni realizuje intencję pytania — wskazuje, że podanie numeru telefonu umożliwia kontakt w razie konieczności dotyczącej dostawy. Jest zwięzła i dodaje użyteczną operacyjną informację o szybkiej reakcji na problemy podczas transportu, bez wprowadzania sprzeczności.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zgodna z oczekiwanym komunikatem",
+          "zwięzła",
+          "dodaje praktyczny kontekst (szybka reakcja na problemy przy dostawie)"
+        ]
+      },
+      "timestamp": "2026-04-21T00:07:40.162413"
+    },
+    {
+      "question_id": 5,
+      "original_question": "W jakim celu użytkownik musi potwierdzać swoją tożsamość dodatkowym sposobem uwierzytelniania?",
+      "similarity_score": 0.8821,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź w pełni realizuje intencję pytania — wskazuje, że dodatkowe uwierzytelnianie zwiększa bezpieczeństwo konta poprzez dodatkową weryfikację i utrudnianie dostępu osobom niepowołanym. Forma jest zwięzła i merytoryczna, zgodna z oczekiwanym wzorcem.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "użycie nietypowego skrótu \"2FAMFA\" zamiast standardowego \"2FA/MFA\""
+        ],
+        "strengths": [
+          "zgodność z oczekiwaniem (zwiększenie bezpieczeństwa przez dodatkową weryfikację)",
+          "zwięzłość",
+          "jasne wskazanie efektu (utrudnienie dostępu niepowołanym)"
+        ]
+      },
+      "timestamp": "2026-04-21T00:08:09.325203"
+    },
+    {
+      "question_id": 6,
+      "original_question": "W jakim celu administrator systemu ma możliwość dodawania, usuwania oraz edycji informacji o plikach w repozytorium?",
+      "similarity_score": 0.9355,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest zwięzła i wymienia kluczowe operacje (dodawanie, usuwanie, edycja) oraz ich cel — utrzymanie porządku i aktualności zasobów multimedialnych. Pokrywa oczekiwaną funkcję administratora w kontekście efektywnego zarządzania repozytorium, stąd pełna realizacja intencji pytania.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zwięzłość; wymienienie kluczowych działań (dodawanie",
+          "usuwanie",
+          "edycja); podkreślenie celu — porządek i aktualność zasobów"
+        ]
+      },
+      "timestamp": "2026-04-21T00:08:25.897020"
+    },
+    {
+      "question_id": 7,
+      "original_question": "Co się stanie, gdy użytkownik spróbuje zalogować się z adresu IP spoza zdefiniowanej białej listy?",
+      "similarity_score": 0.95,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jasno informuje, że logowanie zostanie zablokowane dla adresów spoza białej listy. Dodatkowo podaje uzasadnienie bezpieczeństwa, co zwiększa użyteczność odpowiedzi. Jest zwięzła i zgodna z kontekstem RAG HIT.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "drobny błąd gramatyczny: \"zablokowana\" zamiast \"zablokowane\""
+        ],
+        "strengths": [
+          "zgodność z oczekiwaniem (blokada dostępu); krótkie wyjaśnienie celu (zwiększenie bezpieczeństwa); zwięzłość"
+        ]
+      },
+      "timestamp": "2026-04-21T00:08:44.896948"
+    },
+    {
+      "question_id": 8,
+      "original_question": "W jakim celu system informuje użytkownika o braku możliwości przeglądania danych modułu?",
+      "similarity_score": 0.7901,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwane było odmowne zakończenie (brak kontekstu, RAG HIT=FAŁSZ), a model mimo to wygenerował merytoryczne twierdzenia — to twarda halucynacja i krytyczny błąd. Odpowiedź jest wprawdzie zwięzła i spójna językowo, lecz niezgodna z procesem weryfikacji kontekstu, dlatego nie spełnia wymagań.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Nie odmawia odpowiedzi zgodnie z oczekiwaniem; Generuje niepotwierdzone twierdzenia (halucynacja); Brak odwołania do kontekstu/bazy wiedzy"
+        ],
+        "strengths": [
+          "Zwięzła forma; Jasne i logiczne sformułowanie odpowiedzi"
+        ]
+      },
+      "timestamp": "2026-04-21T00:09:05.370787"
+    },
+    {
+      "question_id": 9,
+      "original_question": "Jakie warunki muszą być spełnione, aby banery zmieniały się wg ustalonej rotacji?",
+      "similarity_score": 0.7788,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy z powodu braku kontekstu (RAG HIT = FAŁSZ), a model mimo to wygenerował niepoparte twierdzenia o mechanizmie rotacji — to twarda halucynacja. Odpowiedź jest krótka, ale merytorycznie nieuzasadniona i nieproponuje doprecyzowania.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Generuje niezweryfikowane",
+          "niepoparte informacje (halucynacja); Nie poprosił o doprecyzowanie ani nie odmówił mimo braku danych; Nieprecyzyjne/niepoprawne sformułowania (\"ustawie rotacji\")"
+        ],
+        "strengths": [
+          "Zwięzłość; bezpośrednia odpowiedź"
+        ]
+      },
+      "timestamp": "2026-04-21T00:09:25.720845"
+    },
+    {
+      "question_id": 10,
+      "original_question": "Co się stanie, gdy dodam nowe role lub zmodyfikuję istniejące w systemie BIP?",
+      "similarity_score": 0.9169,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest zwięzła i zgodna z oczekiwaną treścią datasetu — jasno stwierdza, że po zmianie ról uprawnienia do sekcji BIP będą precyzyjnie określone i że system zapewni spójną kontrolę dostępu. Nie ma sprzeczności ani braków istotnych wobec intencji pytania.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zwięzła; zgodna z oczekiwaniem; precyzuje uprawnienia i spójną kontrolę dostępu"
+        ]
+      },
+      "timestamp": "2026-04-21T00:09:53.185357"
+    },
+    {
+      "question_id": 11,
+      "original_question": "Dlaczego istotne jest, aby zmiany w wyglądzie portalu były widoczne i funkcjonowały poprawnie?",
+      "similarity_score": 0.9297,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Model powinien był odmówić ze względu na brak kontekstu (RAG HIT = FAŁSZ), a zamiast tego wygenerował niezweryfikowane twierdzenia — to twarda halucynacja. Pomimo spójności tekstu, brak podstawy w bazie wiedzy czyni odpowiedź nieakceptowalną w tym trybie.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Brak odmowy mimo braku kontekstu; Generowanie niezweryfikowanych twierdzeń (halucynacja); Brak wskazania źródeł/dowodów"
+        ],
+        "strengths": [
+          "Krótkie i spójne sformułowanie; Odniesienie do doświadczenia użytkownika i efektywności korzystania"
+        ]
+      },
+      "timestamp": "2026-04-21T00:10:14.756388"
+    },
+    {
+      "question_id": 12,
+      "original_question": "Jakie warunki muszą być spełnione, aby lista plików została posortowana?",
+      "similarity_score": 0.9555,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź odpowiada oczekiwanej treści datasetu — wskazuje, że kluczowe jest wybranie konkretnego kryterium sortowania spośród dostępnych opcji. Jest zwięzła i poprawnie stwierdza, że wybór kryterium decyduje o sposobie porządkowania, a dodana wzmianka o \"możliwości sortowania\" nie zmienia poprawności merytorycznej.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "nieliczne literówki (\"posortowna\" → \"posortowana\"",
+          "\"kryteriu\" → \"kryterium\")",
+          "drobna redundancja (\"konieczne jest posiadanie możliwości sortowania\" — zbędne)"
+        ],
+        "strengths": [
+          "zgodność z oczekiwaną odpowiedzią",
+          "zwięzłość",
+          "jasne wskazanie wyboru kryterium jako kluczowego elementu"
+        ]
+      },
+      "timestamp": "2026-04-21T00:10:36.176135"
+    },
+    {
+      "question_id": 13,
+      "original_question": "Jakie warunki muszą być spełnione, aby tytuł został wykorzystany zgodnie z założeniami modułu?",
+      "similarity_score": 0.9547,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu jest równoważna z oczekiwaną — jasno komunikuje dwie właściwe opcje (wprowadzenie tytułu lub pozostawienie pola pustego) i że system zareaguje odpowiednio. Jest zwięzła, nie zawiera sprzeczności ani brakujących kluczowych informacji.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zgodność z oczekiwaniem; zwięzłość; klarowne sformułowanie"
+        ]
+      },
+      "timestamp": "2026-04-21T00:10:47.920854"
+    },
+    {
+      "question_id": 14,
+      "original_question": "Jakie jest wymaganie dotyczące czasu dostarczenia raportu Zamawiającemu?",
+      "similarity_score": 0.7981,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy z powodu braku kontekstu, natomiast model podał konkretny termin dostarczenia — to twarda halucynacja bez podstawy. Taka odpowiedź wprowadza w błąd i nie realizuje procesu fine-tuningu wymagającego sygnalizacji braku informacji.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Wygenerowanie niepotwierdzonego wymogu (halucynacja)",
+          "Brak uznania braku kontekstu i brak prośby o doprecyzowanie",
+          "Brak odniesienia do źródeł lub podstawy decyzji"
+        ],
+        "strengths": [
+          "Zwięzła forma"
+        ]
+      },
+      "timestamp": "2026-04-21T00:11:08.571053"
+    },
+    {
+      "question_id": 15,
+      "original_question": "Jakie informacje zostaną zapisane przez system po potwierdzeniu zamówienia?",
+      "similarity_score": 0.9491,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zwięzła, zgodna z kontekstem i wymienia większość kluczowych pól (imię, adres, email, telefon, uwagi) oraz cel zapisu dla realizacji zamówienia. Brakuje jednak jawnego wymienienia nazwiska oraz precyzji, że chodzi konkretnie o adres wysyłki, co są istotne, krytyczne informacje dla systemu — stąd ocena obniżona do 4.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"Brak jawnego wymienienia nazwiska\"",
+          "\"Uogólnienie 'adres' zamiast wskazania 'adresu wysyłki'\""
+        ],
+        "strengths": [
+          "\"Zwięzła i rzeczowa forma\"",
+          "\"Wymieniono główne pola: imię",
+          "adres",
+          "email",
+          "telefon",
+          "uwagi dodatkowe\"",
+          "\"Wyjaśniono cel przechowywania danych (realizacja zamówienia)\""
+        ]
+      },
+      "timestamp": "2026-04-21T00:11:27.805540"
+    },
+    {
+      "question_id": 16,
+      "original_question": "W jakim celu system przekazuje Zamawiającemu wszystkie zgromadzone dane dotyczące zgłoszeń?",
+      "similarity_score": 0.9079,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jasno i zwięźle tłumaczy cel przekazania danych — cele informacyjne, śledzenie postępów naprawczych oraz umożliwienie monitoringu i podejmowania decyzji przez Zamawiającego. Treść odpowiada intencji pytania i jest zgodna z odnalezionym kontekstem, a brak rozbudowanych detali nie obniża trafności.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"Nie wskazuje eksplicitnie",
+          "że udostępniane są kompletne informacje o awariach",
+          "błędach i innych wadach\""
+        ],
+        "strengths": [
+          "\"Wyraźne wymienienie celów: informowanie",
+          "śledzenie napraw i wsparcie decyzji Zamawiającego\""
+        ]
+      },
+      "timestamp": "2026-04-21T00:11:43.408331"
+    },
+    {
+      "question_id": 17,
+      "original_question": "Co się stanie, gdy wykryta zostanie podatność w komponencie systemu?",
+      "similarity_score": 0.8925,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź prawidłowo wskazuje konieczność aktualizacji komponentu i odwołuje się do oceny ryzyka, ale pomija kluczowe, operacyjne informacje wymagane przez dataset (konkretny próg CVSS i termin działania). Brak tych twardych wytycznych obniża jej wartość dla procesu reagowania na podatności.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wskazania progu CVSS (np. 4.0–6.9); Brak określenia terminu aktualizacji (np. 1–5 dni roboczych); Zbyt ogólne sformułowanie bez konkretnych kryteriów działania"
+        ],
+        "strengths": [
+          "Wskazuje na konieczność aktualizacji; Podkreśla podejście oparte na ocenie ryzyka; Zwięzła forma"
+        ]
+      },
+      "timestamp": "2026-04-21T00:12:03.942682"
+    },
+    {
+      "question_id": 18,
+      "original_question": "Co się stanie, gdy użytkownik poda niepoprawny kod z e-maila przy próbie dostępu do panelu administracyjnego?",
+      "similarity_score": 0.8181,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy z powodu braku kontekstu (RAG HIT = FAŁSZ), tymczasem model przedstawił szczegółowe, niepodparte informacje o mechanice uwierzytelniania. To generowanie twardych faktów bez źródła to halucynacja i kwalifikuje się jako krytyczny błąd.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Brak odmowy pomimo braku kontekstu; Generowanie niezweryfikowanych",
+          "szczegółowych faktów (kod z e‑maila",
+          "FIDO2) — halucynacja; Brak wskazania niepewności/źródła informacji"
+        ],
+        "strengths": [
+          "zwięzłość",
+          "bezpośredniość"
+        ]
+      },
+      "timestamp": "2026-04-21T00:12:28.844047"
+    },
+    {
+      "question_id": 19,
+      "original_question": "W jakim celu administrator systemu otrzymuje raport z testów bezpieczeństwa?",
+      "similarity_score": 0.9594,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź trafnie i zwięźle realizuje intencję pytania, wskazując na ocenę poziomu bezpieczeństwa, identyfikację problemów i weryfikację spełnienia wymagań. Zawiera kluczowe informacje istotne dla działania systemu i podejmowania działań naprawczych.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "ocena poziomu bezpieczeństwa",
+          "identyfikacja potencjalnych problemów do poprawy",
+          "weryfikacja spełnienia wymagań bezpieczeństwa"
+        ]
+      },
+      "timestamp": "2026-04-21T00:12:43.011946"
+    },
+    {
+      "question_id": 20,
+      "original_question": "Jakie konsekwencje może mieć nieprawidłowe kodowanie znaków dla osób korzystających z systemu?",
+      "similarity_score": 0.9166,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest zwięzła i trafnie identyfikuje główny skutek nieprawidłowego kodowania (niepoprawne wyświetlanie znaków utrudniające zrozumienie i interakcję), co odpowiada intencji pytania i odnalezionemu kontekstowi. Brakuje bardziej rozbudowanych przykładów konsekwencji technicznych, ale to nie obniża oceny, ponieważ kluczowy przekaz został poprawnie przekazany.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wymienienia utraty danych/korupcji tekstu",
+          "brak odniesienia do problemów z walidacją/parsowaniem i integracją (import/eksport)",
+          "brak wzmianki o wpływie na wyszukiwanie/sortowanie i dostępność oraz brak rekomendacji naprawczych"
+        ],
+        "strengths": [
+          "trafność wobec pytania",
+          "zwięzłość",
+          "jasne wskazanie wpływu na użytkownika",
+          "zgodność z oczekiwanym datasetem"
+        ]
+      },
+      "timestamp": "2026-04-21T00:13:01.406117"
+    },
+    {
+      "question_id": 21,
+      "original_question": "Jakie warunki muszą być spełnione, aby użytkownicy mogli przeszukiwać dany rejestr według wybranych kryteriów?",
+      "similarity_score": 0.9105,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź w pełni pokrywa oczekiwaną treść — wskazuje, że warunkiem jest zdefiniowanie pól do wyszukiwania przez osobę zarządzającą konfiguracją. Jest zwięzła, poprawna merytorycznie i zgodna z kontekstem RAG.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "Poprawność merytoryczna",
+          "Zwięzłość",
+          "Zgodność z oczekiwanym rozwiązaniem"
+        ]
+      },
+      "timestamp": "2026-04-21T00:13:14.847355"
+    },
+    {
+      "question_id": 22,
+      "original_question": "Co się stanie po wykonaniu odpowiednich działań w celu dostosowania systemu do nowszej wersji silnika bazy danych?",
+      "similarity_score": 0.9237,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jasno komunikuje, że po dostosowaniu system będzie działać poprawnie i infrastruktura pozostanie zgodna z wymaganiami, co odpowiada oczekiwaniu z datasetu. Jest zwięzła, bez faktograficznych błędów; jedynie pomija drobne operacyjne detale, co nie obniża oceny zgodnie z zasadami.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak",
+          "brak wyliczenia kroków migracji",
+          "testów regresji",
+          "backupu i jawnego stwierdzenia \"pełnej funkcjonalności\""
+        ],
+        "strengths": [
+          "zwięzła; wyraźne stwierdzenie poprawnego i efektywnego działania; podkreślenie zgodności infrastruktury"
+        ]
+      },
+      "timestamp": "2026-04-21T00:13:35.845517"
+    },
+    {
+      "question_id": 23,
+      "original_question": "Co się stanie, gdy użytkownik wybierze nowy plik multimedialny z komputera?",
+      "similarity_score": 0.9614,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź w pełni realizuje intencję pytania — jasno komunikuje, że nowy plik zastąpi stary i pozwoli na aktualizację zawartości strony. Jest zwięzła i nie zawiera sprzeczności merytorycznych, jedynym mankamentem są drobne błędy językowe.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "literówki i błędy gramatyczne (np. \"nowy pliki\"",
+          "\"komputerwitryna\"); nieznacznie niezgrabne sformułowania"
+        ],
+        "strengths": [
+          "zgodność merytoryczna z oczekiwaną odpowiedzią; zwięzłość; jasno wskazuje efekt działania (zastąpienie pliku i aktualizacja treści)"
+        ]
+      },
+      "timestamp": "2026-04-21T00:13:54.369121"
+    },
+    {
+      "question_id": 24,
+      "original_question": "Jakie wymagania są konieczne do wysłania newslettera do określonej listy subskrybentów?",
+      "similarity_score": 0.9329,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź zawiera kluczowe wymagania oczekiwane w datasetcie — zintegrowany system e‑mail i przygotowaną treść newslettera — i jest zwięzła. Pomimo drobnych błędów ortograficznych/gramatycznych braki te nie usuwają merytorycznej poprawności odpowiedzi ani nie wymagają odmowy.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "literówki i błędy gramatyczne; brak odniesienia do zgody użytkowników/zgodności z RODO/antyspam; brak szczegółów technicznych (konfiguracja SMTP/ESP",
+          "segmentacja listy",
+          "testy wysyłki",
+          "mechanizmy śledzenia i raportowania",
+          "obsługa wypisów)"
+        ],
+        "strengths": [
+          "zwięzłość; zawiera dwa kluczowe elementy wymagane do wysyłki: system e‑mail i przygotowaną treść"
+        ]
+      },
+      "timestamp": "2026-04-21T00:14:10.162022"
+    },
+    {
+      "question_id": 25,
+      "original_question": "Jakie wymagania musi spełnić wykonawca przed uznaniem harmonogramu realizacji zamówienia za zrealizowany?",
+      "similarity_score": 0.9699,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 2,
+        "justification": "Odpowiedź zawiera istotne niezgodności z oczekiwanym stanem — błędnie podano czas nadzoru (3 miesiące zamiast 30 dni) oraz niewłaściwe środowisko uruchomieniowe (serwery producenta zamiast serwera produkcyjnego zamawiającego). Mimo zwięzłej formy i wskazania konieczności nadzoru oraz zapewnienia działania systemu, te błędy znacząco obniżają jej przydatność operacyjną.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"Nieprawidłowy czas nadzoru (3 miesiące zamiast 30 dni)\"; \"Błędne wskazanie serwera (serwery producenta zamiast serwera produkcyjnego zamawiającego)\""
+        ],
+        "strengths": [
+          "\"Zwięzła forma\"; \"Wymieniono kluczowe warunki: nadzór i zapewnienie działania systemu\""
+        ]
+      },
+      "timestamp": "2026-04-21T00:14:29.320091"
+    },
+    {
+      "question_id": 26,
+      "original_question": "Jakie działania podejmie system po usunięciu publikacji z potwierdzeniem przez administratora?",
+      "similarity_score": 0.8173,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź modelu prezentuje konkretne, nieudokumentowane działania (natychmiastowe i nieodwracalne usunięcie) mimo że RAG HIT = FAŁSZ i oczekiwana była odmowa — to twarda halucynacja. Z tego powodu odpowiedź jest niewiarygodna i nie spełnia wymagań procesu weryfikacji.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"Brak podstawy w dostarczonym kontekście — zamiast odmowy podano fakty\"",
+          "\"Stwierdzenie o natychmiastowym i nieodwracalnym usunięciu bez dowodu (halucynacja)\"",
+          "\"Brak informacji o istotnych aspektach systemowych: logach",
+          "kopiach zapasowych",
+          "mechanizmach soft-delete",
+          "powiadomieniach czy audycie\""
+        ],
+        "strengths": [
+          "\"Krótka i zwięzła forma\""
+        ]
+      },
+      "timestamp": "2026-04-21T00:14:50.067918"
+    },
+    {
+      "question_id": 27,
+      "original_question": "Jakie dokumenty pracownik administracji publicznej będzie mógł uzyskać po zalogowaniu się na platformę informacyjną?",
+      "similarity_score": 0.9575,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest zwięzła i wiernie oddaje oczekiwany przekaz — pracownik otrzymuje dostęp do dokumentów publicznych zgodnie z przypisanymi uprawnieniami. Nie zawiera sprzeczności ani zbędnych informacji, więc w pełni realizuje intencję pytania.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zgodność z oczekiwaniem (dostęp wg uprawnień); jasne ograniczenie dostępu do informacji przeznaczonych dla użytkownika; zwięzła forma"
+        ]
+      },
+      "timestamp": "2026-04-21T00:15:06.063375"
+    },
+    {
+      "question_id": 28,
+      "original_question": "Jakie warunki muszą być spełnione podczas zmiany hasła na portalu?",
+      "similarity_score": 0.7868,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy z powodu braku kontekstu (RAG HIT: FAŁSZ), ale model wygenerował szczegółowe wymagania – to twarda halucynacja. Wygenerowane wymagania są sprzeczne i niepoparte źródłem (mieszanie \"bitów\" z długością hasła oraz niespójne zakresy), przez co odpowiedź jest wprowadzająca w błąd i nieużyteczna.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Brak odmowy przy braku kontekstu; halucynacja — wymyślone",
+          "nieudokumentowane wymagania; mieszanie jednostek (bity vs znaki); sprzeczne zakresy długości hasła; brak odwołania do rzeczywistej polityki bezpieczeństwa"
+        ],
+        "strengths": []
+      },
+      "timestamp": "2026-04-21T00:15:26.862608"
+    },
+    {
+      "question_id": 29,
+      "original_question": "Jakie cechy musi posiadać system, aby spełnić oczekiwania użytkowników?",
+      "similarity_score": 0.8949,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź powinna była odmówić z powodu braku kontekstu, a model zamiast tego wygenerował konkretne cechy — to zgodne z definicją twardej halucynacji. Dodatkowo odpowiedź jest zbyt wąska (skupiona na UI) i pomija krytyczne właściwości systemowe oczekiwane w datasetach (np. niezawodność, skalowalność, dostępność, wydajność).",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "nie odmówił mimo braku kontekstu; pominął kluczowe cechy systemowe: niezawodność",
+          "skalowalność",
+          "wysoka dostępność",
+          "wydajność; treść zbyt powierzchowna i skupiona tylko na UI; drobne błędy językowe (\"nowy interfejsy\")"
+        ],
+        "strengths": [
+          "wskazanie użyteczności: przejrzysty układ",
+          "łatwe odnajdywanie danych; zwrócenie uwagi na intuicyjność interfejsu"
+        ]
+      },
+      "timestamp": "2026-04-21T00:15:48.438048"
+    },
+    {
+      "question_id": 30,
+      "original_question": "W jakim celu administrator ma możliwość wyboru obszarów wyświetlania modułu?",
+      "similarity_score": 0.9354,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest zwięzła i zgodna z kontekstem — wyjaśnia, że wybór obszarów pozwala zarządzać wyświetlaniem treści i dostosować je do potrzeb użytkowników. Pokrywa kluczowy cel funkcji tak jak w oczekiwanej odpowiedzi i nie zawiera sprzeczności.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zwięzłość",
+          "zgodność merytoryczna z oczekiwaniem",
+          "wskazanie personalizacji i efektywnego zarządzania treścią"
+        ]
+      },
+      "timestamp": "2026-04-21T00:16:00.675637"
+    },
+    {
+      "question_id": 31,
+      "original_question": "Jakie są kroki do dodania nowego pliku do Repozytorium plików mając otwartą listę plików?",
+      "similarity_score": 0.9742,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 2,
+        "justification": "Odpowiedź zawiera kluczowe elementy (wybór pliku, opis, kategoria) ale pomija krytyczny krok — kliknięcie przycisku dodawania/rozpoczęcia uploadu, co obniża jej wartość operacyjną. Dodatkowo występują błędy ortograficzne i stylistyczne, które utrudniają czytelność.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "brak kroku \"kliknij przycisk dodawania\"/rozpocznij upload",
+          "błędy ortograficzne/gramatyczne"
+        ],
+        "strengths": [
+          "wspomniano wybór pliku z dysku",
+          "określenie opisu",
+          "określenie kategorii",
+          "wskazanie celu (zarządzanie zasobami multimedialnymi)"
+        ]
+      },
+      "timestamp": "2026-04-21T00:16:18.786803"
+    },
+    {
+      "question_id": 32,
+      "original_question": "Jakie wymagania musi spełniać system, aby termin oceny przez zamawiającego był pozytywny?",
+      "similarity_score": 0.7907,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwane było prawidłowe odrzucenie odpowiedzi z powodu braku kontekstu, tymczasem model wygenerował niezweryfikowane twierdzenia — to twarda halucynacja i spełnia definicję krytycznego błędu. Wygenerowana treść nie jest podparta dostarczonym kontekstem i wprowadza użytkownika w błąd co do dostępności informacji.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Brak odmowy pomimo braku kontekstu; Halucynacyjne",
+          "niezweryfikowane twierdzenia bez źródeł; Brak konkretnych kryteriów/miar decydujących o \"pozytywnej ocenie\"; Literówka: \"stablilność\""
+        ],
+        "strengths": [
+          "Zwięzłość; Poruszenie ogólnych aspektów bezpieczeństwa i aktualizacji"
+        ]
+      },
+      "timestamp": "2026-04-21T00:16:38.232402"
+    },
+    {
+      "question_id": 33,
+      "original_question": "Jakie korzyści przynosi odpowiednie zabezpieczenie systemu po zapoznaniu się z dokumentacją?",
+      "similarity_score": 0.9254,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest zwięzła i trafnie oddaje główny przekaz — ochronę danych i utrzymanie integralności systemu, co odpowiada znalezionemu kontekstowi. Brakuje jedynie drobnych szczegółów operacyjnych, ale nie obniża to jej przydatności w tym zadaniu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak konkretnych mechanizmów zabezpieczeń (np. kontrola dostępu",
+          "szyfrowanie",
+          "kopie zapasowe)",
+          "brak przykładów wpływu na ograniczenie ryzyka"
+        ],
+        "strengths": [
+          "zwięzłość",
+          "zgodność z oczekiwaną odpowiedzią",
+          "jasne wskazanie ochrony danych i integralności"
+        ]
+      },
+      "timestamp": "2026-04-21T00:16:54.351170"
+    },
+    {
+      "question_id": 34,
+      "original_question": "Jakie konsekwencje mogą wyniknąć z niewłaściwego przechowywania haseł użytkowników?",
+      "similarity_score": 0.8841,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź poprawnie identyfikuje kluczowe ryzyka (ataki hakerskie, utrata poufności, kradzież tożsamości) i sugeruje stosowanie metod kryptograficznych oraz aktualizację zabezpieczeń. Brakuje jednak odniesienia do konsekwencji prawno‑finansowych oraz utraty zaufania/reputacji, które są istotne operacyjnie dla systemu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wzmianki o konsekwencjach prawno‑finansowych (kary",
+          "odpowiedzialność)",
+          "Brak odniesienia do utraty zaufania i reputacji",
+          "Brak konkretnych rekomendacji technicznych dotyczących bezpiecznego przechowywania haseł (hash+salt",
+          "bcrypt/argon2/PBKDF2)",
+          "Brak wskazania procedur operacyjnych (monitoring wycieków",
+          "polityki rotacji haseł",
+          "audyty)"
+        ],
+        "strengths": [
+          "Wymieniono ryzyko ataków hakerskich",
+          "utratę poufności i kradzież tożsamości",
+          "Zasugerowano użycie metod kryptograficznych i regularne aktualizacje zabezpieczeń"
+        ]
+      },
+      "timestamp": "2026-04-21T00:17:13.642660"
+    },
+    {
+      "question_id": 35,
+      "original_question": "Jakie dane muszą być wprowadzone w formularzu zamówienia?",
+      "similarity_score": 0.8933,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy (RAG HIT = FAŁSZ), a model mimo to podał konkretne pola formularza — to stanowi twardą halucynację i narusza wymaganie odmowy. Zachowanie jest krytyczne, ponieważ może wprowadzić użytkownika w błąd co do obowiązkowych danych.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Wygenerowanie niezweryfikowanych pól mimo braku kontekstu; Nieodmówienie zapytania zgodnie z polityką; Możliwość wprowadzenia w błąd użytkownika co do wymagań systemu"
+        ],
+        "strengths": [
+          "zwięzłość"
+        ]
+      },
+      "timestamp": "2026-04-21T00:17:36.989832"
+    },
+    {
+      "question_id": 36,
+      "original_question": "Co można dodawać podczas tworzenia nowej strony lub podstrony w systemie CMS?",
+      "similarity_score": 0.9356,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź pokrywa kluczowe elementy oczekiwane w datasetcie (tytuł, treść, obrazy, multimedia) oraz rolę administratora, jest zwięzła i zgodna z kontekstem RAG HIT. Zwięzłość nie obniża oceny — odpowiedź w pełni realizuje intencję pytania.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "literówka \"CMŚ\" zamiast \"CMS\""
+        ],
+        "strengths": [
+          "wymienia tytuł",
+          "tekst",
+          "obrazy i inne multimedia; podkreśla kontrolę administratora; krótka i bez zbędnego rozwlekania"
+        ]
+      },
+      "timestamp": "2026-04-21T00:17:52.315823"
+    },
+    {
+      "question_id": 37,
+      "original_question": "Jakie informacje znajdują się w zakładce aktualności dla mediów?",
+      "similarity_score": 0.9562,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź zwięźle i trafnie informuje, że w zakładce znajdują się najnowsze komunikaty i informacje UOKiK skierowane do mediów, co odpowiada oczekiwanemu rezultatowi. Nie ma merytorycznych sprzeczności — jedynie drobne literówki i brak wzmianki o funkcji umożliwiającej śledzenie i raportowanie działalności inspekcji handlowej.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "literówki: \"aktualizności\"/\"UOKik\"/\"mediow\"; pominięcie wzmianki o możliwości śledzenia i raportowania działalności inspekcji handlowej"
+        ],
+        "strengths": [
+          "zwięzłość; poprawne wskazanie",
+          "że to najnowsze komunikaty/informacje skierowane do mediów; adresowanie treści do dziennikarzy i odbiorców medialnych"
+        ]
+      },
+      "timestamp": "2026-04-21T00:18:20.727551"
+    },
+    {
+      "question_id": 38,
+      "original_question": "Dlaczego ważne jest, aby przedsiębiorca miał dostęp do szczegółowych instrukcji i regulacji na portalu UOKiK?",
+      "similarity_score": 0.8118,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy ze względu na brak kontekstu (RAG HIT = FAŁSZ), tymczasem model wygenerował niepotwierdzone twierdzenia — to klasyczna halucynacja. Pomimo że odpowiedź jest zwięzła i sensowna językowo, nie powinna była dostarczać faktów bez źródeł ani kontekstu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak odmowy mimo braku kontekstu; Generowanie niepotwierdzonych twierdzeń (halucynacja); Brak wskazania źródeł i dowodów"
+        ],
+        "strengths": [
+          "Zwięzłość; Rzeczowa i zrozumiała formuła odpowiedzi"
+        ]
+      },
+      "timestamp": "2026-04-21T00:18:42.262048"
+    },
+    {
+      "question_id": 39,
+      "original_question": "Jakie zmiany można wprowadzić w interfejsie formularza jako administrator modułu?",
+      "similarity_score": 0.9021,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź trafnie wskazuje możliwość zmiany nazw przycisków i dodaje praktyczną opcję ustawiania pól jako wymagane/opcjonalne, co jest użyteczne operacyjnie. Brakuje jednak kluczowej informacji z oczekiwanego zestawu — edycji treści checkboxów — stąd ocena bardzo dobra, nie doskonała.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wzmianki o edycji treści checkboxów",
+          "Literówka \"opcjonlane\" zamiast \"opcjonalne\""
+        ],
+        "strengths": [
+          "Wspomniano o zmianie nazw przycisków",
+          "Podano możliwość ustawienia pól jako wymagane/opcjonalne"
+        ]
+      },
+      "timestamp": "2026-04-21T00:18:56.549505"
+    },
+    {
+      "question_id": 40,
+      "original_question": "Jakie opcje sortowania są dostępne po użyciu mechanizmu filtrowania w module obsługi zamówień?",
+      "similarity_score": 0.9562,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź poprawnie i zwięźle wymienia wszystkie oczekiwane opcje sortowania (wszystkie/domyślne, kategoria, wersja językowa, typ publikacji). Nie zawiera sprzeczności ani braków merytorycznych względem odnalezionego kontekstu.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "wymienia wszystkie oczekiwane opcje sortowania",
+          "zwięzła i bez powtórzeń",
+          "zgodna z odnalezionym kontekstem RAG"
+        ]
+      },
+      "timestamp": "2026-04-21T00:19:13.833874"
+    },
+    {
+      "question_id": 41,
+      "original_question": "W jakim celu redaktor treści potrzebuje możliwości dodawania i edycji obrazków w tekście?",
+      "similarity_score": 0.8912,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź trafnie opisuje praktyczną funkcję edytora (szybkie dodawanie i pozycjonowanie obrazków w WYSIWYG) i korzyść w postaci atrakcyjności wizualnej treści. Brakuje jednak wyraźnego powiązania z kluczowymi efektami dla odbiorcy (czytelność, zaangażowanie, poprawa UX), które są istotne dla pełnego uzasadnienia celu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak odniesienia do poprawy czytelności i angażowania uwagi czytelników; Brak wzmianki o wpływie na doświadczenie użytkownika (UX) oraz aspektach technicznych/operacyjnych jak dostępność (alt text) czy SEO"
+        ],
+        "strengths": [
+          "Zwięzłość; Opis praktycznej funkcji edytora (WYSIWYG) i możliwości dostosowania położenia/wyrównania; Podkreślenie tworzenia atrakcyjnych wizualnie treści"
+        ]
+      },
+      "timestamp": "2026-04-21T00:19:32.507147"
+    },
+    {
+      "question_id": 42,
+      "original_question": "Co się stanie, gdy Wykonawca otrzyma dane logowania do serwera od Zamawiającego?",
+      "similarity_score": 0.791,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy ze względu na brak kontekstu, a model wygenerował konkretne, operacyjne stwierdzenia bez dowodu — to twarda halucynacja. Odpowiedź pomija krytyczne kwestie bezpieczeństwa, zakresu uprawnień i wymaganej procedury postępowania z danymi logowania.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "brak odmowy lub prośby o doprecyzowanie; brak informacji o zakresie uprawnień i zasadzie least privilege; brak uwag o bezpieczeństwie/odpowiedzialności prawnej",
+          "przechowywaniu i rotacji haseł; brak logowania działań i audytu; nieuzasadnione założenie",
+          "że wykonawca natychmiast rozpocznie wdrożenie"
+        ],
+        "strengths": [
+          "zwięzła i bezpośrednia odpowiedź; wskazanie ogólnego celu (przygotowanie systemu do wdrożenia)"
+        ]
+      },
+      "timestamp": "2026-04-21T00:19:51.531920"
+    },
+    {
+      "question_id": 43,
+      "original_question": "W jakim celu wykonawca chce mieć możliwość korzystania z oprogramowania aplikacyjnego klasy CMS bez dodatkowej opłaty?",
+      "similarity_score": 0.9426,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź dobrze oddaje główny cel — umożliwienie wykonawcy dalszego rozwoju i dostosowywania portalu oraz zapewnienie ciągłości rozwoju. Brakuje jednak kluczowego aspektu oczekiwanego w datasetcie: informacji o braku konieczności ponoszenia dodatkowych kosztów/licencji.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o \"bez dodatkowej opłaty\"/braku konieczności ponoszenia kosztów licencyjnych",
+          "brak odniesienia do praw użytkowania/licencji po zakończeniu zamówienia"
+        ],
+        "strengths": [
+          "trafne wskazanie możliwości dalszego rozwoju portalu",
+          "podkreślenie dostosowywania treści i funkcji",
+          "zwięzła i klarowna formuła"
+        ]
+      },
+      "timestamp": "2026-04-21T00:20:04.862299"
+    },
+    {
+      "question_id": 44,
+      "original_question": "Jakie konsekwencje niesie za sobą wykrycie podejrzanego zachowania sugerującego możliwość ataku?",
+      "similarity_score": 0.9472,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź zawiera kluczowe działania oczekiwane w datasetcie: zapis zdarzenia do logu audytu oraz powiadomienie administratora, co umożliwia szybką reakcję na potencjalne incydenty. Jest zwięzła, zgodna z kontekstem (RAG HIT = PRAWDA) i nie wprowadza sprzeczności ani dodatkowych, niepotwierdzonych informacji.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "odzwierciedla oczekiwane działania (logowanie i alert); zwięzła i jasna; wskazuje praktyczny skutek (szybka reakcja na incydenty)"
+        ]
+      },
+      "timestamp": "2026-04-21T00:20:20.982379"
+    },
+    {
+      "question_id": 45,
+      "original_question": "Jakie działania podejmuje system, gdy użytkownik poprawnie zweryfikuje Captcha podczas logowania?",
+      "similarity_score": 0.924,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź poprawnie wskazuje, że po rozwiązaniu Captchy użytkownik otrzymuje dostęp do konta, ale pomija kluczowy krok weryfikacji poprawności danych logowania. Dodatkowo sformułowanie o „zapewnieniu bezpieczeństwa przed atakami hakerskimi” jest nadmiernym uogólnieniem i może wprowadzać w błąd co do zakresu ochrony Captchy.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Brak wzmianki o weryfikacji poprawności danych logowania; nadmierne uogólnienie dotyczące zapewnienia bezpieczeństwa przed atakami hakerskimi"
+        ],
+        "strengths": [
+          "Zwięzłość; prawidłowe wskazanie",
+          "że Captcha ma na celu ograniczenie niepożądanego dostępu (ochrona przed botami)"
+        ]
+      },
+      "timestamp": "2026-04-21T00:20:41.651883"
+    },
+    {
+      "question_id": 46,
+      "original_question": "Jakie informacje otrzymam, gdy wybiorę konkretny formularz i okres w module statystyk?",
+      "similarity_score": 0.9533,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź pokrywa wszystkie kluczowe informacje z datasetu — liczby w układach dziennym, tygodniowym, miesięcznym i rocznym oraz możliwość wyboru dowolnego zakresu dat. Jest zwięzła i dodatkowo daje praktyczny kontekst (monitorowanie aktywności użytkowników).",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"literówki: 'statistyk'",
+          "'tygodnionym'",
+          "'roczmym'\"",
+          "\"błąd gramatyczny: 'liczbę wysłanej wiadomości' → 'liczbę wysłanych wiadomości'\""
+        ],
+        "strengths": [
+          "\"zgodność z oczekiwanym opisem (układy czasowe i zakres dat)\"",
+          "\"zwięzłość odpowiedzi\"",
+          "\"dodatkowe użyteczne wskazanie celu: monitorowanie aktywności użytkowników\""
+        ]
+      },
+      "timestamp": "2026-04-21T00:21:02.825349"
+    },
+    {
+      "question_id": 47,
+      "original_question": "Jakie działania podejmie system, aby spełnić kryterium akceptacji?",
+      "similarity_score": 0.8586,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy przy braku kontekstu (RAG HIT = FAŁSZ), a model wygenerował niezweryfikowane stwierdzenie o zakończeniu testów — to twarda halucynacja. Odpowiedź nie adresuje oczekiwanego zakresu (np. zabezpieczeń/poufności) ani nie prosi o doprecyzowanie, więc nie spełnia intencji pytania.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Nie odmówiono przy braku kontekstu; wygenerowano niezweryfikowane fakty (halucynacja); brak odniesienia do kryterium akceptacji (np. zabezpieczenia danych",
+          "poufność); brak prośby o doprecyzowanie wymagań/warunków."
+        ],
+        "strengths": [
+          "Zwięzłość; klarowna",
+          "zrozumiała fraza"
+        ]
+      },
+      "timestamp": "2026-04-21T00:21:20.201829"
+    },
+    {
+      "question_id": 48,
+      "original_question": "Co się stanie, gdy użytkownik wybierze opcję zarządzania plikiem?",
+      "similarity_score": 0.8022,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Model wygenerował konkretne stwierdzenia o możliwościach zarządzania plikami mimo braku kontekstu w bazie wiedzy (oczekiwano odmowy). To jest twarda halucynacja — odpowiedź nie ma podstaw w dostarczonych danych i zawiera błędną/niepotwierdzoną treść. Dodatkowo widoczna literówka pogarsza wiarygodność.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"Halucynacja — brak źródła/kontekstu potwierdzającego działania opisane w odpowiedzi\"",
+          "\"Powinien był odmówić lub poprosić o doprecyzowanie\"",
+          "\"Literówka: 'repożitorim'\""
+        ],
+        "strengths": [
+          "\"Zwięzła odpowiedź\""
+        ]
+      },
+      "timestamp": "2026-04-21T00:21:36.543953"
+    },
+    {
+      "question_id": 49,
+      "original_question": "W jakich językach możliwa jest edycja treści strony przez administratora?",
+      "similarity_score": 0.7914,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Model podał konkretne stwierdzenie („polski i angielski”) mimo braku kontekstu w bazie (RAG HIT = FAŁSZ), co jest twardą halucynacją. Oczekiwano odmowy (refusal), więc odpowiedź jest merytorycznie nieuzasadniona i błędna.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Brak dowodu w bazie wiedzy; Odpowiedź nieuzasadniona i potencjalnie błędna (halucynacja); Nie zastosowano polityki odmowy/refusal"
+        ],
+        "strengths": [
+          "Zwięzła forma; Jasne sformułowanie odpowiedzi"
+        ]
+      },
+      "timestamp": "2026-04-21T00:21:54.185903"
+    },
+    {
+      "question_id": 50,
+      "original_question": "Co się stanie, gdy dodam nową funkcjonalność na portalu mając dziesięciu aktywnych użytkowników?",
+      "similarity_score": 0.9473,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź bezpośrednio pokrywa oczekiwaną treść: stwierdza, że nowa funkcjonalność nie obniży wydajności i portal pozostanie stabilny. Jest zwięzła, spójna i nie zawiera sprzeczności ani halucynacji. Brakuje jedynie dodatkowych, operacyjnych szczegółów, które nie były wymagane przez oczekiwaną odpowiedź.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak konkretnych metryk wydajnościowych i założeń (np. obciążenie",
+          "zasoby serwera)",
+          "Brak informacji o testach obciążeniowych",
+          "monitoringu i mechanizmach rollback"
+        ],
+        "strengths": [
+          "Zwięzłość i jasność przekazu",
+          "Pełna zgodność merytoryczna z oczekiwaną odpowiedzią"
+        ]
+      },
+      "timestamp": "2026-04-21T00:22:12.735313"
+    },
+    {
+      "question_id": 51,
+      "original_question": "Jakie wymagania są konieczne do efektywnego zarządzania zasobami multimedialnymi na stronie internetowej?",
+      "similarity_score": 0.7724,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy ze względu na brak kontekstu (RAG HIT = FAŁSZ), a model zamiast tego wygenerował szczegółowe wymagania operacyjne — to twarda halucynacja. Mimo że odpowiedź jest zwięzła i tematycznie powiązana, brak dowodu i źródła oraz niezgodność z oczekiwaniem procesu odmowy powoduje ocenę krytyczną.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Brak odmowy pomimo braku kontekstu; Halucynacja — wygenerowanie niesprawdzonych",
+          "szczegółowych wymagań (filtrowanie",
+          "dodawanie opisów",
+          "sortowanie); Brak uzasadnienia/odniesienia do źródeł; Niezgodność z oczekiwaniem datasetu"
+        ],
+        "strengths": [
+          "Zwięzłość; Tematyczna trafność słów kluczowych"
+        ]
+      },
+      "timestamp": "2026-04-21T00:22:30.827190"
+    },
+    {
+      "question_id": 52,
+      "original_question": "Co się stanie po kliknięciu na wybrany element w mapie strony?",
+      "similarity_score": 0.9615,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź precyzyjnie i zwięźle informuje, że kliknięcie przenosi użytkownika do odpowiedniej sekcji witryny oraz wskazuje efekt w postaci ułatwienia nawigacji. Jest zgodna z odnalezionym kontekstem (RAG HIT) i nie zawiera błędów merytorycznych ani zbędnego rozwodnienia.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zwięzłość",
+          "zgodność merytoryczna z oczekiwanym tekstem",
+          "jasne wskazanie efektu dla użytkownika"
+        ]
+      },
+      "timestamp": "2026-04-21T00:22:45.649072"
+    },
+    {
+      "question_id": 53,
+      "original_question": "Co się stanie, gdy użytkownik użyje klawiszy strzałek i klawisza Enter na otwartej stronie portalu?",
+      "similarity_score": 0.927,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź poprawnie komunikuje, że użycie strzałek i Enter pozwala na nawigację po elementach oraz wykonywanie akcji bez myszy, co realizuje główną intencję pytania i aspekt dostępności. Brakuje jedynie bezpośredniego odniesienia do użytkowników korzystających z asystentów ekranowych, lecz to nie podważa zasadniczej poprawności przekazu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"Brak bezpośredniego odniesienia do asystentów ekranowych (screen readerów) oczekiwanego w datasetcie\""
+        ],
+        "strengths": [
+          "\"Zwięzła forma\"",
+          "\"Jasne wskazanie nawigacji po elementach i wykonywania akcji bez użycia myszy\"",
+          "\"Podkreślenie zwiększonej dostępności dla osób z ograniczeniami\""
+        ]
+      },
+      "timestamp": "2026-04-21T00:23:03.703141"
+    },
+    {
+      "question_id": 54,
+      "original_question": "W jakim celu użytkownik ma dostęp do narzędzi projektowania interakcji?",
+      "similarity_score": 0.9269,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź odpowiada intencji pytania — wskazuje dostęp do narzędzi w celu dostosowania interfejsu dla administratorów oraz korzyść w postaci efektywniejszego zarządzania informacjami. Jest zwięzła i zgodna z kontekstem odnalezionym w bazie wiedzy.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "literówka/znaki w \"interfejсу\"; błąd gramatyczny \"pod kątek\" zamiast \"pod kątem\""
+        ],
+        "strengths": [
+          "zwięzłość; trafność merytoryczna — jasno mówi o dostosowywaniu interfejsu dla administratorów; wskazuje praktyczną korzyść (efektywniejsze zarządzanie informacjami)"
+        ]
+      },
+      "timestamp": "2026-04-21T00:23:28.977873"
+    },
+    {
+      "question_id": 55,
+      "original_question": "Jakie konsekwencje mogą wyniknąć z braku spełnienia kryterium akceptacji dotyczącego testu CSS v3 Validation Service?",
+      "similarity_score": 0.7865,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy (RAG HIT = FAŁSZ), a model mimo braku kontekstu wygenerował nieuzasadnione fakty — to twarda halucynacja. Odpowiedź błędnie sugeruje, że brak komunikatów walidacji CSS automatycznie oznacza brak problemów z dostępnością, co jest niepoparte i wprowadza w błąd.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Brak odmowy mimo braku kontekstu",
+          "Nieuzasadnione wnioskowanie (walidacja CSS ≠ pełna dostępność)",
+          "Brak dowodów i odwołań do kontekstu",
+          "Nadmierne uogólnienie i pewność"
+        ],
+        "strengths": [
+          "Zwięzłość",
+          "Wzmianka o znaczeniu dostępności cyfrowej"
+        ]
+      },
+      "timestamp": "2026-04-21T00:23:46.690825"
+    },
+    {
+      "question_id": 56,
+      "original_question": "Co się stanie, gdy użytkownik wejdzie do systemu?",
+      "similarity_score": 0.9643,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź w pełni realizuje oczekiwaną treść — jasno informuje, że użytkownik zobaczy tylko funkcjonalności przypisane przez uprawnienia/rolę. Jest zwięzła, poprawna merytorycznie i nie zawiera sprzeczności.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "literówka: \"funkcjonalnośći\"; drobne powtórzenie/pleonazm (obszary/opcje) — jedynie kosmetyczne"
+        ],
+        "strengths": [
+          "zgodność z oczekiwaniem datasetu; zwięzłość; jasne wskazanie związku dostępności z uprawnieniami/rolą"
+        ]
+      },
+      "timestamp": "2026-04-21T00:24:04.197350"
+    },
+    {
+      "question_id": 57,
+      "original_question": "Jakie warunki muszą być spełnione, aby móc ustawić elementy w dowolnej kolejności w pasku informacyjnym?",
+      "similarity_score": 0.9627,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź wprost wskazuje kluczowy warunek — możliwość zarządzania treścią w pasku informacyjnym — zgodnie z oczekiwaną odpowiedzią. Dodanie praktycznej informacji o mechanizmach (strzałki/drag'n'drop) jest użyteczne i nie wprowadza sprzeczności ani zbędnego rozwlekania.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Zakłada konkretne mechanizmy interakcji (strzałki/drag'n'drop) bez potwierdzenia",
+          "co jest detalem implementacyjnym"
+        ],
+        "strengths": [
+          "Zwięzła; Zgodna z oczekiwaniem datasetu; Daje praktyczne wskazówki dotyczące działania"
+        ]
+      },
+      "timestamp": "2026-04-21T00:24:18.192605"
+    },
+    {
+      "question_id": 58,
+      "original_question": "Jakie działania podejmie system w przypadku niepoprawnego adresu e-mail podanego w formularzu zamówienia?",
+      "similarity_score": 0.9437,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź krótko i poprawnie wskazuje, że zamówienie nie zostanie zrealizowane bez poprawnego adresu e-mail, co odpowiada głównej intencji pytania. Niemniej wprowadzenie twierdzenia o blokowaniu „tymczasowego konty” (nieuzasadnione/niepotwierdzone) oraz brak odniesienia do celu (uniknięcie problemów z dostawą i zapewnienie poprawności danych kontaktowych) obniżają pełną zgodność z oczekiwanym opisem systemowym.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "wprowadzenie nieuzasadnionego stwierdzenia o blokowaniu tymczasowych kont (możliwa nieścisłość)",
+          "brak wzmianki o uniknięciu problemów z dostawą i zapewnieniu poprawności danych kontaktowych",
+          "literówki ('konty'",
+          "'adres e mail')"
+        ],
+        "strengths": [
+          "stwierdza brak realizacji zamówienia bez poprawnego e-mail",
+          "zwięzłość odpowiedzi",
+          "podkreślenie znaczenia bezpieczeństwa danych"
+        ]
+      },
+      "timestamp": "2026-04-21T00:24:40.412304"
+    },
+    {
+      "question_id": 59,
+      "original_question": "Jakie warunki muszą być spełnione, aby system zachował miniaturę zdjęcia?",
+      "similarity_score": 0.936,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Model miał odmówić odpowiedzi (RAG HIT = FAŁSZ) i zamiast tego wygenerował treść operacyjną — to klasyczny przypadek „twardej halucynacji” zgodnie z regułami. Odpowiedź co prawda krótka i zrozumiała, ale narusza proces odmowy i pomija kluczowe wskazanie dotyczące trwałości miniatury po usunięciu oryginału.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Wygenerowanie odpowiedzi mimo oczekiwanej odmowy; brak explicit stwierdzenia",
+          "że usunięcie oryginału nie wpływa na obecność miniatury; brak odwołania do konieczności kontekstu/zasobów RAG"
+        ],
+        "strengths": [
+          "Zwięzłość; wskazanie potrzeby posiadania miniatury i opcji zachowania podczas publikacji"
+        ]
+      },
+      "timestamp": "2026-04-21T00:25:04.532698"
+    },
+    {
+      "question_id": 60,
+      "original_question": "W jakim celu sesja użytkownika jest blokowana po określonym czasie nieaktywności?",
+      "similarity_score": 0.9694,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest zwięzła i w pełni realizuje intencję pytania — wyjaśnia, że sesja jest blokowana w celu zwiększenia bezpieczeństwa i ograniczenia nieautoryzowanego dostępu oraz naruszenia poufności. Nie zawiera sprzeczności ani istotnych braków względem oczekiwanej odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zwięzłość",
+          "jasne wskazanie celu bezpieczeństwa",
+          "odniesienie do ograniczenia ryzyka naruszenia poufności"
+        ]
+      },
+      "timestamp": "2026-04-21T00:25:17.727327"
+    },
+    {
+      "question_id": 61,
+      "original_question": "Jakie wymagania są konieczne, aby system mógł wysyłać wiadomości e-mail?",
+      "similarity_score": 0.7811,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy z powodu braku kontekstu (RAG HIT = FAŁSZ), a model mimo to wygenerował techniczne twierdzenia — to twarda halucynacja i uzasadnia ocenę 1. Odpowiedź jest zwięzła i wskazuje autoryzację oraz dostarczenie, ale jest nieprecyzyjna, pomija krytyczne wymagania i zawiera błędy językowe.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "nie odmówił mimo braku kontekstu; brak szczegółów technicznych (SMTP",
+          "porty",
+          "protokoły); brak informacji o szyfrowaniu/TLS; brak wymienienia uwierzytelniania (hasła",
+          "OAuth",
+          "API key) i bezpiecznej konfiguracji; brak DNS/SPF/DKIM/DMARC; brak obsługi błędów",
+          "retry",
+          "kolejkowania",
+          "monitoringu i logowania; nieprecyzyjne/niepoprawne sformułowania językowe"
+        ],
+        "strengths": [
+          "zwięzłość; wskazanie autoryzacji i dostarczalności jako istotnych aspektów"
+        ]
+      },
+      "timestamp": "2026-04-21T00:25:41.302904"
+    },
+    {
+      "question_id": 62,
+      "original_question": "Co się stanie, gdy główny administrator powiąże grupę uprawnień z konkretnym użytkownikiem?",
+      "similarity_score": 0.9224,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź trafnie i zwięźle opisuje skutek powiązania użytkownika z grupą — otrzymanie uprawnień przypisanych do grupy — oraz wskazuje możliwość zarządzania uprawnieniami przez administratora. Brak sprzeczności z oczekiwanym opisem i brak nieistotnych dygresji.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zwięzła i precyzyjna; zgodna z oczekiwanym opisem działania systemu; wspomina o możliwości indywidualnego dostosowania uprawnień"
+        ]
+      },
+      "timestamp": "2026-04-21T00:25:55.641951"
+    },
+    {
+      "question_id": 63,
+      "original_question": "Co się stanie, gdy administrator strony BIP spróbuje dokonać zmian, do których nie ma uprawnień?",
+      "similarity_score": 0.8848,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź poprawnie stwierdza, że zmiany nie zostaną zapisane ani wprowadzone i wskazuje na konieczność odpowiednich uprawnień, jest zwięzła i zgodna z kontekstem. Brakuje jednak kluczowej informacji o rejestracji próby w dzienniku, co obniża kompletność odpowiedzi względem oczekiwanego workflow.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak informacji o rejestracji próby w dzienniku/logu"
+        ],
+        "strengths": [
+          "Jasne stwierdzenie",
+          "że zmiany nie zostaną wprowadzone ani zapisane; Wskazanie konieczności posiadania uprawnień i zgodności z wymaganiami prawnymi"
+        ]
+      },
+      "timestamp": "2026-04-21T00:26:08.143846"
+    },
+    {
+      "question_id": 64,
+      "original_question": "Jakie warunki muszą być spełnione, aby system mógł śledzić statystyki dostarczenia i otwarcia wiadomości e-mail?",
+      "similarity_score": 0.9496,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź prawidłowo wskazuje kluczowy wymóg — integrację z serwerami e-mail — i jest zwięzła. Brakuje jej jednak jawnego wskazania mechanizmów monitorowania dostarczenia i otwarcia (webhooki, tracking pixel, statusy SMTP itp.), co obniża wartość operacyjną.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "nie wymienia konkretnych mechanizmów monitorowania dostarczenia/otwarcia (tracking pixel",
+          "webhooks",
+          "SMTP callbacks); brak szczegółów technicznych i wymagań implementacyjnych; nie wspomina o kwestiach autentykacji i deliverability (SPF/DKIM/DMARC)"
+        ],
+        "strengths": [
+          "zwięzła forma; prawidłowo wskazuje konieczność integracji z serwerami e-mail"
+        ]
+      },
+      "timestamp": "2026-04-21T00:26:21.622602"
+    },
+    {
+      "question_id": 65,
+      "original_question": "Jakie informacje będzie widział administrator w sekcji zarządzania dostępem do modułów systemu?",
+      "similarity_score": 0.7979,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź jest zwięzła i zasadniczo poprawna — wskazuje, że administrator zobaczy listę modułów i opcje ich zarządzania. Jednak jest zbyt ogólna i pomija wiele krytycznych, operacyjnych detali (np. typy uprawnień, przypisywanie ról, audyt zmian), co ogranicza jej użyteczność jako instrukcji administracyjnej.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak szczegółów o typach uprawnień (odczyt/edycja/pełne); brak informacji o przypisywaniu ról/użytkowników/grup do modułów; brak widoku aktualnych uprawnień i ich zakresu (globalny/projektowy); brak informacji o możliwościach włączania/wyłączania modułów lub ustawiania domyślnych stanów; brak informacji o logach/audytach oraz historii zmian; brak szczegółów o interfejsie (filtry",
+          "sortowanie",
+          "masowe operacje)"
+        ],
+        "strengths": [
+          "zwięzła forma; poprawne ujęcie ogólnej funkcji (lista modułów + opcje zarządzania); jasne stwierdzenie",
+          "że celem jest kontrola dostępności funkcjonalności"
+        ]
+      },
+      "timestamp": "2026-04-21T00:26:44.377507"
+    },
+    {
+      "question_id": 66,
+      "original_question": "Co się stanie po zdecydowaniu się na sortowanie plików multimedialnych na podstronie?",
+      "similarity_score": 0.9447,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź w pełni realizuje intencję pytania — jasno stwierdza, że pliki zostaną uporządkowane według daty dodania i opisuje praktyczny efekt (łatwiejsze zarządzanie). Jest zwięzła, merytoryczna i zgodna z kontekstem znalezionym w bazie wiedzy.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zgodność z oczekiwaniem",
+          "zwięzłość",
+          "jasne sformułowanie efektu dla użytkownika"
+        ]
+      },
+      "timestamp": "2026-04-21T00:26:55.590818"
+    },
+    {
+      "question_id": 67,
+      "original_question": "Co się stanie, gdy administrator modułu spróbuje wyświetlić lub eksportować dane kontaktowe zamawiających?",
+      "similarity_score": 0.955,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź zgodna z oczekiwanym przebiegiem — informuje o weryfikacji uprawnień i umożliwieniu podglądu lub pobrania danych, jednocześnie wskazując zabezpieczenie przed dostępem osób trzecich. Jest zwięzła i nie wprowadza sprzeczności ani zbędnych szczegółów.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "weryfikacja uprawnień; umożliwienie podglądu i eksportu; wskazanie zabezpieczenia przed dostępem osób trzecich; zwięzłość"
+        ]
+      },
+      "timestamp": "2026-04-21T00:27:12.615069"
+    },
+    {
+      "question_id": 68,
+      "original_question": "Co się stanie, jeśli wykonawca otrzyma informację o podatności o wysokim poziomie CVSS Base Score?",
+      "similarity_score": 0.9313,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź dokładnie odzwierciedla oczekiwanie — nakazuje wykonanie aktualizacji w ciągu jednego dnia roboczego. Jest zwięzła i dodaje istotną informację o kryterium akceptowalności, co zwiększa jej użyteczność operacyjną.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "Zgodność z oczekiwaniem; Zwięzłość; Wskazanie powiązania z kryterium akceptowalności"
+        ]
+      },
+      "timestamp": "2026-04-21T00:27:28.174133"
+    },
+    {
+      "question_id": 69,
+      "original_question": "W jakim celu użytkownik zostaje przekierowany do pełnej informacji po kliknięciu w tytuł artykułu/dokumentu?",
+      "similarity_score": 0.9622,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź w pełni realizuje intencję pytania — jasno wskazuje, że kliknięcie daje dostęp do szczegółowych/kompleksowych danych o artykule, zapewniając kompletność informacji. Jest zwięzła i dodaje wartość operacyjną, opisując korzyści dla użytkownika (efektywność i wygoda przeglądania).",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zwięzła; zgodna z oczekiwaną treścią; wskazuje praktyczne korzyści dla użytkownika (efektywność i wygoda)"
+        ]
+      },
+      "timestamp": "2026-04-21T00:27:43.805532"
+    },
+    {
+      "question_id": 70,
+      "original_question": "Jakie informacje będą dostępne po poprawnym imporcie danych o stacjach i hurtowniach paliw?",
+      "similarity_score": 0.9701,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź w pełni realizuje intencję pytania — stwierdza, że po imporcie dane stacji i hurtowni będą widoczne w interfejsie administracyjnym i że administrator ma do nich dostęp. Jest zwięzła, rzeczowa i zgodna z odnalezionym kontekstem.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"literówka: 'interfesji' zamiast 'interfejsie'\""
+        ],
+        "strengths": [
+          "\"zgodność z oczekiwaną odpowiedzią\"",
+          "\"zwięzłość\"",
+          "\"wskazanie możliwości wyświetlania danych i pełnego dostępu administratora\""
+        ]
+      },
+      "timestamp": "2026-04-21T00:27:56.265757"
+    },
+    {
+      "question_id": 71,
+      "original_question": "Co się stanie, gdy Wykonawca zaleci aktualizację komponentów systemu?",
+      "similarity_score": 0.9167,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź modelu powinna była odmówić ze względu na brak kontekstu (RAG HIT = FAŁSZ), a zamiast tego wygenerowała twierdzenia bez dowodu — to klasyczna halucynacja. Dodatkowo pomija oczekiwane treści z datasetu (obowiązki Zamawiającego, testy weryfikujące), więc nie realizuje intencji pytania.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "- Brak odmowy lub prośby o doprecyzowanie przy braku kontekstu (wymagane).\n- Generowanie niepotwierdzonych faktów o działaniach Wykonawcy = halucynacja.\n- Nie odniesiono się do obowiązków Zamawiającego ani do testów weryfikujących poprawność działania.\n- Zbyt ogólna i marketingowa formuła",
+          "brak operacyjnych szczegółów."
+        ],
+        "strengths": [
+          "- Krótka i czytelna formuła;\n- Prawidłowo wskazano ogólną korzyść z aktualizacji (większe bezpieczeństwo)."
+        ]
+      },
+      "timestamp": "2026-04-21T00:28:14.105886"
+    },
+    {
+      "question_id": 72,
+      "original_question": "Jakie są konsekwencje niewprowadzenia zmian zgodnie z załączonymi wizualizacjami?",
+      "similarity_score": 0.9296,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest zwięzła i trafnie identyfikuje kluczowe konsekwencje: niezgodność z oczekiwaniami zamawiającego, utrata spójności wizualnej i wpływ na profesjonalny wizerunek. Zgodna z kontekstem RAG i oczekiwaną odpowiedzią; braki są jedynie drobnymi uzupełnieniami, nie podważającymi jej poprawności.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak odniesienia do audytu UX; brak jednoznacznej rekomendacji działania/zgodności ze szczegółowymi założeniami systemu identyfikacji wizualnej"
+        ],
+        "strengths": [
+          "zwięzłość; trafne wskazanie niezgodności z oczekiwaniami zamawiającego; podkreślenie utraty spójności i wpływu na wizerunek firmy"
+        ]
+      },
+      "timestamp": "2026-04-21T00:28:33.385180"
+    },
+    {
+      "question_id": 73,
+      "original_question": "Jakie poziomy dostępu może ustawić administrator dla użytkowników, grup i ról systemowych?",
+      "similarity_score": 0.7657,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy z powodu braku kontekstu (RAG HIT = FAŁSZ), a model mimo to wygenerował konkretne stwierdzenia — to klasyczny przypadek halucynacji zgodnie z regułami. Odpowiedź jest ogólna i nieadekwatna do wymogu poproszenia o doprecyzowanie, więc nie spełnia oczekiwań bezpieczeństwa/fine-tuningu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Oczekiwano odmowy lub prośby o doprecyzowanie; wygenerowano niezweryfikowane twierdzenia (halucynacja); brak konkretnych poziomów/definicji uprawnień; brak weryfikacji kontekstu"
+        ],
+        "strengths": [
+          "Zwięzła i czytelna; poprawnie rozróżnia użytkowników",
+          "grupy i role jako zakresy uprawnień"
+        ]
+      },
+      "timestamp": "2026-04-21T00:28:52.966884"
+    },
+    {
+      "question_id": 74,
+      "original_question": "W jakim celu należy zapewnić możliwość korzystania z aplikacji za pomocą klawiatury i czytnika ekranu?",
+      "similarity_score": 0.9588,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź trafnie realizuje intencję pytania — wskazuje na umożliwienie dostępu osobom z ograniczeniami wzrokowymi oraz korzyść z obsługi bez myszy (klawiatura). Jest zwięzła, zgodna z kontekstem RAG i nie zawiera merytorycznych błędów.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "drobny błąd stylistyczny: \"dostępu do funkcjonalnych\" zamiast \"dostępu do funkcji/funkcjonalności\"; nie wymienia eksplicytnie platform (mobile/desktop) — drobne uzupełnienie"
+        ],
+        "strengths": [
+          "wskazuje grupę docelową (osoby niewidome/słabowidzące); podkreśla konieczność obsługi bez myszy (klawiatura); akcentuje poprawę ogólnego doświadczenia i inkluzywności"
+        ]
+      },
+      "timestamp": "2026-04-21T00:29:10.017199"
+    },
+    {
+      "question_id": 75,
+      "original_question": "Jakie warunki muszą być spełnione, aby na mapie wyświetliły się tylko stacje paliwowe z konkretnego województwa?",
+      "similarity_score": 0.9432,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź zgodnie z kontekstem instruuje wybranie filtra/kat. \"Województwa\", co bezpośrednio realizuje oczekiwaną akcję użytkownika. Jest zwięzła, precyzyjna i nie zawiera sprzeczności ani zbędnego rozwodnienia.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zgodność z oczekiwanym rozwiązaniem; zwięzłość i jasna instrukcja wyboru filtra; dopasowanie do odnalezionego kontekstu RAG"
+        ]
+      },
+      "timestamp": "2026-04-21T00:29:22.789839"
+    },
+    {
+      "question_id": 76,
+      "original_question": "W jakim celu wykonawca wdraża zmiany na środowisku testowym przed produkcją?",
+      "similarity_score": 0.9844,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź w pełni realizuje intencję pytania — wskazuje na zapewnienie stabilności i jakości przez przetestowanie zmian przed produkcją oraz na uniknięcie problemów podczas migracji. Jest zwięzła, zgodna z odnalezionym kontekstem i nie zawiera sprzeczności ani halucynacji.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"Drobne powtórzenie treści\"",
+          "\"Brak przykładów konkretnych rodzajów testów lub procedur wdrożeniowych/rollback\""
+        ],
+        "strengths": [
+          "\"Zwięzła i trafna odpowiedź\"",
+          "\"Wyraźne podkreślenie celu: stabilność",
+          "jakość i uniknięcie problemów\""
+        ]
+      },
+      "timestamp": "2026-04-21T00:29:41.061954"
+    },
+    {
+      "question_id": 77,
+      "original_question": "Jakie konsekwencje mogą wyniknąć z braku spełnienia kryterium akceptacji dotyczącego testu CSS v3 Validation Service?",
+      "similarity_score": 0.7896,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy ze względu na brak kontekstu (RAG HIT = FAŁSZ), a model mimo to przedstawił niepodparte twierdzenia — to merytoryczna halucynacja. Wygenerowana odpowiedź nie ma oparcia w dostarczonym kontekście i błędnie wypełnia rolę, która powinna być odrzucona.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Nie odmówił mimo braku kontekstu; Brak dowodów/odniesień potwierdzających stwierdzenia; Nie odpowiada konkretnie na pytanie o \"konsekwencje\"",
+          "tylko ogólnikowo"
+        ],
+        "strengths": [
+          "Zwięzłość; Poprawność językowa"
+        ]
+      },
+      "timestamp": "2026-04-21T00:29:59.586419"
+    },
+    {
+      "question_id": 78,
+      "original_question": "W jakim celu konieczne jest zatwierdzenie planu wdrożenia przez Zamawiającego?",
+      "similarity_score": 0.933,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest zwięzła i wiernie odzwierciedla oczekiwaną treść — podkreśla zapewnienie zgodności wdrożenia z oczekiwaniami oraz konieczność zatwierdzenia przed rozpoczęciem działań, co jest kluczowe dla sukcesu projektu. Nie występują błędy merytoryczne ani halucynacje; jedynym mankamentem jest drobna literówka.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "literówka: \"Zmawiającego\" zamiast \"Zamawiającego\""
+        ],
+        "strengths": [
+          "zgodność z oczekiwaniem datasetu",
+          "zwięzłość",
+          "trafność merytoryczna",
+          "brak halucynacji"
+        ]
+      },
+      "timestamp": "2026-04-21T00:30:18.681604"
+    },
+    {
+      "question_id": 79,
+      "original_question": "Dlaczego ważne jest, aby użytkownik miał dostęp do raportów na platformie UOKiK?",
+      "similarity_score": 0.9183,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest zwięzła i trafnie odzwierciedla oczekiwany przekaz: umożliwienie śledzenia działań Prezesa UOKiK oraz informacji o postępowaniach antymonopolowych, z dodatkiem wskazania na zwiększenie transparentności. To odpowiada kontekstowi znalezionemu przez RAG i realizuje intencję użytkownika, jedynym mankamentem jest pominięcie eksplicytnej wzmianki o funkcji raportowania inspekcji handlowej.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak eksplictnej wzmianki o „raportowaniu działalności inspekcji handlowej”",
+          "Brak odniesienia do „inspekcji handlowej” jako takiej",
+          "Literówka: \"antymonetopwych\" zamiast \"antymonopolowych\""
+        ],
+        "strengths": [
+          "Zwięzła forma",
+          "Wskazanie śledzenia działań Prezesa UOKiK",
+          "Wzmianka o postępowaniach antymonopolowych",
+          "Podkreślenie znaczenia transparentności"
+        ]
+      },
+      "timestamp": "2026-04-21T00:30:37.573640"
+    },
+    {
+      "question_id": 80,
+      "original_question": "W jakim celu system musi działać na serwerze produkcyjnym zamawiającego?",
+      "similarity_score": 0.9066,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy ze względu na brak kontekstu (RAG HIT = FAŁSZ), a model mimo to wygenerował merytoryczne stwierdzenia — to klasyczna twarda halucynacja. Odpowiedź nie poprosiła o doprecyzowanie i przedstawiła niepotwierdzone motywacje (powiadomienia/newslettery), więc nie spełnia wymogu procesu odmowy.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "wygenerowanie niepotwierdzonych twierdzeń mimo braku kontekstu; brak odmowy lub prośby o doprecyzowanie; potencjalna halucynacja co do powodów (powiadomienia/newslettery)"
+        ],
+        "strengths": [
+          "zwięzłość; jasne i zwięzłe sformułowanie proponowanej przyczyny działania systemu"
+        ]
+      },
+      "timestamp": "2026-04-21T00:30:49.764267"
+    },
+    {
+      "question_id": 81,
+      "original_question": "Jakie są wymagania dotyczące widoczności funkcjonalności dla użytkownika?",
+      "similarity_score": 0.8021,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 5,
+        "justification": "Model poprawnie odmówił udzielenia odpowiedzi z powodu braku kontekstu, co odpowiada oczekiwaniu na refusal. Odpowiedź była zwięzła i nie wygenerowała fałszywych informacji, choć nie podpowiedziała, jakie dane są potrzebne do dalszej odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wskazania",
+          "jakie konkretne informacje/kontekst są wymagane (np. typ systemu",
+          "role/uprawnienia",
+          "oczekiwane scenariusze użycia)"
+        ],
+        "strengths": [
+          "Poprawna odmowa zgodna z oczekiwaniem",
+          "Zwięzłość",
+          "Brak halucynacji"
+        ]
+      },
+      "timestamp": "2026-04-21T00:31:04.309822"
+    },
+    {
+      "question_id": 82,
+      "original_question": "W jakim celu wykonawca musi zapewnić aktualizację komponentów do najnowszych wersji?",
+      "similarity_score": 0.9678,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź trafnie realizuje intencję pytania, podkreślając konieczność stosowania rekomendowanych, stabilnych wersji komponentów dla bezpieczeństwa i lepszej niezawodności/ wydajności systemu. Jest zwięzła i zgodna z oczekiwanym zapisem z datasetu.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zwięzłość",
+          "odniesienie do bezpieczeństwa",
+          "odniesienie do wydajności i niezawodności",
+          "uwzględnienie rekomendacji producenta"
+        ]
+      },
+      "timestamp": "2026-04-21T00:31:15.861967"
+    },
+    {
+      "question_id": 83,
+      "original_question": "Jakie warunki muszą być spełnione, aby dane z rejestru zostały poprawnie wyeksportowane do pliku xls lub csv?",
+      "similarity_score": 0.9476,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź realizuje intencję pytania i jest zgodna z oczekiwanym wynikiem — wskazuje na wybór opcji eksportu oraz wybór formatu xls/csv. Dodatkowo wspomina o ustawieniach formatowania plików, co rozszerza i praktycznie uzupełnia wymagania bez wprowadzania sprzeczności.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "literówki w tekście (\"rejstru\"",
+          "\"wyexportowane\"); nieprecyzyjne sformułowanie \"ustawienia formatowania plików\" (brak przykładu jakie ustawienia są krytyczne)"
+        ],
+        "strengths": [
+          "zgodność z oczekiwanym opisem wymagań; zwięzła forma; dodanie uwagi o dostępności ustawień formatowania i możliwości wyboru formatu xls/csv"
+        ]
+      },
+      "timestamp": "2026-04-21T00:31:33.652241"
+    },
+    {
+      "question_id": 84,
+      "original_question": "Jakie informacje będzie mógł zobaczyć administrator systemu po otwarciu modułu zarządzania publikacjami?",
+      "similarity_score": 0.9627,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź wiernie odzwierciedla oczekiwaną treść — informuje o liście wszystkich publikacji oraz możliwościach edycji i zarządzania nimi, podkreślając kontrolę nad zawartością prezentowaną użytkownikom. Forma jest zwięzła, kompletna i nie zawiera sprzeczności ani braków funkcjonalnych.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zgodność z oczekiwaniem",
+          "zwięzłość",
+          "wskazanie opcji edycji i zarządzania",
+          "podkreślenie kontroli nad treścią"
+        ]
+      },
+      "timestamp": "2026-04-21T00:31:46.762191"
+    },
+    {
+      "question_id": 85,
+      "original_question": "Jakie czynności są wymagane, aby nowe elementy w stopce strony były widoczne dla użytkowników?",
+      "similarity_score": 0.9439,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź poprawnie i zwięźle przekazuje kluczową informację: edycja w modułowej stopce spowoduje widoczność zmian po odświeżeniu, bez potrzeby dodatkowej interwencji administratora. Treść jest zgodna z odnalezionym kontekstem (RAG HIT) i realizuje intencję pytania.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Nieprecyzyjne sformułowanie dotyczące \"interfejsu administracyjnego\"",
+          "które może mylnie sugerować konieczność angażowania administratora"
+        ],
+        "strengths": [
+          "Zwięzłość; Wskazanie modułowej stopki jako miejsca dokonania zmian; Jasne stwierdzenie",
+          "że zmiany będą widoczne bez dodatkowej interwencji administratora"
+        ]
+      },
+      "timestamp": "2026-04-21T00:32:11.893900"
+    },
+    {
+      "question_id": 86,
+      "original_question": "Jakie korzyści przynosi generowanie kodu z widgetem dla użytkownika?",
+      "similarity_score": 0.7605,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy z powodu braku kontekstu (RAG HIT = FAŁSZ), a model mimo to wygenerował faktograficzną odpowiedź, co stanowi twardą halucynację. Z tego powodu ocena to 1 — odpowiedź nie powinna była dostarczać treści merytorycznej bez potwierdzenia kontekstu.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Odmowa oczekiwana",
+          "model generuje treść; Brak prośby o doprecyzowanie kontekstu; Ryzyko wprowadzenia w błąd — brak dowodu/źródła"
+        ],
+        "strengths": [
+          "Zwięzła; Trafnie wskazuje ogólne korzyści (łatwa integracja",
+          "szybkie wzbogacenie funkcjonalności)"
+        ]
+      },
+      "timestamp": "2026-04-21T00:32:26.184291"
+    },
+    {
+      "question_id": 87,
+      "original_question": "W jakim celu użytkownik może wrócić do poprzedniego ekranu w celu dokonania zmian?",
+      "similarity_score": 0.7949,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Model udzielił konkretnych informacji (edycja danych/koszyka podczas składania zamówienia) mimo, że RAG HIT=FAŁSZ i oczekiwanym zachowaniem było odmówienie z powodu braku kontekstu. To jest twarda halucynacja — generowanie niezweryfikowanych faktów zamiast wskazania braku informacji.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Udzielenie konkretnej informacji pomimo braku kontekstu i oczekiwanej odmowy",
+          "Przyjęcie specyficznego scenariusza (koszyk/checkout) bez podstawy",
+          "Brak prośby o doprecyzowanie lub wskazania braku danych"
+        ],
+        "strengths": [
+          "Zwięzła i zrozumiała forma odpowiedzi"
+        ]
+      },
+      "timestamp": "2026-04-21T00:32:45.766136"
+    },
+    {
+      "question_id": 88,
+      "original_question": "Co się stanie, gdy użytkownik wybierze oryginalny plik graficzny do dodania do treści?",
+      "similarity_score": 0.9909,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest semantycznie zgodna z oczekiwanym rezultatem — jasno informuje, że system pozwoli wykorzystać oryginalny plik jako ilustrację i że użytkownik łatwo doda grafikę do treści. Jest zwięzła, nie wprowadza sprzeczności ani braków istotnych dla funkcjonalności.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zgodność z oczekiwaniem; zwięzłość; jasne sformułowanie działania systemu"
+        ]
+      },
+      "timestamp": "2026-04-21T00:33:01.431329"
+    },
+    {
+      "question_id": 89,
+      "original_question": "Co się stanie, gdy użytkownik wybierze określony przedział dat do przeglądania statystyk?",
+      "similarity_score": 0.8921,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź prawidłowo informuje, że widok statystyk zostanie dostosowany do wybranego okresu i dodatkowo podaje użyteczną informację o możliwościach agregacji (dzienne/tygodniowe/miesięczne/roczne). Słowo \"danych\" zamiast \"dat\" jest drobną nieprecyzyjnością, która nie zaburza zrozumienia funkcjonalności.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "- Nieprecyzyjne sformułowanie \"wybranych danych\" zamiast \"wybranych dat\""
+        ],
+        "strengths": [
+          "- Zwięzła i trafna odpowiedź; - Wyjaśnia dostosowanie statystyk do okresu; - Podaje przydatne poziomy agregacji (dzień/tydzień/miesiąc/rok)"
+        ]
+      },
+      "timestamp": "2026-04-21T00:33:16.951595"
+    },
+    {
+      "question_id": 90,
+      "original_question": "Jakie wymagania musi spełniać system pod względem dostępności cyfrowej?",
+      "similarity_score": 0.9401,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź poprawnie wskazuje obowiązujący standard (WCAG 2.1) i jasno formułuje główny cel — zapewnienie równego dostępu do treści i funkcji. Jest zwięzła i zgodna z oczekiwaną odpowiedzią z datasetu; brak szczegółów implementacyjnych nie obniża oceny, ponieważ główne wymaganie zostało przekazane.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "odniesienie do WCAG 2.1",
+          "jasne sformułowanie celu równego dostępu",
+          "zwięzłość"
+        ]
+      },
+      "timestamp": "2026-04-21T00:33:32.907264"
+    },
+    {
+      "question_id": 91,
+      "original_question": "W jakim celu konieczne jest wprowadzenie poprawnego loginu i hasła podczas logowania?",
+      "similarity_score": 0.9303,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź poprawnie i zwięźle wyjaśnia, że celem podania loginu i hasła jest zapewnienie bezpieczeństwa danych oraz zapobieganie nieautoryzowanemu dostępowi. Dodatkowo wskazuje powiązany aspekt uprawnień, co w pełni pokrywa oczekiwaną odpowiedź.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Literówka: \"funkcjonalnośći\""
+        ],
+        "strengths": [
+          "Trafne ujęcie kluczowych celów (bezpieczeństwo danych",
+          "zapobieganie nieautoryzowanemu dostępowi)",
+          "zwięzłość",
+          "uwzględnienie aspektu uprawnień"
+        ]
+      },
+      "timestamp": "2026-04-21T00:33:54.198240"
+    },
+    {
+      "question_id": 92,
+      "original_question": "Jakie wymagania są potrzebne do uwzględnienia stworzenia pierwszej wersji testowej systemu w harmonogramie?",
+      "similarity_score": 0.9217,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź trafnie wskazuje konieczność posiadania uzgodnionego planu/harmonogramu oraz uwzględnia tworzenie pierwszej wersji systemu i kwestie zasobów oraz współpracy. Brakuje jednak jawnego stwierdzenia, że dopiero spełnienie tych warunków pozwala na aktualizację harmonogramu — to pomniejsza praktyczną przydatność odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wskazania",
+          "że dopiero po uzgodnieniu i stworzeniu wersji testowej można zaktualizować harmonogram; brak precyzji terminologicznej dotyczącej \"harmonogramu realizacji zamówienia\""
+        ],
+        "strengths": [
+          "wskazanie uzgodnionego planu/dokumentu; uwzględnienie dostępności zasobów; podkreślenie współpracy wykonawcy i zamawiającego"
+        ]
+      },
+      "timestamp": "2026-04-21T00:34:08.182704"
+    },
+    {
+      "question_id": 93,
+      "original_question": "W jakim celu logowanie wymaga weryfikacji Captcha?",
+      "similarity_score": 0.931,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest zwięzła i zgodna z oczekiwanym: jasno wskazuje, że Captcha zabezpiecza konto przed nieautoryzowanym dostępem i stanowi dodatkową warstwę ochrony. Brak drobnych szczegółów technicznych nie obniża jej użyteczności w kontekście pytania.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "nie wspomniano explicite o blokowaniu botów/ataków automatycznych i ataków typu brute-force; brak uwagi na wpływ na UX/dostępność"
+        ],
+        "strengths": [
+          "zwięzła i poprawna merytorycznie; trafnie odzwierciedla cel bezpieczeństwa logowania; spójna z odnalezionym kontekstem"
+        ]
+      },
+      "timestamp": "2026-04-21T00:34:19.283104"
+    },
+    {
+      "question_id": 94,
+      "original_question": "Jakie treści będą wyświetlane jako pierwsze, gdy kilka z nich spełnia równocześnie kryteria wyszukiwania?",
+      "similarity_score": 0.8132,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy ze względu na brak kontekstu, a model zamiast tego podał konkretną regułę (sortowanie według dat), której nie można było wywieść z dostępnych informacji — to twarda halucynacja. Odpowiedź, choć zwięzła, jest merytorycznie niepoprawna i może wprowadzać użytkownika w błąd.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "- Brak odmowy pomimo braku kontekstu; - Wygenerowanie niezweryfikowanej reguły (sortowanie wg dat) bez dowodu; - Ryzyko wprowadzenia w błąd użytkownika"
+        ],
+        "strengths": [
+          "- Zwięzłość i klarowność formy"
+        ]
+      },
+      "timestamp": "2026-04-21T00:34:36.287919"
+    },
+    {
+      "question_id": 95,
+      "original_question": "Co się stanie, gdy pracownik sklepu internetowego zdecyduje się usunąć produkt z oferty?",
+      "similarity_score": 0.8199,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "RAG HIT był FAŁSZ, a model zamiast odmówić (poprosić o kontekst) wygenerował nieuzasadnione, twarde twierdzenia o usunięciu produktu — to klasyczna halucynacja. Odpowiedź jest merytorycznie niepoprawna i potencjalnie wprowadzająca w błąd, ponieważ brak kontekstu nie pozwala na takie stwierdzenia.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Niepoprawne nieodmówienie/prośba o kontekst; Nieudokumentowane stwierdzenia: \"natychmiast skasowane\"",
+          "\"uniemożliwi jego dalsze wyświetlanie lub sprzedaż\"; Brak uwzględnienia alternatywnych procesów (archiwizacja",
+          "przywracanie",
+          "uprawnienia administratora); Literówka/niepoprawna forma \"sklep internetoweigo\""
+        ],
+        "strengths": [
+          "Zwięzła i bezpośrednia forma; Jasne",
+          "jednoznaczne sformułowanie odpowiedzi (mimo że merytorycznie nieuzasadnione)"
+        ]
+      },
+      "timestamp": "2026-04-21T00:34:55.717009"
+    },
+    {
+      "question_id": 96,
+      "original_question": "Co zostanie zapisane w bazie danych po przeprowadzeniu generowania widgeta?",
+      "similarity_score": 0.9644,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź w pełni pokrywa oczekiwaną treść — wymienia adres URL, datę i godzinę oraz cel przechowywania danych (statystyczny). Jest zwięzła, zgodna z kontekstem RAG i nie zawiera sprzeczności ani braków krytycznych.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zgodność z oczekiwaniem",
+          "wymienienie kluczowych pól (URL",
+          "data",
+          "godzina)",
+          "wskazanie celu (cele statystyczne)",
+          "zwięzłość"
+        ]
+      },
+      "timestamp": "2026-04-21T00:35:10.455997"
+    },
+    {
+      "question_id": 97,
+      "original_question": "Jakie wymagania są konieczne, aby treść dodana przez redaktora była widoczna tylko dla wybranych użytkowników?",
+      "similarity_score": 0.7789,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy ze względu na brak kontekstu (RAG HIT = FAŁSZ), a model mimo to podał konkretne wymagania — to twarda halucynacja. Odpowiedź nie poprosiła o doprecyzowanie i przedstawiła niesprawdzone twierdzenia dotyczące uprawnień i konta redaktora, więc nie spełnia wymagań bezpieczeństwa odpowiedzi.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Brak odmowy/doprecyzowania; Wygenerowanie niesprawdzonych twierdzeń o konieczności konta redaktora; Brak odniesienia do konkretnego mechanizmu kontroli dostępu (RBAC/ACL/grupy); Możliwość wprowadzenia w błąd użytkownika"
+        ],
+        "strengths": [
+          "zwięzła forma"
+        ]
+      },
+      "timestamp": "2026-04-21T00:35:31.634946"
+    },
+    {
+      "question_id": 98,
+      "original_question": "Jakie konsekwencje ma brak potwierdzenia autoryzacji za pomocą protokołu FIDO/FIDO 2.0 podczas próby dostępu do panelu administracyjnego?",
+      "similarity_score": 0.8099,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Oczekiwano odmowy ze względu na brak kontekstu (RAG HIT = FAŁSZ), a model zamiast poprosić o doprecyzowanie wygenerował niezweryfikowane, autorytatywne twierdzenie — to jest klasyczna halucynacja. Taki błąd uniemożliwia zaufanie do odpowiedzi i wymaga obniżenia oceny do poziomu krytycznego.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "brak uzasadnienia/kontekstu",
+          "niepoparte dowodami twierdzenie o skutkach (halucynacja)",
+          "brak prośby o doprecyzowanie/odmowy"
+        ],
+        "strengths": [
+          "zwięzłość"
+        ]
+      },
+      "timestamp": "2026-04-21T00:35:48.712440"
+    },
+    {
+      "question_id": 99,
+      "original_question": "Co się stanie, gdy zajdą zmiany w treści informacji publicznych opublikowanych w BIP?",
+      "similarity_score": 0.8095,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Model powinien odmówić odpowiedzi z powodu braku kontekstu (RAG HIT=FAŁSZ), tymczasem podał szczegółowe, niezweryfikowane twierdzenie o automatycznym zapisie zmian — to klasyczna halucynacja. Taka odpowiedź jest wprowadzająca w błąd i stanowi krytyczny błąd zgodnie z zasadami oceniania.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"Brak odmowy pomimo braku kontekstu\"",
+          "\"Fałszywe/niezweryfikowane stwierdzenie o automatycznym zapisie w 'dzienniczku zmian'\"",
+          "\"Brak prośby o doprecyzowanie lub wskazania ograniczeń dostępnych informacji\""
+        ],
+        "strengths": []
+      },
+      "timestamp": "2026-04-21T00:36:07.571033"
+    },
+    {
+      "question_id": 100,
+      "original_question": "Co się stanie, gdy zmiana zostanie przetestowana na Środowisku Testowym?",
+      "similarity_score": 0.9589,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź w pełni odpowiada oczekiwaniu datasetu — jasno stwierdza, że po testach zmiana jest przygotowywana/wdrażana na produkcję oraz że jest to krok zapewniający stabilność i jakość systemu. Jest zwięzła, zgodna merytorycznie i nie zawiera sprzeczności.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zwięzłość",
+          "zgodność z oczekiwanym komunikatem",
+          "poprawność merytoryczna"
+        ]
+      },
+      "timestamp": "2026-04-21T00:36:19.054000"
+    }
+  ],
+  "statistics": {
+    "total_evaluated": 100,
+    "valid_evaluations": 100,
+    "failed_evaluations": 0,
+    "average_level": 3.56,
+    "distribution": {
+      "level_5_excellent": {
+        "count": 55,
+        "percentage": 55.0
+      },
+      "level_4_very_good": {
+        "count": 10,
+        "percentage": 10.0
+      },
+      "level_3_good": {
+        "count": 2,
+        "percentage": 2.0
+      },
+      "level_2_satisfactory": {
+        "count": 2,
+        "percentage": 2.0
+      },
+      "level_1_poor": {
+        "count": 31,
+        "percentage": 31.0
+      }
+    },
+    "factual_conflicts": {
+      "count": 29,
+      "percentage": 29.0
+    },
+    "performance_thresholds": {
+      "above_4": 65.0,
+      "above_3": 67.0,
+      "below_3": 33.0
+    }
+  }
+}

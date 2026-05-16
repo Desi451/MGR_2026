@@ -1,0 +1,2166 @@
+{
+  "evaluation_metadata": {
+    "source_file": "D:/MGR_2026/model_training/eurollm_new/test_results/test_opieka_rag_20260417_230718.json",
+    "evaluation_date": "2026-04-17T23:09:43.693896",
+    "model_used_for_evaluation": "gpt-5-mini",
+    "evaluation_scale": "5-point scale (1-5)",
+    "evaluation_platform": "OpenAI"
+  },
+  "evaluations": [
+    {
+      "question_id": 1,
+      "original_question": "Jakie informacje powinny być uwzględnione w danych medycznych pacjentów na oddziale?",
+      "similarity_score": 0.9503,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź modelu pokrywa większość kluczowych elementów oczekiwanych w danych medycznych (identyfikacja, diagnozy, leki z dawkami, wyniki badań, alergie, historia chorób, daty przyjęcia/wypisu) oraz dodaje użyteczne informacje (przeciwwskazania, notatki lekarskie, zalecenia, zgodność z ochroną danych). Brakuje jednak jednej istotnej informacji wymienionej w oczekiwanej odpowiedzi — danych o lekarzach prowadzących — co uniemożliwia przyznanie najwyższej oceny.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak informacji o lekarzach prowadzących"
+        ],
+        "strengths": [
+          "zawiera dane identyfikacyjne (imię",
+          "nazwisko",
+          "PESEL)",
+          "daty przyjęcia/wypisu",
+          "rozpoznania główne i dodatkowe",
+          "listę leków z dawkami",
+          "wyniki badań laboratoryjnych i obrazowych",
+          "historię chorób przewlekłych",
+          "alergie i reakcje",
+          "przeciwwskazania",
+          "notatki lekarskie",
+          "zalecenia i plany rehabilitacyjne",
+          "wzmianka o zgodności z przepisami ochrony danych"
+        ]
+      },
+      "timestamp": "2026-04-17T23:10:06.307196"
+    },
+    {
+      "question_id": 2,
+      "original_question": "Dlaczego mechanizm podwójnej weryfikacji uprawnień użytkownika jest istotny dla zapewnienia bezpieczeństwa systemu?",
+      "similarity_score": 0.9403,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź w pełni oddaje główny sens mechanizmu podwójnej weryfikacji — dwuetapowe uwierzytelnianie zwiększa odporność systemu na nieautoryzowany dostęp i chroni przy wycieku jednego czynnika. Jest zwięzła, merytoryczna i zawiera użyteczną informację o możliwości dopasowania mechanizmów do scenariuszy.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak jawnego podania przykładu dwóch różnych typów czynników (np. „coś",
+          "co użytkownik ma”)",
+          "brak szczegółów implementacyjnych/operacyjnych"
+        ],
+        "strengths": [
+          "zwięzłość i klarowność",
+          "poprawne przedstawienie korzyści bezpieczeństwa (ochrona przy kompromitacji jednego poziomu)",
+          "wskazanie elastyczności mechanizmu"
+        ]
+      },
+      "timestamp": "2026-04-17T23:10:19.482353"
+    },
+    {
+      "question_id": 3,
+      "original_question": "Jakie zabezpieczenia i kontrole powinny być implementowane w systemie do wystawiania faktur korygujących za hospitalizację pacjentów?",
+      "similarity_score": 0.9347,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź modelu pokrywa kluczowe wymagania: kontrolę dostępu, śledzenie zmian (logi/audyt) oraz unikatowe powiązanie faktury korygującej z oryginałem i walidację przed zapisem. Brakuje jednak wzmianki o automatycznych powiadomieniach dla odpowiednich osób/działów, co było wymienione w odpowiedzi oczekiwanej.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak automatycznych powiadomień dla odpowiednich osób/działów; brak wyraźnego wskazania mechanizmu potwierdzenia operacji przed zapisem (model sugeruje walidację",
+          "ale nie explicite potwierdzenie); drobna",
+          "nieistotna specyfikacja domenowa (\"pacjent/placówka medyczna\") może być nadmiernie szczegółowa."
+        ],
+        "strengths": [
+          "kontrola dostępu ograniczająca edycję/usuwanie; logowanie operacji i raporty audytowe; unikatowy identyfikator powiązany z pierwotną fakturą; walidacja kwotowa/przed zapisem dla spójności danych."
+        ]
+      },
+      "timestamp": "2026-04-17T23:10:40.489127"
+    },
+    {
+      "question_id": 4,
+      "original_question": "Jakie funkcjonalności powinny być dostępne przy generowaniu sprawozdań finansowych i faktur na podstawie szablonów rachunków do NFZ?",
+      "similarity_score": 0.907,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź zawiera przydatne, ogólne funkcje (personalizacja, autouzupełnianie, walidacja, eksport, integracje), ale pomija kluczowe wymagania specyficzne dla NFZ. Brakuje informacji o wyborze miesiąca rozliczeniowego, szablonie rachunku, szczegółowych danych rozliczeń (pacjenci, usługi, kwoty) oraz o generowaniu dokumentów w formacie wymaganym przez NFZ, dlatego nie realizuje w pełni intencji oczekiwanej odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wyboru miesiąca rozliczeniowego; brak możliwości wyboru szablonu rachunku; brak szczegółów rozliczeń (dane pacjentów",
+          "świadczone usługi",
+          "kwoty); brak zapewnienia formatu/treści zgodnego z wymaganiami NFZ; brak wyraźnego mechanizmu automatycznego generowania dokumentów zgodnych z NFZ"
+        ],
+        "strengths": [
+          "personalizacja danych (nazwa placówki",
+          "nr konta); automatyczne wypełnianie pól z bazy; walidacja danych i kontrola błędów; eksport do PDF/CSV; propozycja integracji z innymi modułami"
+        ]
+      },
+      "timestamp": "2026-04-17T23:11:04.107439"
+    },
+    {
+      "question_id": 5,
+      "original_question": "Jakie są potencjalne wyzwania związane z rejestracją wykonanych procedur medycznych podczas wizyty pacjenta?",
+      "similarity_score": 0.9341,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź pokrywa kluczowe ryzyka: poufność/dostęp, spójność danych, błędy ludzkie, integrację systemów oraz użyteczność interfejsu ograniczającą obciążenie personelu, co zgodne jest z oczekiwaniem. Brak rozbudowanego „echo” i zwięzła forma są akceptowalne i nie obniżają wartości merytorycznej.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wyraźnej wzmianki o potrzebie ciągłego szkolenia personelu; brak jawnego odniesienia do kompletności dokumentacji"
+        ],
+        "strengths": [
+          "wymieniono poufność i wymagania prawne; uwzględniono spójność danych i ryzyko błędów ludzkich; poruszono integrację systemów oraz ergonomię interfejsów w celu zmniejszenia obciążenia personelu"
+        ]
+      },
+      "timestamp": "2026-04-17T23:11:20.678016"
+    },
+    {
+      "question_id": 6,
+      "original_question": "Jakie są potencjalne problemy związane z wystawianiem recept pełnopłatnych bez nadanego numeru?",
+      "similarity_score": 0.9575,
+      "evaluation": {
+        "level": 5,
+        "justification": "Model trafnie wskazuje kluczowe ryzyka wynikające z braku numeracji recept (trudności w śledzeniu, ryzyko dla bezpieczeństwa pacjenta, utrudniona kontrola ilości wydawanych leków) i proponuje konkretne zabezpieczenia. Odpowiedź jest zwięzła, zgodna merytorycznie z oczekiwaniem i nie zawiera sprzeczności ani halucynacji.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak bezpośredniego odniesienia do kontroli wydatków na leki",
+          "drobna literówka \"recepcji\" zamiast \"recepty\""
+        ],
+        "strengths": [
+          "trafne zidentyfikowanie głównych ryzyk",
+          "propozycje praktycznych zabezpieczeń (weryfikacja tożsamości",
+          "mechanizm kontroli liczby opakowań)",
+          "rekomendacja unikatowego oznaczenia recepty"
+        ]
+      },
+      "timestamp": "2026-04-17T23:11:38.047454"
+    },
+    {
+      "question_id": 7,
+      "original_question": "Jakie dane powinny być koniecznie wprowadzane podczas przyjmowania pacjenta na oddział?",
+      "similarity_score": 0.941,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź modelu poprawnie wymienia wiele istotnych informacji (dane identyfikacyjne, historia chorób, alergie, wcześniejsze hospitalizacje), ale pomija kilka kluczowych pól wymaganych przy przyjęciu pacjenta. Brak danych kontaktowych, informacji o ubezpieczeniu oraz danych lekarza przyjmującego i informacji o skierowaniu obniża wartość operacyjną odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak danych kontaktowych pacjenta (adres",
+          "numer telefonu)",
+          "brak informacji o ubezpieczeniu (numer polisy",
+          "nazwa ubezpieczyciela)",
+          "brak danych lekarza przyjmującego (imię",
+          "nazwisko",
+          "specjalizacja)",
+          "brak informacji o skierowaniu/rozpoznaniu ze skierowania"
+        ],
+        "strengths": [
+          "zawiera dane identyfikacyjne (imię",
+          "nazwisko",
+          "data urodzenia",
+          "płeć",
+          "PESEL)",
+          "uwzględnia stan zdrowia",
+          "choroby przewlekłe",
+          "alergie i przebyte terapie",
+          "wspomina datę przybycia oraz wcześniejsze wizyty/hospitalizacje; zwięzły i czytelny przekaz"
+        ]
+      },
+      "timestamp": "2026-04-17T23:11:57.119544"
+    },
+    {
+      "question_id": 8,
+      "original_question": "Jakie korzyści mogą wyniknąć z regularnych aktualizacji i modyfikacji Systemu HIS?",
+      "similarity_score": 0.9162,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź trafnie opisuje kluczowe korzyści aktualizacji: bezpieczeństwo, usuwanie błędów, nowe funkcje, poprawa wydajności i unikanie przestarzałych technologii, więc spełnia główny cel informacyjny. Brakuje jednak wyraźnej wzmianki o zgodności z przepisami i normami branżowymi, co jest istotnym aspektem systemów HIS.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wzmianki o zgodności z przepisami i normami branżowymi."
+        ],
+        "strengths": [
+          "- Jasne wskazanie poprawy bezpieczeństwa (usuwanie luk)  \n- Wspomnienie o eliminowaniu błędów i poprawie wydajności  \n- Podkreślenie wprowadzania nowych funkcji i dostosowania do wymagań biznesowych  \n- Zwięzła",
+          "rzeczowa forma"
+        ]
+      },
+      "timestamp": "2026-04-17T23:12:11.429940"
+    },
+    {
+      "question_id": 9,
+      "original_question": "Jakie narzędzia lub technologie mogą być wykorzystane do generowania statystyk częstości użycia diagnoz i procedur ICD?",
+      "similarity_score": 0.9381,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu spełnia intencję — zawiera konkretne, istotne technologie (HL7 FHIR, relacyjne bazy, narzędzia BI), podkreśla integrację z systemami medycznymi oraz aspekty bezpieczeństwa i zgodności. Brak wymienienia konkretnych narzędzi statystycznych nie obniża oceny, ponieważ kluczowe wymagania implementacyjne i operacyjne zostały uwzględnione.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wymienienia narzędzi/statystycznych języków (R",
+          "Python",
+          "pandas",
+          "matplotlib); Brak wzmianki o Tableau; Brak dokładnego odniesienia do mechanizmów pobierania danych \"na bieżąco\" (ETL/streaming)"
+        ],
+        "strengths": [
+          "Wskazanie HL7 FHIR jako standardu integracji; Wymienienie relacyjnych baz danych (MySQL/PostgreSQL) i narzędzi BI (Power BI); Podkreślenie zabezpieczeń",
+          "zgodności i możliwości użycia uczenia maszynowego do analiz"
+        ]
+      },
+      "timestamp": "2026-04-17T23:12:34.454813"
+    },
+    {
+      "question_id": 10,
+      "original_question": "Jakie mogą być powody zmiany wykonawcy zadania w trakcie procesu?",
+      "similarity_score": 0.9211,
+      "evaluation": {
+        "level": 5,
+        "justification": "Model trafnie wymienia kluczowe powody zmiany wykonawcy (choroba, urlop, brak kompetencji, zmiana priorytetów) i dodaje sensowne, systemowe rekomendacje (elastyczne zarządzanie, komunikaty, kontrola dostępu). Braki w wymienieniu przyspieszenia/opóźnienia oraz przypisania bardziej doświadczonego specjalisty nie obniżają istotnie użyteczności odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wyraźnej wzmianki o konieczności przyspieszenia lub opóźnienia realizacji",
+          "Brak bezpośredniego odniesienia do przypisania zadania bardziej doświadczonemu specjaliście"
+        ],
+        "strengths": [
+          "Uwzględnienie głównych przyczyn zmiany wykonawcy (choroba/urlop",
+          "brak kompetencji",
+          "zmiana priorytetów)",
+          "Propozycja praktycznych mechanizmów systemowych: elastyczne zarządzanie i klarowne komunikaty",
+          "Dodatkowe uwzględnienie bezpieczeństwa: kontrola dostępu i autoryzacja"
+        ]
+      },
+      "timestamp": "2026-04-17T23:12:52.103859"
+    },
+    {
+      "question_id": 11,
+      "original_question": "Jakie informacje powinny być zawarte na liście uprawnień dostępnych dla użytkownika w systemie?",
+      "similarity_score": 0.9281,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź poprawnie opisuje podstawowe elementy listy uprawnień (nazwy, opisy, notatki, hierarchię), ale pomija kilka kluczowych metadanych wymaganych operacyjnie (np. wymóg dla funkcji, status aktywności, data modyfikacji, właściciele). Z uwagi na te braki wartość użytkowa jest ograniczona, choć główny sens tematu został zachowany.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak informacji czy uprawnienie jest wymagane do korzystania z określonych funkcji; brak informacji czy uprawnienie jest domyślnie aktywne czy wymaga aktywacji przez administratora; brak daty ostatniej modyfikacji uprawnienia; brak listy użytkowników posiadających uprawnienie; brak precyzyjnych ograniczeń/zakresu działania"
+        ],
+        "strengths": [
+          "zawiera nazwy i opisy uprawnień; uwzględnia dodatkowe notatki/uwagi; sugeruje hierarchię uprawnień ułatwiającą zarządzanie"
+        ]
+      },
+      "timestamp": "2026-04-17T23:13:10.331910"
+    },
+    {
+      "question_id": 12,
+      "original_question": "Jakie mechanizmy powinny być wdrożone w systemie, aby zapewnić integralność historii zmian danych użytkownika?",
+      "similarity_score": 0.9521,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź poprawnie wskazuje kluczowe mechanizmy: kontrolę dostępu poprzez role i logowanie operacji w celu audytu. Brakuje jednak wyraźnego wskazania zabezpieczenia logów przed modyfikacją oraz mechanizmów wersjonowania/odtwarzania poprzednich wartości, które były w oczekiwanej odpowiedzi, stąd ocena 4.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o dedykowanej",
+          "zabezpieczonej przed modyfikacją tabeli/logach zmian; brak wskazania mechanizmów wersjonowania danych/rollbacku"
+        ],
+        "strengths": [
+          "wskazanie kontroli dostępu i ról; rekomendacja logowania operacji dla audytu i śledzenia; uwzględnienie tworzenia kopii zapasowych historii zmian"
+        ]
+      },
+      "timestamp": "2026-04-17T23:13:26.449069"
+    },
+    {
+      "question_id": 13,
+      "original_question": "Jak system powinien zapewnić bezpieczeństwo i poufność archiwalnych danych osobowych pacjenta?",
+      "similarity_score": 0.907,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu w pełni realizuje intencję — opisuje mechanizmy zarządzania dostępem (uwierzytelnianie, autoryzacja, kontrola uprawnień) zgodne z oczekiwanym wskazaniem zarządzania rolami i ograniczeniami. Dodatkowo obejmuje kluczowe aspekty bezpieczeństwa (szyfrowanie, audyty, logowanie, zabezpieczenia fizyczne) bez sprzeczności ani niepotrzebnego powtarzania pytania.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "wskazanie uwierzytelniania i autoryzacji",
+          "kontrola uprawnień/role użytkowników",
+          "szyfrowanie w tranzycie i w spoczynku",
+          "regularne audyty i logowanie operacji",
+          "zgodność z RODO",
+          "zabezpieczenia fizyczne serwerowni"
+        ]
+      },
+      "timestamp": "2026-04-17T23:13:44.898213"
+    },
+    {
+      "question_id": 14,
+      "original_question": "Jakie działania należy podjąć, aby zapewnić natychmiastową aktualizację danych pacjenta dla wszystkich użytkowników systemu po dokonaniu zmian?",
+      "similarity_score": 0.9112,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź poprawnie podkreśla konieczność mechanizmów synchronizacji w czasie rzeczywistym, kontroli uprawnień i testowania integracji, co realizuje główną intencję. Brakuje jednak wymienienia konkretnych technologii real-time (np. WebSocket/SSE) oraz wskazania zarządzania pamięcią podręczną, które są istotne dla zapewnienia natychmiastowej widoczności zmian — stąd ocena 4.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wymienienia WebSocket/Server-Sent Events lub równoważnych technologii",
+          "Brak wskazania zarządzania cache danych w celu uniknięcia opóźnień"
+        ],
+        "strengths": [
+          "Wskazanie konieczności synchronizacji real-time",
+          "Uwzględnienie kontroli uprawnień dostępu",
+          "Rekomendacja regularnego testowania integracji"
+        ]
+      },
+      "timestamp": "2026-04-17T23:14:04.379713"
+    },
+    {
+      "question_id": 15,
+      "original_question": "Dlaczego weryfikacja poprawności danych w formularzach medycznych jest istotna?",
+      "similarity_score": 0.9598,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź prawidłowo i zwięźle pokrywa główne aspekty oczekiwanej odpowiedzi: znaczenie walidacji formatów (PESEL, data), logicznych powiązań i zgodności prawnej dla bezpieczeństwa pacjenta. Brakuje jedynie drobnych, operacyjnych doprecyzowań, ale nie obniża to wartości merytorycznej odpowiedzi ani jej przydatności użytkownikowi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak explicite sformułowania",
+          "że system powinien precyzyjnie informować użytkownika o konkretnych błędach; drobne literówki i powtórzenia w tekście; nie rozwinięto szczegółowych mechanizmów walidacji (np. checksum PESEL",
+          "konkretne reguły logiki wiek–leki)"
+        ],
+        "strengths": [
+          "pokrywa kluczowe punkty: walidacja formatów",
+          "zgodność wzorców i logiczne powiązania; podkreśla znaczenie dla bezpieczeństwa pacjenta i zgodność prawną; zwięzła",
+          "merytoryczna i operacyjnie użyteczna; sugeruje implementację kontroli przy rejestracji danych"
+        ]
+      },
+      "timestamp": "2026-04-17T23:14:25.621196"
+    },
+    {
+      "question_id": 16,
+      "original_question": "Jakie są typowe poziomy uprawnień dostępowych do rejestru umów w systemie SEOD?",
+      "similarity_score": 0.9597,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź pokrywa zasadnicze poziomy uprawnień (administrator, manager, użytkownik/odczyt/analityk, gość), jest zwięzła i wymienia przykładowe prawa operacyjne, co odpowiada intencji oczekiwanej odpowiedzi. Różnica terminologiczna („analityk” zamiast „użytkownik zwykły”) nie wprowadza błędu merytorycznego i nie obniża użyteczności.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "„terminologia: 'analityk' zamiast 'użytkownik zwykły'”"
+        ],
+        "strengths": [
+          "„pokrycie kluczowych poziomów uprawnień”",
+          "„wymienienie przykładowych praw (dodawanie/edycja/usuwanie/udostępnianie)”",
+          "„zwięzłość i praktyczna sugestia rozbudowy poziomów”"
+        ]
+      },
+      "timestamp": "2026-04-17T23:14:42.209491"
+    },
+    {
+      "question_id": 17,
+      "original_question": "Jakie informacje powinny być dostępne na stronie zarządzania kontami użytkowników?",
+      "similarity_score": 0.9358,
+      "evaluation": {
+        "level": 3,
+        "justification": "Model pokrywa większość oczekiwanych elementów (dane identyfikacyjne, data rejestracji, historia logowań, aktywności, mechanizmy bezpieczeństwa), ale sugeruje wyświetlanie hasła, co jest błędem merytorycznym i bezpieczeństwa, dlatego konieczne było obniżenie oceny. Ogólnie odpowiedź jest użyteczna lecz zawiera krytyczny element wymagający korekty.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Propozycja wyświetlania hasła (plaintext) — błąd bezpieczeństwa i merytoryczny; Brak wyraźnej informacji o statusie konta (aktywne/nieaktywne); Brak bezpośredniego wykazu ról/uprawnień (wspomniane tylko jako zmiany)"
+        ],
+        "strengths": [
+          "Zawiera imię/nazwisko",
+          "adres e-mail i datę rejestracji; Uwzględnia historię logowań i ostatnie aktywności; Wspomina powiadomienia bezpieczeństwa i uwierzytelnianie dwuetapowe; Opisuje funkcje zarządzania kontem (aktualizacja danych",
+          "reset hasła)"
+        ]
+      },
+      "timestamp": "2026-04-17T23:15:10.711095"
+    },
+    {
+      "question_id": 18,
+      "original_question": "Dlaczego istotne jest umożliwienie pacjentowi ponownej rezerwacji terminu wizyty po odwołaniu?",
+      "similarity_score": 0.9363,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź trafnie i zwięźle oddaje główną intencję: podkreśla wygodę, elastyczność i ciągłość opieki oraz efektywność planowania wizyt. Nie zawiera sprzeczności faktograficznych i dodaje wartość przez wskazanie optymalizacji wykorzystania zasobów. Brakuje jedynie wyraźnego odniesienia do autonomii pacjenta i uniknięcia konieczności kontaktu z obsługą, co jednak nie obniża jej zasadniczej przydatności.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wyraźnego odniesienia do autonomii pacjenta; nie wspomniano bezpośrednio o uniknięciu dodatkowego kontaktu z obsługą"
+        ],
+        "strengths": [
+          "zwięzła forma; podkreślenie elastyczności i ciągłości opieki; wskazanie zwiększenia wygody i efektywności; uwzględnienie optymalizacji wykorzystania zasobów"
+        ]
+      },
+      "timestamp": "2026-04-17T23:15:30.748786"
+    },
+    {
+      "question_id": 19,
+      "original_question": "Jakie formy wsparcia technicznego mogą być zapewnione w ramach opieki serwisowej Systemu HIS?",
+      "similarity_score": 0.9191,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź modelu zawiera użyteczne elementy (wsparcie zdalne, szkolenia, aktualizacje, monitoring i szybka reakcja), ale pomija kluczowe formy wsparcia wymienione w oczekiwanej odpowiedzi (wsparcie telefoniczne, emailowe z możliwością śledzenia zgłoszeń oraz wsparcie na miejscu). Brak tych podstawowych kanałów obniża wartość operacyjną odpowiedzi dla użytkownika systemu HIS.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wsparcia telefonicznego",
+          "brak wsparcia emailowego z śledzeniem zgłoszeń",
+          "brak wsparcia na miejscu (serwisant u klienta)",
+          "brak wzmianki o procedurach eskalacji/SLA"
+        ],
+        "strengths": [
+          "wspomniane wsparcie zdalne (zdalny dostęp do diagnozy/rozwiązania)",
+          "szkolenia dla użytkowników",
+          "regularne aktualizacje oprogramowania",
+          "monitorowanie wydajności",
+          "szybka reakcja na awarie i kwestie bezpieczeństwa"
+        ]
+      },
+      "timestamp": "2026-04-17T23:15:46.838535"
+    },
+    {
+      "question_id": 20,
+      "original_question": "Jakie kroki powinny być dostępne dla użytkownika podczas zbiorowego podejmowania zadań?",
+      "similarity_score": 0.9527,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zwięzła i obejmuje istotne elementy interfejsu: selektor akcji po zaznaczeniu, licznik zadań, powiadomienia oraz mechanizm cofnięcia decyzji przed potwierdzeniem. Brakuje w niej jednak wymienienia kluczowych operacji systemowych oczekiwanych w opisie (oznaczenie jako zakończone, przeniesienie do innego obszaru), dlatego ocena to 4.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"Brak wzmianki o opcji 'Oznaczenie zadań jako zakończone'\"",
+          "\"Brak wzmianki o opcji 'Przeniesienie zadań do innego obszaru'\""
+        ],
+        "strengths": [
+          "\"Zwięzła i praktyczna propozycja selektora akcji\"",
+          "\"Dodanie informacji o liczbie zadań i powiadomieniach zwiększa użyteczność\"",
+          "\"Zawiera mechanizm cofnięcia decyzji przed potwierdzeniem\""
+        ]
+      },
+      "timestamp": "2026-04-17T23:16:21.014384"
+    },
+    {
+      "question_id": 21,
+      "original_question": "Jakie kroki powinny zostać podjęte, aby system mógł poprawnie obliczyć BMI pacjenta na podstawie wprowadzonych danych?",
+      "similarity_score": 0.9246,
+      "evaluation": {
+        "level": 2,
+        "justification": "Odpowiedź nie zawiera kluczowej informacji (wzoru BMI, jednostek i zasady zaokrąglania), skupiając się głównie na aspekcie UI i walidacji, co nie realizuje intencji obliczenia BMI. Sugerowane kontrole (np. „maksymalny zakres dla płci i wieku”) są nieprecyzyjne i mogą wprowadzać niejasność, obniżając praktyczną wartość odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak formuły obliczeniowej BMI (masa/(wzrost)^2); Brak wskazania jednostek (kg",
+          "m); Brak instrukcji zaokrąglania do 1 miejsca po przecinku; Nieprecyzyjne/nieuzasadnione stwierdzenie o „maksymalnym dopuszczalnym zakresie dla danej płci i wieku”"
+        ],
+        "strengths": [
+          "Wskazanie potrzeby walidacji danych wejściowych; Zwrócenie uwagi na interfejs ułatwiający wprowadzanie parametrów; Propozycja czytelnego wyświetlania wyników i dodania interpretacji"
+        ]
+      },
+      "timestamp": "2026-04-17T23:16:48.063534"
+    },
+    {
+      "question_id": 22,
+      "original_question": "Jak zapewnić bezpieczeństwo podczas korzystania z wielu skanerów podłączonych do jednego punktu skanującego?",
+      "similarity_score": 0.9351,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytoryczna i praktyczna — zawiera istotne zalecenia: kontrolę dostępu, monitoring, audyty, aktualizacje, logowanie i szkolenia. Brakuje jednak jednego kluczowego elementu z oczekiwanej odpowiedzi — wyraźnego wskazania szyfrowania transmisji oraz jawnego odniesienia do uwierzytelniania użytkowników, co obniża pełną użyteczność operacyjną.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wskazania szyfrowania danych podczas transmisji; Brak wyraźnego odniesienia do uwierzytelniania użytkowników"
+        ],
+        "strengths": [
+          "Zawiera kontrolę dostępu",
+          "monitoring aktywności",
+          "audyty bezpieczeństwa",
+          "aktualizacje oprogramowania",
+          "logowanie operacji i szkolenia personelu"
+        ]
+      },
+      "timestamp": "2026-04-17T23:17:04.545486"
+    },
+    {
+      "question_id": 23,
+      "original_question": "Jakie zabezpieczenia powinny być implementowane w module definiowania okresów rozliczeniowych?",
+      "similarity_score": 0.8951,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź modelu poprawnie uwzględnia kluczowe aspekty związane z logowaniem zmian i mechanizmami kontroli wersji potrzebnymi do śledzenia i przywracania okresów rozliczeniowych, a także dodaje sensowne uwagi dotyczące bezpieczeństwa i backupu. Brakuje jednak wyraźnego wskazania walidacji wprowadzanych danych, co było istotnym elementem oczekiwanej odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"Brak wzmianki o walidacji wprowadzanych danych (sprawdzanie poprawności/niejednoznaczności)\""
+        ],
+        "strengths": [
+          "\"Logowanie zmian i audyt operacji\"",
+          "\"Mechanizmy kontroli wersji do śledzenia i przywracania historii\"",
+          "\"Kontrola dostępu",
+          "autoryzacja i uwierzytelnianie\"",
+          "\"Procedury backupu danych\""
+        ]
+      },
+      "timestamp": "2026-04-17T23:17:14.417861"
+    },
+    {
+      "question_id": 24,
+      "original_question": "Dlaczego ważne jest dbanie o bezpieczeństwo podczas udostępniania dostępu przez aplikację Team Viewer?",
+      "similarity_score": 0.9432,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź w pełni realizuje intencję — podkreśla ograniczanie dostępu do zaufanych osób, aktualizacje, uwierzytelnianie wieloskładnikowe i dodaje przydatne praktyki (monitorowanie logów, ograniczenie czasu sesji, limity dostępu). Forma jest zwięzła i merytoryczna, brak halucynacji ani sprzeczności z oczekiwaną treścią. Jedynym mankamentem jest drobna literówka w nazwie aplikacji.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "literówka \"Team Viever\" zamiast \"TeamViewer\""
+        ],
+        "strengths": [
+          "wymienienie kontroli dostępu",
+          "aktualizacji",
+          "dwuetapowej weryfikacji",
+          "monitoringu logów",
+          "ograniczenia czasu sesji",
+          "ustawiania limitów dostępu"
+        ]
+      },
+      "timestamp": "2026-04-17T23:17:28.832243"
+    },
+    {
+      "question_id": 25,
+      "original_question": "Jakie mogą być potencjalne problemy z generowaniem pliku PDF do druku z dokumentu elektronicznego?",
+      "similarity_score": 0.9557,
+      "evaluation": {
+        "level": 5,
+        "justification": "Model pokrywa kluczowe zagadnienia oczekiwane w odpowiedzi: niezgodności formatów prowadzące do błędów układu/grafiki, obsługę elementów interaktywnych oraz optymalizację rozmiaru pliku. Dodał sensowny aspekt bezpieczeństwa przesyłu, a forma jest zwięzła i merytoryczna. Brakuje jedynie wyraźnego odniesienia do renderowania czcionek i multimediów oraz drobnej nieścisłości dotyczącej znaczenia rozdzielczości ekranowych dla druku.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wyraźnej wzmianki o problemach z renderowaniem czcionek",
+          "Brak odniesienia do konwersji/obsługi multimediów",
+          "Wzmianka o rozdzielczościach ekranowych mniej istotna dla pliku do druku"
+        ],
+        "strengths": [
+          "Opisuje problemy z układem i grafiką",
+          "Wspomina o formularzach/elementach interaktywnych",
+          "Uwzględnia optymalizację rozmiaru pliku",
+          "Zwięzła i bez \"echo\""
+        ]
+      },
+      "timestamp": "2026-04-17T23:17:50.387847"
+    },
+    {
+      "question_id": 26,
+      "original_question": "Jakie informacje powinny być uwzględnione przy zmianie terminu realizacji zadania w systemie?",
+      "similarity_score": 0.9516,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź trafnie wskazuje kluczowe elementy: nowy termin (data/godziny), powód zmiany, wpływ na zależności oraz sugestię automatycznej aktualizacji kalendarza. Brakuje jednak kilku istotnych elementów wymaganych przez oczekiwaną odpowiedź, m.in. informacji o dotychczasowym terminie i osobie dokonującej zmiany, więc nie jest w pełni kompletna operacyjnie.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak dotychczasowego terminu",
+          "brak wskazania osoby dokonującej zmiany",
+          "brak eksplicytnego pola na komentarze/dodatkowe uwagi",
+          "nie wprost: brak wyraźnego zalecenia powiadomienia wszystkich zainteresowanych użytkowników"
+        ],
+        "strengths": [
+          "wskazanie nowej daty/godzin rozpoczęcia i zakończenia",
+          "zalecenie podania uzasadnienia/powodu",
+          "uwzględnienie konsekwencji dla innych zadań/zależności",
+          "sugestia automatycznej aktualizacji kalendarza"
+        ]
+      },
+      "timestamp": "2026-04-17T23:18:05.929500"
+    },
+    {
+      "question_id": 27,
+      "original_question": "Jak system powinien obsługiwać historię zmian cen oraz okresów ważności cenników badań?**",
+      "similarity_score": 0.9422,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź poprawnie obejmuje kluczowe mechanizmy: logowanie zmian z datą i użytkownikiem, audytowanie operacji oraz możliwość przywracania poprzednich wersji, a dodatkowa sugestia powiadomień jest użytecznym ulepszeniem. Brakuje jednak wyraźnego wskazania zapisu szczegółowego opisu modyfikacji oraz mechanizmu porównywania różnic i jednoznacznego zapewnienia łatwego przeglądania historii, stąd ocena 4.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak zapisu szczegółowego opisu wprowadzonych modyfikacji; Brak wzmianki o porównywaniu różnic między wersjami; Brak wyraźnego stwierdzenia o łatwym przeglądaniu historii zmian"
+        ],
+        "strengths": [
+          "Logowanie zmian z datą i osobą odpowiedzialną; Możliwość przywracania poprzednich wersji; Audyt operacji związanych z cennikami; Przydatna sugestia powiadomień o końcu okresu ważności"
+        ]
+      },
+      "timestamp": "2026-04-17T23:18:48.713013"
+    },
+    {
+      "question_id": 28,
+      "original_question": "Jakie funkcjonalności powinny być dostępne podczas definiowania okresów rozliczeniowych w systemie?",
+      "similarity_score": 0.9331,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź modelu jest ogólnie trafna i proponuje przydatne funkcje (zakresy dat, reguły, filtrowanie, historia, powiadomienia, integracje), ale pomija kluczowe, oczekiwane elementy operacyjne. Brak wyraźnego wskazania CRUD dla okresów oraz eksportu do Excel/PDF obniża praktyczną użyteczność dla użytkownika systemu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak funkcji dodawania/edycji/usuwania/przeglądania okresów; Brak eksportu listy okresów do Excel/PDF; Niejasne lub nieobecne automatyczne generowanie okresów na podstawie reguł (model mówi o częstotliwości raportów",
+          "co nie jest tym samym)"
+        ],
+        "strengths": [
+          "Wskazanie wyboru zakresu dat (dzień/tydzień/miesiąc); Możliwość ustawienia częstotliwości; Możliwość definiowania specyficznych reguł dla okresów; Filtrowanie danych; Podgląd historii zmian (audit); Powiadomienia o ważnych wydarzeniach; Propozycja integracji z księgowością/CRM"
+        ]
+      },
+      "timestamp": "2026-04-17T23:19:05.218185"
+    },
+    {
+      "question_id": 29,
+      "original_question": "Jakie informacje powinny być widoczne na liście dokumentów medycznych w Repozytorium EDM?",
+      "similarity_score": 0.9573,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź pokrywa większość istotnych elementów (imię pacjenta, data utworzenia/modyfikacji, autor, status, filtrowanie/sortowanie oraz powiązania/kategorie), więc jest użyteczna operacyjnie. Brakuje jednak kluczowych elementów wymaganych przez oczekiwaną odpowiedź — identyfikatora pacjenta (PESEL/ID) oraz informacji diagnostycznych (diagnoza, wyniki badań).",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak numeru PESEL/identyfikatora pacjenta",
+          "brak kluczowych informacji diagnostycznych (diagnoza",
+          "wyniki badań)"
+        ],
+        "strengths": [
+          "zawiera nazwę pacjenta",
+          "datę utworzenia/ostatniej modyfikacji",
+          "tytuł/opis dokumentu",
+          "status",
+          "autora/osobę odpowiedzialną",
+          "mechanizmy filtrowania i sortowania",
+          "powiązania/kategorie/tagi"
+        ]
+      },
+      "timestamp": "2026-04-17T23:19:23.493171"
+    },
+    {
+      "question_id": 30,
+      "original_question": "Jakie funkcjonalności powinny być dostępne podczas przeglądania grafików w różnych przedziałach czasowych?",
+      "similarity_score": 0.9219,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź trafnie proponuje mechanizmy przydatne przy przeglądaniu grafików (interaktywna oś czasu, filtry, podgląd szczegółów, responsywność), ale pomija kilka kluczowych wizualnych i widokowych wymagań z oczekiwanej odpowiedzi. Brak wyraźnego wskazania opcji widoku (dzienny/tygodniowy/miesięczny) oraz mechanizmów kolorowania i zaznaczania istotnych zmian obniża jej wartość operacyjną.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wyraźnej opcji wyboru widoku dzienny/tygodniowy/miesięczny; Brak wskazania kolorowania różnych rodzajów wpisów i oznaczania istotnych zmian w harmonogramie; Nie ma jednoznacznego odniesienia do filtrów wg tygodnia/miesiąca/roku"
+        ],
+        "strengths": [
+          "Propozycja interaktywnej osi czasu/kalendarza do szybkiego przełączania; Przydatne filtry (data",
+          "nazwa pacjenta",
+          "rodzaj wizyty) oraz podgląd szczegółów terminu; Zwrócenie uwagi na responsywność",
+          "powiadomienia i integracje zwiększające użyteczność"
+        ]
+      },
+      "timestamp": "2026-04-17T23:19:44.191251"
+    },
+    {
+      "question_id": 31,
+      "original_question": "Jakie informacje powinny być prezentowane w wynikach wyszukiwania badań diagnostycznych?",
+      "similarity_score": 0.9515,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź modelu zawiera wiele przydatnych elementów (nazwa badania, data, nazwisko pacjenta, identyfikator, status, wyniki z interpretacją oraz propozycja czytelnej prezentacji), ale pomija znaczącą część kluczowych metadanych wymaganych przez system. Brak tych pól ogranicza praktyczną użyteczność w kontekście operacyjnym i dlatego ocena to 3.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "lekarz zlecający",
+          "oddział medyczny",
+          "ewentualne uwagi/dodatkowe notatki",
+          "skróty wyników",
+          "informacja o konieczności powtórzenia badania",
+          "termin odbioru wyników",
+          "link do pełnej dokumentacji"
+        ],
+        "strengths": [
+          "nazwa badania",
+          "data wykonania",
+          "nazwisko pacjenta",
+          "identyfikator badania",
+          "status wyniku",
+          "wyniki z interpretacją",
+          "opis procedury/przygotowania",
+          "czytelna/tabularna prezentacja"
+        ]
+      },
+      "timestamp": "2026-04-17T23:20:02.326432"
+    },
+    {
+      "question_id": 32,
+      "original_question": "Jakie działania powinien podjąć personel medyczny, gdy system zablokuje dostęp do informacji o pacjencie oznaczonym jako zabroniony w informowaniu o pobycie?",
+      "similarity_score": 0.9271,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zwięzła, poprawna i kładzie nacisk na kontakt z przełożonymi oraz ostrożność przy próbach obejścia zabezpieczeń, co pokrywa istotę procedury. Brakuje jednak wskazania rejestracji zdarzenia w systemie monitorowania dostępu oraz wyraźnego polecenia kontaktu z osobą uprawnioną do udzielania informacji w sposób zgodny z przepisami, co obniża jej operacyjną kompletność.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o zarejestrowaniu zdarzenia w systemie monitorowania dostępu; brak wyraźnego polecenia kontaktu z osobą uprawnioną do udzielania informacji (np. osoba uprawniona/inspektor ochrony danych) w celu uzyskania danych zgodnie z prawem"
+        ],
+        "strengths": [
+          "zwięzłe instrukcje kontaktu z przełożonymi/osobami odpowiedzialnymi za zarządzanie danymi; wyraźne ostrzeżenie przed obejściem zabezpieczeń; zalecenie zgłaszania prób obejścia odpowiednim organom nadzorującym"
+        ]
+      },
+      "timestamp": "2026-04-17T23:20:17.943365"
+    },
+    {
+      "question_id": 33,
+      "original_question": "Jak zapewnić bezpieczeństwo i poufność archiwalnych wersji danych osobowych pacjenta?",
+      "similarity_score": 0.9201,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź obejmuje wszystkie kluczowe wymagania z oczekiwanej odpowiedzi: uwierzytelnianie/autoryzacja, szyfrowanie danych przechowywanych, monitorowanie/logowanie oraz audyty bezpieczeństwa, przy czym jest zwięzła i praktyczna. Dodatkowa sugestia technologii blockchain nie szkodzi trafności i może być traktowana jako opcja rozszerzająca funkcjonalność.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wyraźnego odwołania do zgodności z RODO",
+          "niewystarczająco precyzyjne rozróżnienie między 2FA a autoryzacją/egzekwowaniem uprawnień (np. RBAC)",
+          "brak wzmianki o szyfrowaniu w tranzycie (TLS) i anonimizacji/pseudonimizacji danych"
+        ],
+        "strengths": [
+          "Zawiera praktyczne środki: wielopoziomowe uwierzytelnianie",
+          "szyfrowanie danych (AES)",
+          "regularne audyty",
+          "ograniczenie uprawnień",
+          "monitorowanie aktywności; zwięzła i operacyjna odpowiedź"
+        ]
+      },
+      "timestamp": "2026-04-17T23:20:43.554397"
+    },
+    {
+      "question_id": 34,
+      "original_question": "Jak zapewnić dokładność i kompletność wyników wyszukiwania pełnotekstowego w systemie SEOD?",
+      "similarity_score": 0.8891,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź jest praktyczna i zawiera użyteczne zalecenia dotyczące utrzymania jakości wyszukiwania (aktualizacja indeksów, optymalizacja wydajności, monitoring danych, feedback użytkowników). Jednak pominęła kluczowe aspekty spodziewane w odpowiedzi oczekiwanej — konfigurację analizatorów tekstu i szczegółowe parametry tokenizacji oraz zakresów przeszukiwania, co obniża jej pełną przydatność operacyjną.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak omówienia konfiguracji analizatorów (języki",
+          "stop words",
+          "reguły tokenizacji); Brak rekomendacji dotyczących parametrów wyszukiwania (minimalna długość słowa",
+          "uwzględnianie wielkości liter",
+          "pola/obszary przeszukiwań jak tytuły/treść/metadane); Brak wskazówek dotyczących metryk i regularnej ewaluacji jakości wyników (konkretne testy/metryki)"
+        ],
+        "strengths": [
+          "Zalecenie regularnej aktualizacji indeksów; Propozycje optymalizacji wydajności (cacheowanie",
+          "przetwarzanie równoległe); Monitorowanie jakości danych wejściowych; Testowanie funkcjonalności pod kątem błędów/niejednoznaczności; Uwzględnienie feedbacku użytkowników i analizy statystyk do doskonalenia algorytmów"
+        ]
+      },
+      "timestamp": "2026-04-17T23:21:02.593752"
+    },
+    {
+      "question_id": 35,
+      "original_question": "Jak system powinien zabezpieczyć dostęp do danych pacjenta oznaczonego jako VIP?",
+      "similarity_score": 0.9401,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź dobrze opisuje kluczowe mechanizmy kontroli dostępu (2FA, RBAC), monitoring aktywności i audyt oraz szkolenia personelu, co odpowiada większości wymagań operacyjnych. Brakuje jednak krytycznych elementów ze wzorcowej odpowiedzi — szyfrowania danych wrażliwych oraz wyraźnego oznaczenia/powiązania pacjenta VIP — przez co nie jest w pełni kompletna.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak szyfrowania danych wrażliwych; brak specjalnego znacznika/adnotacji identyfikującej pacjenta VIP"
+        ],
+        "strengths": [
+          "dwuetapowa autoryzacja; uwierzytelnianie oparte na rolach i uprawnieniach; monitorowanie aktywności użytkowników; audyt zmian w systemie; szkolenia personelu w zakresie ochrony danych"
+        ]
+      },
+      "timestamp": "2026-04-17T23:21:19.400341"
+    },
+    {
+      "question_id": 36,
+      "original_question": "Jakie funkcjonalności powinna zawierać opcja przesyłania plików podczas wideo konsultacji z lekarzem?",
+      "similarity_score": 0.9762,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź dobrze pokrywa większość istotnych funkcji: bezpieczne przechowywanie, kontrola dostępu, podgląd przed akceptacją, wsparcie formatów i komentarze. Brakuje jednak kluczowych elementów wymienionych w oczekiwanej odpowiedzi (konkretne szyfrowanie oraz powiadomienia o zakończonym przesłaniu), dlatego ocena obniżona o jeden poziom.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak mechanizmów szyfrowania danych (konkretne szyfrowanie transmisji i spoczynku)",
+          "brak wzmianki o powiadomieniach po zakończonym przesłaniu",
+          "podgląd ograniczony do lekarza (brak jasności dot. podglądu bez pobierania przez pacjenta)"
+        ],
+        "strengths": [
+          "bezpieczne przechowywanie i kontrola dostępu",
+          "możliwość podglądu przed akceptacją",
+          "wsparcie różnych formatów (PDF",
+          "JPG)",
+          "łatwe udostępnianie",
+          "możliwość dodawania komentarzy"
+        ]
+      },
+      "timestamp": "2026-04-17T23:21:32.355666"
+    },
+    {
+      "question_id": 37,
+      "original_question": "Jakie informacje medyczne powinny być wyświetlane po zidentyfikowaniu pacjenta z opaski identyfikacyjnej?",
+      "similarity_score": 0.9661,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu obejmuje zasadnicze dane wymagane po identyfikacji pacjenta (imię, identyfikator/PESEL, data urodzenia, alergie, choroby przewlekłe, informacja o dawkowaniu leków, grupa krwi, kontakt alarmowy) oraz umożliwia szybki dostęp do historii i badań, co realizuje główną intencję. Brakuje kilku dodatkowych szczegółów prezentowanych w oczekiwanej odpowiedzi (np. wyniki badań, zalecenia, ostatnie wizyty, wyraźne wskazanie czytelnego, hierarchicznego formatu), ale ich brak nie obniża istotnie użyteczności operacyjnej.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wyraźnego wymienienia wyników badań; brak zaleceń lekarskich; brak informacji o ostatnich wizytach; niepełne wymienienie aktualnych leków (wzmianka o dawce",
+          "ale nie pełna lista leków); brak wzmianki o czytelnym/hierarchicznym formacie prezentacji danych"
+        ],
+        "strengths": [
+          "zawiera kluczowe identyfikatory (imię",
+          "PESEL/kod pacjenta); data urodzenia; alergie i choroby przewlekłe; informacja o dawkowaniu leków; grupa krwi; kontakty do osoby odpowiedzialnej; szybki dostęp do historii i planowanych badań"
+        ]
+      },
+      "timestamp": "2026-04-17T23:21:48.860388"
+    },
+    {
+      "question_id": 38,
+      "original_question": "Jakie mogą być potencjalne problemy związane z błędami w danych rozliczeniowych i jak można im zaradzić?",
+      "similarity_score": 0.9315,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź pokrywa kluczowe środki: walidację danych, systemy kontroli jakości, mechanizmy weryfikacji przy zapisie, szkolenia personelu oraz regularną analizę błędów i współpracę z zewnętrznymi podmiotami. Treść jest zwięzła i zgodna z oczekiwaną odpowiedzią z datasetu, realizując intencję praktycznych działań naprawczych.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wyraźnego sformułowania \"regularne audyty danych\" oraz brak bezpośredniego sformułowania o procedurze zgłaszania i informowania instytucji (np. NFZ) o dokonanych poprawkach"
+        ],
+        "strengths": [
+          "wskazanie walidacji przy wprowadzaniu danych",
+          "zastosowanie systemów kontroli jakości",
+          "implementacja mechanizmów weryfikacji przed zapisem",
+          "szkolenie personelu",
+          "regularna analiza raportów błędów",
+          "współpraca z zewnętrznymi podmiotami (np. NFZ)"
+        ]
+      },
+      "timestamp": "2026-04-17T23:22:02.837366"
+    },
+    {
+      "question_id": 39,
+      "original_question": "Jakie informacje powinny być zawarte w definicji nowej usługi medycznej dodawanej do systemu?",
+      "similarity_score": 0.9452,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź modelu pokrywa większość kluczowych elementów (nazwa, identyfikator, opis, kwalifikacje personelu, koszty, czas, miejsce, ograniczenia oraz informacje o przeciwwskazaniach i zaleceniach), jest zwięzła i merytoryczna. Brakuje jednak kilku istotnych elementów oczekiwanych przez dataset (konkretne systemy kodowania oraz wymagane dokumenty/zgody i powiązania z innymi procedurami), dlatego ocena obniżona o jeden poziom.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wskazania standardów kodowania (np. CPT/ICD-10)",
+          "Brak informacji o wymaganych dokumentach i zgodach pacjenta",
+          "Brak powiązań z innymi usługami/procedurami"
+        ],
+        "strengths": [
+          "Zawiera nazwę i kod identyfikacyjny",
+          "Krótki opis świadczonej usługi (zakres)",
+          "Wskazanie wymagań kwalifikacyjnych personelu",
+          "Informacja o kosztach/stawce",
+          "Określenie czasu trwania i miejsca realizacji",
+          "Wymienione ograniczenia i specjalne warunki",
+          "Uwzględnione przeciwwskazania",
+          "skutki uboczne oraz zalecenia przed i po usłudze"
+        ]
+      },
+      "timestamp": "2026-04-17T23:22:16.800225"
+    },
+    {
+      "question_id": 40,
+      "original_question": "Jakie funkcjonalności powinien mieć system zarządzania dokumentami w kontekście zarządzania dokumentami od różnych kancelarii?",
+      "similarity_score": 0.9218,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź pokrywa kluczowe wymagania: przypisywanie dokumentów do kancelarii (odseparowanie), mechanizmy kontroli dostępu oraz audyt działań użytkowników. Dodatkowe sugestie (kopie zapasowe, integracje, eksport) zwiększają wartość praktyczną bez wprowadzania sprzeczności.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "przypisywanie dokumentów do konkretnych kancelarii/klientów",
+          "mechanizmy kontroli dostępu opisane pod kątem uprawnień",
+          "zapewnienie audytu działań",
+          "sugestia backupów",
+          "integracji i eksportu danych"
+        ]
+      },
+      "timestamp": "2026-04-17T23:22:27.582902"
+    },
+    {
+      "question_id": 41,
+      "original_question": "Jakie elementy powinna zawierać kompleksowa dokumentacja wdrożeniowa systemu?",
+      "similarity_score": 0.9332,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź modelu dobrze opisuje architekturę, instrukcje instalacji krok po kroku, integrację i troubleshooting, ale pomija istotne, operacyjne elementy wymagane w dokumentacji wdrożeniowej. Brak wielu konkretnych, \"twardych\" informacji (np. wymagania sprzętowe, lista zależności, procedury testowania i odinstalowania), co ogranicza jej użyteczność przy rzeczywistym wdrożeniu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "wymagania sprzętowe i programowe",
+          "konfiguracja sieci",
+          "lista zależności i bibliotek",
+          "procedury testowania poprawności instalacji",
+          "procedury odinstalowania",
+          "wskazówki dotyczące optymalizacji",
+          "dane kontaktowe do wsparcia technicznego"
+        ],
+        "strengths": [
+          "opis architektury z diagramami",
+          "instrukcje konfiguracyjne krok po kroku",
+          "informacje o integracji z innymi aplikacjami i bazą danych",
+          "procedury aktualizacji",
+          "przykłady użycia UI",
+          "wskazówki rozwiązywania typowych problemów",
+          "propozycja sekcji FAQ"
+        ]
+      },
+      "timestamp": "2026-04-17T23:22:40.707333"
+    },
+    {
+      "question_id": 42,
+      "original_question": "Jakie informacje powinny być uwzględnione przy zmianie lekarza prowadzącego podczas wypisu pacjenta?",
+      "similarity_score": 0.9514,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź zawiera przydatne elementy operacyjne (dane nowego lekarza, specjalizacja, kontakt, powody zmiany, zalecenia i możliwość notatek), ale pomija kilka kluczowych wymagań z punktu widzenia systemu. Brak identyfikacji poprzedniego lekarza, brakuje daty zmiany oraz aspektów zgodności prawnej i zabezpieczeń, co ogranicza jej wartość operacyjną.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak identyfikacji poprzedniego lekarza (imię",
+          "nazwisko",
+          "numer identyfikacyjny",
+          "specjalizacja",
+          "kontakt); Brak wyraźnego uwzględnienia daty zmiany prowadzącego; Brak wskazania zgodności z przepisami i mechanizmów zabezpieczających przed nieautoryzowanymi zmianami"
+        ],
+        "strengths": [
+          "Wskazanie danych nowego lekarza (specjalizacja",
+          "kontakt); Uwzględnienie powodów zmiany i ewentualnych zaleceń od poprzedniego lekarza; Propozycja dodawania notatek/komentarzy oraz uwzględnienie danych identyfikacyjnych pacjenta"
+        ]
+      },
+      "timestamp": "2026-04-17T23:22:59.680525"
+    },
+    {
+      "question_id": 43,
+      "original_question": "Jakie informacje powinny być zawarte w dedykowanym rejestrze dla danej sprawy w systemie SEOD?",
+      "similarity_score": 0.908,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź modelu zawiera większość kluczowych pól oczekiwanych w rejestrze sprawy (numer, daty, klient, opis, status, przypisany pracownik, załączniki, historia zmian, komentarze), jest zwięzła i merytoryczna. Brakuje jednak kilku wymienionych w oczekiwaniu elementów (np. terminów/przypomnień oraz tagów/powiązań z innymi sprawami), stąd ocena obniżona o jeden poziom.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak terminów i przypomnień",
+          "brak tagów/powiązań z innymi sprawami"
+        ],
+        "strengths": [
+          "zawiera numer sprawy",
+          "daty",
+          "nazwę klienta",
+          "opis problemu",
+          "status",
+          "przypisanego pracownika",
+          "załączniki/dokumenty",
+          "historię zmian oraz możliwość komentarzy/notatek",
+          "zwięzła i praktyczna forma"
+        ]
+      },
+      "timestamp": "2026-04-17T23:23:16.333743"
+    },
+    {
+      "question_id": 44,
+      "original_question": "Jakie informacje dotyczące zużycia materiałów powinny być zawarte w generowanych wydrukach porady ambulatoryjnej?",
+      "similarity_score": 0.923,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź pokrywa wszystkie kluczowe elementy z oczekiwanej odpowiedzi: nazwy użytych materiałów i ich ilości, datę wykonania, informacje o procedurze oraz dane identyfikacyjne pacjenta i lekarza, a także zalecenia po wizycie. Jest zwięzła i merytoryczna; jedyne uzupełnienie to doprecyzowanie formatu numeru identyfikacyjnego, co nie obniża jej użyteczności operacyjnej.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak jawnego wskazania formatu/np. numeru identyfikacyjnego pacjenta; brak wyraźnego przypisania każdego materiału do konkretnego zabiegu (można to jednak wywnioskować)"
+        ],
+        "strengths": [
+          "Zawiera nazwy materiałów i ich ilości",
+          "Podaje datę i rodzaj procedury",
+          "Zawiera dane identyfikacyjne pacjenta i lekarza",
+          "Zawiera zalecenia po zabiegu",
+          "Dodatkowe użyteczne podsumowanie kosztów"
+        ]
+      },
+      "timestamp": "2026-04-17T23:23:31.620420"
+    },
+    {
+      "question_id": 45,
+      "original_question": "Dlaczego istotne jest potwierdzenie zakończenia prac za pomocą zdalnego kontaktu z Zamawiającym?",
+      "similarity_score": 0.9546,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź poprawnie i zwięźle oddaje główne korzyści z potwierdzenia zakończenia prac przez zdalny kontakt (uniknięcie nieporozumień, szybka reakcja, świadomość postępów). Błędy są jedynie językowe i kosmetyczne, nie wpływają na merytorykę odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "literówka/niepoprawne słowo \"Zamiastającym\"",
+          "drobne błędy gramatyczne w frazie \"Potwierdzenie zakończenie prac\"",
+          "brak wyraźnego odwołania do budowania relacji z klientem"
+        ],
+        "strengths": [
+          "zwięzłość",
+          "trafne wskazanie kluczowych korzyści (eliminacja nieporozumień",
+          "szybka reakcja na problemy",
+          "transparentność procesu)",
+          "zachowanie intencji oczekiwanej odpowiedzi"
+        ]
+      },
+      "timestamp": "2026-04-17T23:23:46.554515"
+    },
+    {
+      "question_id": 46,
+      "original_question": "Jakie standardy kodowania można zastosować dla generowanych kodów leków na etykietach?",
+      "similarity_score": 0.9374,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zwięzła i trafnie wskazuje popularne technologie (Data Matrix, QR, RFID) oraz kryteria wyboru, co czyni ją użyteczną. Brakuje jednak kluczowego przykładu GS1-128 i kilku specyficznych odniesień do standardów stosowanych w farmacji, co obniża jej wartość operacyjną dla tego sektora.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wzmianki o GS1-128 (ważny standard w farmacji); Nieprecyzyjne porównanie pojemności QR Code vs Data Matrix (może wprowadzać w błąd); Brak odniesienia do konkretnych wymagań GS1/serializacji i regulacji branżowych"
+        ],
+        "strengths": [
+          "Wymienia Data Matrix (kluczowy dla małych opakowań); Podaje alternatywy (QR",
+          "RFID) i krótkie zalecenia dotyczące wyboru; Zwięzła forma i uwzględnienie zgodności prawnej"
+        ]
+      },
+      "timestamp": "2026-04-17T23:24:06.234132"
+    },
+    {
+      "question_id": 47,
+      "original_question": "Jakie funkcje powinien posiadać dedykowany panel do skanowania dokumentów w kontekście zarządzania korespondencją?**",
+      "similarity_score": 0.9415,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź trafnie wymienia wiele istotnych funkcji (OCR, podgląd, uprawnienia, wersjonowanie, integracje, bezpieczeństwo), ale pomija kilka kluczowych elementów z oczekiwanej odpowiedzi związanych z zarządzaniem korespondencją i metadanymi. Brak tych funkcji obniża praktyczną przydatność panelu dla obsługi dokumentów w biurze, dlatego ocena to 3.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak manualnego przypisywania dokumentów do rejestrów",
+          "brak edycji/metadanych dokumentów",
+          "brak możliwości dodawania adnotacji/komentarzy",
+          "brak monitorowania statusu przetwarzania dokumentów",
+          "brak wzmianki o tworzeniu kopii zapasowych",
+          "brak integracji z systemami ECM"
+        ],
+        "strengths": [
+          "podgląd dokumentu",
+          "obsługa różnych formatów (PDF/JPG)",
+          "zarządzanie uprawnieniami",
+          "śledzenie historii/wersjonowanie",
+          "integracja z narzędziami firmowymi (np. CRM)",
+          "generowanie raportów aktywności",
+          "propozycja OCR",
+          "tagowanie/kategoryzacja",
+          "szyfrowanie i logowanie działań użytkowników"
+        ]
+      },
+      "timestamp": "2026-04-17T23:24:22.213048"
+    },
+    {
+      "question_id": 48,
+      "original_question": "Jak system powinien zapewnić bezpieczeństwo dostępu do danych opiekunów prawnych pacjenta?",
+      "similarity_score": 0.9419,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu kryje kluczowe środki bezpieczeństwa oczekiwane w datasetcie (2FA/biometria, kontrola uprawnień, szyfrowanie, monitorowanie logowań). Brakuje jedynie wyraźnego sformułowania audytowania logów i jawnego wskazania monitoringu dostępu w czasie rzeczywistym, co jednak nie pozbawia jej praktycznej wartości.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wyraźnego wskazania audytowania logów (audit trails); Brak eksplicytnego zalecenia monitoringu dostępu w czasie rzeczywistym"
+        ],
+        "strengths": [
+          "2FA lub uwierzytelnianie biometryczne; Kontrola uprawnień ograniczająca dostęp do danych pacjenta; Szyfrowanie w tranzycie i przechowywaniu; Monitorowanie logowań; Regularne aktualizacje oprogramowania"
+        ]
+      },
+      "timestamp": "2026-04-17T23:24:39.493592"
+    },
+    {
+      "question_id": 49,
+      "original_question": "Jakie informacje powinny być uwzględnione przy oznaczaniu pacjentów jako publicznych lub VIPów w systemie medycznym?",
+      "similarity_score": 0.8843,
+      "evaluation": {
+        "level": 3,
+        "justification": "Wygenerowana odpowiedź poprawnie porusza aspekty identyfikacji pacjenta, kontroli dostępu, komunikacji skutków przypisania statusu oraz zarządzania i audytu, ale pomija wiele kluczowych danych klinicznych wymienionych w oczekiwanej odpowiedzi. Z tego powodu ma praktyczną wartość w zakresie bezpieczeństwa i procesów, lecz jest zbyt powierzchowna pod kątem kompletności informacji medycznych potrzebnych w systemie.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak danych o stanie zdrowia/diagnozach",
+          "brak danych o przepisanych lekach",
+          "brak wyników badań",
+          "brak daty ostatniej wizyty",
+          "brak informacji o ubezpieczeniu",
+          "brak alergii/ nietolerancji",
+          "brak możliwości dodawania notatek o specyficznych potrzebach pacjenta"
+        ],
+        "strengths": [
+          "uwzględniono kluczowe dane identyfikacyjne",
+          "opisano poziomy dostępu i widoczność danych",
+          "zasugerowano jasne komunikaty o konsekwencjach statusu",
+          "wskazano na intuicyjne zarządzanie ustawieniami",
+          "zaproponowano mechanizm audytu zmian statusu"
+        ]
+      },
+      "timestamp": "2026-04-17T23:24:55.969315"
+    },
+    {
+      "question_id": 50,
+      "original_question": "Jak system medyczny może zapewnić spójność informacji o usługach po dokonaniu zmian w wartościach dodatkowych danych?",
+      "similarity_score": 0.9033,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź modelu dobrze pokrywa większość istotnych mechanizmów (automatyczna aktualizacja powiązanych rekordów, logowanie z informacją o użytkowniku, testy spójności, kontrola wersji), co realizuje główny cel zapewnienia spójności danych. Brakuje jednak wyraźnego wskazania transakcji gwarantujących atomowość operacji oraz mechanizmu audytu/przywracania poprzednich wartości i jawnego powiadamiania użytkowników, które są kluczowe operacyjnie.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o transakcjach/atomowości",
+          "brak wyraźnego mechanizmu audytu i przywracania poprzednich wartości",
+          "brak eksplicytnego wskazania powiadamiania użytkowników o zmianach"
+        ],
+        "strengths": [
+          "automatyczna aktualizacja powiązanych rekordów",
+          "logowanie operacji z informacją o użytkowniku",
+          "regularne testy spójności danych",
+          "kontrola wersji historii zmian"
+        ]
+      },
+      "timestamp": "2026-04-17T23:25:06.856151"
+    },
+    {
+      "question_id": 51,
+      "original_question": "Jakie informacje powinny być zawarte w widoku Księgi Przychodni dotyczących pacjentów?",
+      "similarity_score": 0.9663,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź poprawnie wskazuje podstawowe identyfikatory pacjenta i przydatne funkcje (status, diagnoza, filtrowanie), ale jest zbyt powierzchowna i pomija wiele istotnych danych operacyjnych wymaganych w Księdze Przychodni. Brak kluczowych elementów obniża jej wartość praktyczną dla użytkownika systemu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "płeć",
+          "adres zamieszkania",
+          "numer kontaktowy",
+          "informacje ubezpieczeniowe",
+          "pełna historia chorób",
+          "data ostatniej wizyty",
+          "zalecane leki",
+          "planowane procedury (zamiast daty ostatniej wizyty podano datę pierwszego przyjęcia)"
+        ],
+        "strengths": [
+          "imię i nazwisko",
+          "data urodzenia",
+          "PESEL/identyfikator pacjenta",
+          "aktualny status (aktywny/nieaktywny)",
+          "diagnoza główna",
+          "dodatkowe notatki/zalecenia",
+          "możliwość filtrowania danych"
+        ]
+      },
+      "timestamp": "2026-04-17T23:25:20.725673"
+    },
+    {
+      "question_id": 52,
+      "original_question": "Jakie działania korygujące mogą być konieczne w przypadku przekroczenia limitu kosztowego dla danego leku?",
+      "similarity_score": 0.9332,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź trafnie proponuje kluczowe działania operacyjne (zmiana dostawcy, negocjacje, monitorowanie kosztów, optymalizacja logistyki) i dodaje użyteczną sugestię konsultacji z organami. Brakuje jednak kilku istotnych zaleceń z oczekiwanej odpowiedzi (zmniejszenie ilości zamawianego leku, ewentualne podniesienie ceny sprzedaży) oraz brakuje wyraźnego zalecenia, by system natychmiast i czytelnie informował użytkownika.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak zmniejszenia ilości zamawianego leku; brak sugestii podniesienia ceny sprzedaży końcowej; brak wskazania konieczności natychmiastowego i zrozumiałego powiadomienia użytkownika; literówka \"kostnego\" zamiast \"kosztowego\""
+        ],
+        "strengths": [
+          "wspomniana zmiana dostawcy; negocjacje cenowe; monitorowanie kosztów; analiza i optymalizacja procesów logistycznych/magazynowych; propozycja konsultacji z organami nadzorczymi"
+        ]
+      },
+      "timestamp": "2026-04-17T23:25:38.022257"
+    },
+    {
+      "question_id": 53,
+      "original_question": "Jak system może automatycznie dokonać wpisu o przyjęciu pacjenta na oddział po zakończeniu pobytu na Izbie Przyjęć?",
+      "similarity_score": 0.946,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź modelu trafnie opisuje automatyczne generowanie wpisu, przypisanie unikalnego identyfikatora oraz przekazywanie diagnozy, procedur i planu leczenia oraz sugeruje integrację z bazą danych, co pokrywa główną intencję. Brakuje jednak wzmianki o mechanizmach weryfikacji poprawności danych przed automatycznym wpisem, możliwości manualnej korekty oraz informacji o zużytym sprzęcie i materiałach, które były wymienione w odpowiedzi oczekiwanej.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "- brak mechanizmów weryfikacji poprawności danych przed automatycznym wpisem; - brak możliwości manualnej korekty przez personel; - brak przekazywania informacji o zużytym sprzęcie i materiałach"
+        ],
+        "strengths": [
+          "- opis automatycznego generowania wpisu po procedurach; - uwzględnienie przypisania unikalnego identyfikatora; - propozycja integracji i synchronizacji z bazą danych szpitala"
+        ]
+      },
+      "timestamp": "2026-04-17T23:25:53.686520"
+    },
+    {
+      "question_id": 54,
+      "original_question": "Jak system powinien powiadamiać pracownika medycznego o ewentualnych błędach w formularzu?",
+      "similarity_score": 0.9015,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź trafnie wskazuje na istotne mechanizmy (ostrzeżenia podczas wypełniania, walidacje przed zapisem, możliwość edycji), ale jest zbyt ogólna i pomija kluczowe wymagania z oczekiwanej odpowiedzi dotyczące formy komunikatów i ich treści. Braki te ograniczają praktyczną wartość wskazówek przy projektowaniu czytelnego systemu powiadomień o błędach.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wyraźnego wskazania komunikatów na poziomie poszczególnych pól; Brak ogólnego podsumowania błędów na formularzu; Brak opisu treści komunikatów (rodzaj błędu",
+          "sugerowane sposoby poprawy",
+          "ewentualne konsekwencje np. ryzyko błędnej diagnozy); Brak wzmianki o wizualnym wyróżnieniu (kolorystyka",
+          "ikony); Brak informacji o priorytetyzacji i sposobie prezentacji wielu błędów"
+        ],
+        "strengths": [
+          "Zawiera sugestię alertów/ostrzeżeń podczas wypełniania; Rekomenduje mechanizmy walidacyjne automatycznie sprawdzające dane przed zapisem; Podkreśla ważność możliwości edycji błędnie wprowadzonych informacji bez ponownego wypełniania formularza"
+        ]
+      },
+      "timestamp": "2026-04-17T23:26:08.004430"
+    },
+    {
+      "question_id": 55,
+      "original_question": "Jakie środki bezpieczeństwa należy zastosować, aby zapewnić poufność informacji o zakazie informowania o pobycie pacjenta?",
+      "similarity_score": 0.9307,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytoryczna i pokrywa kluczowe mechanizmy (szyfrowanie, kontrola dostępu, logowanie, audyty, szkolenia), więc będzie użyteczna operacyjnie. Brakuje jednak jawnego odniesienia do zasady \"need-to-know\", specyfikacji szyfrowania w tranzycie i w spoczynku oraz wyraźnego wymogu autoryzacji wielopoziomowej, co obniża kompletność implementacyjną.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wyraźnego odwołania do zasady \"need-to-know\"",
+          "brak wskazania autoryzacji wielopoziomowej (multi‑level/multi‑factor)",
+          "brak rozróżnienia szyfrowania w tranzycie i w spoczynku"
+        ],
+        "strengths": [
+          "wzmianka o szyfrowaniu danych",
+          "ograniczeniu dostępu do upoważnionego personelu",
+          "mechanizmach kontroli dostępu",
+          "logowaniu aktywności",
+          "regularnych audytach i szkoleniu personelu"
+        ]
+      },
+      "timestamp": "2026-04-17T23:26:25.604695"
+    },
+    {
+      "question_id": 56,
+      "original_question": "Jakie mechanizmy powinny być dostępne przy przełączaniu się między rejestrami przychodzącej i wychodzącej korespondencji?",
+      "similarity_score": 0.9411,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź modelu pokrywa kluczowe rozwiązania (intuicyjna nawigacja, filtrowanie) oraz dodaje przydatne pomysły (podgląd obu rejestrów, automatyczne odświeżanie). Brakuje jednak dwóch istotnych elementów z oczekiwanej odpowiedzi: zapamiętywania ostatniego typu sprawy oraz wyraźnego wskazania sortowania dokumentów, co obniża praktyczną użyteczność.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak zapamiętywania ostatnio wybranego typu sprawy; Brak wzmianki o sortowaniu dokumentów"
+        ],
+        "strengths": [
+          "Intuicyjna nawigacja (menu rozwijane/ikony); Propozycja filtrowania treści; Sugestia podglądu obu rejestrów i automatycznego odświeżania danych"
+        ]
+      },
+      "timestamp": "2026-04-17T23:26:39.200413"
+    },
+    {
+      "question_id": 57,
+      "original_question": "Dlaczego zarządzanie architekturą trójwarstwową jest istotne dla administratora systemu?",
+      "similarity_score": 0.932,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu trafnie i zwięźle oddaje główny przekaz oczekiwanej odpowiedzi — opisuje podział na warstwy oraz korzyści w zakresie utrzymania i reakcji na problemy. Dodatkowe uwagi o stabilności, skalowalności i bezpieczeństwie są poprawne i nie wprowadzają sprzeczności z danymi.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "poprawne odwzorowanie podziału warstw (prezentacja",
+          "aplikacja",
+          "baza)",
+          "wskazanie korzyści: lepsza organizacja kodu",
+          "łatwiejsze utrzymanie",
+          "szybsza reakcja na awarie",
+          "wzmianka o stabilności",
+          "skalowalności i bezpieczeństwie",
+          "podkreślenie ułatwionej współpracy między zespołami"
+        ]
+      },
+      "timestamp": "2026-04-17T23:26:52.080747"
+    },
+    {
+      "question_id": 58,
+      "original_question": "Jakie kryteria wyszukiwania dokumentów powinny być dostępne dla użytkownika?",
+      "similarity_score": 0.9499,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź dobrze opisuje podstawowe kryteria wyszukiwania (nazwa, daty, kategorie, tagi) oraz przydatne funkcje (sortowanie, filtrowanie wielokryterialne), ale pomija istotne elementy wymagane w oczekiwanej odpowiedzi, takie jak przeszukiwanie treści dokumentu, autor, status publikacji i szczegółowe metadane (typ/format/rozmiar). Z powodu tych braków wartość operacyjna odpowiedzi jest ograniczona, choć nie występują sprzeczności faktograficzne.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak przeszukiwania treści dokumentu",
+          "brak wyszukiwania po autorze",
+          "brak filtra statusu publikacji",
+          "brak filtrów po metadanych (typ dokumentu",
+          "format pliku",
+          "rozmiar)"
+        ],
+        "strengths": [
+          "wymienione nazwa dokumentu",
+          "data utworzenia/ostatniej modyfikacji",
+          "kategorie",
+          "tagi; proponowane filtry kontekstowe (np. otwarte w określonej dacie",
+          "projekt); wsparcie sortowania i filtrowania po wielu kryteriach jednocześnie",
+          "zwięzłość odpowiedzi"
+        ]
+      },
+      "timestamp": "2026-04-17T23:27:07.144015"
+    },
+    {
+      "question_id": 59,
+      "original_question": "Jakie technologie szyfrowania mogą być zaimplementowane w systemie, aby zapewnić bezpieczne połączenie z serwerem?",
+      "similarity_score": 0.8862,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź poprawnie wymienia kluczowe technologie (SSL/TLS, AES, RSA) i proponuje dodatkowe środki (VPN, 2FA), jest zwięzła i merytoryczna. Brakuje jednak istotnej rekomendacji dotyczącej regularnej aktualizacji/odnawiania certyfikatów oraz wskazania stosowania aktualnych wersji TLS i bezpiecznych zestawów szyfrów, co obniża jej kompletność względem oczekiwań.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wzmianki o regularnej aktualizacji/odnawianiu certyfikatów SSL (zapobieganie MITM); Brak wskazania konieczności stosowania aktualnych wersji TLS i silnych zestawów szyfrów"
+        ],
+        "strengths": [
+          "Wymieniono SSL/TLS jako mechanizm zabezpieczający komunikację; Wskazano algorytmy AES i RSA; Zaproponowano dodatkowe środki (VPN",
+          "2FA); Zwięzłość i merytoryczność odpowiedzi"
+        ]
+      },
+      "timestamp": "2026-04-17T23:27:26.739989"
+    },
+    {
+      "question_id": 60,
+      "original_question": "Jakie parametry hasła mogą być zalecane przez administratora systemu dla kont Pacjentów na Portalu Pacjenta?",
+      "similarity_score": 0.9514,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytoryczna i praktyczna — zaleca odpowiednio silne hasło, unikanie danych osobistych, wprowadzenie 2FA oraz przypomnienia o zmianie hasła. Brakuje jednak istotnego elementu z oczekiwanej odpowiedzi: opisu bezpiecznego mechanizmu resetowania hasła (link e‑mail z dodatkowym potwierdzeniem tożsamości) oraz drobnego doprecyzowania, że warto używać jednocześnie cyfr i znaków specjalnych.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wzmianki o bezpiecznym mechanizmie resetowania hasła (link e‑mail + dodatkowe potwierdzenie tożsamości); użyto „cyfr lub symboli” zamiast jednoznacznego zalecenia użycia zarówno cyfr",
+          "jak i znaków specjalnych"
+        ],
+        "strengths": [
+          "Zalecenie dłuższego (12 znaków) i silnego hasła; wskazanie mieszanki wielkich i małych liter; sugestia 2FA (np. SMS) jako dodatkowej ochrony; przypomnienie o regularnej zmianie haseł i reakcji przy podejrzeniu naruszenia"
+        ]
+      },
+      "timestamp": "2026-04-17T23:27:44.467625"
+    },
+    {
+      "question_id": 61,
+      "original_question": "Jakie technologie mogą być wykorzystane do automatycznego generowania kolejki oczekujących na wizyty?",
+      "similarity_score": 0.8958,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź jest praktyczna i wskazuje użyteczne rozwiązania (CRM, dedykowane aplikacje, zabezpieczenia, open source), ale pomija kluczowe aspekty oczekiwanej odpowiedzi — brak konkretnych algorytmów kolejkowania oraz brak wskazania języków programowania i baz danych. Jest zbyt ogólna dla potrzeb implementacyjnych, choć użyteczna na poziomie biznesowym.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wskazania algorytmów planowania (np. FIFO",
+          "priorytetowe); Brak sugestii języków programowania (Python/Java/C++); Brak wzmianki o bazach danych do przechowywania wizyt; Brak szczegółów dotyczących reguł generowania kolejki i integracji systemowej"
+        ],
+        "strengths": [
+          "Wskazanie praktycznych rozwiązań (CRM",
+          "dedykowane aplikacje/platformy); Zwrócenie uwagi na zabezpieczenia danych osobowych; Sugerowanie użycia rozwiązań open source i modułów integracyjnych; Wspomnienie integracji z kalendarzem i powiadomieniami"
+        ]
+      },
+      "timestamp": "2026-04-17T23:27:57.452793"
+    },
+    {
+      "question_id": 62,
+      "original_question": "Jakie są potencjalne problemy związane z wyborem sposobu rozliczania umowy przy definiowaniu pakietu usług?",
+      "similarity_score": 0.9697,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź dobrze oddaje kluczowe ryzyka: kwestie prawne, konieczność transparentności oraz kontrolę i dostosowywanie warunków umowy, więc jest użyteczna dla użytkownika. Brakuje w niej jednak wyraźnego wskazania na konieczność dostosowania systemu rozliczeń do specyfiki usług medycznych oraz podkreślenia potrzeby precyzyjnego raportowania i analizy danych, dlatego nie daje pełnej zgodności z oczekiwaną odpowiedzią.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wyraźnego wskazania konieczności dostosowania systemu rozliczeń do specyfiki usług medycznych; brak wzmianki o zaawansowanych mechanizmach obsługi finansowej; brak podkreślenia potrzeby precyzyjnego systemu raportowania i analizy danych"
+        ],
+        "strengths": [
+          "uwzględnienie ryzyka konfliktów z regulacjami prawnymi; akcent na transparentność dla pacjenta i placówki; uwzględnienie monitorowania zmian cen i dostosowywania umów; proponowanie mechanizmów kontroli procesu rozliczeniowego"
+        ]
+      },
+      "timestamp": "2026-04-17T23:28:14.625706"
+    },
+    {
+      "question_id": 63,
+      "original_question": "Jakie informacje powinny być zawarte w rejestracji pobytu pacjenta na Izbie Przyjęć?",
+      "similarity_score": 0.9543,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź modelu zawiera ważne elementy administracyjne (identyfikator, data/godzina przyjęcia, tryb przyjęcia, informacje o skierowaniu i ubezpieczeniu) oraz uwzględnia alergie, co zwiększa użyteczność. Jednak pominęła kilka kluczowych danych medycznych i administracyjnych wymaganych przez system (np. data urodzenia, płeć, choroby przewlekłe, leki, wcześniejsze wizyty, przypisany personel), co znacząco ogranicza jej wartość operacyjną.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak daty urodzenia",
+          "Brak płci pacjenta",
+          "Brak informacji o chorobach przewlekłych",
+          "Brak informacji o aktualnie przyjmowanych lekach",
+          "Brak informacji o wcześniejszych wizytach pacjenta",
+          "Brak informacji o przypisanym personelu medycznym",
+          "Brak wyraźnych danych kontaktowych pacjenta (wspomniano tylko osobę zgłaszającą)"
+        ],
+        "strengths": [
+          "Zawiera imię i nazwisko oraz PESEL/identyfikator",
+          "Zawiera datę i godzinę przyjęcia",
+          "Uwzględnia tryb przyjęcia (nagły/planowy)",
+          "Zawiera informacje o skierowaniu (placówka",
+          "data",
+          "lekarz)",
+          "Uwzględnia informacje o ubezpieczeniu/sposobie pokrycia kosztów",
+          "Wspomina o alergiach i dodatkowych uwagach"
+        ]
+      },
+      "timestamp": "2026-04-17T23:28:32.969752"
+    },
+    {
+      "question_id": 64,
+      "original_question": "Jakie potencjalne problemy mogą wystąpić przy definiowaniu panelu dla konkretnej diagnozy ICD-10?",
+      "similarity_score": 0.9395,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź trafnie wskazuje kluczowe techniczne ryzyka (błędne kody, nieaktualne dane, spójność między modułami, walidacje) i proponuje praktyczne środki zapobiegawcze. Brakuje jednak istotnych aspektów operacyjno-prawnych (ochrona danych, dostęp/role, zgodność z przepisami) oraz jednoznacznego powiązania panelu z rzeczywistym stanem klinicznym pacjenta, dlatego ocena obniżona o 1 poziom.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o poufności danych i zgodności z przepisami (RODO/hipotetyczne lokalne regulacje); brak explicitnej uwagi na konieczność powiązania/zweryfikowania panelu z faktycznym stanem zdrowia pacjenta (kliniczna weryfikacja); brak wzmianki o mechanizmach audytu/historyczności zmian i kontroli dostępu"
+        ],
+        "strengths": [
+          "identyfikuje ryzyko przypisania błędnych kodów; podkreśla konieczność regularnej aktualizacji bazy danych; zwraca uwagę na spójność między modułami; wskazuje na konflikty/dependencje pól; proponuje mechanizmy walidacyjne zapobiegające błędnej rejestracji danych"
+        ]
+      },
+      "timestamp": "2026-04-17T23:28:55.034494"
+    },
+    {
+      "question_id": 65,
+      "original_question": "Jak można zautomatyzować proces generowania imiennych certyfikatów ukończenia szkolenia na podstawie listy osób szkolonych w pliku Excel?",
+      "similarity_score": 0.9088,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź trafnie wskazuje praktyczne opcje automatyzacji (biblioteki do obsługi Excela, generowanie PDF, użycie Word/LibreOffice oraz szablonów) i dodaje istotne uwagi o integracji z bazą danych oraz ochronie danych osobowych, co czyni ją użyteczną dla użytkownika. Brak merytorycznych błędów i odpowiedź jest zwięzła, zgodna z oczekiwaną intencją.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "nie wymieniono explicite LaTeX/VBA jako przykładowych narzędzi; brak szczegółowego opisu mapowania pól Excela do szablonu i mechanizmów kontroli błędów/walidacji"
+        ],
+        "strengths": [
+          "wskazanie bibliotek do obsługi Excela i generowania dokumentów; sugerowanie użycia Word/LibreOffice i szablonów; rekomendacja integracji z bazą danych dla dużych zbiorów; uwzględnienie ochrony danych osobowych (RODO)"
+        ]
+      },
+      "timestamp": "2026-04-17T23:29:11.272660"
+    },
+    {
+      "question_id": 66,
+      "original_question": "Jakie dane powinny być możliwe do zbiorczej modyfikacji w pozycjach rozliczeniowych umów?",
+      "similarity_score": 0.9051,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu zawiera wszystkie kluczowe pola wymagane przez oczekiwaną odpowiedź (numer umowy, zakres świadczeń, wyróżnik, świadczenie jednostkowe) oraz sensowne rozszerzenia (edycja dat faktury/płatności, możliwość dodawania pól), co zwiększa użyteczność. Jest zwięzła i merytoryczna, więc spełnia intencję użytkownika bez niepotrzebnego echowania pytania.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wymienienia mechanizmów kontroli dostępu/uprawnień; brak wzmianki o walidacji i spójności danych (transakcje/rollback); brak informacji o audycie/śledzeniu historii zmian; brak szczegółów dotyczących UI/UX i ograniczeń masowych operacji"
+        ],
+        "strengths": [
+          "zawiera wszystkie wymagane pola; dodaje praktyczne rozszerzenia (edycja dat",
+          "elastyczność pól bez ingerencji w kod); zwięzła i bez echo"
+        ]
+      },
+      "timestamp": "2026-04-17T23:29:30.490545"
+    },
+    {
+      "question_id": 67,
+      "original_question": "Jakie informacje powinny być przechowywane w cyfrowym archiwum dokumentów medycznych pacjentów?",
+      "similarity_score": 0.9395,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu obejmuje kluczowe elementy oczekiwane (diagnozy, wyniki badań, zalecenia, historia hospitalizacji, alergie, notatki) i sensownie rozszerza je o dane identyfikacyjne oraz kwestie uprawnień dostępu, co zwiększa jej użyteczność systemową. Brak sprzeczności faktograficznych i odpowiedź jest zwięzła oraz merytoryczna.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"brak wyraźnego",
+          "jawnego wymienienia stosowanych leków (choć 'terapie' jest wspomniane)\""
+        ],
+        "strengths": [
+          "\"zawiera istotne elementy medyczne wymagane w archiwum\"",
+          "\"dodatkowe informacje identyfikacyjne poprawiają kompletność rekordu\"",
+          "\"uwzględnienie uprawnień dostępu zwiększa praktyczną wartość i bezpieczeństwo\""
+        ]
+      },
+      "timestamp": "2026-04-17T23:29:49.029131"
+    },
+    {
+      "question_id": 68,
+      "original_question": "Jakie informacje powinny być prezentowane w rejestrze spraw dla pracownika biura obsługi klienta?",
+      "similarity_score": 0.9553,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu pokrywa wszystkie kluczowe elementy wymienione w oczekiwanej odpowiedzi (numer, data, status, priorytet, przypisany pracownik, terminy, załączniki, historia zmian) i robi to zwięźle oraz bez sprzeczności. Forma jest praktyczna i wystarczająca do wykorzystania operacyjnego przez użytkownika.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "kompletność kluczowych pól; zwięzłość i merytoryczność; uwzględnienie priorytetów",
+          "terminów",
+          "załączników i historii zmian"
+        ]
+      },
+      "timestamp": "2026-04-17T23:30:05.541529"
+    },
+    {
+      "question_id": 69,
+      "original_question": "Jak działa wyszukiwarka pełnotekstowa w systemie SEOD?",
+      "similarity_score": 0.9292,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zwięzła i trafnie opisuje podstawową funkcjonalność wyszukiwarki (przeszukiwanie dokumentów, filtrowanie, sugestie). Brakuje jednak wymienionych w oczekiwanej odpowiedzi kluczowych mechanizmów NLP (tokenizacja, stemming, lematyzacja, synonimy, korekcje) oraz odniesienia do metadanych i zdefiniowanych rejestrów, co obniża kompletną merytoryczność.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o tokenizacji; brak wzmianki o stemmingu/lematyzacji; brak wzmianki o obsłudze synonimów i korekcji (spellcheck); brak odniesienia do przeszukiwania metadanych i zdefiniowanych rejestrów systemu"
+        ],
+        "strengths": [
+          "opis podstawowego działania fulltext (fraza/słowo kluczowe",
+          "analiza dokumentów",
+          "lista wyników); uwzględnienie konfiguracji filtrów (daty",
+          "kategorie); propozycja podpowiedzi i sugestii alternatywnych słów"
+        ]
+      },
+      "timestamp": "2026-04-17T23:30:19.409801"
+    },
+    {
+      "question_id": 70,
+      "original_question": "Jakie informacje powinny być uwzględnione przy przypisywaniu beneficjentów do Umów w systemie?",
+      "similarity_score": 0.9615,
+      "evaluation": {
+        "level": 4,
+        "justification": "Model dobrze pokrywa większość praktycznych aspektów (identyfikator, data urodzenia, adres, edycja przez administratora, zabezpieczenia i audyt zmian), co zwiększa użyteczność systemu. Brakuje jednak wyraźnego wymienienia danych kontaktowych (e-mail, telefon) oraz jednoznacznego określenia uprawnień beneficjenta w kontekście umowy, co obniża wartość operacyjną odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak danych kontaktowych (e-mail",
+          "telefon); brak wyraźnego określenia uprawnień/zakresu dostępu beneficjenta"
+        ],
+        "strengths": [
+          "wskazanie imienia i nazwiska",
+          "numeru/unikalnego kodu identyfikacji",
+          "data urodzenia",
+          "adres zamieszkania; zalecenie edycji przez administratora; sugestie zabezpieczeń przed nieautoryzowanym przypisaniem i monitorowania historii zmian"
+        ]
+      },
+      "timestamp": "2026-04-17T23:30:37.344186"
+    },
+    {
+      "question_id": 71,
+      "original_question": "Jakie korzyści przynosi podział pacjentów na lekarzy i gabinety podczas przygotowywania listy pacjentów do przyjęcia?",
+      "similarity_score": 0.9435,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź zwięźle i trafnie oddaje kluczowe korzyści podziału pacjentów: organizację pracy, planowanie zasobów oraz monitorowanie obciążenia, co odpowiada oczekiwanej odpowiedzi. Brakuje jedynie eksplicytnej wzmianki o przypisaniu do konkretnych gabinetów i wpływie na komfort pacjentów, co nie obniża istotnie użyteczności.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"Brak wyraźnego wskazania przypisania konkretnych pacjentów do gabinetów i jego wpływu na komfort pacjentów\""
+        ],
+        "strengths": [
+          "\"Zwięzłość i brak 'echo' pytania\"",
+          "\"Uwzględnienie organizacji pracy oraz unikania konfliktów terminowych\"",
+          "\"Wskazanie planowania zasobów i monitorowania obciążenia lekarzy/gabinetów wpływającego na jakość usług\""
+        ]
+      },
+      "timestamp": "2026-04-17T23:30:53.606868"
+    },
+    {
+      "question_id": 72,
+      "original_question": "Jakie mechanizmy zabezpieczeń należy uwzględnić podczas edycji jednostki w słowniku organizacyjnym?",
+      "similarity_score": 0.9526,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź modelu poprawnie uwzględnia kluczowe aspekty bezpieczeństwa: uwierzytelnianie/autoryzacja, kontrolę uprawnień oraz logowanie i możliwość przywracania zmian. Brakuje jednak wspomnienia o walidacji wprowadzanych danych (np. unikatowa nazwa jednostki), co obniża kompletność odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak walidacji danych (np. unikatowa nazwa jednostki)"
+        ],
+        "strengths": [
+          "uwierzytelnianie i autoryzacja; kontrola uprawnień/ograniczenie edycji; logowanie operacji i możliwość przywracania wersji; ochrona przed przypadkowymi/złośliwymi zmianami; propozycja blokad edycji"
+        ]
+      },
+      "timestamp": "2026-04-17T23:31:10.387680"
+    },
+    {
+      "question_id": 73,
+      "original_question": "Jakie informacje dotyczące dostępności łóżek powinny być uwzględnione w systemie zarządzania?",
+      "similarity_score": 0.9435,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź modelu trafnie opisuje kluczowe funkcjonalności (dostępność, zajętość, historia zmian, integracje i powiadomienia), ale pomija kilka istotnych, wymienionych w oczekiwanej odpowiedzi elementów operacyjnych. Brak informacji o całkowitej liczbie łóżek, stanie pojedynczego łóżka (np. dezynfekcja/konserwacja) oraz dacie ostatniej aktualizacji obniża praktyczną użyteczność systemu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak całkowitej liczby łóżek na oddziale/sali",
+          "brak explicitnego pola stanu łóżka (dostępne/dezynfekcja/konserwacja)",
+          "brak daty ostatniej aktualizacji statusu",
+          "brak imienia/nazwiska i diagnozy pacjenta (tylko ID)"
+        ],
+        "strengths": [
+          "informacja o zajętych i wolnych łóżkach per oddział/sala",
+          "historia zmian stanu (kto/ kiedy)",
+          "daty ostatnich rezerwacji",
+          "mechanizmy powiadomień o zwolnieniu łóżka",
+          "integracja z systemami szpitalnymi",
+          "uwzględnienie identyfikatora pacjenta"
+        ]
+      },
+      "timestamp": "2026-04-17T23:31:26.751215"
+    },
+    {
+      "question_id": 74,
+      "original_question": "Jakie mogą być potencjalne wyzwania z implementacją modułu sprawdzania pisowni w Systemie medycznym?",
+      "similarity_score": 0.9127,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź trafnie porusza kluczowe aspekty techniczne: wydajność, zasoby obliczeniowe, integrację z istniejącymi systemami oraz specyfikę języka polskiego. Brakuje jednak wyraźnego wskazania potrzeby dostosowania słownika do terminologii medycznej (nazwy leków, procedur) oraz zapewnienia spójności sprawdzania na różnych platformach, co obniża jej wartość operacyjną.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wskazania potrzeby adaptacji słownika do terminologii medycznej (leki",
+          "procedury)",
+          "brak eksplicytnej wzmianki o zapewnieniu spójności sprawdzania pisowni między platformami"
+        ],
+        "strengths": [
+          "omówiono wymagania wydajnościowe i zasoby obliczeniowe",
+          "uwzględniono specyfikę języka polskiego i potrzebę zaawansowanych algorytmów",
+          "poruszono integrację z istniejącymi systemami oraz potrzebę klarownych komunikatów dla użytkowników"
+        ]
+      },
+      "timestamp": "2026-04-17T23:31:40.121190"
+    },
+    {
+      "question_id": 75,
+      "original_question": "Jakie informacje powinny być zawarte na liście uprawnień dla użytkownika administrującego systemem?",
+      "similarity_score": 0.9498,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź obejmuje kluczowe elementy oczekiwanej treści: nazwę uprawnienia, opis zakresu i ograniczeń, datę dodania/modyfikacji oraz identyfikator osoby zarządzającej, a dodatkowo sugeruje filtrowanie i prezentację hierarchii, co zwiększa użyteczność. Brak rozbudowanych wyjaśnień nie obniża oceny, ponieważ intencja jest w pełni zrealizowana i odpowiedź jest zwięzła oraz merytoryczna.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak explicite wskazania „zasobów lub funkcji",
+          "do których uprawnienie jest przypisane” — choć częściowo pokryte przez „zakres działania”"
+        ],
+        "strengths": [
+          "zwięzłość",
+          "uwzględnienie dat i osoby odpowiedzialnej",
+          "opis ograniczeń/warunków",
+          "propozycja filtrowania",
+          "sugestia hierarchii uprawnień"
+        ]
+      },
+      "timestamp": "2026-04-17T23:31:56.761956"
+    },
+    {
+      "question_id": 76,
+      "original_question": "Dlaczego flaga określająca czy pole listy jest obowiązkowe jest istotna dla użytkowników formularza?",
+      "similarity_score": 0.9556,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu w pełni realizuje intencję oczekiwanej odpowiedzi, wskazując na konieczność oznaczania pola jako obowiązkowego dla kompletności danych i zapobiegania przesyłaniu formularza bez wartości. Jest zwięzła, merytoryczna i poprawnie eksponuje konsekwencje po stronie użytkownika i systemu.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "jasne wyjaśnienie wpływu na użytkownika; wskazanie konsekwencji dla systemu (uniknięcie błędów/interwencji); zwięzła i trafna forma"
+        ]
+      },
+      "timestamp": "2026-04-17T23:32:09.578208"
+    },
+    {
+      "question_id": 77,
+      "original_question": "Jakie informacje powinny być uwzględnione przy blokowaniu dostępu dla użytkowników w systemie SEOD?",
+      "similarity_score": 0.8965,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź modelu poprawnie wskazuje kluczowe pola (identyfikator, datę, powód) i dodaje praktyczne elementy (konsekwencje, możliwość odwołania), co czyni ją użyteczną operacyjnie. Brakuje jednak dwóch istotnych elementów wymienionych w oczekiwanej odpowiedzi — mechanizmu potwierdzenia blokady i rejestrowania logów — co obniża kompletność praktyk administracyjnych.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"brak mechanizmu potwierdzenia blokady (zapobieganie przypadkowym działaniom)\"",
+          "\"brak wzmianki o rejestrowaniu logów dla audytu i transparentności\"",
+          "\"nie wspomniano explicite o dodatkowych informacjach przydatnych dla innych administratorów\""
+        ],
+        "strengths": [
+          "\"wymieniono identyfikator użytkownika (imię i nazwisko lub unikalny ID)\"",
+          "\"podano datę i powód blokady\"",
+          "\"dodano informacje o konsekwencjach oraz o możliwości odwołania/odblokowania przez administratora\""
+        ]
+      },
+      "timestamp": "2026-04-17T23:32:25.022293"
+    },
+    {
+      "question_id": 78,
+      "original_question": "Jakie informacje powinny być zawarte w definicji pakietu usług medycznych?",
+      "similarity_score": 0.9538,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź modelu trafnie uwzględnia kluczowe elementy operacyjne: zakres usług, koszty (w tym dodatkowe opłaty), okres obowiązywania oraz warunki zmiany/anulowania i konsekwencje prawne. Brakuje jednak informacji o dostępności pakietu dla różnych grup pacjentów oraz wyraźnych limitów/wykluczeń i zaleceń dotyczących korzystania, co ogranicza pełną użyteczność dla użytkownika.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak informacji o dostępności dla grup pacjentów (np. dzieci",
+          "seniorzy)",
+          "brak wyraźnych limitów/wykluczeń usług",
+          "brak zaleceń/ograniczeń dotyczących korzystania z pakietu"
+        ],
+        "strengths": [
+          "uwzględnienie zakresu świadczonych usług",
+          "szczegółów kosztowych (cena/stawka",
+          "dodatkowe koszty)",
+          "okres obowiązywania umowy",
+          "warunki zmiany/anulowania oraz konsekwencje prawne"
+        ]
+      },
+      "timestamp": "2026-04-17T23:32:40.218137"
+    },
+    {
+      "question_id": 79,
+      "original_question": "Jakie działania powinny być podjęte w przypadku błędnie wypełnionego formularza przyjęcia pacjenta?",
+      "similarity_score": 0.8943,
+      "evaluation": {
+        "level": 2,
+        "justification": "Odpowiedź skupia się na korekcji danych po wykryciu błędu, audycie i szkoleniach, ale nie realizuje kluczowych funkcjonalnych wymagań UX/systemu formularzy. Brakuje informacji o umożliwieniu użytkownikowi poprawienia danych przed zapisem, czytelnych komunikatach o błędach, wskazaniu pól oraz zachowaniu danych podczas odświeżenia.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak możliwości poprawienia danych przed zapisaniem",
+          "Brak wymienienia czytelnych komunikatów o błędach i wskazania konkretnych pól",
+          "Brak mechanizmu zapisu tymczasowego/draft podczas poprawiania",
+          "Brak zachowania wprowadzonych danych po odświeżeniu lub powrocie do formularza",
+          "Brak informacji o walidacji inline i UX"
+        ],
+        "strengths": [
+          "Proponuje korektę danych w systemie/manualną edycję",
+          "Zaleca dodanie notatki z przyczyną błędu i osobą odpowiedzialną",
+          "Podkreśla monitorowanie historii zmian dla transparentności",
+          "Sugeruje szkolenia personelu w celu redukcji błędów"
+        ]
+      },
+      "timestamp": "2026-04-17T23:32:55.852213"
+    },
+    {
+      "question_id": 80,
+      "original_question": "Jakie mechanizmy warto uwzględnić w module definiowania grafików dostępności, aby usprawnić proces planowania harmonogramu pracy?",
+      "similarity_score": 0.9123,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź porusza istotne elementy automatyzacji (dopasowywanie slotów), powiadomień i integracji oraz raportowania, ale jest zbyt ogólna i pomija kilka kluczowych funkcji wskazanych w oczekiwanej odpowiedzi. Z uwagi na brak ważnych mechanizmów (kalendarz interaktywny, harmonogramy cykliczne, podgląd zmian w czasie rzeczywistym, raportowanie nadgodzin/nieobecności) uznaję ją za zadowalającą, lecz nie w pełni wystarczającą.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "kalendarz interaktywny; definiowanie cyklicznych harmonogramów (np. tygodniowych); podgląd zmian w czasie rzeczywistym; raportowanie nadgodzin i nieobecności; brak specyficznej integracji z systemem rezerwacji/pacjentów (wspomniano CRM ogólnie)"
+        ],
+        "strengths": [
+          "automatyczne dopasowywanie dostępnych slotów; powiadomienia o konfliktach/niedostępnościach; możliwość generowania raportów z danych grafiku; rekomendacja intuicyjnego interfejsu; wskazanie potrzeby integracji z zewnętrznymi systemami"
+        ]
+      },
+      "timestamp": "2026-04-17T23:33:10.332290"
+    },
+    {
+      "question_id": 81,
+      "original_question": "Jakie są potencjalne problemy z dodawaniem pola daty do formularza?",
+      "similarity_score": 0.9304,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź pokrywa kluczowe zagadnienia: obsługę różnych formatów dat, konwersję, zgodność ze standardami (ISO 8601), walidację zakresów oraz responsywność i czytelne komunikaty. Brakuje jedynie wyraźnego wskazania wsparcia dla lokalizacji/języków, co jest drobnym, niewpływającym krytycznie niedociągnięciem.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wyraźnego wskazania wsparcia dla lokalizacji/języków (i18n)"
+        ],
+        "strengths": [
+          "Obsługa różnych formatów dat i konwersji; Wzmianka o standardzie ISO 8601; Walidacja zakresów i unikanie dat przyszłych; Responsywność interfejsu podczas edycji; Klarowne komunikaty zwrotne"
+        ]
+      },
+      "timestamp": "2026-04-17T23:33:22.598708"
+    },
+    {
+      "question_id": 82,
+      "original_question": "Jakie kroki powinny być podjęte przez system po anulowaniu zarejestrowanej wizyty?",
+      "similarity_score": 0.9287,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź poprawnie opisuje automatyczną aktualizację kalendarza, powiadomienia (e-mail/SMS) i audit logging, co jest istotne operacyjnie. Brakuje jednak kluczowego elementu z oczekiwanej odpowiedzi — przeliczenia i dostosowania kolejki oczekujących oraz jasnej informacji o proponowaniu nowego terminu lub możliwości samodzielnego przełożenia wizyty.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak przeliczenia i dostosowania kolejki oczekujących pacjentów; brak propozycji nowego terminu lub mechanizmu samodzielnego przełożenia przez pacjenta; niejasne/niepoprawne sformułowanie \"informatyka pacjenta\"; brak jednoznacznego wskazania zwolnienia zarezerwowanego slotu w harmonogramie personelu"
+        ],
+        "strengths": [
+          "wskazana automatyczna aktualizacja kalendarza; sugerowane powiadomienia e-mail/SMS i potwierdzenie operacji; zapis historii zmian dla celów audytu/raportowania; sugestia powiadomienia innych pracowników"
+        ]
+      },
+      "timestamp": "2026-04-17T23:33:40.751178"
+    },
+    {
+      "question_id": 83,
+      "original_question": "Jakie informacje należy zmapować z Krajowego Systemu e-Faktur na formularzu rejestracji w SEOD, aby umożliwić automatyczne wypełnienie danych faktury?",
+      "similarity_score": 0.9568,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu poprawnie wymienia kluczowe pola niezbędne do mapowania (numer faktury, daty, kwoty, dane kontrahentów, opis, VAT) oraz dodaje praktyczne wskazówki dotyczące formatowania i walidacji, co w pełni realizuje intencję zadania. Brak sprzeczności i zbędnego „echo”; zwięzłość nie obniża wartości merytorycznej.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak jawnego wymienienia adresów sprzedawcy/nabywcy",
+          "Brak wyraźnego wskazania stawki VAT jako pola (wspomniano tylko kwoty VAT)"
+        ],
+        "strengths": [
+          "Wymienia kluczowe pola faktury (numer",
+          "daty",
+          "kwoty netto/VAT/brutto)",
+          "Podaje dane kontrahenta (nazwa",
+          "NIP)",
+          "Uwzględnia opis towarów/usług",
+          "Zwraca uwagę na spójne formatowanie (waluta",
+          "jednostki) i mechanizmy walidacji"
+        ]
+      },
+      "timestamp": "2026-04-17T23:33:53.246942"
+    },
+    {
+      "question_id": 84,
+      "original_question": "Jakie funkcje powinien zawierać dedykowany moduł administracyjny do zarządzania użytkownikami w systemie SEOD?",
+      "similarity_score": 0.9623,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź zawiera większość kluczowych funkcji (dodawanie/edycja/usuwanie użytkowników, zarządzanie rolami/uprawnieniami, raporty, uwzględnienie bezpieczeństwa), więc spełnia główny cel. Brakuje jednak kilku istotnych elementów wskazanych w oczekiwanej odpowiedzi (aktywacja/dezaktywacja kont, przeglądanie logów aktywności, reguły automatyczne), stąd niepełna ocena 5.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wzmianki o aktywacji/dezaktywacji kont; brak eksplicytnego przeglądu logów aktywności; brak opisanych reguł automatycznych (np. blokada po nieudanych logowaniach); reset haseł jedynie pośrednio wspomniany jako \"zmiana hasła\""
+        ],
+        "strengths": [
+          "obsługa CRUD użytkowników; zarządzanie rolami i uprawnieniami; generowanie raportów aktywności; wskazanie dodatkowych użytecznych funkcji (powiadomienia",
+          "przypisywanie zadań); podkreślenie kwestii bezpieczeństwa (uwierzytelnianie i kontrola dostępu)"
+        ]
+      },
+      "timestamp": "2026-04-17T23:34:04.635142"
+    },
+    {
+      "question_id": 85,
+      "original_question": "Jakie informacje powinny być uwzględnione przy nadawaniu numeru sprawie w systemie zarządzania dokumentami?",
+      "similarity_score": 0.919,
+      "evaluation": {
+        "level": 4,
+        "justification": "Model poprawnie wskazuje praktyczne pola (data nadania, nazwa klienta, kategoria/priorytet, tagi) oraz mechanizm kontroli poprawności danych, co jest wartościowe operacyjnie. Brakuje jednak kluczowych elementów systemowych wymienionych w oczekiwanej odpowiedzi — reguł automatycznego generowania numeru oraz wyraźnego uwzględnienia daty utworzenia dokumentu, przypisania do kancelarii/działu i klasyfikacji dokumentu, co ogranicza pełną użyteczność implementacyjną.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak reguł automatycznego generowania numeru (rocznik/numer porządkowy)",
+          "brak pola daty utworzenia dokumentu",
+          "brak wskazania kancelarii/działu",
+          "brak eksplicytnej klasyfikacji dokumentu (poufny/publiczny)"
+        ],
+        "strengths": [
+          "wskazanie unikalnego identyfikatora",
+          "propozycja pola daty nadania numeru",
+          "uwzględnienie nazwy klienta/zamawiającego",
+          "kategoria/priorytet",
+          "dodatkowe tagi do wyszukiwania",
+          "zalecenie mechanizmów walidacji/spójności danych"
+        ]
+      },
+      "timestamp": "2026-04-17T23:34:22.494198"
+    },
+    {
+      "question_id": 86,
+      "original_question": "Jakie informacje powinny być dostępne do edycji w przypadku potrzeby korekty wykonanych czynności?",
+      "similarity_score": 0.9297,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź modelu pokrywa większość istotnych elementów (data, pacjent, opis, załączniki, komentarze) oraz wymienia historię zmian i mechanizmy unikania konfliktów, co czyni ją praktyczną. Brakuje jednak wyraźnego wskazania możliwości edycji kluczowych pól oraz informacji o intuicyjnym interfejsie i walidacji danych, które są krytyczne dla poprawnej operacyjności systemu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak jednoznacznego stwierdzenia możliwości edycji kluczowych pól (rodzaj czynności",
+          "data",
+          "pacjent",
+          "notatki); Brak wzmianki o intuicyjnym interfejsie edycyjnym; Brak opisu walidacji danych zapobiegającej błędom"
+        ],
+        "strengths": [
+          "Wymieniono istotne pola do wyświetlenia: data",
+          "pacjent/nazwa zadania",
+          "opis",
+          "załączniki",
+          "komentarze; Uwzględniono historię zmian i mechanizmy unikania konfliktów; Krótka i merytoryczna forma"
+        ]
+      },
+      "timestamp": "2026-04-17T23:34:33.964158"
+    },
+    {
+      "question_id": 87,
+      "original_question": "Jakie informacje powinny być uwzględnione podczas liczenia świadczeń ZOL, PZP, Rehabilitacji oraz Fizjoterapii?",
+      "similarity_score": 0.9278,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź modelu trafnie obejmuje ogólne aspekty operacyjne (rodzaj świadczenia, daty, liczba sesji, koszty, historia zmian), lecz pomija kilka kluczowych, twardych danych wymaganych w oczekiwanej odpowiedzi. Brak procedur medycznych, pełnych danych pacjenta i informacji o wykonującym zabieg znacząco ogranicza jej wartość operacyjną.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "kod procedury medycznej; dane pacjenta (imię",
+          "nazwisko",
+          "PESEL); informacje o lekarzu/terapeucie wykonującym zabieg; informacje o ewentualnych komplikacjach/dodatkowych czynnikach wpływających na rozliczenie; szczegółowe monitorowanie postępów pacjenta"
+        ],
+        "strengths": [
+          "wskazanie rodzaju świadczenia; daty rozpoczęcia i zakończenia; liczba godzin/sesji; uwzględnienie dodatkowych kosztów (sprzęt/leki); śledzenie historii zmian i powiązanie z pacjentami; monitorowanie czasu trwania i sumarycznego kosztu"
+        ]
+      },
+      "timestamp": "2026-04-17T23:34:46.048867"
+    },
+    {
+      "question_id": 88,
+      "original_question": "Jakie informacje powinny być zawarte w wygenerowanym komunikacie faktur zakupu w formacie -fzx?",
+      "similarity_score": 0.9191,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź poprawnie wskazuje ogólne, istotne elementy faktury (numer, daty, kwoty netto/brutto, VAT, informacje kontrahenta, rabaty, warunki płatności) i jest zwięzła. Jednak pomija kluczowe, twarde wymagania z oczekiwanej odpowiedzi dotyczące specyfikacji leków chemioterapeutycznych oraz zgodności z formatem -fzx i oznaczeniami NFZ, co istotnie obniża jej użyteczność operacyjną.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak odniesienia do formatu -fzx; Brak wymagań i oznaczeń zgodnych z NFZ; Brak szczegółowego opisu leków chemioterapeutycznych (kody",
+          "ilości",
+          "ceny jednostkowe); Brak wartości całkowitej faktury; Brak wprost wymienionych danych dostawcy i nabywcy (np. pełna nazwa placówki",
+          "NIP)"
+        ],
+        "strengths": [
+          "Zwięzłe wymienienie kluczowych pól faktury (numer",
+          "daty); Uwzględnienie kwot netto/brutto i podatku VAT; Wskazanie informacji identyfikacyjnych kontrahenta; Wzmianka o rabatach/dopłatach i warunkach płatności; Zwrócenie uwagi na wymogi formalno-prawne i czytelność; Propozycja użycia unikalnego numeru referencyjnego"
+        ]
+      },
+      "timestamp": "2026-04-17T23:35:02.879513"
+    },
+    {
+      "question_id": 89,
+      "original_question": "Jakie elementy powinien zawierać Protokół Odbioru Końcowego w przypadku formalnego odbioru prac?",
+      "similarity_score": 0.9501,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź w dużym stopniu realizuje intencję: opisuje zakres prac, zgodność z wymaganiami, usterki, datę wykonania, potwierdzenie odbioru oraz klauzulę gwarancyjną. Brakuje jednak kilku kluczowych elementów z oczekiwanej odpowiedzi — wyników testów akceptacyjnych, zapisu zmian względem pierwotnej specyfikacji oraz wykazu istotnych dokumentów/raportów — co obniża pełną użyteczność protokołu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"Brak informacji o wynikach testów akceptacyjnych i ich wynikach\"",
+          "\"Brak opisu zmian względem pierwotnej specyfikacji\"",
+          "\"Brak wskazania załączonych dokumentów/raportów istotnych dla odbioru\""
+        ],
+        "strengths": [
+          "\"Kompleksowy opis zakresu wykonanych zadań i zgodności z wymaganiami\"",
+          "\"Wskazanie usterek oraz zaleceń naprawczych\"",
+          "\"Zawiera datę wykonania prac",
+          "dane kontaktowe wykonawcy",
+          "potwierdzenie odbioru przez obie strony i klauzulę gwarancyjną\""
+        ]
+      },
+      "timestamp": "2026-04-17T23:35:15.392917"
+    },
+    {
+      "question_id": 90,
+      "original_question": "Jakie informacje powinny być zawarte w raporcie generowanym po wczytaniu nowych wersji grupera, taryf oraz grup JGP?",
+      "similarity_score": 0.95,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź dobrze oddaje główną intencję — sugeruje porównanie stanów, prezentację nowych wartości dla elementów (grupery, taryfa, grupa JGP), datę ostatniej aktualizacji oraz czytelną strukturę raportu. Brakuje jej jednak kilku istotnych, konkretnych elementów wymienionych w oczekiwanej odpowiedzi (np. szczegółów o dodanych/usuniętych wpisach, kodach grup czy zmianach w promocjach), stąd ocena 4. Forma jest zwięzła i merytoryczna, bez sprzeczności faktograficznych.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak wyraźnego wyszczególnienia dodanych/usuniętych/zmodyfikowanych wpisów",
+          "Brak odniesienia do nowych kodów grup",
+          "opisów i stawek dla grupera",
+          "Brak szczegółów o różnicach cen",
+          "promocjach i dostępności w taryfach",
+          "Brak opisu zmian przypisań i nowych kategorii dla grup JGP",
+          "Brak informacji o użytkowniku dokonującym aktualizacji (tylko „data ostatniej aktualizacji”)"
+        ],
+        "strengths": [
+          "Uwzględnienie porównania poprzednich i obecnych stanów danych",
+          "Wskazanie potrzeby prezentacji nowych wartości i uwag dotyczących modyfikacji",
+          "Zaznaczenie daty ostatniej aktualizacji",
+          "Podkreślenie czytelnej struktury raportu"
+        ]
+      },
+      "timestamp": "2026-04-17T23:35:27.338744"
+    },
+    {
+      "question_id": 91,
+      "original_question": "Dlaczego personalizacja kalendarza jest istotna dla efektywnego planowania zasobów w systemie SEOD?",
+      "similarity_score": 0.9689,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu wiernie oddaje główny przekaz oczekiwanej odpowiedzi — podkreśla istotę personalizacji kalendarza oraz wymienia kluczowe elementy (kolory, widoki, powiadomienia) i ich wpływ na organizację i produktywność. Jest zwięzła, merytoryczna i nie zawiera halucynacji ani istotnych braków funkcjonalnych.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "pisownia \"kalendaża\" (literówka)",
+          "nieznaczna niezgodność zapisu nazwy systemu \"SEOd\" vs \"SEOD\""
+        ],
+        "strengths": [
+          "zwięzłość",
+          "obejmuje kluczowe aspekty personalizacji",
+          "wskazuje na wpływ na efektywność i komfort użytkownika"
+        ]
+      },
+      "timestamp": "2026-04-17T23:35:40.483690"
+    },
+    {
+      "question_id": 92,
+      "original_question": "Jakie informacje powinny być rejestrowane w logach systemowych dotyczących sesji użytkowników?",
+      "similarity_score": 0.9495,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź obejmuje wiele istotnych elementów (identyfikator użytkownika/nazwa, czas rozpoczęcia i zakończenia, błędy, aktywności, synchronizacja czasu), ale pomija kilka kluczowych informacji wymaganych przez oczekiwaną odpowiedź. Z tego powodu jest użyteczna i poprawna merytorycznie, lecz zbyt powierzchowna dla pełnej wartości operacyjnej.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak jawnego identyfikatora sesji; Brak adresu IP użytkownika; Brak informacji o przeglądarce i systemie operacyjnym; Brak eksplicytnego wymienienia akcji typu logowanie/wylogowanie i przeglądanie konkretnych stron"
+        ],
+        "strengths": [
+          "Zawiera nazwę użytkownika lub unikalny identyfikator",
+          "czasy rozpoczęcia i zakończenia sesji",
+          "raportowanie błędów/ostrzeżeń",
+          "opis aktywności użytkownika (kliknięcia",
+          "wejścia/wyjścia",
+          "pobrania)",
+          "uwzględnia potrzebę synchronizacji czasu"
+        ]
+      },
+      "timestamp": "2026-04-17T23:35:54.773911"
+    },
+    {
+      "question_id": 93,
+      "original_question": "Jakie zabezpieczenia powinny być zaimplementowane w panelu do skanowania dokumentów w celu ochrony poufności danych?**",
+      "similarity_score": 0.9317,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź zawiera istotne elementy zabezpieczeń (2FA, zarządzanie uprawnieniami, monitoring i rejestrację zdarzeń, audyty), jednak pomija kilka krytycznych mechanizmów wymienionych w oczekiwanej odpowiedzi. Brakuje wzmianki o szyfrowaniu danych w spoczynku i w tranzycie, kontroli dostępu do poszczególnych dokumentów opartej na rolach/grupach oraz integracji z systemami IAM; propozycja blockchainu jest dodatkowa, ale nie zastępuje tych braków.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak szyfrowania (dane w spoczynku i transmisja)",
+          "brak kontroli dostępu na poziomie dokumentów (RBAC/ABAC)",
+          "brak integracji z IAM",
+          "brak wyraźnej wzmianki o testach penetracyjnych"
+        ],
+        "strengths": [
+          "wzmianka o dwuetapowej autoryzacji",
+          "zarządzaniu uprawnieniami",
+          "monitorowaniu aktywności i rejestrowaniu zdarzeń",
+          "rekomendacja regularnych audytów bezpieczeństwa"
+        ]
+      },
+      "timestamp": "2026-04-17T23:36:07.694987"
+    },
+    {
+      "question_id": 94,
+      "original_question": "Jakie informacje powinny być uwzględnione podczas przygotowywania listy pacjentów do przyjęcia w danym dniu?",
+      "similarity_score": 0.9408,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź zawiera istotne dane identyfikacyjne (w tym PESEL) oraz informacje operacyjne jak data, lekarz i planowany czas oraz ważne informacje zdrowotne (alergie, przewlekłe schorzenia) i potrzeby pacjenta. Brakuje jednak kluczowych elementów wymienionych w oczekiwanej odpowiedzi: przypisanego gabinetu oraz szczegółowych informacji medycznych (rozpoznanie, wywiad, wyniki badań, zastosowane leczenie, zalecenia) oraz wskazówek dotyczących czytelności i szybkiego dostępu do szczegółów, co obniża wartość operacyjną.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak przypisanego gabinetu; brak rozpoznania; brak wywiadu medycznego; brak wyników badań; brak informacji o zastosowanym leczeniu; brak zaleceń dla pacjenta; brak wskazówek dotyczących czytelności listy i szybkiego dostępu do szczegółów"
+        ],
+        "strengths": [
+          "zawiera imię i nazwisko oraz PESEL; data wizyty; przypisany lekarz; planowany czas przybycia; uwzględnia alergie i przewlekłe schorzenia; uwzględnia preferencje językowe i wymagania związane z niepełnosprawnością; zwięzła i konkretna forma"
+        ]
+      },
+      "timestamp": "2026-04-17T23:36:18.619558"
+    },
+    {
+      "question_id": 95,
+      "original_question": "Dlaczego istnieje możliwość wystawienia recepty pełnopłatnej bez konieczności nadawania numeru recepty?",
+      "similarity_score": 0.9293,
+      "evaluation": {
+        "level": 2,
+        "justification": "Odpowiedź jest zwięzła i porusza praktyczne aspekty (np. brak dostępu do internetu, zgodność z prawem), ale zawiera wątpliwe merytorycznie uzasadnienie (twierdzenie, że wymagania transportu/przechowywania leków mogą uzasadniać brak numeru recepty), co wygląda na spekulację/halucynację i może wprowadzać w błąd. Dodatkowo brakuje wyraźnego podkreślenia aspektu pilności/bezpieczeństwa pacjenta, który jest kluczowy w oczekiwanej odpowiedzi.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Brak wyraźnego podkreślenia pilności/nagłości jako głównego powodu; Wątpliwe/halucynacyjne twierdzenie o transporcie/przechowywaniu leków jako uzasadnieniu braku numeru; Brak konkretnych odniesień do obowiązujących przepisów/procedur zastępczych"
+        ],
+        "strengths": [
+          "Zwięzłość; Wzmianka o konieczności zgodności z prawem i alternatywnej identyfikacji recepty; Uwzględnienie barier pacjenta (np. brak dostępu do internetu)"
+        ]
+      },
+      "timestamp": "2026-04-17T23:36:33.004808"
+    },
+    {
+      "question_id": 96,
+      "original_question": "Jakie informacje powinny być zawarte w definicji przypomnień związanych z umowami w systemie SEOD?",
+      "similarity_score": 0.9212,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź modelu zawiera praktyczne elementy dotyczące powiadomień (data ważności, nazwa, załączniki, częstotliwość, kanał, personalizacja), ale pomija istotne z punktu widzenia definicji przypomnienia umownego elementy takie jak data zawarcia, strony umowy, szczegółowy opis świadczeń oraz powiązania z innymi encjami. Ze względu na pominięcie ponad połowy kluczowych informacji operacyjnych odpowiedź jest tylko zadowalająca.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak daty zawarcia umowy",
+          "brak wskazania stron/kontrahentów",
+          "brak opisu świadczeń/produktów/usług",
+          "brak istotnych terminów i warunków umowy",
+          "brak powiązań z innymi encjami (projekt/kontrahent)"
+        ],
+        "strengths": [
+          "uwzględniono datę ważności",
+          "nazwa umowy",
+          "możliwość załączników/notatek",
+          "określenie częstotliwości powiadomień",
+          "preferowany kanał komunikacji",
+          "personalizacja treści"
+        ]
+      },
+      "timestamp": "2026-04-17T23:36:42.467246"
+    },
+    {
+      "question_id": 97,
+      "original_question": "Jak system powinien reagować w przypadku błędów podczas eksportu rejestrów kosztów do plików xls?",
+      "similarity_score": 0.9527,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź w pełni realizuje intencję oczekiwaną — wskazuje potrzebę klarownych komunikatów o przyczynach błędów, proponuje sugestie rozwiązań oraz logowanie zdarzeń do diagnostyki. Dodatkowo rozsądnie sugeruje mechanizm automatycznego zapisywania postępów, co zwiększa użyteczność przy wznawianiu eksportu po usunięciu usterki.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wymienienia przykładowych typów błędów (np. brakujące pola",
+          "niepoprawny format danych",
+          "problemy z zapisem pliku); brak szczegółów dotyczących formatu/logów i sposobu informowania użytkownika o kolejnych krokach"
+        ],
+        "strengths": [
+          "klarowne komunikaty o przyczynach i sugestiach naprawczych; propozycja automatycznego zapisu postępów; rekomendacja logowania zdarzeń dla analizy i diagnostyki"
+        ]
+      },
+      "timestamp": "2026-04-17T23:36:52.087017"
+    },
+    {
+      "question_id": 98,
+      "original_question": "Jakie dane administracyjne powinny być uwzględnione w raporcie o osobach aktualnie hospitalizowanych?",
+      "similarity_score": 0.9346,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź modelu trafnie wymienia kluczowe dane identyfikacyjne i część informacji klinicznych (diagnoza, leczenie, alergie, oddział), ale pomija kilka istotnych, operacyjnych elementów raportu szpitalnego niezbędnych dla działania systemu. Brak informacji o lekarzu prowadzącym, wykonanych procedurach, powikłaniach oraz planowanej dacie wypisu obniża jej użyteczność operacyjną.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak informacji o lekarzu prowadzącym",
+          "brak zaleceń/ograniczeń",
+          "brak danych o powikłaniach",
+          "brak informacji o wykonanych procedurach medycznych",
+          "brak daty planowanego wypisu",
+          "status hospitalizacji nieokreślony jako planowa/nagła"
+        ],
+        "strengths": [
+          "zawiera imię i nazwisko",
+          "numer PESEL/identyfikator pacjenta",
+          "datę przyjęcia",
+          "oddział/OIOM",
+          "diagnozę",
+          "rodzaj leczenia",
+          "informacje o alergiach/przeciwwskazaniach",
+          "dane kontaktowe osób odpowiedzialnych za opiekę"
+        ]
+      },
+      "timestamp": "2026-04-17T23:37:02.470645"
+    },
+    {
+      "question_id": 99,
+      "original_question": "Jakie mechanizmy powinny być wdrożone, aby zapewnić spójność zmian w słowniku typów usług?",
+      "similarity_score": 0.94,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź trafnie opisuje wersjonowanie, identyfikację wersji, możliwość przywracania oraz kontrolę dostępu, co pokrywa dużą część wymagań spójności. Brakuje jednak wzmianki o mechanizmach transakcyjnych/lockach dla jednoczesnych edycji oraz o propagacji zmian do wszystkich miejsc użycia, które są istotne dla zachowania konsystencji w systemie.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak mechanizmów transakcyjnych i/lub blokad dla konkurencyjnych edycji",
+          "brak strategii propagacji zmian do wszystkich miejsc użycia danych",
+          "brak omówienia mechanizmów detekcji/rozwiązywania konfliktów przy równoległych modyfikacjach (np. optimistic/pessimistic locking)"
+        ],
+        "strengths": [
+          "wzmianka o wersjonowaniu danych z unikalnymi identyfikatorami",
+          "możliwość przywracania poprzednich wersji (rollback)",
+          "sugestia kontroli dostępu do edycji"
+        ]
+      },
+      "timestamp": "2026-04-17T23:37:10.667831"
+    },
+    {
+      "question_id": 100,
+      "original_question": "Jak zapewnić spójność numeracji Księgi Oddziałowej dla różnych miejsc hospitalizacji?",
+      "similarity_score": 0.967,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź trafnie pokrywa kluczowe elementy oczekiwanej odpowiedzi: jednorodność numeracji poprzez unikalny identyfikator, mechanizmy synchronizacji/kontroli oraz szkolenia personelu. Dodatkowo proponuje sensowne rozszerzenia (kontrola dostępu, monitorowanie), które zwiększają użyteczność bez wprowadzania sprzeczności. Forma jest zwięzła i merytoryczna, więc spełnia intencję użytkownika.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "nieznaczna niejednoznaczność sformułowania \"dla każdego miejsca hospitalizacji\" — warto doprecyzować",
+          "że ID powinien być przypisany do pacjenta i powiązany z jedną Księgą Oddziałową"
+        ],
+        "strengths": [
+          "wskazanie unikalnego identyfikatora",
+          "mechanizm synchronizacji i kontroli unikalności",
+          "propozycja kontroli dostępu i autoryzacji",
+          "rekomendacja regularnych szkoleń i monitorowania procesów"
+        ]
+      },
+      "timestamp": "2026-04-17T23:37:19.746792"
+    }
+  ],
+  "statistics": {
+    "total_evaluated": 100,
+    "valid_evaluations": 100,
+    "failed_evaluations": 0,
+    "average_level": 4.02,
+    "distribution": {
+      "level_5_excellent": {
+        "count": 31,
+        "percentage": 31.0
+      },
+      "level_4_very_good": {
+        "count": 43,
+        "percentage": 43.0
+      },
+      "level_3_good": {
+        "count": 23,
+        "percentage": 23.0
+      },
+      "level_2_satisfactory": {
+        "count": 3,
+        "percentage": 3.0
+      },
+      "level_1_poor": {
+        "count": 0,
+        "percentage": 0.0
+      }
+    },
+    "factual_conflicts": {
+      "count": 2,
+      "percentage": 2.0
+    },
+    "performance_thresholds": {
+      "above_4": 74.0,
+      "above_3": 97.0,
+      "below_3": 3.0
+    }
+  }
+}
