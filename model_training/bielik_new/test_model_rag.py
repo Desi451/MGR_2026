@@ -43,17 +43,22 @@ BASE_MODEL_NAME = os.getenv(
 )
 MODEL_PATH = os.getenv(
     "BIELIK_NEW_ADAPTER_PATH",
-    "d:/MGR_2026/model_training/bielik_new/model_uokik_v2",
+    "d:/MGR_2026/model_training/bielik_new/model_uokik_v4",
 )
 
-# Dataset zoptymalizowany (ten sam co użyty do fine-tuningu)
-DATASET_PATH = "d:/MGR_2026/req_pipe_fixed/jsonl_optimized/dataset_uokik_optimized.jsonl"
+# Auto-wykryj domenę ze ścieżki modelu (np. model_uokik_v4 → uokik)
+import re as _re
+_domain_match = _re.search(r'model_(uokik|rynek|opieka)', MODEL_PATH)
+DOMAIN = _domain_match.group(1) if _domain_match else "uokik"
 
-FAISS_INDEX_PATH = "d:/MGR_2026/RAG_NEW/uokik/preprocessing_faiss_index.bin"
-DOC_CHUNKS_PATH  = "d:/MGR_2026/RAG_NEW/uokik/preprocessing_doc_chunks.json"
+# Dataset zoptymalizowany (ten sam co użyty do fine-tuningu)
+DATASET_PATH = f"d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_{DOMAIN}_with_ctx.jsonl"
+
+FAISS_INDEX_PATH = f"d:/MGR_2026/RAG_NEW/{DOMAIN}/preprocessing_faiss_index.bin"
+DOC_CHUNKS_PATH  = f"d:/MGR_2026/RAG_NEW/{DOMAIN}/preprocessing_doc_chunks.json"
 
 TOP_K_RETRIEVER = 5         # k=3: RAG Precision@2 wyniósł 0.76 → więcej kontekstu poprawia pokrycie
-NUM_QUESTIONS_TO_TEST = 100  # łącznie: ~75 z odpowiedzią + ~25 refusale (proporcja z datasetu)
+NUM_QUESTIONS_TO_TEST = int(os.getenv("TEST_NUM_QUESTIONS", "100"))
 TEST_OUTPUT_DIR = "d:/MGR_2026/model_training/bielik_new/test_results"
 SEED = 42
 
@@ -65,12 +70,13 @@ _REFUSAL_PATTERNS = [
     "przekazany fragment",  # Przekazany fragment nie obejmuje
     "na podstawie dostarczonego kontekstu",
     "dostarczony kontekst nie zawiera",
+    # Nowy sterylny pipeline (nowe formuły rejekcji)
+    "nie precyzują",
+    "nie precyzuje",
+    "nie zawiera",
+    "nie zostało opisane",
+    "nie ma informacji",
 ]
-
-# Auto-wykryj domenę ze ścieżki modelu (np. model_uokik_v2 → uokik)
-import re as _re
-_domain_match = _re.search(r'model_(uokik|rynek|opieka)', MODEL_PATH)
-DOMAIN = _domain_match.group(1) if _domain_match else "unknown"
 
 # System message pobieramy z pierwszej próbki datasetu (taki sam we wszystkich)
 def get_system_message_from_dataset(dataset_path: str) -> str:

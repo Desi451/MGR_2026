@@ -1,0 +1,84 @@
+2026-05-16 23:50:00,237 [INFO] === Create Dataset: domena 'uokik' ===
+2026-05-16 23:50:00,237 [INFO] Wejście:  d:\MGR_2026\xxxxxxxxxxxDastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt
+2026-05-16 23:50:00,237 [INFO] Wyjście:  d:\MGR_2026\xxxxxxxxxxxDastaset_pipeline\4.dataset\output/
+2026-05-16 23:50:00,255 [INFO] Wczytano plik: d:\MGR_2026\xxxxxxxxxxxDastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt (5785170 bajtów)
+2026-05-16 23:50:00,399 [INFO] Wyekstrahowano 4065 surowych par QA
+2026-05-16 23:58:01,583 [INFO] === Create Dataset: domena 'uokik' ===
+2026-05-16 23:58:01,583 [INFO] Wejscie:  d:\MGR_2026\xxxxxxxxxxxDastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt
+2026-05-16 23:58:01,585 [INFO] Wyjscie:  d:\MGR_2026\xxxxxxxxxxxDastaset_pipeline\4.dataset\output/
+2026-05-16 23:58:01,597 [INFO] Wczytano plik: d:\MGR_2026\xxxxxxxxxxxDastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt (5498350 bajtów)
+2026-05-16 23:58:01,735 [INFO] Wyekstrahowano 3862 par QA
+2026-05-16 23:58:01,758 [INFO]   JSONL (bez kontekstu): 3862 par -> d:\MGR_2026\xxxxxxxxxxxDastaset_pipeline\4.dataset\output\jsonl\dataset_uokik.jsonl
+2026-05-16 23:58:01,806 [INFO]   JSONL (z kontekstem): 3862 par -> d:\MGR_2026\xxxxxxxxxxxDastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_uokik_with_ctx.jsonl
+2026-05-16 23:58:01,814 [INFO]   TXT: 3862 par -> d:\MGR_2026\xxxxxxxxxxxDastaset_pipeline\4.dataset\output\txt\dataset_uokik_cleaned.txt
+2026-05-16 23:58:01,821 [INFO] 
+2026-05-16 23:58:01,821 [INFO] ============================================================
+2026-05-16 23:58:01,821 [INFO] RAPORT JAKOSCIOWY DATASETU
+2026-05-16 23:58:01,821 [INFO] ============================================================
+2026-05-16 23:58:01,821 [INFO]   Par QA ogolem:                    3862
+2026-05-16 23:58:01,821 [INFO]   Par z kontekstem:                  3862
+2026-05-16 23:58:01,821 [INFO]   Par bez kontekstu:                 0
+2026-05-16 23:58:01,821 [INFO]   Sr. dlugosc pytania:               11.3 slow
+2026-05-16 23:58:01,821 [INFO]   Sr. dlugosc odpowiedzi:            24.7 slow
+2026-05-16 23:58:01,821 [INFO]   Min/Max odpowiedz:                 8/53 slow
+2026-05-16 23:58:01,821 [INFO] ============================================================
+2026-05-16 23:58:01,821 [INFO] 
+Gotowe!
+2026-05-17 00:05:51,176 [INFO] Deduplikacja: usunięto 288 duplikatów (próg: 0.85), zostało 3777 unikalnych par
+2026-05-17 00:05:51,205 [INFO] ✅ JSONL (bez kontekstu): 3777 par → d:\MGR_2026\xxxxxxxxxxxDastaset_pipeline\4.dataset\output\jsonl\dataset_uokik.jsonl
+2026-05-17 00:05:51,249 [INFO] ✅ JSONL (z kontekstem): 3777 par → d:\MGR_2026\xxxxxxxxxxxDastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_uokik_with_ctx.jsonl
+2026-05-17 00:05:51,256 [INFO] ✅ TXT: 3777 par → d:\MGR_2026\xxxxxxxxxxxDastaset_pipeline\4.dataset\output\txt\dataset_uokik_cleaned.txt
+2026-05-17 00:05:51,263 [INFO] 
+2026-05-17 00:05:51,263 [INFO] ============================================================
+2026-05-17 00:05:51,263 [INFO] RAPORT JAKOŚCIOWY DATASETU
+2026-05-17 00:05:51,263 [INFO] ============================================================
+2026-05-17 00:05:51,263 [INFO]   Par QA ogółem (po deduplikacji):  3777
+2026-05-17 00:05:51,263 [INFO]   Duplikaty usunięte:                288
+2026-05-17 00:05:51,263 [INFO]   Par z kontekstem:                  3777
+2026-05-17 00:05:51,263 [INFO]   Par bez kontekstu:                 0
+2026-05-17 00:05:51,263 [INFO]   Śr. długość pytania:               11.3 słów
+2026-05-17 00:05:51,263 [INFO]   Śr. długość odpowiedzi:            24.6 słów
+2026-05-17 00:05:51,263 [INFO]   Min/Max odpowiedź:                 8/51 słów
+2026-05-17 00:05:51,264 [INFO] ============================================================
+2026-05-23 19:57:33,186 [INFO] === Create Dataset: domena 'uokik' ===
+2026-05-23 19:57:33,186 [INFO] Wejscie:  d:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt
+2026-05-23 19:57:33,189 [INFO] Wyjscie:  d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output/
+2026-05-23 19:57:33,192 [INFO] Wczytano plik: d:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt (934577 bajtów)
+2026-05-23 19:57:33,229 [INFO] Wyekstrahowano 1403 par QA
+2026-05-23 19:57:33,237 [INFO]   JSONL (bez kontekstu): 1403 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl\dataset_uokik.jsonl
+2026-05-23 19:57:33,250 [INFO]   JSONL (z kontekstem): 1403 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_uokik_with_ctx.jsonl
+2026-05-23 19:57:33,252 [INFO]   TXT: 1403 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\txt\dataset_uokik_cleaned.txt
+2026-05-23 19:57:33,254 [INFO] 
+2026-05-23 19:57:33,254 [INFO] ============================================================
+2026-05-23 19:57:33,254 [INFO] RAPORT JAKOSCIOWY DATASETU
+2026-05-23 19:57:33,254 [INFO] ============================================================
+2026-05-23 19:57:33,254 [INFO]   Par QA ogolem:                    1403
+2026-05-23 19:57:33,254 [INFO]   Par z kontekstem:                  1403
+2026-05-23 19:57:33,254 [INFO]   Par bez kontekstu:                 0
+2026-05-23 19:57:33,254 [INFO]   Sr. dlugosc pytania:               11.7 slow
+2026-05-23 19:57:33,254 [INFO]   Sr. dlugosc odpowiedzi:            13.4 slow
+2026-05-23 19:57:33,254 [INFO]   Min/Max odpowiedz:                 1/35 slow
+2026-05-23 19:57:33,254 [INFO] ============================================================
+2026-05-23 19:57:33,254 [INFO] 
+Gotowe!
+2026-05-23 23:48:11,414 [INFO] === Create Dataset: domena 'uokik' ===
+2026-05-23 23:48:11,421 [INFO] Wejscie:  d:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt
+2026-05-23 23:48:11,421 [INFO] Wyjscie:  d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output/
+2026-05-23 23:48:11,421 [INFO] Wczytano plik: d:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt (1310326 bajtów)
+2026-05-23 23:48:11,479 [INFO] Wyekstrahowano 1944 par QA
+2026-05-23 23:48:11,492 [INFO]   JSONL (bez kontekstu): 1944 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl\dataset_uokik.jsonl
+2026-05-23 23:48:11,512 [INFO]   JSONL (z kontekstem): 1944 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_uokik_with_ctx.jsonl
+2026-05-23 23:48:11,512 [INFO]   TXT: 1944 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\txt\dataset_uokik_cleaned.txt
+2026-05-23 23:48:11,512 [INFO] 
+2026-05-23 23:48:11,512 [INFO] ============================================================
+2026-05-23 23:48:11,512 [INFO] RAPORT JAKOSCIOWY DATASETU
+2026-05-23 23:48:11,512 [INFO] ============================================================
+2026-05-23 23:48:11,512 [INFO]   Par QA ogolem:                    1944
+2026-05-23 23:48:11,512 [INFO]   Par z kontekstem:                  1944
+2026-05-23 23:48:11,512 [INFO]   Par bez kontekstu:                 0
+2026-05-23 23:48:11,512 [INFO]   Sr. dlugosc pytania:               11.7 slow
+2026-05-23 23:48:11,512 [INFO]   Sr. dlugosc odpowiedzi:            14.0 slow
+2026-05-23 23:48:11,512 [INFO]   Min/Max odpowiedz:                 2/34 slow
+2026-05-23 23:48:11,512 [INFO] ============================================================
+2026-05-23 23:48:11,512 [INFO] 
+Gotowe!

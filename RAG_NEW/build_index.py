@@ -38,26 +38,26 @@ EMBED_MODEL = "intfloat/multilingual-e5-large"
 
 DOMAINS = {
     "uokik": {
-        "chunks_src":  BASE_OLD  / "uokik" / "preprocessing_doc_chunks.json",
+        "req_src":     Path("d:/MGR_2026/x_Dastaset_pipeline/2.requirements/output/req_uokik.json"),
         "chunks_dst":  BASE_NEW  / "uokik" / "preprocessing_doc_chunks.json",
         "index_dst":   BASE_NEW  / "uokik" / "preprocessing_faiss_index.bin",
-        "dataset":     Path("d:/MGR_2026/req_pipe_fixed/jsonl_optimized/dataset_uokik_optimized.jsonl"),
+        "dataset":     Path("d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_uokik_with_ctx.jsonl"),
         "verify_k":    5,
         "verify_n":    50,
     },
     "opieka": {
-        "chunks_src":  BASE_OLD  / "opieka" / "preprocessing_doc_chunks.json",
+        "req_src":     Path("d:/MGR_2026/x_Dastaset_pipeline/2.requirements/output/req_opieka.json"),
         "chunks_dst":  BASE_NEW  / "opieka" / "preprocessing_doc_chunks.json",
         "index_dst":   BASE_NEW  / "opieka" / "preprocessing_faiss_index.bin",
-        "dataset":     Path("d:/MGR_2026/requirement_pipeline/datasets/jsonl_optimized/dataset_opieka_rag_optimized.jsonl"),
+        "dataset":     Path("d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_opieka_with_ctx.jsonl"),
         "verify_k":    5,
         "verify_n":    50,
     },
     "rynek": {
-        "chunks_src":  BASE_OLD  / "rynek" / "preprocessing_doc_chunks.json",
+        "req_src":     Path("d:/MGR_2026/x_Dastaset_pipeline/2.requirements/output/req_rynek.json"),
         "chunks_dst":  BASE_NEW  / "rynek" / "preprocessing_doc_chunks.json",
         "index_dst":   BASE_NEW  / "rynek" / "preprocessing_faiss_index.bin",
-        "dataset":     Path("d:/MGR_2026/requirement_pipeline/datasets/jsonl_optimized/dataset_rynek_rag_optimized.jsonl"),
+        "dataset":     Path("d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_rynek_with_ctx.jsonl"),
         "verify_k":    5,
         "verify_n":    50,
     },
@@ -67,9 +67,27 @@ DOMAINS = {
 # -----------------------------------------------------------------------
 # Helpers
 # -----------------------------------------------------------------------
-def load_chunks(path: Path) -> list[str]:
+def generate_chunks_from_req(path: Path) -> list[str]:
+    chunks = []
     with open(path, "r", encoding="utf-8") as f:
-        return json.load(f)
+        data = json.load(f)
+        for item in data:
+            historyjka = item.get("historia_uzytkownika", "").strip()
+            kryteria = item.get("kryteria_akceptacji", [])
+            
+            # Wdrożenie Story-level Grouping (łączenie wszystkich kryteriów danej historyjki)
+            parts = []
+            if historyjka:
+                parts.append(f"Historyjka użytkownika: {historyjka}")
+            
+            if kryteria:
+                valid_kryteria = [k.strip() for k in kryteria if k.strip()]
+                if valid_kryteria:
+                    parts.append("Kryteria akceptacji:\n" + "\n".join([f"- {k}" for k in valid_kryteria]))
+            
+            if parts:
+                chunks.append("\n".join(parts))
+    return chunks
 
 
 def load_dataset_sample(path: Path, n: int, seed: int = 42) -> list[dict]:
@@ -168,14 +186,16 @@ def build_domain(domain: str, cfg: dict, model) -> dict:
     print(f"  Domena: {domain.upper()}")
     print(f"{'='*55}")
 
-    # 1. Wczytaj chunki
-    print(f"  [1] Wczytywanie chunków z: {cfg['chunks_src']}")
-    chunks = load_chunks(cfg["chunks_src"])
+    # 1. Wygeneruj chunki z oryginalnego json
+    print(f"  [1] Generowanie chunków z: {cfg['req_src']}")
+    chunks = generate_chunks_from_req(cfg["req_src"])
     print(f"      Liczba chunków: {len(chunks)}")
 
-    # 2. Kopiuj chunks do RAG_NEW
-    shutil.copy2(cfg["chunks_src"], cfg["chunks_dst"])
-    print(f"  [2] Chunki skopiowane -> {cfg['chunks_dst']}")
+    # 2. Zapisz chunki do RAG_NEW
+    cfg["chunks_dst"].parent.mkdir(parents=True, exist_ok=True)
+    with open(cfg["chunks_dst"], "w", encoding="utf-8") as f:
+        json.dump(chunks, f, ensure_ascii=False, indent=4)
+    print(f"  [2] Chunki zapisane -> {cfg['chunks_dst']}")
 
     # 3. Enkoduj chunki
     print(f"  [3] Enkodowanie chunków modelem: {EMBED_MODEL}")

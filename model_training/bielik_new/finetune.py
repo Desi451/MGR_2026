@@ -32,7 +32,7 @@ BATCH_SIZE = int(os.getenv("FINETUNE_BATCH_SIZE", "2"))
 EVAL_BATCH_SIZE = int(os.getenv("FINETUNE_EVAL_BATCH_SIZE", "2"))
 GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))
 LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "2e-5"))
-NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "2"))
+NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "3"))
 WARMUP_RATIO = float(os.getenv("FINETUNE_WARMUP_RATIO", "0.1"))
 
 # Konfiguracja LoRA — Bielik-11B-v3.0-Instruct
@@ -42,7 +42,7 @@ LORA_TARGET_MODULES = [
 ]
 
 # Konfiguracja treningu
-MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "512"))
+MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "1024"))
 WEIGHT_DECAY = 0.05
 SEED = 42
 
@@ -380,10 +380,11 @@ def train(config: dict, dry_run: bool = False):
         save_total_limit=3,
         weight_decay=WEIGHT_DECAY,
         report_to="tensorboard",
-        fp16=True,
+        bf16=torch.cuda.is_bf16_supported(),
+        fp16=not torch.cuda.is_bf16_supported(),
         remove_unused_columns=False,
         gradient_checkpointing=True,
-        optim="adamw_8bit",
+        optim="paged_adamw_8bit",
         lr_scheduler_type="cosine",
         seed=SEED,
         max_grad_norm=0.5,
@@ -430,10 +431,10 @@ if __name__ == "__main__":
     
     config = {
         "domain": args.domain,
-        # req_pipe_fixed — nowy pipeline: kontekst bezpośredni + odmowy (~20%)
-        "dataset_path": os.path.join(project_root, f"req_pipe_fixed/jsonl_optimized/dataset_{args.domain}_optimized.jsonl"),
-        # v2 — odróżnia od poprzednich treningów na starym datasecie
-        "output_dir": os.path.join(project_root, f"model_training/bielik_new/model_{args.domain}_v2"),
+        # nowy dataset po aktualizacji system promptu z długim kontekstem
+        "dataset_path": os.path.join(project_root, f"x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_{args.domain}_with_ctx.jsonl"),
+        # v4 — zaktualizowany system prompt i gwarancja braku halucynacji (uokik)
+        "output_dir": os.path.join(project_root, f"model_training/bielik_new/model_{args.domain}_v4"),
         "results_dir": os.path.join(project_root, "model_training/bielik_new/training_results")
     }
 

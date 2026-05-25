@@ -1,0 +1,48 @@
+    Wyniki treningu dla EuroLLM-9B-Instruct (Domena: uokik)
+Data i czas: 2026-05-23 21:56:47
+
+Metryki treningu:
+----------------
+Końcowa strata treningowa: 0.4842
+Czas trwania treningu: 6434.12 sekund
+Próbki na sekundę: 0.59
+
+Straty w interwałach:
+--------------------
+10% (Krok 20): Strata treningowa = 0.7741, Strata walidacyjna = N/A
+20% (Krok 30): Strata treningowa = 0.5502, Strata walidacyjna = N/A
+30% (Krok 40): Strata treningowa = 0.5310, Strata walidacyjna = 0.5011
+40% (Krok 50): Strata treningowa = 0.4300, Strata walidacyjna = 0.5011
+50% (Krok 60): Strata treningowa = 0.4102, Strata walidacyjna = 0.5011
+60% (Krok 80): Strata treningowa = 0.4188, Strata walidacyjna = 0.4708
+70% (Krok 90): Strata treningowa = 0.3015, Strata walidacyjna = 0.4708
+80% (Krok 100): Strata treningowa = 0.2658, Strata walidacyjna = 0.4748
+90% (Krok 110): Strata treningowa = 0.2629, Strata walidacyjna = 0.4748
+100% (Krok 120): Strata treningowa = 0.2518, Strata walidacyjna = 0.4748
+
+Parametry modelu LoRA:
+--------------------------
+Trainowalnych parametrów: 50,921,472 (0.99% wszystkich)
+Wszystkich parametrów: 5,151,543,296
+
+Konfiguracja modelu:
+--------------------
+Model: utter-project/EuroLLM-9B-Instruct
+Ranga LoRA (r): 16
+Alpha LoRA: 32
+Dropout LoRA: 0.1
+Moduły docelowe: q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj
+Zbiór danych: d:/MGR_2026\x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_uokik_with_ctx.jsonl
+
+Konfiguracja treningu:
+---------------------
+Rozmiar batcha (trening): 2
+Rozmiar batcha (ewaluacja): 2
+Współczynnik uczenia: 0.0002
+Liczba epok: 3
+Kroki akumulacji gradientu: 16
+Kroki rozgrzewki (warmup): 45
+Zanikanie wagi (weight decay): 0.05
+Maksymalna długość sekwencji: 1024
+
+Katalog wyjściowy: d:/MGR_2026\model_training/eurollm_new/model_uokik_v4

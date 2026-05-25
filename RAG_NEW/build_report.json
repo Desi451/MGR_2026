@@ -3,10 +3,10 @@
   "index_type": "IndexFlatIP",
   "domains": [
     {
-      "domain": "rynek",
-      "chunks": 295,
+      "domain": "uokik",
+      "chunks": 174,
       "dim": 1024,
-      "precision_at_k": null,
+      "precision_at_k": 0.94,
       "top_k": 5
     }
   ]
