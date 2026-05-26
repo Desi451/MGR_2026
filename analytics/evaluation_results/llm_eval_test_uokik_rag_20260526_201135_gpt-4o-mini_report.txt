@@ -1,0 +1,410 @@
+======================================================================
+RAPORT EWALUACJI LLM-AS-A-JUDGE (OpenAI)
+======================================================================
+Zestaw testowy:      D:/MGR_2026/model_training/eurollm_new/test_results\test_uokik_rag_20260526_201135.json
+Model testowany:     d:/MGR_2026/model_training/eurollm_new/model_uokik_v4
+Model sędziujący:    gpt-4o-mini
+Średnia ocena (1-5): 4.240
+Sprzeczności faktograficzne: 10
+Oceny ≥4 (wysoka jakość):    81.0%
+
+ID: 1 | Sim: 0.9805 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź spełnia wymogi jakościowe, podkreślając kluczowe aspekty, jak klarowność, zgodność ze standardami i kompletność. Zwięzłość i merytoryczność odpowiedzi dobrze odpowiadają na zadaną kwestię, przy zachowaniu zgodności z kontekstem.
+----------------------------------------
+ID: 2 | Sim: 0.8966 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź zawiera informacje dotyczące dostępności treści przypisanej do wielu kategorii, jednak nie podaje konkretnego sposobu na sprawdzenie tej dostępności, co wpłynęło na obniżenie oceny. Zainfomowanie o spójności prezentacji treści można uznać za ważne, ale nie jest kluczowe dla pytania.
+----------------------------------------
+ID: 3 | Sim: 0.9959 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu jest zwięzła i zgodna z treścią oczekiwanej odpowiedzi, zawiera kluczową informację o konieczności posiadania konta przedsiębiorcy. Forma jest poprawna, a brak wszelkich odchyleń od faktów potwierdza jej merytoryczną wartość.
+----------------------------------------
+ID: 4 | Sim: 0.9803 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź w pełni realizuje intencję pytania użytkownika, zawierając kluczowe działanie z systemu dotyczące wyboru i zarządzania elementami. Odpowiedź jest zwięzła i precyzyjna, co nie obniża jej wartości.
+----------------------------------------
+ID: 5 | Sim: 0.9312 | Ocena: 2/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź zawiera pewne elementy związane z interakcją z galerią zdjęć, ale brakuje kluczowego aspektu dotyczącego wyboru zdjęć do oglądania i nie obejmuje pełnej funkcjonalności. Odpowiedź jest chaotyczna i nie wyczerpuje tematu.
+----------------------------------------
+ID: 6 | Sim: 0.9435 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu jest zgodna z oczekiwaną informacją i jasno określa, jakie materiały multimedialne użytkownik może dodać. Zwięzłość odpowiedzi nie obniża jej jakości, a wszystkie kluczowe aspekty zostały uwzględnione.
+----------------------------------------
+ID: 7 | Sim: 0.9756 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu w pełni realizuje intencję pytania, dostarczając kluczowe informacje o sposobie weryfikacji dostępności publikacji oraz limitów zamówień. Forma odpowiedzi jest zwięzła i konkretna, co spełnia oczekiwania użytkownika.
+----------------------------------------
+ID: 8 | Sim: 0.9364 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź na pytanie użytkownika jest rzetelna i dostarcza istotnych informacji na temat wymagań dostępu do sekcji BIP. Jednak sformułowanie "odpowiednie uprawnienia dostępu do zarządzanych treści BIP" jest zbyt ogólne i brakuje w nim konkretnego odniesienia do aktywnego konta, co czyni odpowiedź mniej precyzyjną.
+----------------------------------------
+ID: 9 | Sim: 0.9477 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź w pełni realizuje intencję pytania, zawiera kluczowe informacje o korzyściach wynikających z instalacji nowej wersji, tj. dostęp do najnowszych funkcji i poprawek bezpieczeństwa. Odpowiedź jest zwięzła i merytoryczna bez zbędnych długich wstępów.
+----------------------------------------
+ID: 10 | Sim: 0.8795 | Ocena: 3/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź odnosi się do tematu, ale nie wyczerpuje intencji pytania. Odpowiedź jest zbyt powierzchowna i brakuje w niej kluczowych informacji dotyczących korzyści aktywacji mechanizmów obronnych przed atakami zalewania danymi.
+----------------------------------------
+ID: 11 | Sim: 0.9239 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu w pełni realizuje intencję pytania, precyzyjnie informując o dostępnych opcjach prezentacji artykułów. Użyta forma jest zwięzła i odpowiada na pytanie bez zbędnych detali.
+----------------------------------------
+ID: 12 | Sim: 0.9319 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź zawiera kluczowe informacje dotyczące treści, które powinny być obecne na nowym serwisie po migracji, jednak brakuje jej pełnej specyfiki, takiej jak wzmianka o BIP. Mimo to, zwięzłość i ogólne zrozumienie tematu są na odpowiednim poziomie.
+----------------------------------------
+ID: 13 | Sim: 0.9151 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź w pełni realizuje intencję pytania, wskazując na możliwość subskrypcji treści bez potrzeby odwiedzania strony, co jest kluczowym aspektem korzyści płynących z używania kanałów RSS. Odpowiedź jest zwięzła, merytoryczna i zgodna z kontekstem zapytania.
+----------------------------------------
+ID: 14 | Sim: 0.9705 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź dokładnie odzwierciedla intencję pytania, wymieniając wszystkie kluczowe formy e-usług dostępne dla użytkowników. Odpowiedź jest zwięzła, merytoryczna i odpowiednio uogólnia informacje, co nie wpływa na obniżenie oceny.
+----------------------------------------
+ID: 15 | Sim: 0.8673 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź modelu nie odpowiada na pytanie użytkownika dotyczące oczekiwanych efektów wyszukiwania w systemie, a zamiast tego mówi o zwracanych danych, co jest sprzeczne z kontekstem. W rezultacie, omija kluczowe aspekty, przedstawiając bardzo ograniczoną i nieistotną treść.
+----------------------------------------
+ID: 16 | Sim: 0.8436 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Wygenerowana odpowiedź omija kluczowy aspekt pytania dotyczący warunków koniecznych, podając zamiast tego ogólne informacje o publikacji. Nie zgadza się to z kontekstem, ponieważ nie dostarcza informacji o konieczności dodania nowej kategorii lub sekcji.
+----------------------------------------
+ID: 17 | Sim: 0.9294 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź przekazuje kluczową informację, jednak użycie sformułowania „moduł 'Aktywne użytkownicy'” wprowadza nieco zbędne szczegóły, które mogą zaciemniać przekaz. Mimo iż informacja o administratorze jest istotna, brak jest pełnej jasności co do jego uprawnień.
+----------------------------------------
+ID: 18 | Sim: 0.9603 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu jest zrozumiała i zwięzła, spełniając oczekiwania dotyczące wyboru miejsca umieszczenia galerii. Jednakże brakuje szczegółowego odniesienia do różnorodnych elementów, w których możliwe jest umiejscowienie galerii, co ogranicza jej wartość operacyjną.
+----------------------------------------
+ID: 19 | Sim: 0.9492 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź w pełni realizuje intencję pytania, precyzyjnie wskazując na działania, które powinien podjąć Wykonawca po zalogowaniu się na serwer. Zwięzłość i merytoryczność odpowiedzi są zachowane, co potwierdza jej wysoką jakość.
+----------------------------------------
+ID: 20 | Sim: 0.9280 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź w pełni spełnia oczekiwania użytkownika, dostarczając kluczowe informacje dotyczące aspektów bezpieczeństwa w dokumentacji technicznej. Jest zwięzła, na temat i nie zawiera zbędnych informacji.
+----------------------------------------
+ID: 21 | Sim: 0.9360 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu w pełni realizuje intencję pytania, dostarczając kluczowych informacji na temat działań portalu UOKiK, które mają na celu ułatwienie przedsiębiorcom zrozumienia regulacji. Zwięzłość odpowiedzi jest zachowana, a wszystkie istotne aspekty są poruszone, co czyni ją użyteczną i merytorycznie poprawną.
+----------------------------------------
+ID: 22 | Sim: 0.9012 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu w pełni realizuje intencję pytania, dostarczając konkretnej informacji o czasie odpowiedzi systemu. Zawiera istotne szczegóły dotyczące przewidywanego czasu dla większości przypadków oraz odniesienie do sytuacji specjalnych, co jest zgodne z kontekstem.
+----------------------------------------
+ID: 23 | Sim: 0.9251 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź wygenerowana przez model w pełni odpowiada na pytanie użytkownika, precyzyjnie wyjaśniając, że osoba zarządzająca witryną zobaczy pełną listę banerów oraz szczegóły dotyczące każdego z nich. Odpowiedź jest zwięzła i dobrze sformułowana, co świadczy o jej wysokiej wartości informacyjnej.
+----------------------------------------
+ID: 24 | Sim: 0.8704 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź wygenerowana przez model jest stosunkowo zwięzła i odnosi się do warunków przywrócenia infrastruktury technicznej, podkreślając konieczność działań naprawczych. Brakuje jednak szczegółowych informacji, które mogłyby wzbogacić odpowiedź, jak np. odniesienie do umowy lub konkretne warunki, które muszą być spełnione.
+----------------------------------------
+ID: 25 | Sim: 0.9393 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu skutecznie potwierdza sposób, w jaki administrator lokalny może zweryfikować swoją wiedzę na temat konfiguracji systemu, dostarczając precyzyjnych informacji zgodnych z oczekiwaną odpowiedzią. Forma jest zwięzła, co czyni odpowiedź satysfakcjonującą i merytoryczną.
+----------------------------------------
+ID: 26 | Sim: 0.8834 | Ocena: 3/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź odnosi się do braku precyzyjnych informacji w dokumentacji, co jest zgodne z kontekstem sytuacji, ale nie odpowiada bezpośrednio na pytanie o odpowiedzialność za obsługę zgłoszenia. Odpowiedź jest powierzchowna i nie dostarcza kluczowych informacji na temat tego, kto faktycznie zajmuje się zgłoszeniem.
+----------------------------------------
+ID: 27 | Sim: 0.9360 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź w pełni realizuje intencję pytania, koncentrując się na sposobach zmiany motywu graficznego nagłówka przez administratora. Odpowiedź dostarcza istotnych detali bez zbędnego lania wody, co czyni ją zarówno użyteczną, jak i merytoryczną.
+----------------------------------------
+ID: 28 | Sim: 0.9506 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź dostarcza poprawnych informacji dotyczących formatów plików dostępnych podczas eksportu danych, zgodnych z tym, co było oczekiwane. Nie zawiera zbędnych elementów, jest zwięzła i jasno przekazuje kluczowe informacje.
+----------------------------------------
+ID: 29 | Sim: 0.9224 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź omija kluczowy aspekt zarządzania modułami wskazany w oczekiwanej odpowiedzi, co zubaża wartość merytoryczną. Wygenerowana odpowiedź nie zawiera informacji o dodawaniu i usuwaniu modułów, co jest fundamentalne w kontekście pytania.
+----------------------------------------
+ID: 30 | Sim: 0.9352 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź jest niekompletna i nie odnosi się do kluczowego aspektu, jakim jest podpisanie umowy z Wykonawcą, co jest krytyczne dla procedury migracji danych. Dodatkowo wprowadza w błąd, sugerując, że jedynie przedstawienie harmonogramu jest wystarczające, co jest sprzeczne z wymaganiami.
+----------------------------------------
+ID: 31 | Sim: 0.8947 | Ocena: 3/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź dostarcza dodatkowych informacji odnośnie do możliwości zarządzania treściami przez administratora, co jest przydatne, ale nie odpowiada na pytanie w pełni. Odpowiedź jest zbyt szczegółowa i nie uwzględnia kluczowego aspektu, jakim jest ogólna kontrola informacji.
+----------------------------------------
+ID: 32 | Sim: 0.8912 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Wygenerowana odpowiedź dotyka jedynie części zagadnienia, koncentrując się na dodawaniu użytkowników, co nie jest kluczowe w kontekście zarządzania treściami na stronie internetowej i w Biuletynie Informacji Publicznej. Odpowiedź omija istotne aspekty zarządzania treściami, co prowadzi do chaosu w interpretacji celu pytania.
+----------------------------------------
+ID: 33 | Sim: 0.9721 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu w pełni realizuje intencję pytania, dostarczając kluczowe informacje na temat konsekwencji zmiany statusu publikacji. Jest zwięzła i jasno przedstawia, że treść będzie nadal dostępna dla administratora, co odpowiada na pytanie użytkownika.
+----------------------------------------
+ID: 34 | Sim: 0.9203 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu jest poprawna i zawiera kluczowe informacje, odpowiadając na pytanie użytkownika o sposoby przekazywania informacji o wadach firmy Wykonawcy. Choć nie zawiera jednoznacznego wskazania na "firmę Wykonawcę", co może wprowadzać wątpliwości co do precyzji, generalnie realizuje intencję pytania.
+----------------------------------------
+ID: 35 | Sim: 0.9065 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź dobrze oddaje sens pytania, wskazując na możliwość tworzenia kanałów oraz dodawania treści, co jest zgodne z funkcjonalnościami modułu "RSS". Jest zwięzła i merytoryczna, zachowując przy tym kluczowe informacje.
+----------------------------------------
+ID: 36 | Sim: 0.9556 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu w pełni realizuje intencję pytania, podając kluczowe działanie systemu, które powinno zostać podjęte po dokonaniu zmian w strukturze modułu. Odpowiedź jest zwięzła i dokładnie odzwierciedla oczekiwaną informację.
+----------------------------------------
+ID: 37 | Sim: 0.9483 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź w pełni realizuje intencję pytania, zawiera wszystkie kluczowe informacje na temat możliwości edytowania treści komunikatu przez administratora oraz widoczności zmian dla użytkowników. Odpowiedź jest zwięzła i merytoryczna, co spełnia kryteria oceny.
+----------------------------------------
+ID: 38 | Sim: 0.9009 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest rzetelna i zawiera kluczową informację o przycisku "Wyślij", co odpowiada intencji pytania. Brakuje jednak ogólnego stwierdzenia, które jest bardziej zgodne z pierwotnym kontekstem odpowiedzi, co mogłoby ją uczynić jeszcze bardziej kompleksową.
+----------------------------------------
+ID: 39 | Sim: 0.9436 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź jest bardzo bliska oczekiwanej, jednak zawiera rozbieżność w liczbie dni, co może wprowadzać w błąd użytkowników. Zamiast podać 30 dni, model podał 31, co choć nie generuje sprzeczności, to jest istotną infromacją.
+----------------------------------------
+ID: 40 | Sim: 0.9224 | Ocena: 3/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź dostarcza ogólnych informacji na temat dodawania kategorii lub sekcji, ale brak jest szczegółowego opisu dotyczącego poziomu zagłębienia, co jest kluczowe według oczekiwanej odpowiedzi. Treść jest zbyt ogólna, co prowadzi do powierzchowności.
+----------------------------------------
+ID: 41 | Sim: 0.9581 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź w pełni realizuje intencję pytania, wskazując na czynności administratora związane z wyborem widocznych elementów oraz przywracaniem tych, które zostały wcześniej wyłączone. Odpowiedź jest zwięzła, bez zbędnych szczegółów, co zwiększa jej użyteczność.
+----------------------------------------
+ID: 42 | Sim: 0.9851 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu jest zgodna z oczekiwaną odpowiedzią z datasetu i w pełni realizuje intencję pytania, zawierając kluczowe informacje dotyczące hierarchii oraz zawartości struktur menu. Zwięzła forma odpowiedzi nie wpływa negatywnie na jej merytoryczność.
+----------------------------------------
+ID: 43 | Sim: 0.9037 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź w pełni realizuje intencję pytania, podając, że użytkownicy odwiedzający stronę mają możliwość zobaczenia klikalnych składników w stopie strony. Jest zwięzła, merytoryczna i nie wprowadza w błąd.
+----------------------------------------
+ID: 44 | Sim: 0.9927 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu w pełni realizuje intencję pytania, precyzyjnie opisując funkcjonalność modułu "Jednostka w liczbach". Informacje zawarte w odpowiedzi są zgodne z kontekstem oraz nie zawierają zbędnych elementów.
+----------------------------------------
+ID: 45 | Sim: 0.9145 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu zawiera istotne informacje dotyczące analizy opisu kodu źródłowego, podkreślając znaczenie zrozumienia struktury systemu i efektywnego utrzymania. Jednakże, nieco zaawansowane i rozbudowane sformułowania wpływają na zwięzłość, przez co brakuje jej kluczowej prostoty.
+----------------------------------------
+ID: 46 | Sim: 0.9008 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Wygenerowana odpowiedź zawiera nieprawdziwe informacje o dostępnych funkcjonalnościach po dodaniu plików do repozytorium, które są sprzeczne z intencją pytania użytkownika oraz nie odpowiadają na zadane pytanie. Oczekiwano prostej odpowiedzi związaną z widocznością i pobieraniem plików, a model dostarczył mylące dane.
+----------------------------------------
+ID: 47 | Sim: 0.9108 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź poprawnie i zwięźle odnosi się do pytania, podając informacje na temat potwierdzenia roli administratora przez przejście do konfiguracji serwera. Zawiera kluczowe, systemowe informacje, które są zgodne z oczekiwaną odpowiedzią.
+----------------------------------------
+ID: 48 | Sim: 0.9841 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź w pełni realizuje intencję pytania i przekazuje kluczową informację o rozpoczęciu procesu aktualizacji po 7 dniach roboczych. Forma odpowiedzi jest zwięzła i rzeczowa, co wpływa pozytywnie na jej użyteczność.
+----------------------------------------
+ID: 49 | Sim: 0.8964 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Wygenerowana odpowiedź nie odnosi się do kluczowego aspektu pytania, jakim jest projektowanie interfejsu zgodnie z historyjką użytkownika, ograniczając się jedynie do ogólnych wskazówek. Zawiera elementy chaotyczne, które nie odpowiadają na pytanie w sposób merytoryczny.
+----------------------------------------
+ID: 50 | Sim: 0.9626 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź jest rzetelna i podaje istotne informacje na temat wymagań logowania, jednak podanie "prawidłowego loginu oraz hasła" jest bardziej szczegółowe niż oczekiwana odpowiedź, co może wprowadzać zbędne detale. Mimo to spełnia intencję pytania.
+----------------------------------------
+ID: 51 | Sim: 0.8986 | Ocena: 3/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu nie precyzuje, kto ma możliwość wejścia do modułu „Zamawianie publikacji”, mimo że kontekst został odnaleziony. Brakuje kluczowej informacji dotyczącej uprawnień administratora systemu, co obniża jej wartość operacyjną.
+----------------------------------------
+ID: 52 | Sim: 0.9520 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź w pełni realizuje intencję pytania, wyraźnie podkreślając, że system powinien dodawać, usuwać i modyfikować elementy na mapie witryny, co odpowiada na pytanie użytkownika. Odpowiedź jest zwięzła i zawiera kluczowe informacje operacyjne.
+----------------------------------------
+ID: 53 | Sim: 0.9526 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź w pełni realizuje intencję pytania, precyzyjnie wyjaśnia, jak system prezentuje podstronę, wskazując na istotę ścieżki dostępu. Odpowiedź jest zwięzła i merytoryczna, dostarczając kluczowych informacji bez zbędnych dygresji.
+----------------------------------------
+ID: 54 | Sim: 0.9355 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Wygenerowana odpowiedź zawiera sprzeczne informacje o czasie odblokowania konta, który w rzeczywistości wynosi 30 minut, a odpowiedź podaje 3 godziny. Taka halucynacja otwiera możliwość wprowadzenia użytkownika w błąd.
+----------------------------------------
+ID: 55 | Sim: 0.9785 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu w pełni realizuje intencję pytania użytkownika, dostarczając wszystkie kluczowe informacje dotyczące widocznych wpisów dla administratora. Forma jest zwięzła i nie odbiega od oryginalnej treści, co nie obniża oceny.
+----------------------------------------
+ID: 56 | Sim: 0.9409 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź w pełni realizuje intencję pytania, wymieniając kluczowe rodzaje testów, takie jak testy funkcjonalne, wydajnościowe i bezpieczeństwa, w sposób zwięzły i chronologiczny. Forma odpowiedzi jest poprawna, a podane informacje są zgodne z oczekiwaną odpowiedzią z datasetu.
+----------------------------------------
+ID: 57 | Sim: 0.9149 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź trafnie odnosi się do celu eksportu struktury bazy danych, opisując chęć uzyskania klarownego opisu w formie do analizy. Niemniej jednak, brakuje w niej odniesienia do architektury systemu i relacji między jego elementami, co jest kluczowe dla pełnej informacji na ten temat.
+----------------------------------------
+ID: 58 | Sim: 0.9096 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu jest rzetelna i odnosi się do klikalnych elementów w stopce, podając wskazówki dotyczące ich nazewnictwa i ikon. Niemniej jednak brakuje szczegółów na temat funkcji i jakich konkretnych informacji powinny one dotyczyć, co obniża wartość operacyjną.
+----------------------------------------
+ID: 59 | Sim: 0.8993 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu w pełni realizuje intencję pytania, podając kluczowe informacje o warunkach weryfikacji systemu zgodnie z oczekiwaniami. Jest zwięzła i bez zbędnych dygresji, co zwiększa jej użyteczność.
+----------------------------------------
+ID: 60 | Sim: 0.9669 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu poprawnie przedstawia dostępne formaty raportu statystycznego i uzupełnia je o dodatkowy format "excel", co czyni ją pełniejszą. Zwięzłość i klarowność odpowiedzi spełniają wymagania oceny.
+----------------------------------------
+ID: 61 | Sim: 0.9109 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu dostarcza kluczową informację o przeniesieniu zgłoszenia, ale jest mniej precyzyjna niż oczekiwana odpowiedź. W szczególności zauważalne jest, że użycie sformułowania "osobą odpowiedzialną za obsługę" jest nieznacznie mniej zwięzłe i nieco mniej formalne niż "oznakowanie zgłoszenia jako zakończone".
+----------------------------------------
+ID: 62 | Sim: 0.9567 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź generowana przez model jest zgodna z oczekiwaną odpowiedzią z datasetu. Zawiera kluczowe informacje na temat prezentacji wyników działania administratora, co spełnia kryterium akceptacji. Odpowiedź jest zwięzła i merytoryczna, nie wprowadza zbędnych detali.
+----------------------------------------
+ID: 63 | Sim: 0.9502 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź dostarcza istotnych informacji na temat uprawnień redaktora, jednak brak w niej precyzyjnego podziału na sekcje i publikacje, co może powodować niejasności w kontekście zarządzania treściami. Odpowiedź jest zwięzła, ale brakuje w niej krytycznych aspektów systemowych.
+----------------------------------------
+ID: 64 | Sim: 0.9182 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź precyzyjnie odzwierciedla intencję pytania, dostarczając kluczowych informacji dotyczących reakcji systemu na opóźnienie w aktualizacji. Odpowiedź jest zwięzła i jednoznaczna, co nie obniża wartości operacyjnej.
+----------------------------------------
+ID: 65 | Sim: 0.9306 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź precyzyjnie odnosi się do pytania użytkownika, jasno wskazując, że brak jest informacji na temat dodatkowych formatów publikacji zdjęć. Odpowiedź jest zwięzła i bez zbędnych powtórzeń, co wzmacnia jej merytoryczność.
+----------------------------------------
+ID: 66 | Sim: 0.9833 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest bardzo dobra i zawiera kluczowe informacje dotyczące aktywacji i dezaktywacji elementów przez redaktora. Jednak brakuje w niej szczegółowości dotyczącej dostosowywania treści do bieżących potrzeb użytkowników, co mogłoby podnieść jej wartość operacyjną.
+----------------------------------------
+ID: 67 | Sim: 0.9756 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź w pełni odpowiada na pytanie użytkownika, precyzyjnie wskazując na działania, które może podjąć administrator systemu w kontekście zarządzania obszarami struktury portalu. Formuła odpowiedzi jest zwięzła i klarowna, nie odbiega od merytoryki.
+----------------------------------------
+ID: 68 | Sim: 0.9170 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu w pełni realizuje intencję pytania i zawiera kluczowe aspekty dotyczące dostosowania menu głównego do potrzeb użytkowników, takie jak tworzenie struktur menu oraz ustalanie ich hierarchiczności i treści. Odpowiedź jest zwięzła i spełnia wymagania dotyczące treści merytorycznej.
+----------------------------------------
+ID: 69 | Sim: 0.9267 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu w pełni odpowiada na pytanie użytkownika, zawiera kluczowe informacje o możliwościach nawigacji klawiatury oraz działań, które użytkownik może podjąć. Jest zwięzła i prawidłowo dostarcza konkretne informacje dotyczące operacyjności systemu.
+----------------------------------------
+ID: 70 | Sim: 0.9664 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź zawiera istotny element dotyczący satysfakcji użytkowników, ale brakuje kluczowego aspektu, jakim jest potwierdzenie zgodności systemu z oczekiwaniami końcowymi użytkowników. Pomimo tego, jest znacznie bardziej konkretna niż jedynie zaprzeczenie.
+----------------------------------------
+ID: 71 | Sim: 0.9306 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź zawiera kluczowe informacje na temat możliwości zapisania PDF lub przesłania go mailowo, co odpowiada na pytanie użytkownika. Forma odpowiedzi jest zwięzła i nie wymaga dalszego doprecyzowania, co czyni ją satysfakcjonującą.
+----------------------------------------
+ID: 72 | Sim: 0.9438 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź dokładnie realizuje intencję pytania, podając jasne instrukcje dotyczące aktualizacji informacji o produkcie w systemie. Odpowiedź jest zwięzła i dostarcza niezbędnych informacji, które użytkownik może wykorzystać w praktyce.
+----------------------------------------
+ID: 73 | Sim: 0.9932 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu w pełni realizuje intencję pytania, dostarczając kluczową informację o tym, jakie statystyki są wyświetlane w panelu analiz. Forma jest zwięzła i zgodna z oczekiwaniami użytkownika.
+----------------------------------------
+ID: 74 | Sim: 0.9809 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź w pełni realizuje intencję pytania, precyzyjnie informując o działaniach systemu po zatwierdzeniu formularza. Nie zawiera zbędnych informacji i jest zwięzła, co podnosi jej wartość operacyjną.
+----------------------------------------
+ID: 75 | Sim: 0.9600 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu dostarcza kluczowych informacji dotyczących możliwości konfiguracji pól formularza. Brak jest jednak precyzyjnego sformułowania "etykieta" oraz użycie słowa "etykaa", co może wprowadzać w błąd. Odpowiedź jest zrozumiała, ale zawiera drobne błędy, które zmniejszają jej dokładność.
+----------------------------------------
+ID: 76 | Sim: 0.9246 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź w pełni uchwyciła sens pytania użytkownika, potwierdzając, że wykonawca zobowiązuje się do reakcji w ciągu dwóch dni roboczych, co odpowiada oczekiwanej informacji. Odpowiedź jest zwięzła i nie zawiera zbędnych informacji.
+----------------------------------------
+ID: 77 | Sim: 0.9264 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź precyzyjnie odzwierciedla intencję pytania, informując użytkownika o możliwości pobrania pliku, co jest kluczowe w kontekście działania systemu. Forma odpowiedzi jest zwięzła i klarowna, co dodatkowo potwierdza jej wysoką jakość.
+----------------------------------------
+ID: 78 | Sim: 0.9132 | Ocena: 3/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu odnosi się do przypisywania statusu zgłoszenia, ale ogranicza się jedynie do informowania o jego zakończeniu po działaniach naprawczych, co nie pokrywa się z pełnym procesem opisanym w kontekście, który mówi o automatyzacji i zdefiniowanych regułach. Dlatego odpowiedź jest zbyt powierzchowna.
+----------------------------------------
+ID: 79 | Sim: 0.9318 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest bardzo dobra, ponieważ zawiera kluczowe informacje dotyczące odpowiedzialności wykonawcy i terminów dostarczenia aktualizacji. Jednak sformułowanie "dla poszczególnych poziomów CVSS" wprowadza dodatkowe szczegóły, które mogą nie być niezbędne w kontekście pytania.
+----------------------------------------
+ID: 80 | Sim: 0.9807 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu precyzyjnie podkreśla umiejętność administratora do prawidłowej konfiguracji systemu oraz zapewnienia zabezpieczeń, co jest zgodne z intencją pytania użytkownika. Informacje są merytoryczne i odpowiednio zwięzłe, nie odbiegając od oczekiwanej treści.
+----------------------------------------
+ID: 81 | Sim: 0.9791 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu w pełni pokrywa treść pytania użytkownika, zawierając kluczowe informacje o działaniach, które może wykonać użytkownik w module dodawania zasobów multimedialnych. Jest zwięzła i nie zawiera zbędnych elementów, co zwiększa jej użyteczność.
+----------------------------------------
+ID: 82 | Sim: 0.9053 | Ocena: 3/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu jest zadowalająca, ponieważ dostarcza istotnych informacji na temat możliwości administratora lokalnego, jednak jest zbyt ogólna i nie odnosi się bezpośrednio do kwestii konfiguracji oprogramowania serwera, co osłabia jej merytoryczną wartość. Brakuje przytoczenia kluczowych aspektów związanych z konfiguracją.
+----------------------------------------
+ID: 83 | Sim: 0.9569 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź dostarcza kluczowych informacji na temat potwierdzania zgodności systemu z oczekiwaniami użytkowników, przy czym zaznacza przeprowadzenie testów akceptacyjnych oraz weryfikację satysfakcji użytkowników. Odzwierciedla pełny sens pytania, zachowując merytoryczność i jasność.
+----------------------------------------
+ID: 84 | Sim: 0.9701 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź w pełni realizuje intencję pytania, wskazując, że zmiany mogą być dokonywane przez administratora modułów z odpowiednimi uprawnieniami. Zawiera istotne informacje na temat uprawnień, co jest kluczowe dla działania systemu.
+----------------------------------------
+ID: 85 | Sim: 0.9434 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź w pełni realizuje intencję pytania, wskazując na konieczność podania loginu i hasła, co jest kluczowe dla prawidłowego zalogowania się do systemu. Forma odpowiedzi jest zwięzła i merytoryczna, co nie obniża jej wartości.
+----------------------------------------
+ID: 86 | Sim: 0.9343 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu w pełni realizuje intencję pytania, podając dokładnie wymagany czas przeprowadzenia aktualizacji, zgodny z oczekiwaną odpowiedzią. Forma jest zwięzła i merytoryczna, nie wprowadza zbędnych informacji.
+----------------------------------------
+ID: 87 | Sim: 0.9368 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź adekwatnie podsumowuje konsekwencje zapisania zmian w produkcie, wskazując na aktualizację informacji oraz powstanie nowej wersji. Odpowiedź jest zwięzła i spełnia oczekiwania merytoryczne, które zapewniają użytkownikowi jasny obraz sytuacji.
+----------------------------------------
+ID: 88 | Sim: 0.9233 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest rzetelna i przedstawia kluczowe cele dotyczące użyteczności interfejsu użytkownika, jednak brakuje bardziej szczegółowego odniesienia do zasad User Centered Design, które są krytyczne w tym kontekście. Mimo to, odpowiedź jest zgodna z intencją pytania, co podnosi jej wartość.
+----------------------------------------
+ID: 89 | Sim: 0.8848 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź dobrze odnosi się do pytania i przedstawia kluczową funkcję okna konfiguracji, jednak brakuje w niej dokładności, jeśli chodzi o precyzyjne określenie możliwości wykluczania elementów struktury. Zawiera istotne informacje, ale nie wyczerpuje pełnego kontekstu.
+----------------------------------------
+ID: 90 | Sim: 0.9335 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź w pełni realizuje intencję pytania, precyzyjnie informując, że notyfikacje są aktywowane w momencie otrzymania nowych informacji do wyświetlenia. Odpowiedź jest zwięzła i merytoryczna, co dobrze wpisuje się w kontekst pytania.
+----------------------------------------
+ID: 91 | Sim: 0.9168 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź zawiera ważne elementy dotyczące czytelności i zrozumiałości dokumentu, jednak brakuje odniesienia do kluczowych standardów i notacji UML, które są istotne z perspektywy oceny przez Zamawiającego. W rezultacie odpowiedź jest użyteczna, ale nie wyczerpuje wszystkich istotnych aspektów pytania.
+----------------------------------------
+ID: 92 | Sim: 0.9039 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź wskazuje na konsekwencje niespełnienia kryteriów akceptacyjnych, jednak brakuje w niej precyzyjnych informacji dotyczących czasu, co może być kluczowe w kontekście funkcjonowania systemu. Odpowiedź jest zwięzła i merytoryczna, lecz wymaga podania konkretnych szczegółów.
+----------------------------------------
+ID: 93 | Sim: 0.9610 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu dostarcza jasnej informacji, że dokumentacja nie zawiera szczegółowych informacji dotyczących zabezpieczeń przy resetowaniu hasła, co jest zgodne z oczekiwaną odpowiedzią. Formuła jest zwięzła i nie zawiera zbędnych informacji, co podnosi jej wartość.
+----------------------------------------
+ID: 94 | Sim: 0.8956 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Wygenerowana odpowiedź dokładnie odpowiada na pytanie użytkownika, dostarczając konkretne informacje na temat działań administratora w kontekście monitorowania aktywności. Odpowiedź jest zwięzła i zawiera istotne merytoryczne aspekty.
+----------------------------------------
+ID: 95 | Sim: 0.8986 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu jest zrozumiała i dostarcza istotnych informacji dotyczących tematu, jednak nie precyzuje, w jaki sposób Wykonawca potwierdza otrzymanie informacji. Brakuje kluczowej informacji o inicjacjach procesu aktualizacji, co obniża wartość operacyjną odpowiedzi.
+----------------------------------------
+ID: 96 | Sim: 0.9640 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź modelu jest trafna i dostarcza istotnych informacji na temat działań, jakie administrator może podjąć w zakresie zarządzania rolami użytkowników. Zwięzłość oraz merytoryczna treść odpowiedzi w pełni odpowiadają na pytanie użytkownika.
+----------------------------------------
+ID: 97 | Sim: 0.9116 | Ocena: 3/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź nie odnosi się w pełni do odpowiedzialności wykonawcy po korzystaniu z oprogramowania, co wskazuje na niepełność merytoryczną. Mimo to, oddaje ogólny sens pytania.
+----------------------------------------
+ID: 98 | Sim: 0.9812 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź w pełni realizuje intencję pytania, dostarczając kluczowe informacje na temat widoczności miniatury po usunięciu pliku oryginalnego. Zwięzła forma odpowiedzi nie obniża jej wartości ani nie wprowadza w błąd.
+----------------------------------------
+ID: 99 | Sim: 0.8898 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź modelu wprowadza nieprawdziwe informacje dotyczące procesu rejestracji, co stanowi całkowitą halucynację w kontekście oczekiwanego tematu. Oczekiwano, że użytkownik będzie ukierunkowany na podanie adresu email w kontekście aktywacji, a odpowiedź tego nie spełnia.
+----------------------------------------
+ID: 100 | Sim: 0.9094 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Wygenerowana odpowiedź wprowadza niepoprawne informacje, sugerując, że system zmienia liczby wyników w sposób analogiczny do innych wartości, co jest sprzeczne z oczekiwaną funkcjonalnością. Odpowiedź jedynie zahacza o istotę pytania, nie dostarczając kluczowego faktu o utrzymaniu poprzednich ustawień przy zmianie na zero.
+----------------------------------------

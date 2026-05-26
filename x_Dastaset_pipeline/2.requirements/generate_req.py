@@ -16,6 +16,8 @@ load_dotenv(os.path.join(os.path.dirname(__file__), '..', '..', '.env'))
 
 API_KEY = os.getenv("OPENAI_API_KEY", "")
 NAZWA_MODELU = os.getenv("OPENAI_MODEL_NAME", "")
+# Model do generacji wymagań/QA — domyślnie gpt-4o-mini (lepsze przestrzeganie instrukcji niż gpt-3.5)
+NAZWA_MODELU_GENERACJI = os.getenv("OPENAI_MODEL_NAME_GENERATION", "gpt-4o-mini")
 
 KATALOG_BAZOWY = os.path.dirname(__file__)
 KATALOG_WEJSCIOWY = os.path.join(KATALOG_BAZOWY, '..', '1.pdf', 'output')
@@ -83,7 +85,10 @@ PROMPT_SYSTEMOWY = (
     "ABSOLUTNIE ZABRONIONE jest wspominanie jakichkolwiek technologii, frameworków, "
     "bibliotek, baz danych, języków programowania, architektur systemowych "
     "czy szczegółów implementacyjnych. "
-    "Opisujesz wyłącznie logikę biznesową i funkcjonalności z perspektywy użytkownika końcowego. "
+    "Opisujesz wyłącznie konkretną, funkcjonalną logikę biznesową. KATEGORYCZNIE ZABRANIA SIĘ opisywania "
+    "wymagań o charakterze deklaratywnym, ogólnym lub czysto biznesowym (np. o jakości dokumentacji, "
+    "zadowoleniu klienta, estetyce portalu). Każde wymaganie musi opisywać konkretny przepływ funkcjonalny: "
+    "wejście użytkownika, walidację danych, zmianę stanu systemu lub obsługę błędów. "
     "Zawsze zwracasz wyłącznie poprawny JSON — bez komentarzy, bez znaczników Markdown."
 )
 
@@ -187,7 +192,7 @@ Twoje zadanie: Na podstawie poniższego fragmentu dokumentacji stwórz listę pr
    - Twórz WYŁĄCZNIE wymagania wynikające bezpośrednio z tekstu.
    - Możesz doprecyzować oczywiste kryteria i rozwinąć je o logiczne szczegóły spójne z kontekstem (walidacja, uprawnienia ról).
    - NIE wymyślaj nowych funkcji, których nie ma w tekście.
-   - KATEGORYCZNIE IGNORUJ i POMIJAJ wymagania niefunkcjonalne oraz standardy czysto techniczne, takie jak: standardy kodowania znaków (np. UTF-8, Unicode), niskopoziomowe walidacje kodu i arkuszy stylów (np. testy Markup Validation Service, CSS Validation), protokoły sieciowe i szyfrowanie (np. TLS 1.3), a także wydajność, skalowalność i bezpieczeństwo infrastruktury. Skup się wyłącznie na logice użytkowej!
+   - KATEGORYCZNIE IGNORUJ i POMIJAJ wymagania niefunkcjonalne oraz standardy czysto techniczne, takie jak: standardy kodowania znaków (np. UTF-8, Unicode), niskopoziomowe walidacje kodu i arkuszy stylów (np. testy Markup Validation Service, CSS Validation), protokoły sieciowe i szyfrowanie (np. TLS 1.3), a także wydajność, skalowalność i bezpieczeństwo infrastruktury. Skup się wyłącznie na konkretnej logice użytkowej. KATEGORYCZNIE ZABRANIA SIĘ generowania wymagań o charakterze deklaratywnym, ogólnym lub czysto biznesowym (np. o jakości dokumentacji, zadowoleniu klienta, estetyce portalu). Każde wymaganie musi opisywać konkretny, operacyjny przepływ funkcjonalny: wejście użytkownika, walidację danych, zmianę stanu systemu lub obsługę błędów.
 
 6. BEZWZGLĘDNY ZAKAZ TECHNOLOGII (AGNOSTYCZNOŚĆ TECHNOLOGICZNA):
    - ZABRONIONE jest używanie nazw jakichkolwiek technologii, protokołów, standardów sieciowych, baz danych, języków programowania, bibliotek, frameworków czy komercyjnych usług.
@@ -221,6 +226,28 @@ Twoje zadanie: Na podstawie poniższego fragmentu dokumentacji stwórz listę pr
     ]
   }}
 ]
+
+### PRZYKŁADY ZAKAZANYCH WYMAGAŃ (anty-wzorce — NIGDY nie generuj takich wymagań):
+❌ ZAKAZANE — zapis kontraktowy, nie wymaganie systemu:
+  {{
+    "historia_uzytkownika": "Jako Zamawiający, chcę określić czas realizacji etapu I i II umowy, aby zapewnić terminowość.",
+    "kryteria_akceptacji": ["Mając podpisaną umowę, Gdy rozpocznie się etap I, Wtedy czas realizacji wynosi 90 dni."]
+  }}
+  POWÓD ODRZUCENIA: To jest warunek kontraktowy/harmonogramowy, nie przepływ funkcjonalny systemu. Nie opisuje żadnej akcji użytkownika w interfejsie.
+
+❌ ZAKAZANE — subiektywna ocena estetyczna:
+  {{
+    "historia_uzytkownika": "Jako użytkownik portalu, chcę aby strona miała estetyczny układ elementów, aby korzystanie było przyjemne.",
+    "kryteria_akceptacji": ["Mając stronę główną, Gdy ją otworze, Wtedy układ elementów jest estetyczny i przejrzysty."]
+  }}
+  POWÓD ODRZUCENIA: "Estetyczny" to ocena subiektywna. Kryterium nie opisuje żadnego mierzalnego zachowania systemu, walidacji ani zmiany stanu.
+
+❌ ZAKAZANE — deklaratywny slogan o jakości:
+  {{
+    "historia_uzytkownika": "Jako kierownik projektu, chcę aby dokumentacja była klarowna i kompletna, aby zapewnić wysoką jakość.",
+    "kryteria_akceptacji": ["Mając dokumentację, Gdy ją sprawdzę, Wtedy jest zgodna ze standardami i kompletna."]
+  }}
+  POWÓD ODRZUCENIA: "Klarowna", "kompletna", "zgodna ze standardami" to hasła marketingowe (wishful thinking). Brak konkretnego przepływu: co użytkownik klika, co system waliduje, jaki komunikat wyświetla.
 
 ### Fragment do analizy:
 >>>
@@ -328,7 +355,7 @@ def generuj_wymagania_z_fragmentu(klient, fragment_tekstu, temperatura=1.0, max_
     for proba in range(max_prob):
         try:
             kwargs = {
-                "model": NAZWA_MODELU,
+                "model": NAZWA_MODELU_GENERACJI,
                 "messages": [
                     {"role": "system", "content": PROMPT_SYSTEMOWY},
                     {"role": "user", "content": stworz_prompt_generujacy(fragment_tekstu)}
@@ -393,7 +420,7 @@ def main():
     plik_wynikowy = os.path.join(KATALOG_WYNIKOWY, konfiguracja["output"])
 
     logger.info(f"=== Pipeline wymagań: domena '{args.domena}' ===")
-    logger.info(f"Model: {NAZWA_MODELU} | Temperatura: {args.temperatura}")
+    logger.info(f"Model generacji: {NAZWA_MODELU_GENERACJI} | Temperatura: {args.temperatura}")
     logger.info(f"Wejście:  {plik_wejsciowy}")
     logger.info(f"Wyjście:  {plik_wynikowy}")
 

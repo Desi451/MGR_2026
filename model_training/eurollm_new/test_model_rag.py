@@ -57,7 +57,11 @@ DATASET_PATH = f"d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_con
 FAISS_INDEX_PATH = f"d:/MGR_2026/RAG_NEW/{DOMAIN}/preprocessing_faiss_index.bin"
 DOC_CHUNKS_PATH  = f"d:/MGR_2026/RAG_NEW/{DOMAIN}/preprocessing_doc_chunks.json"
 
-TOP_K_RETRIEVER = 1        # k=3: RAG Precision@2 wyniósł 0.76 → więcej kontekstu poprawia pokrycie
+TOP_K_RETRIEVER = 1        # ostateczna liczba chunków przekazanych do LLM
+USE_RERANKER = int(os.getenv("USE_RERANKER", "1")) == 1
+RERANKER_MODEL = os.getenv("RAG_RERANKER_MODEL", "sdadas/polish-reranker-roberta-v3")
+FAISS_TOP_K = int(os.getenv("FAISS_TOP_K", "5"))  # ile chunków pobrać z FAISS przed rerankingiem
+
 NUM_QUESTIONS_TO_TEST = int(os.getenv("TEST_NUM_QUESTIONS", "100"))
 TEST_OUTPUT_DIR = "d:/MGR_2026/model_training/eurollm_new/test_results"
 SEED = 42
@@ -88,9 +92,87 @@ def get_system_message_from_dataset(dataset_path: str) -> str:
     return ""
 
 
+# --- HYBRYDOWY RETRIEVER (FAISS + BM25 + RRF) ---
+import math
+
+POLISH_STOP_WORDS = {
+    "i", "w", "na", "z", "do", "o", "że", "się", "jest", "a", "po", "za", "jak", "to", "dla",
+    "wraz", "oraz", "lub", "czy", "ale", "bo", "gdy", "tu", "tam", "tylko", "te", "ta", "to",
+    "ten", "tych", "tym", "tej", "taki", "takie", "takich", "przez", "przy", "pod", "nad",
+    "przed", "czyli", "jego", "jej", "ich", "go", "ci", "mu", "im", "we", "ze", "od", "do"
+}
+
+def clean_and_tokenize(text: str) -> list:
+    text = text.lower()
+    text = re.sub(r'[^\w\s\-_]', ' ', text)
+    tokens = text.split()
+    return [t for t in tokens if t not in POLISH_STOP_WORDS and len(t) > 1]
+
+
+class BM25:
+    """Implementacja BM25 zoptymalizowana dla języka polskiego."""
+    def __init__(self, corpus: list, k1: float = 1.5, b: float = 0.75):
+        self.k1 = k1
+        self.b = b
+        self.corpus_size = len(corpus)
+        self.avg_doc_len = 0.0
+        
+        self.doc_lengths = []
+        self.doc_token_counts = []
+        self.doc_freqs = {}
+        
+        total_len = 0
+        for doc in corpus:
+            tokens = clean_and_tokenize(doc)
+            doc_len = len(tokens)
+            self.doc_lengths.append(doc_len)
+            total_len += doc_len
+            
+            term_freqs = {}
+            for token in tokens:
+                term_freqs[token] = term_freqs.get(token, 0) + 1
+                
+            self.doc_token_counts.append(term_freqs)
+            
+            for token in term_freqs.keys():
+                self.doc_freqs[token] = self.doc_freqs.get(token, 0) + 1
+                
+        self.avg_doc_len = total_len / self.corpus_size if self.corpus_size > 0 else 0.0
+        
+        self.idfs = {}
+        for term, df in self.doc_freqs.items():
+            self.idfs[term] = math.log((self.corpus_size - df + 0.5) / (df + 0.5) + 1.0)
+
+    def get_scores(self, query: str) -> np.ndarray:
+        query_tokens = clean_and_tokenize(query)
+        scores = np.zeros(self.corpus_size, dtype=np.float32)
+        
+        for q_token in query_tokens:
+            if q_token not in self.idfs:
+                continue
+            idf = self.idfs[q_token]
+            
+            for doc_idx in range(self.corpus_size):
+                tf = self.doc_token_counts[doc_idx].get(q_token, 0)
+                if tf == 0:
+                    continue
+                
+                doc_len = self.doc_lengths[doc_idx]
+                numerator = tf * (self.k1 + 1.0)
+                denominator = tf + self.k1 * (1.0 - self.b + self.b * (doc_len / self.avg_doc_len))
+                scores[doc_idx] += idf * (numerator / denominator)
+                
+        return scores
+
+    def search(self, query: str, top_k: int = 10) -> list:
+        scores = self.get_scores(query)
+        top_indices = np.argsort(scores)[::-1][:top_k]
+        return [(idx, float(scores[idx])) for idx in top_indices if scores[idx] > 0]
+
+
 class RAGRetriever:
     def __init__(self, index_path: str, chunks_path: str, device):
-        print("Inicjalizacja RAGRetrievera...")
+        print("Inicjalizacja Hybrydowego RAGRetrievera (FAISS + BM25 + RRF)...")
         self.device = device
         self.embedding_model = SentenceTransformer(
             "intfloat/multilingual-e5-large",
@@ -103,34 +185,64 @@ class RAGRetriever:
         print(f"Załadowano {len(self.doc_chunks)} chunków wiedzy.")
         print(f"  Wymiar indeksu FAISS: {self.index.d}")
         print(f"  Liczba wektorów w indeksie: {self.index.ntotal}")
+        
+        # Inicjalizacja BM25
+        self.bm25 = BM25(self.doc_chunks)
+        print("BM25 załadowany pomyślnie.")
 
-    def retrieve(self, query: str, top_k: int = TOP_K_RETRIEVER) -> dict:
-        """Zwraca dict z:
-          - 'context_str': połączony tekst kontekstu (gotowy do promptu)
-          - 'hits': lista dict {chunk_idx, chunk_text, distance}
-        """
+    def retrieve(self, query: str, top_k: int = TOP_K_RETRIEVER, faiss_retrieve_k: int = 20, bm25_retrieve_k: int = 20, rrf_k: int = 60) -> dict:
+        """Pobiera i łączy dokumenty z FAISS i BM25 za pomocą RRF."""
         import faiss
         import numpy as np
         
+        # 1. FAISS Search (Dense Semantic)
         q_text = f"query: {query}"
         query_embedding = self.embedding_model.encode([q_text], normalize_embeddings=True).astype(np.float32)
-        distances, indices = self.index.search(query_embedding, top_k)
+        faiss_distances, faiss_indices = self.index.search(query_embedding, faiss_retrieve_k)
+        
+        faiss_ranking = []
+        for idx in faiss_indices[0]:
+            if idx != -1 and idx < len(self.doc_chunks):
+                faiss_ranking.append(int(idx))
+                
+        # 2. BM25 Search (Sparse Lexical)
+        bm25_results = self.bm25.search(query, top_k=bm25_retrieve_k)
+        bm25_ranking = [idx for idx, _ in bm25_results]
+        
+        # 3. Reciprocal Rank Fusion (RRF)
+        rrf_scores = {}
+        
+        # Fuzja rankingu FAISS
+        for rank_idx, doc_idx in enumerate(faiss_ranking):
+            rank = rank_idx + 1
+            rrf_scores[doc_idx] = rrf_scores.get(doc_idx, 0.0) + (1.0 / (rrf_k + rank))
+            
+        # Fuzja rankingu BM25
+        for rank_idx, doc_idx in enumerate(bm25_ranking):
+            rank = rank_idx + 1
+            rrf_scores[doc_idx] = rrf_scores.get(doc_idx, 0.0) + (1.0 / (rrf_k + rank))
+            
+        # 4. Sortowanie po RRF Score
+        sorted_rrf = sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)
+        
+        # Przygotowanie ostatecznych hitów (Top-k)
         hits = []
         context_parts = []
-        for rank, (idx, dist) in enumerate(zip(indices[0], distances[0])):
-            if idx != -1 and idx < len(self.doc_chunks):
-                chunk_text = self.doc_chunks[idx]
-                hits.append({
-                    "rank": rank + 1,
-                    "chunk_idx": int(idx),
-                    "distance": round(float(dist), 6),
-                    "chunk_text": chunk_text,
-                })
-                context_parts.append(chunk_text)
+        for rank_idx, (doc_idx, score) in enumerate(sorted_rrf[:top_k]):
+            chunk_text = self.doc_chunks[doc_idx]
+            hits.append({
+                "rank": rank_idx + 1,
+                "chunk_idx": int(doc_idx),
+                "distance": round(float(score), 6),  # używamy rrf_score jako distance dla kompatybilności wstecznej
+                "chunk_text": chunk_text,
+            })
+            context_parts.append(chunk_text)
+            
         return {
             "context_str": "\n---\n".join(context_parts),
             "hits": hits,
         }
+
 
 
 def load_jsonl(file_path: str) -> list:
@@ -311,6 +423,20 @@ def main():
         device=device,
     )
 
+    reranker = None
+    if USE_RERANKER:
+        import sys
+        root_dir = "d:/MGR_2026"
+        if root_dir not in sys.path:
+            sys.path.append(root_dir)
+        try:
+            from RAG_NEW.cross_encoder.reranker import CrossEncoderReranker
+            reranker = CrossEncoderReranker(model_name=RERANKER_MODEL, device=device)
+        except Exception as e:
+            print(f"Błąd podczas ładowania CrossEncoderRerankera: {e}")
+            print("Kontynuacja bez rerankera...")
+            reranker = None
+
     print(f"\nŁadowanie tokenizera: {BASE_MODEL_NAME}...")
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL_NAME, trust_remote_code=True)
     # NIE nadpisujemy pad_token — EuroLLM ma natywny </s> (id=2), EOS to <|im_end|> (id=4)
@@ -368,13 +494,26 @@ def main():
         # Wyodrębnij oczekiwany kontekst z datasetu — "złoty standard" dla RAG
         expected_context = extract_expected_context(user_content)
 
-        # RAG: pobierz świeży kontekst z FAISS (zwraca dict z hits i context_str)
-        rag_result = rag_retriever.retrieve(raw_question)
-        retrieved_context_str = rag_result["context_str"]
+        # RAG: pobierz świeży kontekst z FAISS
+        retrieval_k = FAISS_TOP_K if (USE_RERANKER and reranker) else TOP_K_RETRIEVER
+        rag_result = rag_retriever.retrieve(raw_question, top_k=retrieval_k)
         hits = rag_result["hits"]
 
+        if USE_RERANKER and reranker:
+            # Szeregujemy pobranych kandydatów i wybieramy tylko 1 najlepszy
+            reranked_hits = reranker.rerank(raw_question, hits, top_k=TOP_K_RETRIEVER)
+            if reranked_hits:
+                retrieved_context_str = "\n---\n".join([h["chunk_text"] for h in reranked_hits])
+                final_hits = reranked_hits
+            else:
+                retrieved_context_str = ""
+                final_hits = []
+        else:
+            retrieved_context_str = rag_result["context_str"]
+            final_hits = hits
+
         # Sprawdź czy RAG trafił w odpowiedni wymaganie (context hit)
-        hit_info = compute_context_hit(expected_context, hits)
+        hit_info = compute_context_hit(expected_context, final_hits)
         context_hits.append(hit_info["context_hit"])
 
         prompt = build_prompt(raw_question, retrieved_context_str, system_message)
@@ -416,6 +555,9 @@ def main():
             "faiss_index": FAISS_INDEX_PATH,
             "doc_chunks_path": DOC_CHUNKS_PATH,
             "top_k_retriever": TOP_K_RETRIEVER,
+            "use_reranker": USE_RERANKER,
+            "reranker_model": RERANKER_MODEL if USE_RERANKER else None,
+            "faiss_top_k": FAISS_TOP_K if USE_RERANKER else None,
             "num_questions": len(results_list),
             "avg_similarity_score": round(avg_similarity, 4),
             "rag_precision_at_k": round(rag_precision, 4),
@@ -433,7 +575,7 @@ def main():
     with open(output_file, "w", encoding="utf-8") as f:
         json.dump(final_result, f, ensure_ascii=False, indent=4)
 
-    print(f"\n✅ Wyniki RAG zapisano w: {output_file}")
+    print(f"\n=== Wyniki RAG zapisano w: {output_file} ===")
     print(f"   Następny krok: python analytics/evaluate_with_scale_openai.py --domain {DOMAIN}")
 
 
