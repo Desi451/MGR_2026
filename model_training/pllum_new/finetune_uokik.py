@@ -45,15 +45,15 @@ USE_SYSTEM_PROMPT = os.getenv("FINETUNE_USE_SYSTEM_PROMPT", "True").lower() == "
 # Parametry LoRA
 LORA_R = int(os.getenv("FINETUNE_LORA_R", "16"))
 LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "32"))
-LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.1"))
+LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.05"))
 
-# Parametry treningu (jak OPIEKA — zbiór z kontekstem)
+# Parametry treningu — zoptymalizowane pod stabilność GPU (unika freeze)
 BATCH_SIZE = int(os.getenv("FINETUNE_BATCH_SIZE", "2"))
 EVAL_BATCH_SIZE = int(os.getenv("FINETUNE_EVAL_BATCH_SIZE", "2"))
 GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))  # efektywny batch = 32
-LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "1e-4"))
+LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "1.5e-4"))
 NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "3"))
-WARMUP_STEPS = int(os.getenv("FINETUNE_WARMUP_STEPS", "45"))
+WARMUP_RATIO = float(os.getenv("FINETUNE_WARMUP_RATIO", "0.06"))
 
 # Walidacja konfiguracji
 if USE_SYSTEM_PROMPT:
@@ -70,7 +70,7 @@ LORA_TARGET_MODULES = [
 ]
 
 # Konfiguracja treningu
-MAX_SEQ_LENGTH = 1024
+MAX_SEQ_LENGTH = 512
 WEIGHT_DECAY = 0.05
 SEED = 42
 
@@ -130,7 +130,6 @@ def load_model_and_tokenizer():
         device_map="auto",
         trust_remote_code=True,
         torch_dtype=torch.float16,
-        pretraining_tp=1,
     )
     model.config.use_cache = False
 
@@ -233,7 +232,7 @@ Straty w interwałach:
         results_content += "Brak danych o stratach w interwałach.\n"
 
     results_content += f"""
-Par ampamity modelu LoRA:
+Parametry modelu LoRA:
 --------------------------
 Trainowalnych parametrów: {trainable_params:,} ({100 * trainable_params / all_params:.2f}% wszystkich)
 Wszystkich parametrów: {all_params:,}
@@ -262,7 +261,7 @@ Rozmiar batcha (ewaluacja): {EVAL_BATCH_SIZE}
 Współczynnik uczenia: {LEARNING_RATE}
 Liczba epok: {NUM_EPOCHS}
 Kroki akumulacji gradientu: {GRADIENT_ACCUMULATION_STEPS}
-Kroki rozgrzewki (warmup): {WARMUP_STEPS}
+Stosunek rozgrzewki (warmup ratio): {WARMUP_RATIO}
 Zanikanie wagi (weight decay): {WEIGHT_DECAY}
 Maksymalna długość sekwencji: {MAX_SEQ_LENGTH}
 
@@ -275,8 +274,33 @@ Katalog wyjściowy: {output_dir}
     print(f"\nWyniki treningu zapisano w: {results_file}")
     return results_file
 
+# Unikanie uśpienia systemu Windows podczas treningu
+import ctypes
+
+def prevent_windows_sleep():
+    """Zapobiega przejściu systemu Windows w tryb uśpienia podczas działania skryptu."""
+    try:
+        ES_CONTINUOUS = 0x80000000
+        ES_SYSTEM_REQUIRED = 0x00000001
+        ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
+        print("\n[Windows API] Zapobieganie uśpieniu systemu zostało włączone.")
+    except Exception as e:
+        print(f"\n[Windows API] Nie udało się zablokować uśpienia systemu: {e}")
+
+def restore_windows_sleep():
+    """Przywraca standardowe ustawienia uśpienia systemu Windows."""
+    try:
+        ES_CONTINUOUS = 0x80000000
+        ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS)
+        print("\n[Windows API] Przywrócono standardowe ustawienia uśpienia systemu.")
+    except Exception as e:
+        print(f"\n[Windows API] Nie udało się przywrócić uśpienia systemu: {e}")
+
 def train(dry_run: bool = False):
     """Główna funkcja uruchamiająca proces treningu."""
+    if not dry_run:
+        prevent_windows_sleep()
+
     torch.manual_seed(SEED)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(SEED)
@@ -314,7 +338,7 @@ def train(dry_run: bool = False):
             sequence_start = 0
             if offsets:
                 for idx, (start, end) in enumerate(offsets):
-                    if start is not None and end is not None:
+                    if end is not None and end > 0:
                         sequence_start = idx
                         break
 
@@ -324,7 +348,7 @@ def train(dry_run: bool = False):
             if offsets:
                 for idx in range(sequence_start, len(offsets)):
                     start, end = offsets[idx]
-                    if start is not None and end is not None and start >= prompt_end_pos:
+                    if start is not None and end is not None and end > 0 and start >= prompt_end_pos:
                         prefix_len = idx
                         break
             else:
@@ -411,12 +435,12 @@ def train(dry_run: bool = False):
         per_device_eval_batch_size=EVAL_BATCH_SIZE,
         gradient_accumulation_steps=GRADIENT_ACCUMULATION_STEPS,
         learning_rate=LEARNING_RATE,
-        warmup_steps=WARMUP_STEPS,
+        warmup_ratio=WARMUP_RATIO,
         logging_steps=10,
         eval_strategy="steps",
-        eval_steps=30,             # co 30 kroków (~3x/epokę przy ~98 krokach)
+        eval_steps=50,             # co 50 kroków (~2x/epokę przy ~110 krokach)
         save_strategy="steps",
-        save_steps=30,
+        save_steps=50,
         save_total_limit=3,
         weight_decay=WEIGHT_DECAY,
         report_to="tensorboard",
@@ -449,16 +473,45 @@ def train(dry_run: bool = False):
     )
 
     print("\n--- Rozpoczęcie treningu ---\n")
-    train_result = trainer.train()
-    print("\n--- Trening zakończony ---\n")
-    print(f"Najlepsza strata walidacyjna: {loss_monitor.best_valid_loss:.4f}")
+    
+    # Automatyczne wznawianie z checkpointu, jeśli istnieje w OUTPUT_DIR i jest kompletny
+    resume_from_checkpoint = None
+    if os.path.exists(OUTPUT_DIR):
+        checkpoints = [
+            os.path.join(OUTPUT_DIR, d) 
+            for d in os.listdir(OUTPUT_DIR) 
+            if d.startswith("checkpoint-") and os.path.isdir(os.path.join(OUTPUT_DIR, d))
+        ]
+        valid_checkpoints = []
+        for cp in checkpoints:
+            state_file = os.path.join(cp, "trainer_state.json")
+            if os.path.exists(state_file):
+                valid_checkpoints.append(cp)
+            else:
+                print(f"[Trainer] Ignorowanie niekompletnego checkpointu: {cp} (brak trainer_state.json)")
+                
+        if valid_checkpoints:
+            valid_checkpoints.sort(key=lambda x: int(x.split("-")[-1]))
+            latest_checkpoint = valid_checkpoints[-1]
+            resume_from_checkpoint = latest_checkpoint
+            print(f"[Trainer] Znaleziono kompletne punkty kontrolne. Wznawianie treningu z: {latest_checkpoint}\n")
+        else:
+            print("[Trainer] Brak kompletnych punktów kontrolnych (lub są niekompletne). Rozpoczynanie treningu od zera (krok 0).\n")
+            
+    try:
+        train_result = trainer.train(resume_from_checkpoint=resume_from_checkpoint)
+        print("\n--- Trening zakończony ---\n")
+        print(f"Najlepsza strata walidacyjna: {loss_monitor.best_valid_loss:.4f}")
 
-    trainer.save_model(OUTPUT_DIR)
-    tokenizer.save_pretrained(OUTPUT_DIR)
-    print(f"Model i tokenizer zapisane w katalogu: {OUTPUT_DIR}")
+        trainer.save_model(OUTPUT_DIR)
+        tokenizer.save_pretrained(OUTPUT_DIR)
+        print(f"Model i tokenizer zapisane w katalogu: {OUTPUT_DIR}")
 
-    model_name = BASE_MODEL.split('/')[-1]
-    save_training_results(train_result.metrics, OUTPUT_DIR, model_name, loss_monitor, trainer.state, trainable_params, all_params)
+        model_name = BASE_MODEL.split('/')[-1]
+        save_training_results(train_result.metrics, OUTPUT_DIR, model_name, loss_monitor, trainer.state, trainable_params, all_params)
+    finally:
+        if not dry_run:
+            restore_windows_sleep()
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Fine-tuning PLLuM QLoRA - UOKiK")

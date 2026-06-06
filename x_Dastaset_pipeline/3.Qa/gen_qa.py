@@ -140,7 +140,7 @@ def pobierz_fragmenty_z_json(sciezka_pliku):
 def stworz_prompt_generujacy(fragment_tekstu: str) -> str:
     """
     Tworzy prompt instruujący LLM do generowania par QA przeznaczonych
-    do fine-tuningu QLoRA modeli 7-11B z wsparciem RAG.
+    do fine-tuningu QLoRA modeli 8-11B z wsparciem RAG.
     Odpowiedzi oparte na kontekście, z logicznym wnioskowaniem domenowym.
     """
     return f"""\
@@ -148,7 +148,7 @@ Jesteś wybitnym ekspertem od inżynierii wymagań oraz analizy systemowej.
 Twoim zadaniem jest stworzenie zestawu wartościowych par Pytanie-Odpowiedź (QA) na podstawie dostarczonego fragmentu wymagań funkcjonalnych (historyjka użytkownika i kryterium akceptacji). 
 
 ### CEL DANYCH:
-Pary te posłużą do fine-tuningu modelu 7-11B. Chcemy nauczyć model precyzyjnego wnioskowania i udzielania zwięzłych, rzeczowych odpowiedzi na pytania inżynieryjne 
+Pary te posłużą do fine-tuningu modelu 8-11B. Chcemy nauczyć model precyzyjnego wnioskowania i udzielania zwięzłych, rzeczowych odpowiedzi na pytania inżynieryjne 
 w oparciu o dostarczone wymagania funkcjonalne (które w systemie produkcyjnym będą wstrzykiwane jako kontekst RAG).
 
 ### KLUCZOWE ZASADY GENEROWANIA QA:
@@ -170,11 +170,11 @@ w oparciu o dostarczone wymagania funkcjonalne (które w systemie produkcyjnym b
      * „Jaki jest oczekiwany rezultat, gdy [warunek z kryterium]?”
      * „Co się stanie, jeśli [warunek brzegowy / błąd z kryterium]?”
    - **ZAKAZANE SZABLONY PYTAŃ (nigdy ich nie używaj):**
-     * ❌ „Jakie są cele / główne cele...”
-     * ❌ „Jakie działania może wykonywać...”
-     * ❌ „O czym jest to wymaganie / historyjka...”
-     * ❌ „Jakie elementy powinny zapewnić wysoką jakość...”
-     * ❌ „Jakie są główne założenia / zasady...”
+     * „Jakie są cele / główne cele...”
+     * „Jakie działania może wykonywać...”
+     * „O czym jest to wymaganie / historyjka...”
+     * „Jakie elementy powinny zapewnić wysoką jakość...”
+     * „Jakie są główne założenia / zasady...”
      Pytania z tych szablonów prowadzą do odpowiedzi-sloganów (ogólników), a nie do twardej wiedzy technicznej.
 
 3. **SPÓJNOŚĆ I GROUNDING (Absolutny zakaz halucynacji w odpowiedziach merytorycznych):**
@@ -189,7 +189,7 @@ w oparciu o dostarczone wymagania funkcjonalne (które w systemie produkcyjnym b
    - Przykładowe pytanie: *„Jaki system bazodanowy przechowuje te dane?”* lub *„W jakim języku programowania napisać ten moduł?”* lub *„Jak system reaguje na próbę dodania użytkownika bez uprawnień?”* (jeśli nie ma tego w kryteriach).
    - Na to pytanie odpowiedź MUSI brzmieć dokładnie: *"Dostarczone wymagania funkcjonalne nie precyzują tych informacji."* lub *"Dostarczony dokument nie zawiera szczegółów technicznych ani implementacyjnych na ten temat."*.
 
-   ⚠️ **KRYTYCZNA REGUŁA WALIDACJI PYTAŃ REJEKCYJNYCH:**
+   **KRYTYCZNA REGUŁA WALIDACJI PYTAŃ REJEKCYJNYCH:**
    PRZED wygenerowaniem pytania rejekcyjnego, MUSISZ wykonać następującą weryfikację:
    - Przeczytaj cały podany fragment (historyjkę + kryterium akceptacji).
    - Sprawdź, czy odpowiedź na planowane pytanie rejekcyjne NIE znajduje się w żadnym fragmencie tekstu.
@@ -213,17 +213,17 @@ Odpowiedź: [zwięzła odpowiedź]
 
 ### PRZYKŁADY ZAKAZANYCH PAR QA (anty-wzorce — NIGDY nie generuj takich par):
 
-❌ ZAKAZANE — pytanie o ogólne cele zamiast o zachowanie systemu:
+ZAKAZANE — pytanie o ogólne cele zamiast o zachowanie systemu:
 Pytanie: Jakie są główne cele funkcjonalne dwujęzycznej strony?
 Odpowiedź: Głównym celem jest udostępnienie treści w dwóch językach.
 POWÓD: To ogólnik — powtarza slogan z user story. Nie pyta o konkretne zachowanie systemu (co się dzieje po kliknięciu, jak system waliduje, jaki błąd wyświetla).
 
-❌ ZAKAZANE — fałszywy negatyw (informacja JEST w kontekście):
+ZAKAZANE — fałszywy negatyw (informacja JEST w kontekście):
 Pytanie: Jakie języki mają być obsługiwane przez portal?
 Odpowiedź: Dostarczone wymagania funkcjonalne nie precyzują tych informacji.
 POWÓD: Fragment WPROST mówi o języku polskim i angielskim. To fałszywy negatyw — uczy model odmawiać odpowiedzi na pytania, na które powinien odpowiedzieć.
 
-❌ ZAKAZANE — odpowiedź-slogan bez treści technicznej:
+ZAKAZANE — odpowiedź-slogan bez treści technicznej:
 Pytanie: Jakie elementy dokumentacji muszą zapewnić wysoką jakość?
 Odpowiedź: Dokumentacja musi być klarowna, zgodna ze standardami oraz kompletna.
 POWÓD: "Klarowna", "kompletna" to hasła marketingowe. Nie opisują mierzalnego zachowania systemu.

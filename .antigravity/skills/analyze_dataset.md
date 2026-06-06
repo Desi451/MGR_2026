@@ -43,6 +43,7 @@ Wpisy są zgodne z formatem HuggingFace Chat (`messages` jako lista obiektów `r
 4. **Kontrola jakości językowej**:
    - Sprawdź, czy system prompt jest identyczny we wszystkich rekordach.
    - Upewnij się, czy w zoptymalizowanym pliku usunięto frazy "slop" (porównaj statystyki występowania słów "Oczywiście" przed i po optymalizacji).
+   - Weryfikuj zbiór danych pod względem poprawności językowej (literówki, niepoprawna składnia zdnań)
 
 ## Narzędzia i komendy do uruchomienia
 Uruchom dedykowany analizator datasetów:

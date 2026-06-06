@@ -577,3 +577,169 @@
 2026-05-23 17:32:08,471 [INFO]   🔴 Błędów API:                     0
 2026-05-23 17:32:08,471 [INFO]   📁 Dane zapisano do: d:\MGR_2026\x_Dastaset_pipeline\2.requirements\output\req_uokik.json
 2026-05-23 17:32:08,471 [INFO] ============================================================
+2026-05-26 22:26:31,087 [INFO] === Pipeline wymagań: domena 'uokik' ===
+2026-05-26 22:26:31,088 [INFO] Model generacji: gpt-4o-mini | Temperatura: 1.0
+2026-05-26 22:26:31,088 [INFO] Wejście:  d:\MGR_2026\x_Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
+2026-05-26 22:26:31,088 [INFO] Wyjście:  d:\MGR_2026\x_Dastaset_pipeline\2.requirements\output\req_uokik.json
+2026-05-26 22:26:31,392 [INFO] Przetwarzam plik tekstowy: d:\MGR_2026\x_Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
+2026-05-26 22:26:31,428 [INFO] 
+📄 Znaleziono 117 fragmentów do przetworzenia.
+
+2026-05-26 22:26:34,144 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:26:37,828 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:26:40,930 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:26:44,965 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:26:48,010 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:26:48,021 [INFO]   💾 Zapisano progres: 0 wymagań (5/117 fragmentów)
+2026-05-26 22:26:51,054 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:26:54,381 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:26:57,249 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:27:05,641 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:27:21,896 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:27:21,907 [INFO]   💾 Zapisano progres: 6 wymagań (10/117 fragmentów)
+2026-05-26 22:27:32,962 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:27:32,967 [WARNING] [FILTR] Odrzucono wymaganie — wykryto termin techniczny: 'html' w: "Jako redaktor, chcę mieć możliwość korzystania z edytora wizualnego treści, aby ..."
+2026-05-26 22:27:32,968 [WARNING] [FILTR] Odrzucono wymaganie — wykryto termin techniczny: 'html' w: "Jako redaktor, chcę mieć możliwość edytowania treści za pomocą numeracji wierszy..."
+2026-05-26 22:27:44,293 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:28:01,133 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:28:13,402 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:28:13,408 [WARNING] [FILTR] Odrzucono wymaganie — wykryto termin techniczny: 'html' w: "Jako administrator treści, chcę aby system wspierał zarządzanie metadanymi optym..."
+2026-05-26 22:28:30,053 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:28:30,059 [INFO]   💾 Zapisano progres: 20 wymagań (15/117 fragmentów)
+2026-05-26 22:28:41,039 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:28:55,602 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:29:04,996 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:29:20,765 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:29:29,544 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:29:29,548 [INFO]   💾 Zapisano progres: 36 wymagań (20/117 fragmentów)
+2026-05-26 22:29:37,590 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:29:47,907 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:29:56,291 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:30:11,586 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:30:25,393 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:30:25,402 [INFO]   💾 Zapisano progres: 51 wymagań (25/117 fragmentów)
+2026-05-26 22:30:45,802 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:30:57,242 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:31:10,865 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:31:22,489 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:31:32,718 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:31:32,725 [INFO]   💾 Zapisano progres: 70 wymagań (30/117 fragmentów)
+2026-05-26 22:31:41,246 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:31:53,395 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:32:10,303 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:32:29,844 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:32:43,465 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:32:43,475 [INFO]   💾 Zapisano progres: 87 wymagań (35/117 fragmentów)
+2026-05-26 22:32:54,981 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:33:04,412 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:33:15,059 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:33:31,333 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:33:42,468 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:33:42,478 [INFO]   💾 Zapisano progres: 101 wymagań (40/117 fragmentów)
+2026-05-26 22:33:55,685 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:34:10,116 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:34:28,323 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:35:04,072 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:35:14,745 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:35:14,752 [INFO]   💾 Zapisano progres: 120 wymagań (45/117 fragmentów)
+2026-05-26 22:35:27,390 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:35:35,182 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:35:46,290 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:35:55,687 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:36:10,554 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:36:10,564 [INFO]   💾 Zapisano progres: 136 wymagań (50/117 fragmentów)
+2026-05-26 22:36:28,377 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:36:38,843 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:36:51,069 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:37:01,538 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:37:13,621 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:37:13,630 [INFO]   💾 Zapisano progres: 153 wymagań (55/117 fragmentów)
+2026-05-26 22:37:25,632 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:37:25,638 [WARNING] [FILTR] Odrzucono wymaganie — wykryto termin techniczny: 'aws' w: "Jako administracyjny zarządca treści, chcę, aby data copyright była aktualizowan..."
+2026-05-26 22:37:39,536 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:37:54,137 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:37:54,145 [WARNING] [FILTR] Odrzucono wymaganie — wykryto termin techniczny: 'opengraph' w: "Jako redaktor treści, chcę mieć możliwość tworzenia tagów OpenGraph, aby poprawi..."
+2026-05-26 22:38:05,959 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:38:17,548 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:38:17,559 [INFO]   💾 Zapisano progres: 167 wymagań (60/117 fragmentów)
+2026-05-26 22:38:27,160 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:38:33,042 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:38:41,820 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:38:56,490 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:39:08,233 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:39:08,242 [INFO]   💾 Zapisano progres: 179 wymagań (65/117 fragmentów)
+2026-05-26 22:39:17,499 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:39:28,885 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:39:34,465 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:39:45,617 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:39:51,463 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:39:51,476 [INFO]   💾 Zapisano progres: 189 wymagań (70/117 fragmentów)
+2026-05-26 22:39:54,053 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:40:04,470 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:40:04,476 [WARNING] [FILTR] Odrzucono wymaganie — wykryto termin techniczny: 'utf-8' w: "Jako administrator portalu, chcę, aby treści były zgodne z wymaganym kodowaniem,..."
+2026-05-26 22:40:09,479 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:40:12,051 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:40:24,803 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:40:24,813 [INFO]   💾 Zapisano progres: 195 wymagań (75/117 fragmentów)
+2026-05-26 22:40:27,558 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:40:37,982 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:40:40,545 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:40:43,170 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:40:45,748 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:40:45,757 [INFO]   💾 Zapisano progres: 198 wymagań (80/117 fragmentów)
+2026-05-26 22:40:54,097 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:40:56,688 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:40:59,302 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:41:09,469 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:41:18,038 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:41:18,046 [INFO]   💾 Zapisano progres: 205 wymagań (85/117 fragmentów)
+2026-05-26 22:41:33,137 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:41:46,116 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:41:48,834 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:41:51,653 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:41:54,221 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:41:54,244 [INFO]   💾 Zapisano progres: 213 wymagań (90/117 fragmentów)
+2026-05-26 22:41:56,866 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:42:07,573 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:42:10,103 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:42:15,011 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:42:17,590 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:42:17,601 [INFO]   💾 Zapisano progres: 218 wymagań (95/117 fragmentów)
+2026-05-26 22:42:31,251 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:42:33,893 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:42:36,477 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:42:39,040 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:42:41,642 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:42:41,646 [INFO]   💾 Zapisano progres: 223 wymagań (100/117 fragmentów)
+2026-05-26 22:42:51,008 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:42:53,537 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:42:56,135 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:42:58,834 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:43:08,550 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:43:08,556 [INFO]   💾 Zapisano progres: 229 wymagań (105/117 fragmentów)
+2026-05-26 22:43:14,794 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:43:17,634 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:43:20,402 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:43:29,054 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:43:35,149 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:43:35,213 [INFO]   💾 Zapisano progres: 233 wymagań (110/117 fragmentów)
+2026-05-26 22:43:43,582 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:43:55,276 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:44:11,988 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:44:26,770 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:44:26,779 [WARNING] [FILTR] Odrzucono wymaganie — wykryto termin techniczny: 'aws' w: "Jako wykonawca, chcę sporządzać bieżące aktualizacje dokumentacji po usunięciu a..."
+2026-05-26 22:44:29,492 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:44:29,500 [INFO]   💾 Zapisano progres: 245 wymagań (115/117 fragmentów)
+2026-05-26 22:44:32,451 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:44:54,890 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-26 22:44:56,902 [INFO] 
+2026-05-26 22:44:56,902 [INFO] ============================================================
+2026-05-26 22:44:56,902 [INFO] 📊 RAPORT KOŃCOWY
+2026-05-26 22:44:56,902 [INFO] ============================================================
+2026-05-26 22:44:56,902 [INFO]   Fragmentów przetworzonych:        117
+2026-05-26 22:44:56,903 [INFO]   ✅ Wymagań wygenerowanych:         253
+2026-05-26 22:44:56,903 [INFO]   ❌ Odrzuconych (filtr technologiczny/schemat): 7
+2026-05-26 22:44:56,903 [INFO]   ⚠️  Błędów parsowania JSON:        0
+2026-05-26 22:44:56,903 [INFO]   🔴 Błędów API:                     0
+2026-05-26 22:44:56,903 [INFO]   📁 Dane zapisano do: d:\MGR_2026\x_Dastaset_pipeline\2.requirements\output\req_uokik.json
+2026-05-26 22:44:56,903 [INFO] ============================================================

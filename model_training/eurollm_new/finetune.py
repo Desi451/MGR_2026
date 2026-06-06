@@ -25,15 +25,15 @@ BASE_MODEL = os.getenv(
 # Parametry LoRA
 LORA_R = int(os.getenv("FINETUNE_LORA_R", "16"))
 LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "32"))
-LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.1"))
+LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.05"))
 
 # Parametry treningu — zoptymalizowane pod nowoczesne GPU (np. RTX 5070 Ti)
-BATCH_SIZE = int(os.getenv("FINETUNE_BATCH_SIZE", "2"))
-EVAL_BATCH_SIZE = int(os.getenv("FINETUNE_EVAL_BATCH_SIZE", "2"))
-GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))
-LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "2e-4"))
+BATCH_SIZE = int(os.getenv("FINETUNE_BATCH_SIZE", "4"))
+EVAL_BATCH_SIZE = int(os.getenv("FINETUNE_EVAL_BATCH_SIZE", "4"))
+GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "8"))
+LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "1.5e-4"))
 NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "3"))
-WARMUP_STEPS = int(os.getenv("FINETUNE_WARMUP_STEPS", "45"))
+WARMUP_RATIO = float(os.getenv("FINETUNE_WARMUP_RATIO", "0.06"))
 
 # Konfiguracja LoRA — EuroLLM-9B
 LORA_TARGET_MODULES = [
@@ -42,7 +42,7 @@ LORA_TARGET_MODULES = [
 ]
 
 # Konfiguracja treningu
-MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "1024"))
+MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "512"))
 WEIGHT_DECAY = 0.05
 SEED = 42
 
@@ -222,7 +222,7 @@ Rozmiar batcha (ewaluacja): {EVAL_BATCH_SIZE}
 Współczynnik uczenia: {LEARNING_RATE}
 Liczba epok: {NUM_EPOCHS}
 Kroki akumulacji gradientu: {GRADIENT_ACCUMULATION_STEPS}
-Kroki rozgrzewki (warmup): {WARMUP_STEPS}
+Stosunek rozgrzewki (warmup ratio): {WARMUP_RATIO}
 Zanikanie wagi (weight decay): {WEIGHT_DECAY}
 Maksymalna długość sekwencji: {MAX_SEQ_LENGTH}
 
@@ -369,7 +369,7 @@ def train(config: dict, dry_run: bool = False):
         per_device_eval_batch_size=EVAL_BATCH_SIZE,
         gradient_accumulation_steps=GRADIENT_ACCUMULATION_STEPS,
         learning_rate=LEARNING_RATE,
-        warmup_steps=WARMUP_STEPS,
+        warmup_ratio=WARMUP_RATIO,
         logging_steps=10,
         eval_strategy="steps",
         eval_steps=30,

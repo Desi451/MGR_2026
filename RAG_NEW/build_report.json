@@ -4,9 +4,9 @@
   "domains": [
     {
       "domain": "uokik",
-      "chunks": 174,
+      "chunks": 253,
       "dim": 1024,
-      "precision_at_k": 0.94,
+      "precision_at_k": 0.98,
       "top_k": 5
     }
   ]

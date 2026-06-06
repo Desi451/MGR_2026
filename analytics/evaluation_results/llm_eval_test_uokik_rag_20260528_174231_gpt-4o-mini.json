@@ -1,0 +1,908 @@
+{
+  "evaluation_metadata": {
+    "source_file": "D:/MGR_2026/model_training/eurollm_new/test_results\\test_uokik_rag_20260528_174231.json",
+    "model_tested": "d:/MGR_2026/model_training/eurollm_new/model_uokik_v4",
+    "evaluation_date": "2026-05-28T21:35:27.646571",
+    "model_used_for_evaluation": "gpt-4o-mini",
+    "evaluation_scale": "5-point scale (1-5)",
+    "evaluation_platform": "OpenAI"
+  },
+  "evaluations": [
+    {
+      "question_id": 1,
+      "original_question": "Co jest warunkiem koniecznym do zgłoszenia systemu do odbioru przez wykonawcę?",
+      "similarity_score": 0.9146,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest bardzo dobra, ponieważ podaje kluczowe warunki do zgłoszenia systemu do odbioru, jednak nieco odbiega od oczekiwanej formy, która skupia się głównie na zakończeniu testów. Podana informacja o usunięciu wad zarówno jest ważna, ale wprowadza dodatkowy kontekst, który nie jest kluczowy z perspektywy odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zawiera ważne informacje o konieczności usunięcia wad i istnieniu raportu z testów."
+        ]
+      },
+      "timestamp": "2026-05-28T21:35:31.083010"
+    },
+    {
+      "question_id": 2,
+      "original_question": "Jak system reaguje, gdy użytkownik wpisze opis w polu wyszukiwania?",
+      "similarity_score": 0.9885,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź w pełni realizuje intencję pytania, dostarczając kluczowe informacje o tym, jak system reaguje na wpisany opis. Odpowiedź jest zwięzła i precyzyjna, co potwierdza zgodność z wymaganiami dotyczącymi formy.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "Odpowiedź zgodna z pytaniem",
+          "brak powtórzeń",
+          "zwięzłość."
+        ]
+      },
+      "timestamp": "2026-05-28T21:35:35.882875"
+    },
+    {
+      "question_id": 3,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy administrator wybierze opcję powiększenia tekstu i zatwierdzi zmiany?",
+      "similarity_score": 0.9828,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź w pełni realizuje intencję pytania, jasno określając oczekiwany rezultat procesu zmiany wielkości tekstu. Nie zawiera zbędnych wstępów ani powtórzeń, co sprawia, że jest zwięzła i trafna.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "Właściwe zdefiniowanie rezultatu",
+          "zwięzłość odpowiedzi."
+        ]
+      },
+      "timestamp": "2026-05-28T21:35:39.008739"
+    },
+    {
+      "question_id": 4,
+      "original_question": "Jak system reaguje, gdy Wykonawca dostarczy dokumentację do Zamawiającego?",
+      "similarity_score": 0.9936,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź zawiera kluczową informację zgodnie z oczekiwaną odpowiedzią z datasetu, która dotyczy potwierdzenia odbioru dokumentacji przez system. Forma jest zwięzła i nie wprowadza zbędnych informacji, co nie obniża oceny.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "Odpowiedź jest zgodna z kontekstem",
+          "merytoryczna",
+          "zwięzła i wyczerpująca."
+        ]
+      },
+      "timestamp": "2026-05-28T21:35:42.477756"
+    },
+    {
+      "question_id": 5,
+      "original_question": "Co jest warunkiem koniecznym do zarejestrowania szczegółów zdarzenia w logach?",
+      "similarity_score": 0.9261,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź modeli jest rzetelna i w pełni oddaje sens pytania, jednak dodanie stwierdzenia \"przez administratora\" wprowadza niepotrzebną specyfikację, która może ograniczać ogólność odpowiedzi. Odpowiedź byłaby lepsza, gdyby skupiła się wyłącznie na warunku koniecznym bez wskazywania na konkretne osoby.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "Zawiera kluczowe informacje potrzebne do zrozumienia warunków rejestrowania zdarzeń."
+        ]
+      },
+      "timestamp": "2026-05-28T21:35:45.647121"
+    },
+    {
+      "question_id": 6,
+      "original_question": "Kto jest uprawniony do aktywacji i dezaktywacji formularzy kontaktowych?",
+      "similarity_score": 0.9133,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu w pełni realizuje intencję pytania, precyzyjnie wskazując, że uprawnionym do aktywacji i dezaktywacji formularzy jest administrator systemu. Odpowiedź jest zwięzła, a kluczowe informacje są zawarte w odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "pełna zgodność z pytaniem",
+          "zwięzłość odpowiedzi",
+          "użycie poprawnej terminologii."
+        ]
+      },
+      "timestamp": "2026-05-28T21:35:48.748827"
+    },
+    {
+      "question_id": 7,
+      "original_question": "Jakie kryteria sortowania są dostępne dla administratora w systemie?",
+      "similarity_score": 0.9286,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu w pełni zgadza się z intencją pytania i dostarcza kluczowe informacje dotyczące dostępnych kryteriów sortowania. Formuła wypowiedzi jest zwięzła i nie wprowadza zbędnych szczegółów, co czyni ją użyteczną.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "Trafność merytoryczna",
+          "zwięzłość odpowiedzi",
+          "zgodność z kontekstem pytania."
+        ]
+      },
+      "timestamp": "2026-05-28T21:35:51.837612"
+    },
+    {
+      "question_id": 8,
+      "original_question": "W jaki sposób system weryfikuje, czy zamawiający może przejść do ekranu podsumowania?",
+      "similarity_score": 0.9808,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu precyzyjnie odzwierciedla intencję pytania i zawiera kluczowe informacje dotyczące weryfikacji danych zamówienia. Formułując odpowiedź, model nie powtórzył pytania i dostarczył istotne detale.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": []
+      },
+      "timestamp": "2026-05-28T21:35:56.367712"
+    },
+    {
+      "question_id": 9,
+      "original_question": "Co jest warunkiem koniecznym do rejestracji testów funkcjonalnych w systemie?",
+      "similarity_score": 0.9621,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź jest zwięzła oraz w pełni realizuje intencję pytania, precyzyjnie wskazując, że wykonawca musi posiadać pierwszą wersję próbną. Jest to zgodne z wymaganiami dotyczącymi rejestracji testów funkcjonalnych.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "Zwięzłość",
+          "zgodność z merytoryką",
+          "pełne pokrycie pytania."
+        ]
+      },
+      "timestamp": "2026-05-28T21:36:00.462708"
+    },
+    {
+      "question_id": 10,
+      "original_question": "Jak system reaguje, gdy użytkownik poprawnie wprowadzi dane dotyczące zamówienia i wybierze publikację?",
+      "similarity_score": 0.9877,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź dokładnie oddaje sens pytania, precyzyjnie informując o rejestracji zamówienia i potwierdzeniu jego przyjęcia. Forma odpowiedzi jest zwięzła i zgodna z kontekstem, co czyni ją bardzo użyteczną.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "pełna zgodność z intencją pytania",
+          "zwięzłość odpowiedzi",
+          "precyzyjność informacji"
+        ]
+      },
+      "timestamp": "2026-05-28T21:36:03.395614"
+    },
+    {
+      "question_id": 11,
+      "original_question": "Co jest warunkiem koniecznym do poinformowania Zamawiającego o braku możliwości przeprowadzenia testów?",
+      "similarity_score": 0.918,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź modelu jest zbliżona do oczekiwanej, jednak dodaje niepotrzebne rozbudowanie i nieprecyzyjność w formie. Mimo to zachowuje kluczowe informacje, które są istotne dla zrozumienia warunków powiadomienia Zamawiającego.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zachowane kluczowe informacje",
+          "zgodność z tematem pytania"
+        ]
+      },
+      "timestamp": "2026-05-28T21:36:06.092326"
+    },
+    {
+      "question_id": 12,
+      "original_question": "Jak system reaguje, gdy Zamawiający przyjmuje wyniki szkolenia?",
+      "similarity_score": 0.9723,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź jest zgodna z kontekstem i intencją pytania, dostarczając kluczowych informacji na temat reakcji systemu. Odpowiedź jest zwięzła, precyzyjna i nie zawiera żadnych sprzeczności.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "Odpowiedź w pełni realizuje intencję pytania",
+          "zawiera kluczowe informacje",
+          "zwięzłość."
+        ]
+      },
+      "timestamp": "2026-05-28T21:36:09.538481"
+    },
+    {
+      "question_id": 13,
+      "original_question": "Kto jest uprawniony do korzystania z dedykowanej wyszukiwarki instytucji konsumenckich?",
+      "similarity_score": 0.9108,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu spełnia wymogi intencji pytania, wskazując, że użytkownik ma prawo korzystać z dedykowanej wyszukiwarki. Informacje są zwięzłe, a odpowiedź w pełni realizuje sens zapytania.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "Odpowiedź jest zwięzła",
+          "merytoryczna i bezpośrednio odnosi się do pytania użytkownika."
+        ]
+      },
+      "timestamp": "2026-05-28T21:36:12.359595"
+    },
+    {
+      "question_id": 14,
+      "original_question": "Kto jest uprawniony do przypisywania treści do wielu kategorii?",
+      "similarity_score": 0.9702,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź dokładnie odpowiada na pytanie użytkownika, stwierdzając, że użytkownik portalu ma prawo przypisać treści do wielu kategorii. Odpowiedź jest zwięzła i nie zawiera zbędnych informacji, co sprawia, że jest jasna i precyzyjna.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": []
+      },
+      "timestamp": "2026-05-28T21:36:15.490705"
+    },
+    {
+      "question_id": 15,
+      "original_question": "Jak system reaguje, gdy użytkownik loguje się na swoje konto z aktywną funkcją dodatkowej identyfikacji?",
+      "similarity_score": 0.9878,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź w pełni realizuje intencję pytania, zawierając kluczowe informacje na temat obowiązku wprowadzenia drugiego czynnika uwierzytelnienia. Odpowiedź jest zwięzła i zgodna z kontekstem oraz oczekiwaną informacją.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": []
+      },
+      "timestamp": "2026-05-28T21:36:18.129639"
+    },
+    {
+      "question_id": 16,
+      "original_question": "Jak system reaguje, gdy użytkownik kliknie w link aktywacyjny?",
+      "similarity_score": 0.999,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu w pełni realizuje intencję pytania, zawierając kluczową informację o aktualizacji statusu konta użytkownika na aktywne. Forma jest zwięzła i zgodna z oczekiwaną odpowiedzią.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "dokładność",
+          "zwięzłość",
+          "zgodność z kontekstem"
+        ]
+      },
+      "timestamp": "2026-05-28T21:36:21.062544"
+    },
+    {
+      "question_id": 17,
+      "original_question": "Kto jest uprawniony do dodawania kategorii i tagów do treści?",
+      "similarity_score": 0.946,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź w pełni realizuje intencję pytania, dostarczając kluczowe informacje na temat osoby uprawnionej do dodawania kategorii i tagów, co jest zgodne z kontekstem odnalezionym w bazie wiedzy. Forma odpowiedzi jest zwięzła i jasno przedstawia istotę zagadnienia bez zbędnych informacji.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": []
+      },
+      "timestamp": "2026-05-28T21:36:24.314323"
+    },
+    {
+      "question_id": 18,
+      "original_question": "Jak system reaguje, gdy redaktor zastosuje filtry według kategorii i tagów?",
+      "similarity_score": 0.9408,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź w pełni spełnia intencję pytania użytkownika i zawiera kluczowe informacje dotyczące działania systemu, precyzyjnie wskazując, że wyświetlane są tylko odpowiednie publikacje. Odpowiedź jest zwięzła i merytoryczna, co pozytywnie wpływa na ocenę.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "pełna zgodność z oczekiwaną odpowiedzią",
+          "zwięzłość i jasność przekazu."
+        ]
+      },
+      "timestamp": "2026-05-28T21:36:27.760816"
+    },
+    {
+      "question_id": 19,
+      "original_question": "Jak system reaguje, gdy redaktor wprowadzi dane osoby redagującej w module administracyjnym?",
+      "similarity_score": 0.9898,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu w pełni realizuje intencję pytania, dostarczając dokładne informacje o tym, jakie dane zostaną wyświetlone w systemie. Zwięzłość i poprawnie uogólniona forma nie obniża jakości odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "pełna zgodność z kontekstem",
+          "zrozumienie pytania",
+          "poprawność merytoryczna."
+        ]
+      },
+      "timestamp": "2026-05-28T21:36:30.967561"
+    },
+    {
+      "question_id": 20,
+      "original_question": "Kto jest uprawniony do przeglądania wszystkich banerów w systemie?",
+      "similarity_score": 0.9935,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź w pełni realizuje intencję pytania, podając właściwą osobę uprawnioną do przeglądania banerów. Forma odpowiedzi jest zwięzła, a kluczowa informacja została przekazana jednoznacznie.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "poprawna informacja",
+          "zwięzłość",
+          "zgodność z oczekiwaną odpowiedzią."
+        ]
+      },
+      "timestamp": "2026-05-28T21:36:34.050963"
+    },
+    {
+      "question_id": 21,
+      "original_question": "Kto jest uprawniony do konfiguracji rotacji banerów?",
+      "similarity_score": 0.9262,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź podaje informację o osobach uprawnionych do konfiguracji rotacji banerów, co zaspokaja intencję pytania. Niemniej jednak, w odpowiedzi brakuje jednoznacznej i zwięzłej formy, co wpływa na jej wartość operacyjną.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "poprawność informacji",
+          "odniesienie do kontekstu."
+        ]
+      },
+      "timestamp": "2026-05-28T21:36:37.502084"
+    },
+    {
+      "question_id": 22,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy użytkownik ma dostęp do modułu zarządzania rejestrami?",
+      "similarity_score": 0.9522,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź użytkownika dobrze odzwierciedla możliwość zarządzania strukturą rejestru, jednak brakuje w niej wskazania na inne aspekty tego procesu, które mogą być kluczowe dla pełnego zrozumienia sytuacji. W rezultacie, odpowiedź nie wyczerpuje w pełni tematu, lecz przede wszystkim oddaje jego ogólny sens.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "odpowiedź jest zwięzła",
+          "odpowiednio odnosi się do sedna pytania",
+          "zawiera kluczowe informacje dotyczące edytowania struktury rejestru."
+        ]
+      },
+      "timestamp": "2026-05-28T21:36:40.993032"
+    },
+    {
+      "question_id": 23,
+      "original_question": "Jak system weryfikuje, czy hasło spełnia wymagania dotyczące bezpieczeństwa?",
+      "similarity_score": 0.9889,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu w pełni realizuje intencję pytania, przekazując istotne informacje na temat weryfikacji haseł, takie jak długość i obecność znaków specjalnych oraz cyfr. Forma jest zwięzła i merytoryczna, a detale nie obniżają oceny.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "odpowiedź zgodna z kontekstem",
+          "zwięzłość",
+          "kluczowe informacje zawarte w odpowiedzi."
+        ]
+      },
+      "timestamp": "2026-05-28T21:36:44.230296"
+    },
+    {
+      "question_id": 24,
+      "original_question": "Co jest warunkiem koniecznym do wyświetlenia galerii na stronie?",
+      "similarity_score": 0.9868,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź jest zgodna z oczekiwaną treścią, przekazując kluczowe informacje dotyczące warunków wyświetlenia galerii na stronie. Odpowiedź jest zwięzła i klarowna, nie wprowadza zbędnych informacji.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": []
+      },
+      "timestamp": "2026-05-28T21:36:47.152915"
+    },
+    {
+      "question_id": 25,
+      "original_question": "Co jest warunkiem koniecznym do poprawnego wyświetlenia interfejsu po powiększeniu czcionki?",
+      "similarity_score": 0.9261,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 1,
+        "justification": "Wygenerowana odpowiedź zawiera sprzeczne informacje dotyczące warunków powiększenia czcionki. Oczekiwana informacja mówi o maksymalnym powiększeniu do 200%, natomiast model wskazuje 25%, co jest błędne.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Zdecydowana sprzeczność faktograficzna dotycząca wymagań do poprawnego wyświetlenia interfejsu."
+        ],
+        "strengths": []
+      },
+      "timestamp": "2026-05-28T21:36:50.153387"
+    },
+    {
+      "question_id": 26,
+      "original_question": "Jak system reaguje, gdy dane z innych modułów staną się dostępne?",
+      "similarity_score": 0.9723,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu w pełni realizuje intencję pytania, precyzyjnie oddając istotę reakcji systemu na dostępność nowych danych z innych modułów. Forma jest zwięzła, a przekaz merytoryczny jednoznaczny, co świadczy o wysokiej jakości odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "pełna realizacja intencji pytania",
+          "zwięzłość",
+          "jasność merytoryczna"
+        ]
+      },
+      "timestamp": "2026-05-28T21:36:52.964218"
+    },
+    {
+      "question_id": 27,
+      "original_question": "Kto jest uprawniony do tworzenia, modyfikowania oraz usuwania kont użytkowników?",
+      "similarity_score": 0.9871,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu jest zgodna z oczekiwaną odpowiedzią z datasetu i w pełni realizuje intencję pytania. Przekazuje kluczowe informacje bez zbędnych dygresji.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "pełna zgodność z kontekstem",
+          "zwięzłość",
+          "odpowiednia merytoryka"
+        ]
+      },
+      "timestamp": "2026-05-28T21:36:56.620471"
+    },
+    {
+      "question_id": 28,
+      "original_question": "Co jest warunkiem koniecznym do wykonania kopii zapasowej systemu przez administratora lokalnego?",
+      "similarity_score": 0.9329,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź modelu przekazuje ogólną informację na temat działania, ale pomija kluczowe aspekty procesu tworzenia kopii zapasowej, jak dostęp do opcji kopiowania i wybór lokalizacji zapisu. W wyniku tego jej użyteczność jest ograniczona.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak dostępu do opcji kopiowania",
+          "brak wybierania lokalizacji zapisu"
+        ],
+        "strengths": [
+          "przekaz świadomości o otwarciu panelu administracyjnego"
+        ]
+      },
+      "timestamp": "2026-05-28T21:36:59.678487"
+    },
+    {
+      "question_id": 29,
+      "original_question": "Co jest warunkiem koniecznym do zaproponowania zmian w systemie?",
+      "similarity_score": 0.9446,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź zawiera kluczowy element wymagający zgłoszenia zmian, jednak nie odnosi się do analizy potrzeb użytkowników, co jest istotnym aspektem. Mimo to, odpowiedź oddaje ogólny sens pytania, ale brakuje w niej głębi i szczegółowości.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak analizy potrzeb użytkowników"
+        ],
+        "strengths": [
+          "zrozumienie konieczności zgłoszenia zmian"
+        ]
+      },
+      "timestamp": "2026-05-28T21:37:02.551884"
+    },
+    {
+      "question_id": 30,
+      "original_question": "Jakie funkcjonalności ma zapewnić dedykowana wyszukiwarka?",
+      "similarity_score": 0.9486,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź modelu jest rzetelna i odnosi się do kluczowych funkcjonalności dedykowanej wyszukiwarki, jednak brakuje wzmianki o wyświetlaniu odpowiednich instytucji, co ogranicza pełne zrozumienie tematu. Pomimo tego, odpowiedź dostarcza istotnych informacji, co uzasadnia wysoką ocenę.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "odniesienie do filtrowania według lokalizacji",
+          "uwzględnienie zakresu problemu"
+        ]
+      },
+      "timestamp": "2026-05-28T21:37:06.762279"
+    },
+    {
+      "question_id": 31,
+      "original_question": "Co jest warunkiem koniecznym do utworzenia nowego konta użytkownika?",
+      "similarity_score": 0.9567,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź w pełni realizuje intencję pytania, wymieniając wszystkie kluczowe dane, które należy wprowadzić do utworzenia nowego konta użytkownika. Forma jest zwięzła, a merytoryka odpowiednia i zgodna z kontekstem.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": []
+      },
+      "timestamp": "2026-05-28T21:37:09.400803"
+    },
+    {
+      "question_id": 32,
+      "original_question": "Kto jest uprawniony do przeglądania banerów według statusu?",
+      "similarity_score": 0.9782,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zwięzła i zawiera kluczową informację o osobie uprawnionej do przeglądania banerów, jednak zawiera błąd gramatyczny (\"moduły\" zamiast \"modułu\"), co obniża jej profesjonalizm. Pomimo tego, odpowiedź trafia w sedno pytania.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "błąd gramatyczny"
+        ],
+        "strengths": [
+          "zwięzłość",
+          "zawarcie kluczowej informacji"
+        ]
+      },
+      "timestamp": "2026-05-28T21:37:12.432522"
+    },
+    {
+      "question_id": 33,
+      "original_question": "Co jest warunkiem koniecznym do automatycznej aktualizacji elementów menu?",
+      "similarity_score": 0.9737,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź w pełni realizuje intencję pytania, zawierając kluczowy warunek dla automatycznej aktualizacji elementów menu. Odpowiedź jest również zwięzła i merytoryczna, nie zawierając zbędnych informacji.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zawiera kluczowe informacje",
+          "zwięzłość",
+          "zgodność z kontekstem"
+        ]
+      },
+      "timestamp": "2026-05-28T21:37:16.084338"
+    },
+    {
+      "question_id": 34,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy użytkownik wprowadza poprawny kod przy włączonym uwierzytelnieniu wieloskładnikowym?",
+      "similarity_score": 0.9095,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź modelu dostarcza zasadniczej informacji dotyczącej uzyskania dostępu do konta, co jest zgodne z intencją pytania dotyczącego uwierzytelnienia wieloskładnikowego. Niemniej jednak, brakuje precyzyjnego sformułowania na temat pomyślnego uwierzytelnienia, co obniża jej wartość operacyjną.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "wysoka użyteczność i zgodność z kontekstem pytania."
+        ]
+      },
+      "timestamp": "2026-05-28T21:37:19.394134"
+    },
+    {
+      "question_id": 35,
+      "original_question": "Jak system weryfikuje, czy proces uploadu zakończył się sukcesem?",
+      "similarity_score": 0.9659,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź prawidłowo oddaje intencję pytania użytkownika oraz zawiera kluczowe informacje dotyczące weryfikacji procesu uploadu w systemie. Odpowiedź jest zwięzła i konkretna, co odpowiada wymaganiom oceny.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "dokładność",
+          "zwięzłość",
+          "zgodność z oczekiwaną odpowiedzią"
+        ]
+      },
+      "timestamp": "2026-05-28T21:37:22.690564"
+    },
+    {
+      "question_id": 36,
+      "original_question": "Co jest warunkiem koniecznym do zatwierdzenia zmian w formularzu do modyfikacji strony?",
+      "similarity_score": 0.9392,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź w pełni spełnia oczekiwania dotyczące warunków koniecznych do zatwierdzenia zmian w formularzu. Zawiera kluczowy aspekt prawidłowego wprowadzenia danych, a dodatkowo zwięzła forma nie wpływa negatywnie na jej jakość.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "pełna zgodność z pytaniem",
+          "jasność komunikacji",
+          "brak nieścisłości."
+        ]
+      },
+      "timestamp": "2026-05-28T21:37:25.713479"
+    },
+    {
+      "question_id": 37,
+      "original_question": "Jak system weryfikuje poprawność stanu magazynowego podczas edycji produktu?",
+      "similarity_score": 0.9075,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Wygenerowana odpowiedź wprowadza w błąd, gdyż nie odnosi się do kluczowego aspektu weryfikacji, jakim jest sprawdzanie, czy stan magazynowy jest większy lub równy zero. Zamiast tego skupia się na progu notyfikacji, co jest sprzeczne z oczekiwanym kontekstem pytania.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "brak odniesienia do stanu magazynowego >= 0",
+          "sprzeczność w informacjach"
+        ],
+        "strengths": []
+      },
+      "timestamp": "2026-05-28T21:37:28.686005"
+    },
+    {
+      "question_id": 38,
+      "original_question": "Co jest warunkiem koniecznym do zaktualizowania statusu zgłoszenia na 'w trakcie rozwiązywania'?",
+      "similarity_score": 0.9292,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu w pełni realizuje intencję pytania, dostarczając kluczową informację o konieczności posiadania zarejestrowanego zgłoszenia dla zmiany statusu na 'W trakcie rozwiązywania'. Forma jest zwięzła i zawiera istotną informację bez zbędnego wstępu.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "pełna zgodność z pytaniem",
+          "poprawna informacja",
+          "zwięzłość odpowiedzi"
+        ]
+      },
+      "timestamp": "2026-05-28T21:37:32.533979"
+    },
+    {
+      "question_id": 39,
+      "original_question": "Kto jest uprawniony do aktywacji konta za pomocą linku aktywacyjnego?",
+      "similarity_score": 0.9678,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź w pełni realizuje intencję pytania, wskazując, że to użytkownik posiadający link aktywacyjny jest uprawniony do aktywacji własnego konta. Odpowiedź jest zwięzła, precyzyjna i nie wprowadza żadnych błędów merytorycznych.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "pełna zgodność z pytaniem",
+          "zwięzłość",
+          "poprawność faktów."
+        ]
+      },
+      "timestamp": "2026-05-28T21:37:35.612687"
+    },
+    {
+      "question_id": 40,
+      "original_question": "Jak system reaguje, gdy użytkownik wybierze sortowanie plików wg daty dodania?",
+      "similarity_score": 0.9611,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź precyzyjnie odzwierciedla oczekiwaną reakcję systemu na wybór sortowania plików według daty dodania. Odpowiedź jest zwięzła i przystępna, dostarczając kluczowych informacji w zgodzie z intencją pytania.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "dokładność",
+          "zwięzłość",
+          "zgodność z kontekstem pytania"
+        ]
+      },
+      "timestamp": "2026-05-28T21:37:38.487436"
+    },
+    {
+      "question_id": 41,
+      "original_question": "Co jest warunkiem koniecznym do rozpoczęcia procesu uploadu materiałów multimedialnych?",
+      "similarity_score": 0.9866,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu w pełni odpowiada na pytanie użytkownika, zawiera wszystkie kluczowe elementy wymagane do rozpoczęcia procesu uploadu materiałów multimedialnych. Forma jest zwięzła i jasna, co nie obniża oceny.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "Zwięzłość",
+          "kompletność informacji",
+          "zgodność z oczekiwaną odpowiedzią."
+        ]
+      },
+      "timestamp": "2026-05-28T21:37:41.107322"
+    },
+    {
+      "question_id": 42,
+      "original_question": "Jak system reaguje, gdy administrator nie wprowadzi obowiązkowych danych podczas dodawania produktu?",
+      "similarity_score": 0.9714,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Wygenerowana odpowiedź informuje o komunikacie ostrzegawczym, co jest zbliżone do oczekiwanej odpowiedzi, która mówi o komunikacie błędu. Brakuje jednak konkretnego wskazania na to, że chodzi o błędy związane z obowiązkowymi danymi oraz informacji, że proces nie może być kontynuowany bez ich wprowadzenia.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "właściwe zrozumienie kontekstu",
+          "zwięzłość odpowiedzi."
+        ]
+      },
+      "timestamp": "2026-05-28T21:37:44.122013"
+    },
+    {
+      "question_id": 43,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy administrator wybierze poprawny format pliku graficznego?",
+      "similarity_score": 0.8321,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Wygenerowana odpowiedź wprowadza w błąd, twierdząc, że system przetwarza dane i dodaje je do magazynu, podczas gdy w pytaniu chodzi o oczekiwany rezultat w kontekście poprawnego formatu pliku graficznego. Odpowiedź narusza wymaganą informację, co skutkuje halucynacją oraz sprzecznością z oczekiwaną odpowiedzią.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Nie odniesienie do komunikatu o błędzie",
+          "brak informacji o wstawieniu grafiki."
+        ],
+        "strengths": []
+      },
+      "timestamp": "2026-05-28T21:37:49.038369"
+    },
+    {
+      "question_id": 44,
+      "original_question": "Co jest warunkiem koniecznym do wyświetlenia listy plików w wynikach wyszukiwania?",
+      "similarity_score": 0.9696,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź w pełni odzwierciedla intencję pytania, dostarczając kluczowe informacje na temat wymaganej akcji użytkownika do wyświetlenia listy plików. Forma odpowiedzi jest zwięzła, co potwierdza jej użyteczność.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "pełna zgodność z oczekiwaną odpowiedzią",
+          "zwięzłość odpowiedzi."
+        ]
+      },
+      "timestamp": "2026-05-28T21:37:52.757371"
+    },
+    {
+      "question_id": 45,
+      "original_question": "Kto jest uprawniony do kopiowania informacji publicznej z systemu BIP?",
+      "similarity_score": 0.9602,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź modelu prawidłowo oddaje główną intencję pytania, wskazując, że każdy użytkownik BIP ma prawo do kopiowania informacji publicznych. Zwięzłość odpowiedzi nie wpływa negatywnie na jej wartość, a przekaz jest jasny.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "Odpowiedź jest merytoryczna",
+          "zgodna z oczekiwaniami",
+          "zwięzła i jasna."
+        ]
+      },
+      "timestamp": "2026-05-28T21:37:56.042635"
+    },
+    {
+      "question_id": 46,
+      "original_question": "Co jest warunkiem koniecznym do przeglądania dziennika zmian?",
+      "similarity_score": 0.9128,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź wskazuje na konieczność posiadania aktywnego konta i dostępu do modułu, co jest częściowo związane z przeglądaniem dziennika zmian. Jednakże, nie zawiera kluczowego aspektu, jakim jest przygotowana historia zmian, przez co nie wyczerpuje w pełni oczekiwań pytania.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak informacji o historii zmian"
+        ],
+        "strengths": [
+          "zrozumienie konieczności dostępu i aktywnego konta"
+        ]
+      },
+      "timestamp": "2026-05-28T21:37:58.875624"
+    },
+    {
+      "question_id": 47,
+      "original_question": "Jak system weryfikuje status wpisu FAQ?",
+      "similarity_score": 0.9114,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 2,
+        "justification": "Wygenerowana odpowiedź nie odnosi się do kluczowego aspektu, jakim jest weryfikacja statusu wpisu, skupiając się jedynie na aktualizacji. Ponadto, omija główną intencję pytania, co wprowadza sprzeczności z oczekiwaną informacją.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "Brak odniesienia do aktywnej listy wpisów FAQ",
+          "brak informacji o weryfikacji statusu."
+        ],
+        "strengths": []
+      },
+      "timestamp": "2026-05-28T21:38:02.631474"
+    },
+    {
+      "question_id": 48,
+      "original_question": "Co jest warunkiem koniecznym do uzyskania dostępu do modułu administracyjnego BIP?",
+      "similarity_score": 0.9839,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Wygenerowana odpowiedź w pełni realizuje intencję pytania, zawierając kluczowy element - konieczność wprowadzenia hasła. Dodatkowe sformułowanie \"wcześniej ustalone\" nie wpływa negatywnie na merytorykę odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "kluczowe informacje",
+          "zwięzłość",
+          "poprawność faktograficzna"
+        ]
+      },
+      "timestamp": "2026-05-28T21:38:05.680667"
+    },
+    {
+      "question_id": 49,
+      "original_question": "Jak system reaguje, gdy użytkownik otworzy pasek informacyjny o plikach typu cookies?",
+      "similarity_score": 0.8857,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź modelu oddaje ogólny sens pytania, jednak nie dostarcza kluczowych informacji na temat wpływu paska informacyjnego na dolne menu. Odpowiedź jest zbyt powierzchowna, co obniża jej wartość merytoryczną.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "Brak informacji o interakcji paska z dolnym menu",
+          "brak kontekstu dotyczącego przeglądania strony."
+        ],
+        "strengths": [
+          "Odpowiedź odnosi się do percepcji paska informacyjnego jako notyfikacji."
+        ]
+      },
+      "timestamp": "2026-05-28T21:38:08.992766"
+    },
+    {
+      "question_id": 50,
+      "original_question": "Kto jest uprawniony do dodawania plików do repozytorium?",
+      "similarity_score": 0.8989,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 2,
+        "justification": "Wygenerowana odpowiedź jest mało precyzyjna i nie odnosi się bezpośrednio do uprawnień użytkowników w kontekście dodawania plików do repozytorium. Odpowiedź nie wyjaśnia, kto dokładnie jest uprawniony i co oznaczają \"odpowiednie role\", co wprowadza niejasność.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "brak sprecyzowania kto dokładnie jest uprawniony",
+          "brak kontekstu ról użytkowników"
+        ],
+        "strengths": []
+      },
+      "timestamp": "2026-05-28T21:38:12.100303"
+    }
+  ],
+  "statistics": {
+    "total_evaluated": 50,
+    "valid_evaluations": 50,
+    "failed_evaluations": 0,
+    "average_level": 4.3,
+    "distribution": {
+      "level_5_excellent": {
+        "count": 32,
+        "percentage": 64.0
+      },
+      "level_4_very_good": {
+        "count": 9,
+        "percentage": 18.0
+      },
+      "level_3_good": {
+        "count": 4,
+        "percentage": 8.0
+      },
+      "level_2_satisfactory": {
+        "count": 2,
+        "percentage": 4.0
+      },
+      "level_1_poor": {
+        "count": 3,
+        "percentage": 6.0
+      }
+    },
+    "factual_conflicts": {
+      "count": 5,
+      "percentage": 10.0
+    },
+    "performance_thresholds": {
+      "above_4": 82.0,
+      "above_3": 90.0,
+      "below_3": 10.0
+    }
+  }
+}

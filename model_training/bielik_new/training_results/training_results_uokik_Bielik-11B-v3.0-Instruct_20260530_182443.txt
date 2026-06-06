@@ -1,0 +1,48 @@
+Wyniki treningu dla Bielik-11B-v3.0-Instruct (Domena: uokik)
+Data i czas: 2026-05-30 18:24:43
+
+Metryki treningu:
+----------------
+Końcowa strata treningowa: 0.1977
+Czas trwania treningu: 11453.98 sekund
+Próbki na sekundę: 0.93
+
+Straty w interwałach:
+--------------------
+10% (Krok 40): Strata treningowa = 0.2179, Strata walidacyjna = 0.2517
+20% (Krok 70): Strata treningowa = 0.1758, Strata walidacyjna = 0.1688
+30% (Krok 100): Strata treningowa = 0.1596, Strata walidacyjna = 0.1619
+40% (Krok 140): Strata treningowa = 0.1404, Strata walidacyjna = 0.1531
+50% (Krok 170): Strata treningowa = 0.1356, Strata walidacyjna = 0.1512
+60% (Krok 200): Strata treningowa = 0.1262, Strata walidacyjna = 0.1493
+70% (Krok 240): Strata treningowa = 0.1116, Strata walidacyjna = 0.1499
+80% (Krok 270): Strata treningowa = 0.1163, Strata walidacyjna = 0.1482
+90% (Krok 300): Strata treningowa = 0.1398, Strata walidacyjna = 0.1485
+100% (Krok 333): Strata treningowa = 0.1194, Strata walidacyjna = 0.1475
+
+Parametry modelu LoRA:
+--------------------------
+Trainowalnych parametrów: 65,536,000 (1.13% wszystkich)
+Wszystkich parametrów: 5,781,737,472
+
+Konfiguracja modelu:
+--------------------
+Model: speakleash/Bielik-11B-v3.0-Instruct
+Ranga LoRA (r): 16
+Alpha LoRA: 32
+Dropout LoRA: 0.05
+Moduły docelowe: q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj
+Zbiór danych: d:/MGR_2026\x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_uokik_with_ctx.jsonl
+
+Konfiguracja treningu:
+---------------------
+Rozmiar batcha (trening): 2
+Rozmiar batcha (ewaluacja): 2
+Współczynnik uczenia: 2e-05
+Liczba epok: 3
+Kroki akumulacji gradientu: 16
+Proporcja rozgrzewki (warmup ratio): 0.1
+Zanikanie wagi (weight decay): 0.05
+Maksymalna długość sekwencji: 512
+
+Katalog wyjściowy: d:/MGR_2026\model_training/bielik_new/model_uokik_v4

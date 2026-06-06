@@ -42,7 +42,7 @@ LORA_TARGET_MODULES = [
 ]
 
 # Konfiguracja treningu
-MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "1024"))
+MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "512"))
 WEIGHT_DECAY = 0.05
 SEED = 42
 
@@ -98,7 +98,6 @@ def load_model_and_tokenizer():
         device_map="auto",
         trust_remote_code=True,
         torch_dtype=torch.float16,
-        pretraining_tp=1,
     )
     model.config.use_cache = False
 
@@ -237,8 +236,33 @@ Katalog wyjściowy: {config["output_dir"]}
     print(f"\nWyniki treningu zapisano w: {results_file}")
     return results_file
 
+# Unikanie uśpienia systemu Windows podczas treningu
+import ctypes
+
+def prevent_windows_sleep():
+    """Zapobiega przejściu systemu Windows w tryb uśpienia podczas działania skryptu."""
+    try:
+        ES_CONTINUOUS = 0x80000000
+        ES_SYSTEM_REQUIRED = 0x00000001
+        ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
+        print("\n[Windows API] Zapobieganie uśpieniu systemu zostało włączone.")
+    except Exception as e:
+        print(f"\n[Windows API] Nie udało się zablokować uśpienia systemu: {e}")
+
+def restore_windows_sleep():
+    """Przywraca standardowe ustawienia uśpienia systemu Windows."""
+    try:
+        ES_CONTINUOUS = 0x80000000
+        ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS)
+        print("\n[Windows API] Przywrócono standardowe ustawienia uśpienia systemu.")
+    except Exception as e:
+        print(f"\n[Windows API] Nie udało się przywrócić uśpienia systemu: {e}")
+
 def train(config: dict, dry_run: bool = False):
     """Główna funkcja uruchamiająca proces treningu."""
+    if not dry_run:
+        prevent_windows_sleep()
+
     torch.manual_seed(SEED)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(SEED)
@@ -409,16 +433,46 @@ def train(config: dict, dry_run: bool = False):
     )
 
     print("\n--- Rozpoczęcie treningu ---\n")
-    train_result = trainer.train()
-    print("\n--- Trening zakończony ---\n")
-    print(f"Najlepsza strata walidacyjna: {loss_monitor.best_valid_loss:.4f}")
+    
+    # Automatyczne wznawianie z checkpointu, jeśli istnieje w config["output_dir"] i jest kompletny
+    resume_from_checkpoint = None
+    output_dir = config["output_dir"]
+    if os.path.exists(output_dir):
+        checkpoints = [
+            os.path.join(output_dir, d) 
+            for d in os.listdir(output_dir) 
+            if d.startswith("checkpoint-") and os.path.isdir(os.path.join(output_dir, d))
+        ]
+        valid_checkpoints = []
+        for cp in checkpoints:
+            state_file = os.path.join(cp, "trainer_state.json")
+            if os.path.exists(state_file):
+                valid_checkpoints.append(cp)
+            else:
+                print(f"[Trainer] Ignorowanie niekompletnego checkpointu: {cp} (brak trainer_state.json)")
+                
+        if valid_checkpoints:
+            valid_checkpoints.sort(key=lambda x: int(x.split("-")[-1]))
+            latest_checkpoint = valid_checkpoints[-1]
+            resume_from_checkpoint = latest_checkpoint
+            print(f"[Trainer] Znaleziono kompletne punkty kontrolne. Wznawianie treningu z: {latest_checkpoint}\n")
+        else:
+            print("[Trainer] Brak kompletnych punktów kontrolnych (lub są niekompletne). Rozpoczynanie treningu od zera (krok 0).\n")
 
-    trainer.save_model(config["output_dir"])
-    tokenizer.save_pretrained(config["output_dir"])
-    print(f"Model zapisany w katalogu: {config['output_dir']}")
+    try:
+        train_result = trainer.train(resume_from_checkpoint=resume_from_checkpoint)
+        print("\n--- Trening zakończony ---\n")
+        print(f"Najlepsza strata walidacyjna: {loss_monitor.best_valid_loss:.4f}")
 
-    model_name = BASE_MODEL.split('/')[-1]
-    save_training_results(train_result.metrics, config, model_name, loss_monitor, trainer.state, trainable_params, all_params)
+        trainer.save_model(config["output_dir"])
+        tokenizer.save_pretrained(config["output_dir"])
+        print(f"Model zapisany w katalogu: {config['output_dir']}")
+
+        model_name = BASE_MODEL.split('/')[-1]
+        save_training_results(train_result.metrics, config, model_name, loss_monitor, trainer.state, trainable_params, all_params)
+    finally:
+        if not dry_run:
+            restore_windows_sleep()
 
 
 if __name__ == "__main__":

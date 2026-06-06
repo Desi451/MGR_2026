@@ -219,8 +219,7 @@ def generate_response(model, tokenizer, prompt: str, max_new_tokens: int = 512) 
             pad_token_id=tokenizer.pad_token_id,
             eos_token_id=stop_token_ids,
             stopping_criteria=stopping_criteria,
-            no_repeat_ngram_size=3,
-            repetition_penalty=1.2,
+            repetition_penalty=1.05,
         )
 
     response_tokens = outputs[0][input_length:]
@@ -271,7 +270,6 @@ def main():
         device_map="auto",
         trust_remote_code=True,
         torch_dtype=torch.float16,
-        pretraining_tp=1,
     )
 
     print(f"Ładowanie adaptera LoRA z: {MODEL_PATH}...")
@@ -365,7 +363,7 @@ def main():
     with open(output_file, "w", encoding="utf-8") as f:
         json.dump(final_result, f, ensure_ascii=False, indent=4)
 
-    print(f"\n✅ Wyniki RAG zapisano w: {output_file}")
+    print(f"\n[OK] Wyniki RAG zapisano w: {output_file}")
 
 
 if __name__ == "__main__":
