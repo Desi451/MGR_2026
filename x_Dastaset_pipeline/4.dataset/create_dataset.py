@@ -6,7 +6,7 @@ import logging
 import argparse
 from tqdm import tqdm  # type: ignore
 
-# run: python D:\MGR_2026\xxxxxxxxxxxDastaset_pipeline\4.dataset\create_dataset.py uokik
+# run: python D:\MGR_2026\x_Dastaset_pipeline\4.dataset\create_dataset.py uokik
 
 # --- Konfiguracja ---
 KATALOG_BAZOWY = os.path.dirname(__file__)
@@ -15,8 +15,8 @@ KATALOG_WYNIKOWY = os.path.join(KATALOG_BAZOWY, 'output')
 
 DOMENY = {
     "opieka": {"input": "dataset_opieka.txt", "output_prefix": "dataset_opieka"},
-    "rynek":  {"input": "dataset_rynek.txt",  "output_prefix": "dataset_rynek"},
-    "uokik": {"input": "dataset_uokik.txt",  "output_prefix": "dataset_uokik"},
+    #"rynek":  {"input": "dataset_rynek.txt",  "output_prefix": "dataset_rynek"},
+    #"uokik": {"input": "dataset_uokik.txt",  "output_prefix": "dataset_uokik"},
 }
 
 # System prompt dla formatu ChatML (QLoRA fine-tuning)

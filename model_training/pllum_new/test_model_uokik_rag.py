@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-Test RAG dla fine-tunowanego modelu Llama-PLLuM-8B-instruct (pllum_new / model_uokik_v4).
+Test RAG dla fine-tunowanego modelu Llama-PLLuM-8B-instruct (pllum_new / model_uokik_v5).
 
 Funkcje:
-  - Ścieżki na pllum_new/model_uokik_v4
+  - Ścieżki na pllum_new/model_uokik_v5
   - System message pobierany z datasetu (nie hardcodowany)
   - Dataset: dataset_uokik_with_ctx.jsonl
   - raw_question ekstrahowany z pola 'user' (wyłącznie pytanie, bez kontekstu)
@@ -36,7 +36,7 @@ from peft import PeftModel
 BASE_MODEL_NAME = "CYFRAGOVPL/Llama-PLLuM-8B-instruct"
 MODEL_PATH = os.getenv(
     "PLLUM_NEW_ADAPTER_PATH",
-    "d:/MGR_2026/model_training/pllum_new/model_uokik_v4",
+    "d:/MGR_2026/model_training/pllum_new/model_uokik_v5",
 )
 
 # Dataset zoptymalizowany (ten sam co użyty do fine-tuningu)

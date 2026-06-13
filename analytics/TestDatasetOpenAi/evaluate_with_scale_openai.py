@@ -15,8 +15,8 @@ load_dotenv()
 # Katalog z wynikami testów RAG dla eurollm_new (zgodnie z finetune.py)
 EUROLLM_TEST_RESULTS_DIR = "D:/MGR_2026/model_training/eurollm_new/test_results"
 DEFAULT_OUTPUT_DIR = "D:/MGR_2026/analytics/evaluation_results"
-DEFAULT_MODEL = "gpt-5.4-mini"  # np. gpt-4o-mini
-DEFAULT_LIMIT = 50
+DEFAULT_MODEL = "gpt-5.4-mini"  # zostawiamy ten model. Samodzielnie bede zmienial w razie potrzeby
+DEFAULT_LIMIT = 100
 VALID_DOMAINS = ["opieka", "rynek", "uokik"]
 # Upewnij się, że w pliku .env w głównym katalogu jest: OPENAI_API_KEY=sk-...
 # ---------------------------------------------------------------------

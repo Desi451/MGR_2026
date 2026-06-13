@@ -129,7 +129,7 @@ def main():
     if args.test and (args.skip_eurollm or sukces_eurollm):
         drukuj_naglowek("TESTY RAG: EuroLLM-9B-Instruct", "1;36")
         env_vars = {
-            "EUROLLM_NEW_ADAPTER_PATH": f"d:/MGR_2026/model_training/eurollm_new/model_{args.domain}_v4",
+            "EUROLLM_NEW_ADAPTER_PATH": f"d:/MGR_2026/model_training/eurollm_new/model_{args.domain}_v5",
             "TEST_NUM_QUESTIONS": "1" if args.dry_run else "100"
         }
         t_start_t = time.time()
@@ -171,7 +171,7 @@ def main():
         if args.test and (args.skip_pllum or sukces_pllum):
             drukuj_naglowek("TESTY RAG: Llama-PLLuM-8B-instruct", "1;35")
             env_vars = {
-                "PLLUM_NEW_ADAPTER_PATH": "d:/MGR_2026/model_training/pllum_new/model_uokik_v4",
+                "PLLUM_NEW_ADAPTER_PATH": "d:/MGR_2026/model_training/pllum_new/model_uokik_v5",
                 "TEST_NUM_QUESTIONS": "1" if args.dry_run else "100"
             }
             t_start_t = time.time()
@@ -207,7 +207,7 @@ def main():
     if args.test and (args.skip_bielik or sukces_bielik):
         drukuj_naglowek("TESTY RAG: Bielik-11B-v3.0-Instruct", "1;34")
         env_vars = {
-            "BIELIK_NEW_ADAPTER_PATH": f"d:/MGR_2026/model_training/bielik_new/model_{args.domain}_v4",
+            "BIELIK_NEW_ADAPTER_PATH": f"d:/MGR_2026/model_training/bielik_new/model_{args.domain}_v5",
             "TEST_NUM_QUESTIONS": "1" if args.dry_run else "100"
         }
         t_start_t = time.time()

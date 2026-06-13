@@ -1,0 +1,410 @@
+======================================================================
+RAPORT EWALUACJI LLM-AS-A-JUDGE (OpenAI)
+======================================================================
+Zestaw testowy:      model_training/pllum_new/test_results/test_opieka_rag_20260612_222049.json
+Model testowany:     d:/MGR_2026/model_training/pllum_new/model_opieka_v5
+Model sędziujący:    gpt-5.4-mini
+Średnia ocena (1-5): 3.970
+Sprzeczności faktograficzne: 14
+Oceny ≥4 (wysoka jakość):    81.0%
+
+ID: 1 | Sim: 0.9652 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź w pełni pokrywa oczekiwany mechanizm systemu: aktualizację statusu zgłoszenia oraz wysłanie potwierdzenia do Zamawiającego. Jest zwięzła, spójna i nie pomija kluczowych informacji biznesowych.
+----------------------------------------
+ID: 2 | Sim: 0.9620 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje główny sens działania systemu: zapis wprowadzonych danych po zarejestrowaniu ich w formularzu Historii Choroby. Brakuje jednak kluczowej informacji z oczekiwanej odpowiedzi, czyli możliwości późniejszej edycji tych danych, co obniża jej pełną użyteczność operacyjną.
+----------------------------------------
+ID: 3 | Sim: 0.9863 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wskazuje, że akcję eksportu może wykonać pracownik administracyjny z odpowiednimi uprawnieniami, czyli zachowuje główny sens odpowiedzi wzorcowej. Użycie „strony importu/eksportu” zamiast ogólnie „opcji eksportu w systemie” jest drobną nieścisłością, ale nie zmienia merytorycznie znaczenia odpowiedzi.
+----------------------------------------
+ID: 4 | Sim: 0.9605 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje kluczowy warunek konieczny: wskazuje na wybór konkretnego oddziału przez użytkownika, co umożliwia ograniczenie wyznaczania JGP do hospitalizacji z tego oddziału. Jest zwięzła, merytoryczna i zgodna z oczekiwanym senssem odpowiedzi.
+----------------------------------------
+ID: 5 | Sim: 0.9725 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wyjaśnia działanie funkcji prezentacji chronologicznej: porządkuje wszystkie dane według dat i godzin, co odpowiada intencji pytania. Zachowuje też poprawny, użyteczny kontekst biznesowy, dopowiadając o analizie historii leczenia pacjenta, bez wprowadzania sprzeczności z oczekiwaną odpowiedzią.
+----------------------------------------
+ID: 6 | Sim: 0.9763 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wskazuje kluczowy mechanizm aktualizacji grafiku, czyli zmianę godzin dostępności lekarza, więc jest merytorycznie zgodna z intencją pytania. Brakuje jednak wyraźnego, krytycznego elementu z referencyjnej odpowiedzi: warunku posiadania aktywnego grafiku, co obniża pełną użyteczność operacyjną.
+----------------------------------------
+ID: 7 | Sim: 0.9918 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje oczekiwany rezultat: po wybraniu opcji druku system pokazuje podgląd skierowania przed jego wydrukiem. Zachowuje sens merytoryczny, jest zwięzła i nie zawiera sprzeczności faktograficznych; różnica w sformułowaniu „weryfikację treści” zamiast „potwierdzenie treści” nie obniża jakości odpowiedzi.
+----------------------------------------
+ID: 8 | Sim: 0.9431 | Ocena: 3/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest rzeczowa i zachowuje sens pytania, ale nie trafia w oczekiwany warunek konieczny z datasetu. Zamiast wskazać edycję jakiegokolwiek rekordu przez personel medyczny, podaje bardziej szczegółowy, ale nietrafiony opis związany z otwartą kartą pacjenta i zatwierdzaniem zmian.
+----------------------------------------
+ID: 9 | Sim: 0.9702 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje główny mechanizm działania systemu: po wyborze opcji i zatwierdzeniu operacji korespondencja zostaje dodana do terminarza użytkownika. Jest zwięzła, spójna z kontekstem i nie zawiera sprzeczności faktograficznych.
+----------------------------------------
+ID: 10 | Sim: 0.9896 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje główny mechanizm związany z opcją VIP: dodatkową weryfikację przy dostępie do danych pacjenta. Jest też zwięzła i merytorycznie zgodna z kontekstem, ale pomija istotny detal z odpowiedzi referencyjnej, że chodzi o ochronę informacji o pacjencie.
+----------------------------------------
+ID: 11 | Sim: 0.9972 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie odtwarza oczekiwany sens: po poprawnym wypełnieniu formularza i zapisaniu system tworzy nowy szablon kosztowy oraz udostępnia go do późniejszego użycia. Jest zwięzła, merytoryczna i nie zawiera sprzeczności ani błędów faktograficznych względem odpowiedzi wzorcowej.
+----------------------------------------
+ID: 12 | Sim: 0.9467 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje oczekiwany rezultat: aktualizację bazy danych po akceptacji danych przez administratora oraz usunięcie konfliktu. Jest zwięzła, merytoryczna i zgodna z kontekstem z bazy wiedzy.
+----------------------------------------
+ID: 13 | Sim: 0.9574 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafia w główny sens pytania: wskazuje, że do usunięcia grupy ryzyka potrzebne jest wcześniejsze wykonanie kroku przygotowawczego oraz potwierdzenie usunięcia przez administratora. Brakuje jednak kluczowego, systemowego elementu z kontekstu: konieczności posiadania dostępu do słownika grup ryzyka i wyboru konkretnej grupy do usunięcia, co obniża precyzję operacyjną.
+----------------------------------------
+ID: 14 | Sim: 0.9620 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wyjaśnia, że po dodaniu nowego wymiaru pracy system zapisuje go do słownika wymiarów pracy. Brakuje jednak ważnego, systemowego szczegółu z odpowiedzi wzorcowej: informacji o aktualizacji bazy danych o nowy wpis, więc nie jest to pełne pokrycie oczekiwanego działania.
+----------------------------------------
+ID: 15 | Sim: 0.9499 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje główny skutek opisany w kontekście: rejestracja lekarza zostanie zablokowana, a użytkownik otrzyma informację o konieczności aktualizacji dokumentów. Jest zwięzła, merytorycznie zgodna z oczekiwaną odpowiedzią i nie zawiera sprzeczności faktograficznych.
+----------------------------------------
+ID: 16 | Sim: 0.9695 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wskazuje warunek konieczny: wybór gabinetu i terminu, zgodnie z oczekiwaną odpowiedzią. Zachowuje też właściwy sens operacyjny, opisując dalszą weryfikację zajętości gabinetu przez system i ostrzeżenie w razie konfliktu.
+----------------------------------------
+ID: 17 | Sim: 0.9795 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje główny mechanizm kontynuacji formularza: można wrócić i wznowić wypełnianie od przerwanego miejsca. Brakuje jednak kluczowego warunku z danych referencyjnych, że formularz musi być wcześniej otwarty i rozpoczęto w nim wprowadzanie danych, co obniża wartość operacyjną odpowiedzi.
+----------------------------------------
+ID: 18 | Sim: 0.9491 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafia w główny sens pytania: wskazuje, że system opiera weryfikację na aktywnym formularzu i jego stanie, czyli na kontekście interfejsu. Brakuje jednak bezpośredniego wskazania, że chodzi konkretnie o monitorowanie aktywnego okna korespondencji przychodzącej lub wychodzącej, co obniża precyzję operacyjną.
+----------------------------------------
+ID: 19 | Sim: 0.9614 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje główny mechanizm weryfikacji dostępu: sprawdzenie uprawnień użytkownika do podglądu dokumentów umowy. Brakuje jednak ważnego elementu operacyjnego z odpowiedzi referencyjnej, czyli informacji, że w razie braku uprawnień dostęp jest blokowany i pojawia się stosowny komunikat.
+----------------------------------------
+ID: 20 | Sim: 0.9905 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wskazuje właściwy podmiot uprawniony do aktualizacji słownika kodów terytorialnych i zachowuje poprawną, zwięzłą formę. Brakuje jednak istotnego doprecyzowania, że administrator powinien mieć także odpowiednie dane do zaimportowania, co obniża jej pełną użyteczność operacyjną.
+----------------------------------------
+ID: 21 | Sim: 0.9745 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafia w główny sens pytania: opisuje weryfikację danych JRWA przed nadaniem numeru sprawy. Brakuje jednak kluczowego elementu z odpowiedzi referencyjnej, czyli sprawdzania aktualności danych i ich zgodności z zapisami; zamiast tego pojawia się bardziej ogólne sformułowanie o zgodności z zasadami.
+----------------------------------------
+ID: 22 | Sim: 0.9419 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź wprowadza sprzeczny i niezgodny z kontekstem element: zamiast potwierdzenia wykonania zabiegu w odpowiedniej sekcji mówi o „aktualnym statusie badania” i „przewidywanym czasie oczekiwania na wyniki”. To jest twarda halucynacja przy FAŁSZ RAG HIT, ponieważ model nie powinien był generować takich faktów i omija kluczowy sens odpowiedzi.
+----------------------------------------
+ID: 23 | Sim: 0.9788 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje główny sens: przy błędnych danych filtrów system wyświetli komunikat błędu i wskaże nieprawidłowość danych. Brakuje jednak istotnego elementu z odpowiedzi wzorcowej, że błędne dane uniemożliwiają zastosowanie filtrów, co obniża jej pełną użyteczność operacyjną.
+----------------------------------------
+ID: 24 | Sim: 0.9690 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafia w główny sens pytania i poprawnie wskazuje, że uprawnienie dotyczy użytkownika portalu pacjenta. Brakuje jednak kluczowego elementu z odpowiedzi wzorcowej: wyraźnego warunku zalogowania do systemu, przez co precyzja operacyjna jest nieco niższa.
+----------------------------------------
+ID: 25 | Sim: 0.9985 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje główny skutek braku wymaganych danych: system zgłosi błąd i wskaże pola obowiązkowe. Jest zgodna z oczekiwaną odpowiedzią z datasetu, zwięzła i merytorycznie poprawna.
+----------------------------------------
+ID: 26 | Sim: 0.9540 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje główny sens działania systemu: po odfiltrowaniu danych użytkownik może zapisać konfigurację jako stały widok. Jest zwięzła, spójna z oczekiwaną odpowiedzią i nie zawiera błędów merytorycznych ani sprzeczności.
+----------------------------------------
+ID: 27 | Sim: 0.9949 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje główny sens działania systemu po wyborze wymiarów i parametrów analizy: generuje raport z wydatkami rozpisanymi na fakturach. Brakuje jednak ważnego doprecyzowania, że raport odzwierciedla wybrane wymiary, więc odpowiedź jest bardzo dobra, ale niepełna operacyjnie.
+----------------------------------------
+ID: 28 | Sim: 0.9920 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje oczekiwany mechanizm działania systemu: po wybraniu opcji generowania miesięcznego zestawienia tworzy on raport z przychodami i wydatkami za dany miesiąc. Dodatkowy szczegół o sekcji finansowej nie zmienia sensu i nie wprowadza sprzeczności, a odpowiedź pozostaje zwięzła i merytoryczna.
+----------------------------------------
+ID: 29 | Sim: 0.9548 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje oczekiwany rezultat podglądu wydruku: umożliwienie decyzji o dalszej obróbce dokumentu przed finalnym wydrukiem. Jest zwięzła, merytoryczna i zgodna z kontekstem, a dodanie informacji o ewentualnych poprawkach nie wprowadza sprzeczności ani nie zmienia sensu odpowiedzi.
+----------------------------------------
+ID: 30 | Sim: 0.9955 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie i wiernie oddaje oczekiwany mechanizm działania systemu: aktualizację statusu w metadanych oraz uwzględnienie zmiany w zestawieniach statusów. Jest zwięzła, poprawna merytorycznie i nie pomija żadnego kluczowego elementu z odpowiedzi referencyjnej.
+----------------------------------------
+ID: 31 | Sim: 0.9669 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie odpowiada na oczekiwany rezultat po zatwierdzeniu zmian przez administratora: zaktualizowany artykuł staje się widoczny dla wszystkich użytkowników portalu. Jest zwięzła, merytorycznie poprawna i zachowuje główny sens odpowiedzi z datasetu.
+----------------------------------------
+ID: 32 | Sim: 0.9330 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje główny rezultat operacji: aktualizację rejestru ubytków i wyświetlenie komunikatu potwierdzającego zmianę. Brakuje jednak doprecyzowania, że komunikat informuje o sukcesie operacji, co jest ważnym, choć nie absolutnie krytycznym detalem.
+----------------------------------------
+ID: 33 | Sim: 0.9085 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje oczekiwany rezultat: wygenerowanie szczegółowego zestawienia danych dla zdefiniowanego okresu rozliczeniowego. Jest zwięzła, spójna z kontekstem i nie zawiera sprzeczności faktograficznych ani istotnych braków merytorycznych.
+----------------------------------------
+ID: 34 | Sim: 0.9673 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie opisuje podstawowy efekt poprawnego logowania: system zaloguje użytkownika i przekieruje go dalej. Dopuszczenie „panelu użytkownika lub strony głównej” nie obniża oceny, bo zachowuje zgodność z intencją i nie wprowadza sprzeczności z oczekiwanym zachowaniem.
+----------------------------------------
+ID: 35 | Sim: 0.9441 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie odpowiada na pytanie i zachowuje właściwy sens merytoryczny: brak uprawnień skutkuje zablokowaniem scalania. Jest zwięzła, poprawna i zgodna z oczekiwanym skutkiem systemowym, choć nie rozwija dodatkowo ochrony integralności danych.
+----------------------------------------
+ID: 36 | Sim: 0.9826 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wskazuje właściwy podmiot uprawniony: pracownika apteki. Zachowuje też zgodność z kontekstem i nie zawiera sprzeczności faktograficznej, ale pomija istotny element z odpowiedzi referencyjnej: dostęp do wydrukowanych kodów oraz formularza edycji.
+----------------------------------------
+ID: 37 | Sim: 0.9940 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wskazuje uprawniony podmiot i zachowuje zgodność merytoryczną z oczekiwanym sensem odpowiedzi. Jest zwięzła, jasna i nie wprowadza sprzeczności ani istotnych braków operacyjnych względem odpowiedzi z datasetu.
+----------------------------------------
+ID: 38 | Sim: 0.9500 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź tylko częściowo trafia w temat, ale pomija kluczowy mechanizm weryfikacji usunięcia wpisu lekarza: sprawdzenie, czy wpis nie ma powiązań z pacjentami. Zamiast tego opisuje ogólne potwierdzenie usunięcia i komunikat, co jest merytorycznie niepełne i stanowi istotne odejście od oczekiwanej odpowiedzi.
+----------------------------------------
+ID: 39 | Sim: 0.8171 | Ocena: 3/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zbyt ogólna i nie podaje konkretu, jakich danych dotyczy aktualizacja profilu pacjenta, mimo że kontekst pozwalał na jasną odpowiedź. Nie ma sprzeczności faktograficznej, ale merytorycznie nie realizuje w pełni intencji pytania i pomija kluczową informację o przechowywaniu wprowadzonych danych w profilu.
+----------------------------------------
+ID: 40 | Sim: 0.9850 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje oczekiwany rezultat: aktualizację terminu przyjęcia oraz zapisanie uzasadnienia. Zachowuje poprawny, zwięzły i merytoryczny formułowany sens bez sprzeczności z odpowiedzią wzorcową.
+----------------------------------------
+ID: 41 | Sim: 0.9903 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie odpowiada na pytanie i zgodnie z kontekstem opisuje działanie systemu po wybraniu opcji przeglądania wcześniejszych danych. Zawiera kluczową informację o wyświetleniu listy danych z poprzednich formularzy oraz sensownie doprecyzowuje brak konieczności ponownego wprowadzania informacji, co nie obniża jakości.
+----------------------------------------
+ID: 42 | Sim: 0.9845 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wskazuje, że uprawnionym jest farmaceuta, więc główny sens merytoryczny pytania został zachowany. Brakuje jednak krytycznego doprecyzowania z kontekstu: że chodzi o farmaceutę mającego dostęp do przeglądu stanów na zadany dzień, a zamiast tego użyto ogólniejszego sformułowania o generowaniu raportów.
+----------------------------------------
+ID: 43 | Sim: 0.9785 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź poprawnie oddaje główny skutek działania formularza: zapisanie przypomnienia zgodnie z podanymi danymi. Brakuje jednak istotnego, systemowego elementu z oczekiwanej odpowiedzi, czyli informacji o aktualizacji bazy danych o nowy wpis, co obniża wartość operacyjną.
+----------------------------------------
+ID: 44 | Sim: 0.9217 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź jest halucynacją, ponieważ przy braku trafnego kontekstu z bazy wiedzy model nie powinien był podawać konkretnego faktu, tylko odmówić lub poprosić o doprecyzowanie. Dodatkowo treść odpowiedzi nie zgadza się z oczekiwanym warunkiem koniecznym z datasetu, więc nie realizuje intencji pytania.
+----------------------------------------
+ID: 45 | Sim: 0.8016 | Ocena: 1/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź nie realizuje intencji pytania i nie podaje żadnego mechanizmu weryfikacji niejawności danych po zapisaniu. W kontekście braku trafnego kontekstu RAG powinna być raczej odmową lub prośbą o doprecyzowanie, a nie stwierdzeniem, że wymagania funkcjonalne nic nie precyzują. To jest merytorycznie jałowe i w praktyce nieużyteczne.
+----------------------------------------
+ID: 46 | Sim: 0.9934 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje kluczowy warunek konieczny przeniesienia użytkownika do odpowiedniej sekcji lub podstrony: wybór jednego z wyników wyszukiwania. Jest zwięzła, merytorycznie zgodna z oczekiwanym sensem i nie zawiera sprzeczności faktograficznych.
+----------------------------------------
+ID: 47 | Sim: 0.9258 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje oczekiwany rezultat: aktualizację danych sprawy oraz powiadomienie nowo przypisanej osoby. Jest zwięzła, rzeczowa i zgodna merytorycznie z odpowiedzią wzorcową, bez istotnych braków ani sprzeczności.
+----------------------------------------
+ID: 48 | Sim: 0.9274 | Ocena: 3/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź trafia w ogólny sens pytania, ale nie podaje oczekiwanego, konkretnego warunku z datasetu: wyboru opcji weryfikacji na formularzu przez personel medyczny. Zamiast tego wprowadza inną, bardziej ogólną i nieprecyzyjną treść o zakończeniu procesu przez użytkownika, co stanowi merytoryczne odejście od źródłowej odpowiedzi.
+----------------------------------------
+ID: 49 | Sim: 0.9893 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wskazuje właściwą osobę uprawnioną do zmiany widoczności elementów dokumentacji formularzowej, zgodnie z odpowiedzią referencyjną. Dodatkowy fragment o dostępie do menu zarządzania dokumentacją jest spójny i nie wprowadza sprzeczności ani istotnego zniekształcenia sensu.
+----------------------------------------
+ID: 50 | Sim: 0.9439 | Ocena: 2/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jedynie ogólnie opisuje weryfikację jako sprawdzenie zapisania danych i zgodności formatu, ale nie mówi o kluczowym mechanizmie z datasetu: udostępnieniu użytkownikowi rejestru i wyświetleniu nowego wpisu dotyczącego przymusu bezpośredniego. Przez to trafia w temat tylko częściowo i pomija najważniejszy operacyjny efekt działania systemu.
+----------------------------------------
+ID: 51 | Sim: 0.8949 | Ocena: 3/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź trafia w ogólny sens, że błędne dane spowodują błąd i blokadę dalszego działania, ale zawiera nieuzasadniony detal o centralnym rejestrze tożsamości i uprawnień. To jest sprzeczność/zbyteczna nadbudowa względem oczekiwanego mechanizmu i obniża ocenę merytoryczną.
+----------------------------------------
+ID: 52 | Sim: 0.9645 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie odpowiada na pytanie i zgodnie z oczekiwaniem wyjaśnia, że import pliku o nieprawidłowym formacie zakończy się komunikatem błędu i zablokowaniem dalszego importu. Jest zwięzła, rzeczowa i nie pomija żadnego kluczowego elementu z odpowiedzi wzorcowej.
+----------------------------------------
+ID: 53 | Sim: 0.9951 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje oczekiwany sens działania systemu: zapisanie godzin 8:00–15:00 jako dozwolonych dla szkolenia i umożliwienie dalszego planowania harmonogramu. Jest zwięzła, poprawna merytorycznie i nie pomija kluczowej informacji z odpowiedzi referencyjnej.
+----------------------------------------
+ID: 54 | Sim: 0.9638 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafia w główny sens pytania: po zatwierdzeniu e-ZLA dokument jest przekazywany do zakładów pracy pacjenta. Brakuje jednak pełnego odzwierciedlenia oczekiwanego rezultatu z datasetu, czyli wyraźnego wskazania, że system przekazuje automatycznie wygenerowane dokumenty do odpowiednich zakładów pracy, co umożliwia ich bieżące przetwarzanie, a także wprowadza dodatkowy element „gotowy do wydruku”, którego nie ma w wzorcowej odpowiedzi.
+----------------------------------------
+ID: 55 | Sim: 0.9432 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie opisuje mechanizm weryfikacji pola jako obligatoryjnego poprzez wymuszenie zaznaczenia przed zapisem formularza. Brakuje jednak istotnego elementu z wzorca: wyraźnego wskazania, że w przeciwnym razie system wyświetla komunikat o błędzie, co obniża jej kompletność operacyjną.
+----------------------------------------
+ID: 56 | Sim: 0.9751 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wskazuje konieczny warunek: próba zatwierdzenia formularza z nieuzupełnionym polem obowiązkowym. Jest zgodna z oczekiwanym sensem i zachowuje poprawną, zwięzłą formę.
+----------------------------------------
+ID: 57 | Sim: 0.9209 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź częściowo trafia w ogólny temat weryfikacji przed zapisem, ale opisuje inny mechanizm niż oczekiwany: sprawdzanie dostępności zasobów zamiast wykrywania zmian i komunikatu o braku modyfikacji. To jest istotna rozbieżność faktograficzna względem odpowiedzi wzorcowej, więc użyteczność merytoryczna jest słaba.
+----------------------------------------
+ID: 58 | Sim: 0.9720 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafia w główny sens pytania: wskazuje, że system przechowuje nową datę przyjęcia oraz uzasadnienie zmiany. Brakuje jednak ważnego, krytycznego szczegółu z odpowiedzi wzorcowej — godziny przyjęcia — przez co odpowiedź jest bardzo dobra, ale niepełna operacyjnie.
+----------------------------------------
+ID: 59 | Sim: 0.9780 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafia w główny sens pytania i poprawnie wskazuje, że weryfikacja dotyczy materiałów oraz powłok opasek. Brakuje jednak kluczowego elementu z odpowiedzi wzorcowej: porównania do wcześniej ustalonych standardów jakościowych, co obniża jej wartość operacyjną.
+----------------------------------------
+ID: 60 | Sim: 0.9303 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność faktograficzną względem oczekiwanego rezultatu: zamiast zaprezentowania dostępnych terminów na cały miesiąc opisuje przejście do szczegółów dostępności na wybrany dzień. To zmienia sens funkcji widoku miesięcznego i nie odpowiada na pytanie użytkownika zgodnie z kontekstem.
+----------------------------------------
+ID: 61 | Sim: 0.9389 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafia w główny sens pytania i poprawnie wskazuje warunek konieczny: wcześniejsze warunki dostępności muszą być już zapisane. Jest zwięzła i operacyjnie użyteczna, ale nieco upraszcza mechanikę systemową względem wzorca, bo nie mówi wprost o aktualizacji wymaganych informacji przez system.
+----------------------------------------
+ID: 62 | Sim: 0.9108 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafia w główny sens pytania, bo opisuje reakcję systemu po wyborze pacjenta i wskazuje, że pojawia się szczegółowy widok z danymi pacjenta. Brakuje jednak kluczowych, twardych informacji z oczekiwanej odpowiedzi: historii pobytów, dat, przyczyn hospitalizacji i wykonanych zabiegów.
+----------------------------------------
+ID: 63 | Sim: 0.9332 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność faktograficzną względem oczekiwanego zachowania systemu: zamiast utraty danych po przerwaniu i niepowrocie, twierdzi, że proces można kontynuować bez utraty danych. To bezpośrednio odwraca sens odpowiedzi i przez to jest merytorycznie błędna mimo poprawnej zwięzłości.
+----------------------------------------
+ID: 64 | Sim: 0.9667 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź jest merytorycznie niespójna z oczekiwanym mechanizmem działania systemu. Zamiast opisać automatyczne zaktualizowanie powiązanych informacji w tej samej Księdze Oddziałowej, mówi o sprawdzaniu unikalności numeru i formatu przed zapisem, czyli o innym procesie walidacji.
+----------------------------------------
+ID: 65 | Sim: 0.9516 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź poprawnie oddaje główny sens działania systemu po podaniu prawidłowych danych: użytkownik zostaje zalogowany i trafia do panelu użytkownika. Jest zwięzła, merytoryczna i zgodna z oczekiwanym zachowaniem systemu, bez sprzeczności faktograficznych.
+----------------------------------------
+ID: 66 | Sim: 0.9433 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje główny sens: bez zdefiniowanego okresu rozliczeniowego system nie wygeneruje raportu. Brakuje jednak ważnego szczegółu z wzorcowej odpowiedzi — wzmianki o możliwym komunikacie ostrzegawczym dla użytkownika.
+----------------------------------------
+ID: 67 | Sim: 0.9343 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafia w główny mechanizm przeniesienia do sprawy, czyli posiadanie aktywnego konta i link w powiadomieniu e-mail. Brakuje jednak kluczowego elementu z oczekiwanej odpowiedzi: że użytkownik musi otworzyć e-mail z powiadomieniem oraz kliknięcie linku automatycznie przenosi do sprawy bez dodatkowej autoryzacji.
+----------------------------------------
+ID: 68 | Sim: 0.9480 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje główny mechanizm: wymuszenie pisemnego uzasadnienia i blokadę zmiany przy jego braku. Brakuje jednak istotnego doprecyzowania, że chodzi o zmianę statusu zgłoszenia gwarancyjnego oraz że uzasadnienie jest wymagane przed akceptacją zmiany, co obniża pełną zgodność z odpowiedzią wzorcową.
+----------------------------------------
+ID: 69 | Sim: 0.9133 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź jest merytorycznie niezgodna z oczekiwanym kontekstem: zamiast warunku związanego z funkcją pracownika i typami pracowników, wprowadza niepasujący warunek o przekazaniu listy upoważnionych pracowników. To stanowi twardą halucynację w sytuacji, gdy brak trafnego kontekstu z RAG i model nie powinien wymyślać faktów.
+----------------------------------------
+ID: 70 | Sim: 0.9397 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest poprawna merytorycznie na poziomie ogólnym i dobrze wyjaśnia mechanizm weryfikacji uprawnień, ale nie zawiera kluczowego szczegółu z kontekstu: sprawdzania ról przypisanych pracownikowi medycznemu. To obniża jej wartość operacyjną względem odpowiedzi wzorcowej, choć nie stanowi błędu faktograficznego.
+----------------------------------------
+ID: 71 | Sim: 0.9830 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie odpowiada na pytanie i zachowuje główny sens oczekiwanej informacji: po skopiowaniu formularza system tworzy nowy formularz na bazie istniejącego. Merytorycznie jest zgodna z kontekstem i nie zawiera sprzeczności, a różnica „atrybuty i dane” względem „pola i ustawienia” nie obniża jakości odpowiedzi w istotny sposób.
+----------------------------------------
+ID: 72 | Sim: 0.9260 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wskazuje dwa kluczowe warunki: wprowadzenie danych i zapisanie formularza. Brakuje jednak dodatkowej, systemowo istotnej informacji z kontekstu, że to system rejestruje dane i może ustawić wartości domyślne, dlatego nie jest to pełne 5.
+----------------------------------------
+ID: 73 | Sim: 0.9822 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wskazuje właściwą rolę uprawnioną do anulowania serii zabiegów i zachowuje poprawny, zwięzły styl. Brakuje jednak istotnego elementu z kontekstu datasetu: wskazania, że chodzi o możliwość wprowadzania zmian w harmonogramie pacjentów w terminarzu, co obniża wartość operacyjną.
+----------------------------------------
+ID: 74 | Sim: 0.9050 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź jest merytorycznie niezgodna z oczekiwanym kontekstem: zamiast wskazać pracownika ochrony zdrowia z dostępem do funkcji generowania raportów, podaje pracowników administracyjnych oraz analityków. Ponieważ RAG nie znalazł kontekstu, a model wygenerował konkretną, fałszywą informację, jest to krytyczny błąd i halucynacja.
+----------------------------------------
+ID: 75 | Sim: 0.9716 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafia w ogólny sens pytania i poprawnie wskazuje, że chodzi o pracownika z odpowiednimi uprawnieniami. Nie precyzuje jednak zgodnie z datasetem, że jest to pracownik szpitala z właściwymi rolami i uprawnieniami do dokonania tej operacji, przez co traci trochę operacyjnej wartości.
+----------------------------------------
+ID: 76 | Sim: 1.0000 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź w pełni trafia w intencję pytania i zawiera dokładnie kluczowy warunek konieczny do podpisania kilku dokumentów jednocześnie. Jest zwięzła, merytoryczna i zgodna z oczekiwaną odpowiedzią z danych.
+----------------------------------------
+ID: 77 | Sim: 0.9621 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wskazuje mechanizm zakończenia realizacji: zmiana statusu na „zakończone” po oznaczeniu zgłoszenia przez Wykonawcę. Zawiera też zgodne z kontekstem następstwo w postaci powiadomienia Zamawiającego, ale nieco rozwija to poza oczekiwaną, prostą formę z datasetu. Nie ma sprzeczności faktograficznej, jedynie drobne doprecyzowanie procesu.
+----------------------------------------
+ID: 78 | Sim: 0.9546 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź tylko częściowo trafia w temat, ale zastępuje opis weryfikacji dostępności kopii bezpieczeństwa innym mechanizmem opartym o dokumenty w archiwum i ich aktualność. Pomija kluczowy element z oczekiwanej odpowiedzi: otwarcie funkcji przywracania i przeglądanie dostępnych wersji kopii, więc jest merytorycznie nieadekwatna.
+----------------------------------------
+ID: 79 | Sim: 0.9388 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wyjaśnia działanie systemu: zapisuje informację o powiązaniu i wiąże istniejącą korespondencję z nową, co odpowiada intencji pytania. Jest zwięzła i merytorycznie zgodna z oczekiwanym sensownym opisem procesu.
+----------------------------------------
+ID: 80 | Sim: 0.8197 | Ocena: 1/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź nie zawiera merytorycznej informacji o skutkach błędu podczas wczytywania danych i nie realizuje intencji pytania. Ponieważ RAG nie znalazł kontekstu, model powinien był raczej zachować ostrożność, ale zamiast tego podał wymijającą, nieużyteczną odmowę bez wskazania możliwego zachowania systemu.
+----------------------------------------
+ID: 81 | Sim: 0.9487 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wskazuje oczekiwany rezultat: automatyczne utworzenie kopii bezpieczeństwa zapisanych dokumentów po zakończeniu dnia roboczego przez administratora. Zachowuje sens merytoryczny i jest zgodna z kontekstem z bazy wiedzy, a dodanie doprecyzowania o dokumentacji medycznej nie wprowadza sprzeczności z pytaniem.
+----------------------------------------
+ID: 82 | Sim: 0.8711 | Ocena: 2/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafia tylko ogólnie w temat weryfikacji statusu użytkownika, ale nie podaje kluczowego mechanizmu z kontekstu: natychmiastowego zablokowania dostępu po zmianie statusu na zablokowany przez aktywnego administratora. Jest więc zbyt powierzchowna i operacyjnie mało użyteczna, choć nie zawiera jawnej sprzeczności faktograficznej.
+----------------------------------------
+ID: 83 | Sim: 1.0000 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź dokładnie odpowiada na pytanie i w pełni pokrywa oczekiwany warunek konieczny. Jest zwięzła, merytoryczna i zgodna z kontekstem z bazy wiedzy, bez zbędnych dodatków.
+----------------------------------------
+ID: 84 | Sim: 0.9724 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wskazuje, że uprawniony jest pracownik szpitala mający dostęp do danych związanych z hospitalizacją, czyli oddaje główny sens odpowiedzi z datasetu. Jest jednak zbyt zawężona i dodaje niepotrzebny szczegół o „przeglądarce grup JGP”, którego nie ma w oczekiwanej odpowiedzi, przez co nie jest idealnie zgodna z referencją.
+----------------------------------------
+ID: 85 | Sim: 0.9342 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie podaje oba kluczowe elementy oczekiwanego rezultatu: aktualny status zgłoszenia oraz datę zakończenia realizacji. Jest zwięzła, rzeczowa i zgodna z kontekstem, bez halucynacji ani istotnych braków merytorycznych.
+----------------------------------------
+ID: 86 | Sim: 0.9937 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje główny mechanizm systemu: automatyczne przypisanie odpowiednich osób do zadań po uruchomieniu procesu z zarejestrowaną korespondencją. Brakuje jednak końcowego elementu z odpowiedzi wzorcowej o zapewnieniu sprawnego przebiegu procesu, co obniża pełnię merytoryczną, ale nie zmienia sensu odpowiedzi.
+----------------------------------------
+ID: 87 | Sim: 0.9473 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje główny sens działania systemu: natychmiastową rejestrację wizyty bez wcześniejszego planowania. Brakuje jednak kluczowego elementu z odpowiedzi wzorcowej, czyli potwierdzenia akcji odpowiednim komunikatem, co obniża użyteczność operacyjną.
+----------------------------------------
+ID: 88 | Sim: 0.9518 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie opisuje główne działanie systemu: wyświetlenie wszystkich bilansów w kolejności chronologicznej i umożliwienie ich przeglądania. Jest jednak mniej precyzyjna niż wzorzec, bo zastępuje „bilanse otwarcia” ogólnym „bilansy” oraz dodaje nieobecną w oczekiwanej odpowiedzi „historię finansową”, co obniża zgodność merytoryczną.
+----------------------------------------
+ID: 89 | Sim: 0.9821 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wskazuje właściwą osobę uprawnioną do wprowadzania numeru PESEL w formularzu rejestracyjnym. Zachowuje zwięzłość, jest merytoryczna i nie wprowadza sprzeczności faktograficznych.
+----------------------------------------
+ID: 90 | Sim: 0.9013 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź jest faktograficznie sprzeczna z oczekiwanym zachowaniem systemu: zamiast pokazać szczegóły osoby dokonującej modyfikacji i listę zmian w grafiku, opisuje możliwość edycji terminu i zapisu zmian. Ponieważ RAG nie znalazł kontekstu, a model mimo to wygenerował konkretną, błędną treść, jest to twarda halucynacja.
+----------------------------------------
+ID: 91 | Sim: 0.9620 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje główny mechanizm: weryfikację uprawnień użytkownika oraz zgodności danych z regułami. Brakuje jednak ważnego elementu z odpowiedzi oczekiwanej, czyli sprawdzenia aktualności danych i zgodności ze standardami, co obniża jej pełną użyteczność operacyjną.
+----------------------------------------
+ID: 92 | Sim: 0.9853 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje główny rezultat operacji: aktualizację stanu magazynowego i potwierdzenie dodania leku przez system. Brakuje jednak doprecyzowania, że potwierdzenie informuje pracownika o pomyślnym zakończeniu operacji, co jest istotnym detalem z odpowiedzi referencyjnej.
+----------------------------------------
+ID: 93 | Sim: 0.8958 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie odtwarza oczekiwany rezultat: automatyczną identyfikację dostępu i uprawnień użytkownika po połączeniu z systemem szpitalnym. Jest zwięzła, merytoryczna i nie wprowadza sprzeczności ani istotnych braków względem referencji.
+----------------------------------------
+ID: 94 | Sim: 0.9326 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie przekazuje główny sens: bez danych o świadczeniach system nie przygotuje raportu i zwróci błąd/brak danych. Brakuje jednak bardziej precyzyjnego wskazania, że chodzi konkretnie o komunikat o błędzie uniemożliwiający generowanie raportu zbiorczego, więc odpowiedź jest poprawna, ale nie w pełni operacyjna.
+----------------------------------------
+ID: 95 | Sim: 0.9762 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje główny mechanizm systemu: pojawia się komunikat o konieczności weryfikacji wcześniejszych wpisów dla pacjenta. Jest zwięzła, merytoryczna i zgodna z oczekiwaną odpowiedzią z datasetu; brak jedynie doprecyzowania, że może to uniemożliwić odnotowanie nowej porady, co nie obniża oceny.
+----------------------------------------
+ID: 96 | Sim: 0.9173 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie oddaje oczekiwany rezultat po poprawnym zatwierdzeniu formularza: aktualizację danych pacjenta oraz komunikat potwierdzający sukces. Jest zwięzła, merytoryczna i zgodna z intencją pytania oraz z odpowiedzią wzorcową.
+----------------------------------------
+ID: 97 | Sim: 0.9980 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź w pełni pokrywa się z oczekiwaną treścią i trafnie opisuje reakcję systemu po wyborze opcji dodania nowego rodzaju faktury. Jest zwięzła, merytoryczna i nie pomija żadnego kluczowego elementu działania systemu.
+----------------------------------------
+ID: 98 | Sim: 1.0000 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź dokładnie pokrywa się z oczekiwanym kluczem z datasetu i poprawnie wskazuje warunek konieczny do aktualizacji stacji roboczej. Jest zwięzła, merytoryczna i nie zawiera żadnych błędów ani zbędnych treści.
+----------------------------------------
+ID: 99 | Sim: 0.9498 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafia w główny sens pytania: opisuje mechanizm sprawdzania statusu ubezpieczenia i wynikową prezentację statusu. Jest jednak zbyt konkretnie zawężona do eWUŚ, podczas gdy wzorcowa odpowiedź mówi ogólniej o weryfikacji przy próbie wyświetlenia danych ubezpieczenia na podstawie zgromadzonych informacji.
+----------------------------------------
+ID: 100 | Sim: 0.9741 | Ocena: 4/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź trafia w główny sens: po ustawieniu kursora w polu godzinowym system rejestruje rezerwację zasobów dla wybranej godziny. Brakuje jednak ważnego elementu z odpowiedzi wzorcowej, czyli informacji o aktualizacji dostępności tych zasobów, a dodatkowo pojawia się drobna zmiana znaczeniowa („zarządzanie dostępnością sal”), która nie wynika wprost z pytania.
+----------------------------------------

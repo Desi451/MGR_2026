@@ -22,18 +22,37 @@ BASE_MODEL = os.getenv(
     "utter-project/EuroLLM-9B-Instruct",
 )
 
+# System prompts dla poszczególnych domen
+SYSTEM_PROMPTS = {
+    "uokik": "Jesteś asystentem specjalizującym się w obsłudze platformy informacyjnej Urzędu Ochrony Konkurencji i Konsumentów (UOKiK). "
+             "Twoim zadaniem jest udzielanie precyzyjnych, rzeczowych odpowiedzi na pytania dotyczące wymagań funkcjonalnych systemu, "
+             "treści serwisu oraz informacji z zakresu ochrony konsumentów i konkurencji.",
+             
+    "rynek": "Jesteś wybitnym ekspertem od inżynierii wymagań i analizy systemowej. "
+             "Odpowiadaj zwięźle, precyzyjnie i ściśle na podstawie dostarczonego kontekstu. "
+             "Nie używaj żadnych zwrotów wprowadzających (takich jak 'Na podstawie tekstu...', 'Zgodnie z wymaganiami...'). "
+             "Jeżeli w kontekście brakuje informacji niezbędnych do udzielenia odpowiedzi, "
+             "odpowiedz dokładnie: 'Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'",
+             
+    "opieka": "Jesteś asystentem administracyjnym specjalizującym się w obsłudze systemu Opieka "
+              "Urzędu Miasta Krakowa. Twoim zadaniem jest udzielanie precyzyjnych, rzeczowych odpowiedzi "
+              "na pytania dotyczące procedur administracyjnych, obsługi spraw i wymagań funkcjonalnych systemu."
+}
+USE_SYSTEM_PROMPT = os.getenv("FINETUNE_USE_SYSTEM_PROMPT", "False").lower() == "true"
+CURRENT_SYSTEM_PROMPT = ""
+
 # Parametry LoRA
-LORA_R = int(os.getenv("FINETUNE_LORA_R", "16"))
-LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "32"))
+LORA_R = int(os.getenv("FINETUNE_LORA_R", "32"))
+LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "64"))
 LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.05"))
 
-# Parametry treningu — zoptymalizowane pod nowoczesne GPU (np. RTX 5070 Ti)
-BATCH_SIZE = int(os.getenv("FINETUNE_BATCH_SIZE", "4"))
-EVAL_BATCH_SIZE = int(os.getenv("FINETUNE_EVAL_BATCH_SIZE", "4"))
-GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "8"))
-LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "1.5e-4"))
+# Parametry treningu — zoptymalizowane pod stabilność GPU (unika freeze)
+BATCH_SIZE = int(os.getenv("FINETUNE_BATCH_SIZE", "2"))
+EVAL_BATCH_SIZE = int(os.getenv("FINETUNE_EVAL_BATCH_SIZE", "2"))
+GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))
+LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "5e-5"))
 NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "3"))
-WARMUP_RATIO = float(os.getenv("FINETUNE_WARMUP_RATIO", "0.06"))
+WARMUP_RATIO = float(os.getenv("FINETUNE_WARMUP_RATIO", "0.1"))
 
 # Konfiguracja LoRA — EuroLLM-9B
 LORA_TARGET_MODULES = [
@@ -42,7 +61,7 @@ LORA_TARGET_MODULES = [
 ]
 
 # Konfiguracja treningu
-MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "512"))
+MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "1024"))
 WEIGHT_DECAY = 0.05
 SEED = 42
 
@@ -57,7 +76,7 @@ if torch.cuda.is_available():
         pass
 
 def format_instruction(example: dict) -> dict:
-    """ChatML — zgodnie z EuroLLM (HF), odczytuje ROLE SYSTEM z nowego datasetu."""
+    """ChatML — zgodnie z EuroLLM (HF), odczytuje/nadpisuje ROLE SYSTEM z nowego datasetu."""
     messages = example["messages"]
     system_content = ""
     user_content = ""
@@ -75,8 +94,10 @@ def format_instruction(example: dict) -> dict:
             break
 
     prompt = ""
-    if system_content:
-        prompt += f"<|im_start|>system\n{system_content}<|im_end|>\n"
+    if system_content or USE_SYSTEM_PROMPT:
+        sys_to_use = CURRENT_SYSTEM_PROMPT if USE_SYSTEM_PROMPT else system_content
+        if sys_to_use:
+            prompt += f"<|im_start|>system\n{sys_to_use}<|im_end|>\n"
     
     prompt += f"<|im_start|>user\n{user_content}<|im_end|>\n"
     prompt += f"<|im_start|>assistant\n"
@@ -98,6 +119,7 @@ def load_model_and_tokenizer():
         device_map="auto",
         trust_remote_code=True,
         torch_dtype=torch.float16,
+        pretraining_tp=1,
     )
     model.config.use_cache = False
 
@@ -215,6 +237,14 @@ Dropout LoRA: {LORA_DROPOUT}
 Moduły docelowe: {', '.join(LORA_TARGET_MODULES)}
 Zbiór danych: {config["dataset_path"]}
 
+System Prompt:
+--------------
+Używanie system prompt: {"TAK" if USE_SYSTEM_PROMPT else "NIE"}
+"""
+    if USE_SYSTEM_PROMPT:
+        results_content += f"System prompt: {CURRENT_SYSTEM_PROMPT}\n"
+
+    results_content += f"""
 Konfiguracja treningu:
 ---------------------
 Rozmiar batcha (trening): {BATCH_SIZE}
@@ -235,8 +265,33 @@ Katalog wyjściowy: {config["output_dir"]}
     print(f"\nWyniki treningu zapisano w: {results_file}")
     return results_file
 
+# Unikanie uśpienia systemu Windows podczas treningu
+import ctypes
+
+def prevent_windows_sleep():
+    """Zapobiega przejściu systemu Windows w tryb uśpienia podczas działania skryptu."""
+    try:
+        ES_CONTINUOUS = 0x80000000
+        ES_SYSTEM_REQUIRED = 0x00000001
+        ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
+        print("\n[Windows API] Zapobieganie uśpieniu systemu zostało włączone.")
+    except Exception as e:
+        print(f"\n[Windows API] Nie udało się zablokować uśpienia systemu: {e}")
+
+def restore_windows_sleep():
+    """Przywraca standardowe ustawienia uśpienia systemu Windows."""
+    try:
+        ES_CONTINUOUS = 0x80000000
+        ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS)
+        print("\n[Windows API] Przywrócono standardowe ustawienia uśpienia systemu.")
+    except Exception as e:
+        print(f"\n[Windows API] Nie udało się przywrócić uśpienia systemu: {e}")
+
 def train(config: dict, dry_run: bool = False):
     """Główna funkcja uruchamiająca proces treningu."""
+    if not dry_run:
+        prevent_windows_sleep()
+
     torch.manual_seed(SEED)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(SEED)
@@ -271,11 +326,10 @@ def train(config: dict, dry_run: bool = False):
             attention_mask = tokenized["attention_mask"]
             offsets = tokenized.get("offset_mapping", None)
 
-            # Znajdź pierwszy token niebędący special token (end > 0)
             sequence_start = 0
             if offsets:
                 for idx, (start, end) in enumerate(offsets):
-                    if end is not None and end > 0:
+                    if start is not None and end is not None:
                         sequence_start = idx
                         break
 
@@ -285,7 +339,7 @@ def train(config: dict, dry_run: bool = False):
             if offsets:
                 for idx in range(sequence_start, len(offsets)):
                     start, end = offsets[idx]
-                    if start is not None and end is not None and end > 0 and start >= prompt_end_pos:
+                    if start is not None and end is not None and start >= prompt_end_pos:
                         prefix_len = idx
                         break
             else:
@@ -334,7 +388,7 @@ def train(config: dict, dry_run: bool = False):
         }
 
     print(f"\nŁadowanie datasetu: {config['dataset_path']}")
-    dataset = load_dataset('json', data_files={'train': config["dataset_path"]})
+    dataset = load_dataset('json', data_files={'train': config["dataset_path"]}, download_mode="force_redownload")
     dataset = dataset.map(format_instruction, remove_columns=["messages"])
 
     tokenized_datasets = dataset.map(
@@ -372,17 +426,17 @@ def train(config: dict, dry_run: bool = False):
         warmup_ratio=WARMUP_RATIO,
         logging_steps=10,
         eval_strategy="steps",
-        eval_steps=30,
+        eval_steps=50,
         save_strategy="steps",
-        save_steps=30,
+        save_steps=50,
         save_total_limit=3,
         weight_decay=WEIGHT_DECAY,
         report_to="tensorboard",
-        bf16=torch.cuda.is_bf16_supported(),
-        fp16=not torch.cuda.is_bf16_supported(),
+        fp16=True,
+        tf32=True,
         remove_unused_columns=False,
         gradient_checkpointing=True,
-        optim="paged_adamw_8bit",
+        optim="adamw_8bit",
         lr_scheduler_type="cosine",
         seed=SEED,
         max_grad_norm=0.5,
@@ -407,16 +461,46 @@ def train(config: dict, dry_run: bool = False):
     )
 
     print("\n--- Rozpoczęcie treningu ---\n")
-    train_result = trainer.train()
-    print("\n--- Trening zakończony ---\n")
-    print(f"Najlepsza strata walidacyjna: {loss_monitor.best_valid_loss:.4f}")
+    
+    # Automatyczne wznawianie z checkpointu, jeśli istnieje w output_dir i jest kompletny
+    resume_from_checkpoint = None
+    output_dir = config["output_dir"]
+    if os.path.exists(output_dir):
+        checkpoints = [
+            os.path.join(output_dir, d) 
+            for d in os.listdir(output_dir) 
+            if d.startswith("checkpoint-") and os.path.isdir(os.path.join(output_dir, d))
+        ]
+        valid_checkpoints = []
+        for cp in checkpoints:
+            state_file = os.path.join(cp, "trainer_state.json")
+            if os.path.exists(state_file):
+                valid_checkpoints.append(cp)
+            else:
+                print(f"[Trainer] Ignorowanie niekompletnego checkpointu: {cp} (brak trainer_state.json)")
+                
+        if valid_checkpoints:
+            valid_checkpoints.sort(key=lambda x: int(x.split("-")[-1]))
+            latest_checkpoint = valid_checkpoints[-1]
+            resume_from_checkpoint = latest_checkpoint
+            print(f"[Trainer] Znaleziono kompletne punkty kontrolne. Wznawianie treningu z: {latest_checkpoint}\n")
+        else:
+            print("[Trainer] Brak kompletnych punktów kontrolnych (lub są niekompletne). Rozpoczynanie treningu od zera (krok 0).\n")
 
-    trainer.save_model(config["output_dir"])
-    tokenizer.save_pretrained(config["output_dir"])
-    print(f"Model zapisany w katalogu: {config['output_dir']}")
+    try:
+        train_result = trainer.train(resume_from_checkpoint=resume_from_checkpoint)
+        print("\n--- Trening zakończony ---\n")
+        print(f"Najlepsza strata walidacyjna: {loss_monitor.best_valid_loss:.4f}")
 
-    model_name = BASE_MODEL.split('/')[-1]
-    save_training_results(train_result.metrics, config, model_name, loss_monitor, trainer.state, trainable_params, all_params)
+        trainer.save_model(config["output_dir"])
+        tokenizer.save_pretrained(config["output_dir"])
+        print(f"Model zapisany w katalogu: {config['output_dir']}")
+
+        model_name = BASE_MODEL.split('/')[-1]
+        save_training_results(train_result.metrics, config, model_name, loss_monitor, trainer.state, trainable_params, all_params)
+    finally:
+        if not dry_run:
+            restore_windows_sleep()
 
 
 if __name__ == "__main__":
@@ -425,14 +509,21 @@ if __name__ == "__main__":
     parser.add_argument("--dry-run", action="store_true", help="Weryfikacja formatu danych bez uruchamiania treningu")
     args = parser.parse_args()
 
+    # Dynamiczne ustawienie system promptu dla wybranej domeny
+    CURRENT_SYSTEM_PROMPT = os.getenv("FINETUNE_SYSTEM_PROMPT", SYSTEM_PROMPTS[args.domain])
+
+    if USE_SYSTEM_PROMPT:
+        if not CURRENT_SYSTEM_PROMPT or not CURRENT_SYSTEM_PROMPT.strip():
+            raise ValueError("USE_SYSTEM_PROMPT=True ale CURRENT_SYSTEM_PROMPT jest pusty! Ustaw SYSTEM_PROMPTS w konfiguracji.")
+
     project_root = "d:/MGR_2026"
     
     config = {
         "domain": args.domain,
         # x_Dastaset_pipeline — zaktualizowany system prompt i wymuszony pełny grounding
         "dataset_path": os.path.join(project_root, f"x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_{args.domain}_with_ctx.jsonl"),
-        # v4 — odróżnia od poprzednich wersji (nowy precyzyjny system prompt)
-        "output_dir": os.path.join(project_root, f"model_training/eurollm_new/model_{args.domain}_v4"),
+        # v5 — odróżnia od poprzednich wersji (nowy precyzyjny system prompt)
+        "output_dir": os.path.join(project_root, f"model_training/eurollm_new/model_{args.domain}_v5"),
         "results_dir": os.path.join(project_root, "model_training/eurollm_new/training_results")
     }
 

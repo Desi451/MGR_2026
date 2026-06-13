@@ -17,37 +17,66 @@ from typing import Dict
 from datetime import datetime
 
 # --- KONFIGURACJA ---
-BASE_MODEL = os.getenv(
-    "FINETUNE_BASE_MODEL",
-    "speakleash/Bielik-11B-v3.0-Instruct",
+BASE_MODEL = "CYFRAGOVPL/Llama-PLLuM-8B-instruct"
+
+# Ścieżki projektu OPIEKA
+DATASET_PATH = os.getenv(
+    "FINETUNE_DATASET_PATH",
+    "d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_opieka_with_ctx.jsonl"
+)
+OUTPUT_DIR = os.getenv(
+    "FINETUNE_OUTPUT_DIR",
+    "d:/MGR_2026/model_training/pllum_new/model_opieka_v5"
+)
+RESULTS_DIR = os.getenv(
+    "FINETUNE_RESULTS_DIR",
+    "d:/MGR_2026/model_training/pllum_new/training_results"
 )
 
+# System prompt dopasowany do kontekstu aplikacji OPIEKA
+SYSTEM_PROMPT = os.getenv(
+    "FINETUNE_SYSTEM_PROMPT",
+    "Jesteś asystentem administracyjnym specjalizującym się w obsłudze systemu Opieka "
+    "Urzędu Miasta Krakowa. Twoim zadaniem jest udzielanie precyzyjnych, rzeczowych odpowiedzi "
+    "na pytania dotyczące procedur administracyjnych, obsługi spraw i wymagań funkcjonalnych systemu."
+)
+USE_SYSTEM_PROMPT = os.getenv("FINETUNE_USE_SYSTEM_PROMPT", "True").lower() == "true"
+
 # Parametry LoRA
-LORA_R = int(os.getenv("FINETUNE_LORA_R", "16"))
-LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "32"))
+LORA_R = int(os.getenv("FINETUNE_LORA_R", "32"))
+LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "64"))
 LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.05"))
 
-# Parametry treningu — Bielik-11B: (VRAM dostosowany pod większy model)
+# Parametry treningu — zoptymalizowane pod stabilność GPU (unika freeze)
 BATCH_SIZE = int(os.getenv("FINETUNE_BATCH_SIZE", "2"))
 EVAL_BATCH_SIZE = int(os.getenv("FINETUNE_EVAL_BATCH_SIZE", "2"))
-GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))
-LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "2e-5"))
+GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))  # efektywny batch = 32
+LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "5e-5"))
 NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "3"))
 WARMUP_RATIO = float(os.getenv("FINETUNE_WARMUP_RATIO", "0.1"))
 
-# Konfiguracja LoRA — Bielik-11B-v3.0-Instruct
+# Walidacja konfiguracji
+if USE_SYSTEM_PROMPT:
+    try:
+        if not SYSTEM_PROMPT or not SYSTEM_PROMPT.strip():
+            raise ValueError("USE_SYSTEM_PROMPT=True ale SYSTEM_PROMPT jest pusty! Ustaw SYSTEM_PROMPT w konfiguracji.")
+    except NameError:
+        raise ValueError("USE_SYSTEM_PROMPT=True ale SYSTEM_PROMPT nie jest zdefiniowany! Ustaw SYSTEM_PROMPT w konfiguracji.")
+
+# Konfiguracja LoRA (Llama 3 — PLLuM-8B-instruct)
 LORA_TARGET_MODULES = [
     "q_proj", "k_proj", "v_proj", "o_proj",
-    "gate_proj", "up_proj", "down_proj",
+    "gate_proj", "up_proj", "down_proj"
 ]
 
 # Konfiguracja treningu
-MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "512"))
+MAX_SEQ_LENGTH = 1024
 WEIGHT_DECAY = 0.05
 SEED = 42
 
 logging.set_verbosity_info()
 
+# Preferencje wydajności dla GPU RTX (TF32)
 if torch.cuda.is_available():
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
@@ -57,7 +86,10 @@ if torch.cuda.is_available():
         pass
 
 def format_instruction(example: dict) -> dict:
-    """ChatML — odczytuje ROLE SYSTEM z nowego datasetu (format zgodny z Bielik-4.5B-v3)."""
+    """
+    Konwertuje listę wiadomości na parę prompt/response w formacie ChatML
+    w formacie czatu Llama 3 używanym przez PLLuM (special tokens), dynamicznie czytając system prompt.
+    """
     messages = example["messages"]
     system_content = ""
     user_content = ""
@@ -74,12 +106,16 @@ def format_instruction(example: dict) -> dict:
             response = content
             break
 
-    prompt = ""
+    prompt = "<|begin_of_text|>"
     if system_content:
-        prompt += f"<|im_start|>system\n{system_content}<|im_end|>\n"
+        # Możemy nadpisać system prompt z datasetu na zoptymalizowany, jeśli konfiguracja tego wymaga.
+        # Domyślnie używamy zoptymalizowanego SYSTEM_PROMPT, jeśli USE_SYSTEM_PROMPT=True,
+        # w przeciwnym wypadku bierzemy system prompt z datasetu.
+        sys_to_use = SYSTEM_PROMPT if USE_SYSTEM_PROMPT else system_content
+        prompt += f"<|start_header_id|>system<|end_header_id|>\n\n{sys_to_use}<|eot_id|>\n"
     
-    prompt += f"<|im_start|>user\n{user_content}<|im_end|>\n"
-    prompt += f"<|im_start|>assistant\n"
+    prompt += f"<|start_header_id|>user<|end_header_id|>\n\n{user_content}<|eot_id|>\n"
+    prompt += f"<|start_header_id|>assistant<|end_header_id|>\n\n"
 
     return {"prompt": prompt, "response": response}
 
@@ -102,8 +138,7 @@ def load_model_and_tokenizer():
     model.config.use_cache = False
 
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
-    if tokenizer.pad_token is None:
-        tokenizer.pad_token = tokenizer.eos_token
+    tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "right"
 
     model = prepare_model_for_kbit_training(model)
@@ -143,13 +178,12 @@ class LossMonitorCallback(TrainerCallback):
                 self.best_valid_loss = val_loss
                 print(f"Nowa najlepsza strata walidacyjna: {val_loss:.4f}")
 
-def save_training_results(metrics, config, model_name, loss_monitor: LossMonitorCallback, trainer_state, trainable_params, all_params):
+def save_training_results(metrics, output_dir, model_name, loss_monitor: LossMonitorCallback, trainer_state, trainable_params, all_params):
     """Zapisuje podsumowanie i wyniki treningu do pliku tekstowego."""
-    os.makedirs(config["results_dir"], exist_ok=True)
+    os.makedirs(RESULTS_DIR, exist_ok=True)
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    domain = config["domain"]
-    results_file = os.path.join(config["results_dir"], f"training_results_{domain}_{model_name.replace('/', '_')}_{timestamp}.txt")
+    results_file = os.path.join(RESULTS_DIR, f"training_results_{model_name.replace('/', '_')}_{timestamp}.txt")
 
     total_steps = trainer_state.max_steps
     interval_losses = []
@@ -181,7 +215,7 @@ def save_training_results(metrics, config, model_name, loss_monitor: LossMonitor
             })
             current_percentage_index += 1
 
-    results_content = f"""Wyniki treningu dla {model_name} (Domena: {domain})
+    results_content = f"""Wyniki treningu dla {model_name} (OPIEKA)
 Data i czas: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
 
 Metryki treningu:
@@ -214,8 +248,16 @@ Ranga LoRA (r): {LORA_R}
 Alpha LoRA: {LORA_ALPHA}
 Dropout LoRA: {LORA_DROPOUT}
 Moduły docelowe: {', '.join(LORA_TARGET_MODULES)}
-Zbiór danych: {config["dataset_path"]}
+Zbiór danych: {DATASET_PATH}
 
+System Prompt:
+--------------
+Używanie system prompt: {"TAK" if USE_SYSTEM_PROMPT else "NIE"}
+"""
+    if USE_SYSTEM_PROMPT:
+        results_content += f"System prompt: {SYSTEM_PROMPT}\n"
+
+    results_content += f"""
 Konfiguracja treningu:
 ---------------------
 Rozmiar batcha (trening): {BATCH_SIZE}
@@ -223,11 +265,11 @@ Rozmiar batcha (ewaluacja): {EVAL_BATCH_SIZE}
 Współczynnik uczenia: {LEARNING_RATE}
 Liczba epok: {NUM_EPOCHS}
 Kroki akumulacji gradientu: {GRADIENT_ACCUMULATION_STEPS}
-Proporcja rozgrzewki (warmup ratio): {WARMUP_RATIO}
+Stosunek rozgrzewki (warmup ratio): {WARMUP_RATIO}
 Zanikanie wagi (weight decay): {WEIGHT_DECAY}
 Maksymalna długość sekwencji: {MAX_SEQ_LENGTH}
 
-Katalog wyjściowy: {config["output_dir"]}
+Katalog wyjściowy: {output_dir}
 """
 
     with open(results_file, 'w', encoding='utf-8') as f:
@@ -258,7 +300,7 @@ def restore_windows_sleep():
     except Exception as e:
         print(f"\n[Windows API] Nie udało się przywrócić uśpienia systemu: {e}")
 
-def train(config: dict, dry_run: bool = False):
+def train(dry_run: bool = False):
     """Główna funkcja uruchamiająca proces treningu."""
     if not dry_run:
         prevent_windows_sleep()
@@ -297,7 +339,6 @@ def train(config: dict, dry_run: bool = False):
             attention_mask = tokenized["attention_mask"]
             offsets = tokenized.get("offset_mapping", None)
 
-            # Znajdź pierwszy token niebędący special token (end > 0)
             sequence_start = 0
             if offsets:
                 for idx, (start, end) in enumerate(offsets):
@@ -342,6 +383,9 @@ def train(config: dict, dry_run: bool = False):
                             break
                     prefix_len = max(sequence_start, sequence_end - response_len - 1)
 
+            # Maskuj etykiety: -100 dla promptu i paddingu, normalne dla response
+            # WAŻNE: używamy attention_mask (nie tok_id == pad_token_id!), bo pad_token = eos_token,
+            # więc sprawdzenie po tok_id maskowałoby też EOS na końcu odpowiedzi.
             labels = []
             for idx, tok_id in enumerate(input_ids):
                 if idx < prefix_len or attention_mask[idx] == 0:
@@ -359,8 +403,7 @@ def train(config: dict, dry_run: bool = False):
             "labels": labels_list,
         }
 
-    print(f"\nŁadowanie datasetu: {config['dataset_path']}")
-    dataset = load_dataset('json', data_files={'train': config["dataset_path"]})
+    dataset = load_dataset('json', data_files={'train': DATASET_PATH}, download_mode="force_redownload")
     dataset = dataset.map(format_instruction, remove_columns=["messages"])
 
     tokenized_datasets = dataset.map(
@@ -374,6 +417,7 @@ def train(config: dict, dry_run: bool = False):
     val_count = len(split_dataset['test'])
     print(f"\nZbiór treningowy: {train_count} próbek | Walidacyjny: {val_count} próbek")
 
+    # --- TRYB DRY-RUN ---
     if dry_run:
         print("\n=== TRYB DRY-RUN: podgląd 3 sformatowanych próbek ===")
         raw_sample = dataset['train'].select(range(min(3, len(dataset['train']))))
@@ -389,7 +433,7 @@ def train(config: dict, dry_run: bool = False):
     loss_monitor = LossMonitorCallback()
 
     training_args = TrainingArguments(
-        output_dir=config["output_dir"],
+        output_dir=OUTPUT_DIR,
         num_train_epochs=NUM_EPOCHS,
         per_device_train_batch_size=BATCH_SIZE,
         per_device_eval_batch_size=EVAL_BATCH_SIZE,
@@ -398,9 +442,9 @@ def train(config: dict, dry_run: bool = False):
         warmup_ratio=WARMUP_RATIO,
         logging_steps=10,
         eval_strategy="steps",
-        eval_steps=30,
+        eval_steps=50,
         save_strategy="steps",
-        save_steps=30,
+        save_steps=50,
         save_total_limit=3,
         weight_decay=WEIGHT_DECAY,
         report_to="tensorboard",
@@ -434,14 +478,13 @@ def train(config: dict, dry_run: bool = False):
 
     print("\n--- Rozpoczęcie treningu ---\n")
     
-    # Automatyczne wznawianie z checkpointu, jeśli istnieje w config["output_dir"] i jest kompletny
+    # Automatyczne wznawianie z checkpointu, jeśli istnieje w OUTPUT_DIR i jest kompletny
     resume_from_checkpoint = None
-    output_dir = config["output_dir"]
-    if os.path.exists(output_dir):
+    if os.path.exists(OUTPUT_DIR):
         checkpoints = [
-            os.path.join(output_dir, d) 
-            for d in os.listdir(output_dir) 
-            if d.startswith("checkpoint-") and os.path.isdir(os.path.join(output_dir, d))
+            os.path.join(OUTPUT_DIR, d) 
+            for d in os.listdir(OUTPUT_DIR) 
+            if d.startswith("checkpoint-") and os.path.isdir(os.path.join(OUTPUT_DIR, d))
         ]
         valid_checkpoints = []
         for cp in checkpoints:
@@ -458,39 +501,26 @@ def train(config: dict, dry_run: bool = False):
             print(f"[Trainer] Znaleziono kompletne punkty kontrolne. Wznawianie treningu z: {latest_checkpoint}\n")
         else:
             print("[Trainer] Brak kompletnych punktów kontrolnych (lub są niekompletne). Rozpoczynanie treningu od zera (krok 0).\n")
-
+            
     try:
         train_result = trainer.train(resume_from_checkpoint=resume_from_checkpoint)
         print("\n--- Trening zakończony ---\n")
         print(f"Najlepsza strata walidacyjna: {loss_monitor.best_valid_loss:.4f}")
 
-        trainer.save_model(config["output_dir"])
-        tokenizer.save_pretrained(config["output_dir"])
-        print(f"Model zapisany w katalogu: {config['output_dir']}")
+        trainer.save_model(OUTPUT_DIR)
+        tokenizer.save_pretrained(OUTPUT_DIR)
+        print(f"Model i tokenizer zapisane w katalogu: {OUTPUT_DIR}")
 
         model_name = BASE_MODEL.split('/')[-1]
-        save_training_results(train_result.metrics, config, model_name, loss_monitor, trainer.state, trainable_params, all_params)
+        save_training_results(train_result.metrics, OUTPUT_DIR, model_name, loss_monitor, trainer.state, trainable_params, all_params)
     finally:
         if not dry_run:
             restore_windows_sleep()
 
-
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Fine-tuning Bielik QLoRA - Uniwersalny skrypt dla nowych datasetów")
-    parser.add_argument("--domain", type=str, choices=["opieka", "rynek", "uokik"], required=True, help="Domena dla której trenujemy model: [opieka|rynek|uokik]")
+    parser = argparse.ArgumentParser(description="Fine-tuning PLLuM QLoRA - OPIEKA")
     parser.add_argument("--dry-run", action="store_true", help="Weryfikacja formatu danych bez uruchamiania treningu")
     args = parser.parse_args()
-
-    project_root = "d:/MGR_2026"
-    
-    config = {
-        "domain": args.domain,
-        # nowy dataset po aktualizacji system promptu z długim kontekstem
-        "dataset_path": os.path.join(project_root, f"x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_{args.domain}_with_ctx.jsonl"),
-        # v4 — zaktualizowany system prompt i gwarancja braku halucynacji (uokik)
-        "output_dir": os.path.join(project_root, f"model_training/bielik_new/model_{args.domain}_v4"),
-        "results_dir": os.path.join(project_root, "model_training/bielik_new/training_results")
-    }
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Używane urządzenie: {device}")
@@ -498,4 +528,4 @@ if __name__ == "__main__":
         print(f"GPU: {torch.cuda.get_device_name(0)}")
         print(f"Pamięć CUDA: {torch.cuda.get_device_properties(0).total_memory / 1024**3:.2f} GB")
 
-    train(config, dry_run=args.dry_run)
+    train(dry_run=args.dry_run)

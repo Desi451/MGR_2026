@@ -43,10 +43,10 @@ BASE_MODEL_NAME = os.getenv(
 )
 MODEL_PATH = os.getenv(
     "EUROLLM_NEW_ADAPTER_PATH",
-    "d:/MGR_2026/model_training/eurollm_new/model_uokik_v4",
+    "d:/MGR_2026/model_training/eurollm_new/model_uokik_v5",
 )
 
-# Auto-wykryj domenę ze ścieżki modelu (np. model_uokik_v4 → uokik)
+# Auto-wykryj domenę ze ścieżki modelu (np. model_uokik_v5 → uokik)
 import re as _re
 _domain_match = _re.search(r'model_(uokik|rynek|opieka)', MODEL_PATH)
 DOMAIN = _domain_match.group(1) if _domain_match else "uokik"

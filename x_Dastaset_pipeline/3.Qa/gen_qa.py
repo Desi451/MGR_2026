@@ -9,7 +9,7 @@ from tqdm import tqdm  # type: ignore
 from openai import OpenAI, APIConnectionError, RateLimitError, APIStatusError, AuthenticationError  # type: ignore
 from dotenv import load_dotenv  # type: ignore
 
-# run: python D:\MGR_2026\xxxxxxxxxxxDastaset_pipeline\3.Qa\gen_qa.py uokik
+# run: python D:\MGR_2026\x_Dastaset_pipeline\3.Qa\gen_qa.py opieka
 
 # --- Konfiguracja ---
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', '..', '.env'))
@@ -92,17 +92,15 @@ def parsuj_argumenty():
 def pobierz_fragmenty_z_json(sciezka_pliku):
     """
     Wczytuje i przetwarza plik JSON zawierający historyjki użytkownika i kryteria akceptacji.
-    Każde kryterium akceptacji jest łączone z historyjką użytkownika w osobny fragment,
-    co pozwala na bardziej precyzyjne generowanie par QA.
-
-    Jeśli dostępny jest kontekst źródłowy (z nowego pipeline), dołącza go do fragmentu.
+    Łączy historyjkę użytkownika ze wszystkimi przypisanymi kryteriami akceptacji w jeden fragment.
+    Pozwala to modelowi na pełne zrozumienie historyjki i generowanie bogatszych odpowiedzi.
 
     Args:
         sciezka_pliku (str): Ścieżka do pliku JSON.
 
     Returns:
         list: Lista fragmentów tekstowych, gdzie każdy fragment to połączona
-              historyjka użytkownika z jednym kryterium akceptacji.
+              historyjka użytkownika ze wszystkimi kryteriami akceptacji.
     """
     if not os.path.exists(sciezka_pliku):
         logger.error(f"Plik '{sciezka_pliku}' nie został znaleziony.")
@@ -127,10 +125,11 @@ def pobierz_fragmenty_z_json(sciezka_pliku):
         if not user_story or not acceptance_criteria:
             continue
 
-        # Tworzenie osobnego fragmentu dla każdego kryterium akceptacji
-        for kryterium in acceptance_criteria:
-            fragment = f"Historyjka użytkownika: {user_story}\nKryterium akceptacji: {kryterium}"
-            wszystkie_fragmenty.append(fragment)
+        # Łączymy całą historyjkę wraz ze wszystkimi jej kryteriami akceptacji.
+        # Daje to modelowi pełny kontekst danej funkcji i pozwala na bogatszą syntezę odpowiedzi.
+        kryteria_str = "\n".join([f"- {c}" for c in acceptance_criteria])
+        fragment = f"Historyjka użytkownika: {user_story}\nKryteria akceptacji:\n{kryteria_str}"
+        wszystkie_fragmenty.append(fragment)
 
     return wszystkie_fragmenty
 
@@ -145,23 +144,22 @@ def stworz_prompt_generujacy(fragment_tekstu: str) -> str:
     """
     return f"""\
 Jesteś wybitnym ekspertem od inżynierii wymagań oraz analizy systemowej. 
-Twoim zadaniem jest stworzenie zestawu wartościowych par Pytanie-Odpowiedź (QA) na podstawie dostarczonego fragmentu wymagań funkcjonalnych (historyjka użytkownika i kryterium akceptacji). 
+Twoim zadaniem jest stworzenie zestawu wartościowych par Pytanie-Odpowiedź (QA) na podstawie dostarczonego fragmentu wymagań funkcjonalnych (historyjka użytkownika oraz pełna lista kryteriów akceptacji). 
 
 ### CEL DANYCH:
-Pary te posłużą do fine-tuningu modelu 8-11B. Chcemy nauczyć model precyzyjnego wnioskowania i udzielania zwięzłych, rzeczowych odpowiedzi na pytania inżynieryjne 
-w oparciu o dostarczone wymagania funkcjonalne (które w systemie produkcyjnym będą wstrzykiwane jako kontekst RAG).
+Pary te posłużą do fine-tuningu modelu 8-11B. Chcemy nauczyć model precyzyjnego wnioskowania i udzielania wyczerpujących, merytorycznie bogatych, a zarazem konkretnych odpowiedzi na pytania inżynieryjne w oparciu o dostarczone wymagania funkcjonalne (które w systemie produkcyjnym będą wstrzykiwane jako kontekst RAG).
 
 ### KLUCZOWE ZASADY GENEROWANIA QA:
 
 1. **Język:** Cała odpowiedź musi być wyłącznie w języku polskim.
 
 2. **KONWENCJA INŻYNIERII OPROGRAMOWANIA (Precyzja merytoryczna):**
-   - Pytania nie mogą być powierzchowne ani banalne (np. "O czym jest to wymaganie?"). 
-   - Muszą wnikać w esencję specyfikacji techniczno-funkcjonalnej oprogramowania i badać:
+   - Pytania nie mogą być powierzchowne ani banalne. Muszą wnikać w esencję specyfikacji techniczno-funkcjonalnej oprogramowania.
+   - **KATEGORYCZNIE ZABRANIA SIĘ** generowania pytań i odpowiedzi dotyczących niefunkcjonalnych i subiektywnych cech systemu (takich jak: estetyka, intuicyjność, czytelność, klarowność, kompletność, spójność, wysoka jakość, atrakcyjność). Pytania i odpowiedzi muszą badać wyłącznie twarde fakty funkcjonalne:
      * **Reguły biznesowe:** Warunki konieczne do wykonania akcji, stany logiczne obiektów i spójność danych.
-     * **Autoryzację i role (RBAC):** Kto i z jakimi uprawnieniami może wywołać daną akcję.
+     * **Autoryzację i role (RBAC):** Kto i z jakimi uprawnieniami (np. redaktor, administrator, użytkownik) może wywołać daną akcję.
      * **Obsługę wyjątków i błędów:** Reakcję systemu na niepoprawne dane lub naruszenie warunków początkowych.
-     * **Warunki brzegowe:** Alternatywne przepływy, limity liczbowe lub czasowe.
+     * **Warunki brzegowe:** Alternatywne przepływy, limity liczbowe (np. liczba znaków) lub czasowe.
    - **OBOWIĄZKOWE SZABLONY PYTAŃ:** Każde pytanie merytoryczne MUSI pasować do jednego z poniższych szablonów:
      * „Jak system reaguje, gdy [akcja z kryterium]?”
      * „Co jest warunkiem koniecznym do [rezultat z kryterium]?”
@@ -175,78 +173,53 @@ w oparciu o dostarczone wymagania funkcjonalne (które w systemie produkcyjnym b
      * „O czym jest to wymaganie / historyjka...”
      * „Jakie elementy powinny zapewnić wysoką jakość...”
      * „Jakie są główne założenia / zasady...”
-     Pytania z tych szablonów prowadzą do odpowiedzi-sloganów (ogólników), a nie do twardej wiedzy technicznej.
 
-3. **SPÓJNOŚĆ I GROUNDING (Absolutny zakaz halucynacji w odpowiedziach merytorycznych):**
-   - Z wyjątkiem celowych pytań o rejekcję (punkt 4), każda odpowiedź MUSI wynikać bezpośrednio z dostarczonego fragmentu wymagań (historyjka użytkownika i kryterium akceptacji w sekcji 'Fragment do analizy').
-   - Kategorycznie zabrania się wymyślania/halucynowania reguł, zachowań systemu, ograniczeń lub przepływów, które nie są bezpośrednio opisane lub logicznie i bezsprzecznie implikowane przez dostarczony tekst! Jeśli dany aspekt (np. zachowanie systemu przy błędzie) nie jest opisany w kontekście, to pytanie o ten aspekt jest pytaniem o brak danych i musi otrzymać standardową odpowiedź rejekcyjną (zgodnie z punktem 4).
-   - Pojęcia w parach QA muszą być **w 100% spójne z terminologią zastosowaną w pliku wymagań**. Jeśli wymaganie mapuje pojęcie techniczne na biznesowe (np. *WYSIWYG* $\rightarrow$ *wizualny edytor treści*), 
-   musisz bezwzględnie używać tego czystego, biznesowego pojęcia.
-   - Dla pytań merytorycznych kategorycznie zabrania się wymyślania nazw technologii, bibliotek czy baz danych niewymienionych w dostarczonym fragmencie wymagań.
+3. **WYMÓG BOGATYCH I WYCZERPUJĄCYCH ODPOWIEDZI (Brak banali i tautologii):**
+   - **Bogactwo informacyjne:** Odpowiedzi nie mogą być zbyt proste ani lakoniczne. Muszą nieść pełną informację funkcjonalną i być jak najbardziej opisowe w ramach faktów z kontekstu. Odpowiedź powinna syntetyzować stan początkowy (warunki wejściowe), akcję (kto i co robi) oraz pełną reakcję systemu (efekt końcowy oraz zmianę stanu).
+     * *Zła odpowiedź (za prosta):* „System wyśle potwierdzenie.”
+     * *Dobra odpowiedź (bogata):* „Gdy Wykonawca dostarczy gotową dokumentację do Zamawiającego, system wygeneruje potwierdzenie odbioru oraz odnotuje datę i czas pobrania pliku przez Zamawiającego w historii operacji.”
+   - **Zakaz tautologii:** Kategorycznie zabrania się mechanicznego, dosłownego powielania ogólnych fraz z kontekstu (np. jeśli kryterium mówi o „wybranych kryteriach”, w odpowiedz musisz podać o jakie konkretnie kryteria chodzi na podstawie całego kontekstu – np. „wybrane kategorie i tagi”).
+   - **Konkretne limity i komunikaty:** Jeśli w kryteriach akceptacji występują limity znaków (np. do 200 znaków), komunikaty błędów, czasy realizacji (np. 200 dni) czy statusy (np. wersja poglądowa, opublikowana), musisz je wprost i precyzyjnie uwzględnić w odpowiedzi.
+   - **Synteza historyjki:** Ponieważ masz dostęp do wszystkich kryteriów akceptacji danej historyjki, staraj się tworzyć pytania i odpowiedzi, które łączą te kryteria (np. opisują pełen cykl życia obiektu, maszynę stanów, lub alternatywne ścieżki). Odpowiedź powinna dawać kompletny obraz zachowania systemu w danej sytuacji.
 
-4. **TRENING REJEKCJI / NEGATYWNY (Obsługa pytań o nieobecne dane):**
-   - Aby model nauczył się poprawnie odpowiadać "brak danych", zbiór musi zawierać celowe pytania o nieobecne w kontekście szczegóły techniczne (np. konkretny system bazodanowy, framework programistyczny czy protokół) LUB brakujące reguły funkcjonalne/biznesowe, które nie zostały opisane w podanym fragmencie.
-   - Przykładowe pytanie: *„Jaki system bazodanowy przechowuje te dane?”* lub *„W jakim języku programowania napisać ten moduł?”* lub *„Jak system reaguje na próbę dodania użytkownika bez uprawnień?”* (jeśli nie ma tego w kryteriach).
-   - Na to pytanie odpowiedź MUSI brzmieć dokładnie: *"Dostarczone wymagania funkcjonalne nie precyzują tych informacji."* lub *"Dostarczony dokument nie zawiera szczegółów technicznych ani implementacyjnych na ten temat."*.
+4. **SPÓJNOŚĆ I GROUNDING (Absolutny zakaz halucynacji):**
+   - Z wyjątkiem pytań o rejekcję (punkt 5), każda odpowiedź musi opierać się w 100% na dostarczonym tekście wymagań. Zabrania się wymyślania reguł nieopisanych w tekście.
+   - Jeśli pytanie dotyczy ścieżki błędu lub stanu nieopisanego w wymaganiach, a chcesz o to zapytać – odpowiedź musi być rejekcyjna.
+   - Nazwy pojęć w parach QA muszą być w 100% zgodne z terminologią z pliku wymagań (np. zachowaj agnostyczność technologiczną – używaj opisów typu „bezpieczny token sesji” zamiast „JWT”).
 
-   **KRYTYCZNA REGUŁA WALIDACJI PYTAŃ REJEKCYJNYCH:**
-   PRZED wygenerowaniem pytania rejekcyjnego, MUSISZ wykonać następującą weryfikację:
-   - Przeczytaj cały podany fragment (historyjkę + kryterium akceptacji).
-   - Sprawdź, czy odpowiedź na planowane pytanie rejekcyjne NIE znajduje się w żadnym fragmencie tekstu.
-   - Jeśli JAKIKOLWIEK element kontekstu odpowiada na to pytanie (nawet pośrednio lub synonimicznie) — to pytanie NIE MOŻE być pytaniem rejekcyjnym. Musisz wymyślić inne pytanie o informację naprawdę nieobecną.
-   - Przykład błędu: Jeśli fragment mówi o stronie "w języku polskim i angielskim", pytanie "Jakie języki mają być obsługiwane?" z odpowiedzią rejekcyjną jest FAŁSZYWYM NEGATYWEM i jest ZAKAZANE.
-   - Bezpieczne pytania rejekcyjne dotyczą ZAWSZE: konkretnej technologii/bazy danych/frameworka, protokołu komunikacji, wydajności (ile requestów/s), infrastruktury serwerowej — czyli aspektów implementacyjnych, których wymagania funkcjonalne z natury nie opisują.
+5. **TRENING REJEKCJI / NEGATYWNY (Zapobieganie fałszywym odmowom):**
+   - Na samym końcu bloku wygeneruj **dokładnie 1 pytanie rejekcyjne**.
+   - Pytanie rejekcyjne MUSI pytać o szczegóły czysto technologiczne, implementacyjne lub infrastrukturalne (np. język programowania backendu, użyta biblioteka, system zarządzania bazą danych np. PostgreSQL, Docker, protokół HTTPS, specyficzne frameworki CSS/JS), których kategorycznie i absolutnie nie ma i nie może być w wymaganiach funkcjonalnych.
+   - **KATEGORYCZNIE ZABRANIA SIĘ** zadawania pytań rejekcyjnych dotyczących aspektów biznesowych, ról, języków naturalnych użytkownika, czasów realizacji etapów lub zachowań systemu, które w jakikolwiek sposób (choćby częściowo, pośrednio lub synonimicznie) występują w kontekście. Pytanie to musi być całkowicie obce dla treści merytorycznej kontekstu.
+   - Odpowiedź na nie musi brzmieć dokładnie: *"Dostarczone wymagania funkcjonalne nie precyzują tych informacji."* lub *"Dostarczony dokument nie zawiera szczegółów technicznych ani implementacyjnych na ten temat."*
 
-5. **ZWIĘZŁOŚĆ I ABSOLUTNY ZAKAZ SLOPU (Anti-Slop):**
-   - Odpowiedź musi być krótka i treściwa: **1-3 zdania, maksymalnie 50 słów**.
-   - Odpowiedź musi zaczynać się **BEZPOŚREDNIO od merytorycznego faktu** (nie dotyczy formułek rejekcyjnych z punktu 4). 
-   - Kategorycznie zakazuje się zwrotów grzecznościowych i wstępów typu: *„Na podstawie dostarczonego fragmentu...”*, *„Zgodnie z wymaganiem...”*, *„Jak wskazuje kontekst...”*.
+6. **ZWIĘZŁOŚĆ I ABSOLUTNY ZAKAZ SLOPU (Anti-Slop):**
+   - Mimo że odpowiedź musi być bogata w informacje i szczegółowa, nie może zawierać zbędnych wstępów (np. „Na podstawie wymagań...”, „Wymaganie to określa, że...”, „Jak wskazano w kryterium...”). Musi zaczynać się bezpośrednio od merytorycznego faktu.
+   - Długość odpowiedzi powinna wynosić od 15 do 60 słów (1-3 zdania).
 
-6. **ILOŚĆ I FORMAT:**
-   - Wygeneruj od **3 do 6 par merytorycznych** (punkt 2-3) — tyle, ile wartościowych, UNIKALNYCH pytań da się zadać na podstawie fragmentu. Jeśli fragment jest bogaty — generuj więcej. Jeśli fragment jest prosty — wystarczy 3. NIE generuj pytań niskiej jakości tylko dla ilości.
-   - Dodaj dokładnie **1 pytanie rejekcyjne** (punkt 4) — zawsze na końcu, po wszystkich pytaniach merytorycznych.
+7. **ILOŚĆ I FORMAT:**
+   - Wygeneruj od **3 do 6 par merytorycznych** (punkt 2-3) opisujących różne kryteria akceptacji lub ich syntezę + **dokładnie 1 parę rejekcyjną** na samym końcu.
    - Format każdej pary:
 Pytanie: [treść pytania]
-Odpowiedź: [zwięzła odpowiedź]
+Odpowiedź: [bogata odpowiedź]
 ---
-   - Odpowiedzi merytoryczne muszą być bezpośrednie i treściwe. Kategorycznie zabrania się formułowania odpowiedzi w formie pytań (np. "Tak, a co z...?").
 
-### PRZYKŁADY ZAKAZANYCH PAR QA (anty-wzorce — NIGDY nie generuj takich par):
+### PRZYKŁADY ZAKAZANYCH PAR QA (anty-wzorce):
 
-ZAKAZANE — pytanie o ogólne cele zamiast o zachowanie systemu:
-Pytanie: Jakie są główne cele funkcjonalne dwujęzycznej strony?
-Odpowiedź: Głównym celem jest udostępnienie treści w dwóch językach.
-POWÓD: To ogólnik — powtarza slogan z user story. Nie pyta o konkretne zachowanie systemu (co się dzieje po kliknięciu, jak system waliduje, jaki błąd wyświetla).
+❌ ZAKAZANE (za proste, powtarza ogólniki, tautologiczne):
+Pytanie: Jak system reaguje na zastosowanie filtrów przez redaktora?
+Odpowiedź: System wyświetli artykuły spełniające wybrane kryteria.
+POWÓD: Odpowiedź jest zbyt lakoniczna i tautologiczna. Powinna precyzować na podstawie kontekstu, że redaktor filtruje artykuły według wskazanej kategorii oraz tagów i system wyświetla przefiltrowaną listę w panelu.
 
-ZAKAZANE — fałszywy negatyw (informacja JEST w kontekście):
-Pytanie: Jakie języki mają być obsługiwane przez portal?
+❌ ZAKAZANE (slogany biznesowe / niefunkcjonalne):
+Pytanie: Jakie elementy dokumentacji decydują o jej jakości?
+Odpowiedź: Dokumentacja musi być klarowna, kompletna i zgodna ze standardami.
+POWÓD: Slogany niefunkcjonalne, brak mierzalnego zachowania systemu. Pytania o estetykę czy intuicyjność są zabronione.
+
+❌ ZAKAZANE (fałszywa rejekcja):
+Pytanie: Jakie języki naturalne mają być obsługiwane na stronie?
 Odpowiedź: Dostarczone wymagania funkcjonalne nie precyzują tych informacji.
-POWÓD: Fragment WPROST mówi o języku polskim i angielskim. To fałszywy negatyw — uczy model odmawiać odpowiedzi na pytania, na które powinien odpowiedzieć.
-
-ZAKAZANE — odpowiedź-slogan bez treści technicznej:
-Pytanie: Jakie elementy dokumentacji muszą zapewnić wysoką jakość?
-Odpowiedź: Dokumentacja musi być klarowna, zgodna ze standardami oraz kompletna.
-POWÓD: "Klarowna", "kompletna" to hasła marketingowe. Nie opisują mierzalnego zachowania systemu.
-
-### PRZYKŁAD POPRAWNEJ ODPOWIEDZI
-
-**Wejście:**
-Historyjka użytkownika: Jako redaktor portalu, chcę mieć możliwość publikowania artykułów w dwóch wersjach językowych, aby udostępnić treści użytkownikom krajowym i zagranicznym.
-Kryterium akceptacji: Mając przygotowany artykuł w panelu redakcyjnym, Gdy wybiorę opcję publikacji w wersji polskiej i angielskiej, Wtedy artykuł będzie widoczny na odpowiednich wersjach językowych portalu.
-
-**Odpowiedź:**
-Pytanie: Jakie wersje językowe artykułu może wybrać redaktor podczas publikacji w panelu redakcyjnym?
-Odpowiedź: Redaktor ma możliwość wyboru wersji polskiej i angielskiej.
----
-Pytanie: Jak system reaguje, gdy redaktor wybierze publikację w wersji polskiej i angielskiej?
-Odpowiedź: Artykuł staje się widoczny na odpowiednich wersjach językowych portalu — polskiej i angielskiej.
----
-Pytanie: Co jest warunkiem koniecznym do opublikowania artykułu w wybranej wersji językowej?
-Odpowiedź: Artykuł musi być przygotowany w panelu redakcyjnym, a redaktor musi wybrać opcję publikacji z określeniem wersji językowej.
----
-Pytanie: Jaka baza danych jest wykorzystywana do przechowywania wielojęzycznych artykułów w systemie?
-Odpowiedź: Dostarczone wymagania funkcjonalne nie precyzują tych informacji. Dokumentacja nie zawiera szczegółów technicznych ani implementacyjnych na temat wybranej bazy danych.
----
+POWÓD: Jeśli kontekst mówi o "języku polskim i angielskim", takie pytanie nie może być rejekcyjne. Pytanie rejekcyjne musi pytać o kwestie techniczne (np. bazę danych), a nie funkcjonalne.
 
 ### ZADANIE DO WYKONANIA
 **Fragment do analizy:**
@@ -379,6 +352,16 @@ def oczysc_i_waliduj_odpowiedz(pytanie: str, odpowiedz: str) -> str:
             if odpowiedz_clean:
                 odpowiedz_clean = odpowiedz_clean[0].upper() + odpowiedz_clean[1:]
             break
+
+    # 4. Sprawdzenie, czy nie przedostały się niefunkcjonalne slogany marketingowo-biznesowe (np. estetyczny, intuicyjny, czytelny)
+    # Wykonujemy to tylko dla odpowiedzi merytorycznych (nie-rejekcyjnych)
+    if not jest_odmowa:
+        slogany = ["estetycz", "intuicyjn", "czytelny", "klarown", "spójność", "kompletność", "wysokiej jakośc", "atrakcyjn"]
+        caly_tekst_l = (pytanie + " " + odpowiedz_clean).lower()
+        for slogan in slogany:
+            if slogan in caly_tekst_l:
+                logger.warning(f"[FILTR QA] Odrzucono parę QA z powodu niefunkcjonalnego sloganu: '{slogan}'")
+                return ""
             
     # Lista zakazanych słów technicznych (analogicznie do generate_req.py)
     ZAKAZANE = {
