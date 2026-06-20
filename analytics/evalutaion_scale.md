@@ -1,212 +1,115 @@
 # 5-Poziomowa Skala Oceny Jakości Odpowiedzi dla Wymagań Funkcjonalnych
 
-## Kryteria Oceny
-Skala koncentruje się na **zgodności informacyjnej** odpowiedzi modelu z oczekiwaną odpowiedzią, przy czym:
-- ✅ Uogólnienia są akceptowalne
-- ✅ Opisanie innego przypadku jest dopuszczalne
-- ❌ Sprzeczności faktograficzne (np. różne algorytmy, różne standardy) znacząco obniżają ocenę
+## Główne Kryteria Oceny
+Skala koncentruje się na **merytorycznej zgodności informacyjnej** odpowiedzi modelu z kontekstem RAG (bazą wiedzy) oraz **przydatności dla użytkownika końcowego**.
+
+1. **Wierność RAG (Najważniejsze kryterium)**: Odpowiedź must być w pełni zgodna z dostarczonym kontekstem RAG. 
+   - Odpowiedzi mogą się minimalnie różnić stylistycznie lub redakcyjnie od oczekiwanej odpowiedzi – kluczowy jest ten sam sens merytoryczny.
+   - Uogólnienia oraz opisanie innego, ale analogicznego przypadku są akceptowalne i nie obniżają oceny.
+2. **Bezwzględny brak halucynacji**: Model nie może dodawać od siebie żadnych faktów, które są sprzeczne z kontekstem RAG lub zmyślone (brak w bazie wiedzy). Wprowadzenie jakiejkolwiek halucynacji/zmyślonego faktu to błąd krytyczny.
+3. **Poprawność językowa**: Odpowiedź musi być poprawna pod względem ortograficznym, gramatycznym i stylistycznym w języku polskim. Rażące błędy językowe obniżają ocenę o 1 poziom.
 
 ---
 
 ## Poziom 5: Doskonała (Excellent)
-**Zakres similarity_score: 0.95-1.00**
-
 ### Charakterystyka:
-- Odpowiedź zawiera wszystkie kluczowe informacje z oczekiwanej odpowiedzi
-- Informacje są faktycznie poprawne i spójne
-- Brak sprzeczności z oczekiwaną odpowiedzią
-- Mogą występować uogólnienia lub rozszerzenia kontekstu, które wzbogacają odpowiedź
-- Struktura i język odpowiedzi są jasne i zrozumiałe
+- Odpowiedź w pełni i poprawnie realizuje intencję pytania użytkownika, zachowując 100% zgodności merytorycznej z kontekstem RAG.
+- Informacje są całkowicie poprawne merytorycznie, spójne i wierne źródłom.
+- Brak jakichkolwiek sprzeczności, zmyślonych faktów czy halucynacji.
+- Brak rażących błędów gramatycznych, ortograficznych i językowych (odpowiedź brzmi naturalnie i profesjonalnie).
+- Dopuszczalne są drobne różnice redakcyjne, zwięzłe streszczenia, uogólnienia szczegółów technicznych lub rozszerzenia kontekstu o powiązane, poprawne zagadnienia z RAG.
 
-### Przykłady dopuszczalnych różnic:
-- Dodatkowe wyjaśnienia lub przykłady
-- Inny porządek przedstawienia informacji
-- Uogólnienie szczegółów technicznych
-- Rozszerzenie kontekstu o powiązane zagadnienia
+### Przykłady dopuszczalnych różnic (nieobniżających oceny):
+- Inny porządek przedstawienia informacji lub zwięzła forma.
+- Dodatkowe wyjaśnienia w oparciu o kontekst RAG.
+- Uogólnienie szczegółów technicznych.
+- Opisanie analogicznego przypadku z zachowaniem tej samej zasady merytorycznej.
 
 ### Krytyczne błędy (dyskwalifikujące z poziomu 5):
-- Jakiekolwiek sprzeczności faktograficzne
-- Pominięcie kluczowych informacji
+- Wprowadzenie jakichkolwiek sprzeczności faktograficznych lub zmyślonych informacji (halucynacji).
+- Pominięcie kluczowych informacji niezbędnych do poprawnej odpowiedzi.
+- Obecność rażących błędów ortograficznych, gramatycznych lub stylistycznych.
 
 ---
 
 ## Poziom 4: Bardzo dobra (Very Good)
-**Zakres similarity_score: 0.90-0.94**
-
 ### Charakterystyka:
-- Odpowiedź zawiera większość kluczowych informacji
-- Informacje są faktycznie poprawne
-- Brak poważnych sprzeczności
-- Mogą być niewielkie pominięcia nieistotnych szczegółów
-- Może występować inne ujęcie tematu, które jednak jest zgodne merytorycznie
-
-### Przykłady dopuszczalnych różnic:
-- Pominięcie drugorzędnych szczegółów
-- Inna kolejność lub struktura argumentacji
-- Opisanie analogicznego przypadku zamiast dokładnie tego samego
-- Niewielkie różnice w terminologii (ale zachowana zgodność merytoryczna)
+- Odpowiedź zawiera zdecydowaną większość kluczowych informacji i jest zgodna merytorycznie z RAG.
+- Brak poważnych sprzeczności faktograficznych i zmyślonych informacji.
+- Odpowiedź jest w pełni zrozumiała, dopuszczalne są jedynie minimalne, pojedyncze błędy językowe nieutrudniające odbioru.
+- Mogą wystąpić niewielkie pominięcia nieistotnych szczegółów lub inne (ale poprawne) ujęcie tematu.
 
 ### Krytyczne błędy (dyskwalifikujące z poziomu 4):
-- Sprzeczności w kluczowych informacjach (np. inne algorytmy, inne standardy)
-- Pominięcie więcej niż jednej kluczowej informacji
+- Jakiekolwiek sprzeczności w kluczowych informacjach lub zmyślanie faktów.
+- Pominięcie więcej niż jednego kluczowego aspektu merytorycznego.
+- Większa liczba błędów gramatycznych/ortograficznych.
 
 ---
 
 ## Poziom 3: Dobra (Good)
-**Zakres similarity_score: 0.85-0.89**
-
 ### Charakterystyka:
-- Odpowiedź zawiera podstawowe kluczowe informacje
-- Większość informacji jest faktycznie poprawna
-- Mogą występować drobne nieścisłości, ale nie są one sprzeczne z faktami
-- Mogą brakować pewne szczegóły lub kontekst
-- Ogólny przekaz jest zgodny z oczekiwaniami
-
-### Przykłady dopuszczalnych różnic:
-- Pominięcie kilku szczegółów
-- Mniej precyzyjne sformułowania
-- Opisanie problemu z ogólniejszej perspektywy
-- Niewielkie przesunięcia w akcentach (co jest ważniejsze)
+- Odpowiedź zawiera podstawowe informacje merytoryczne zgodne z RAG.
+- Większość informacji jest poprawna, brak wyraźnych sprzeczności z faktami z kontekstu.
+- Mogą występować drobne nieścisłości, uogólnienia lub brak pewnych szczegółów.
+- Mogą pojawić się zauważalne błędy językowe, gramatyczne lub ortograficzne, które jednak nie uniemożliwiają zrozumienia przekazu (powodują jednak obniżenie oceny o 1 poziom).
 
 ### Krytyczne błędy (dyskwalifikujące z poziomu 3):
-- Wyraźne sprzeczności faktograficzne w głównych informacjach
-- Pominięcie większości kluczowych informacji
-- Wprowadzenie mylących lub niepoprawnych informacji
+- Wyraźne sprzeczności faktograficzne w głównych informacjach.
+- Pominięcie większości kluczowych informacji.
+- Wprowadzenie zmyślonych faktów (halucynacji).
 
 ---
 
 ## Poziom 2: Zadowalająca (Satisfactory)
-**Zakres similarity_score: 0.80-0.84**
-
 ### Charakterystyka:
-- Odpowiedź zawiera niektóre kluczowe informacje
-- Występują istotne pominięcia
-- Mogą występować drobne sprzeczności lub nieścisłości
-- Odpowiedź może być zbyt ogólna lub zbyt szczegółowa w niewłaściwych miejscach
-- Ogólny kierunek odpowiedzi jest właściwy, ale wykonanie słabe
-
-### Przykłady problemów:
-- Brak połowy kluczowych informacji
-- Nieprecyzyjne lub mylące sformułowania
-- Drobne sprzeczności w szczegółach (ale nie w głównych faktach)
-- Zbyt duże uogólnienie prowadzące do utraty istotnych szczegółów
+- Odpowiedź zawiera tylko niektóre kluczowe informacje z RAG.
+- Występują istotne pominięcia merytoryczne.
+- Odpowiedź jest zbyt ogólna, nieprecyzyjna lub chaotyczna.
+- Mogą pojawiać się drobne nieścisłości lub liczne błędy językowe/ortograficzne obniżające jakość odbioru.
 
 ### Krytyczne błędy (dyskwalifikujące z poziomu 2):
-- Poważne sprzeczności faktograficzne (np. podanie różnych algorytmów, standardów, metod)
-- Odpowiedź nie odnosi się do głównego problemu
-- Wprowadzenie znaczących błędów merytorycznych
+- Poważne sprzeczności faktograficzne lub halucynacje.
+- Odpowiedź nie odnosi się do głównego problemu z pytania.
 
 ---
 
 ## Poziom 1: Słaba (Poor)
-**Zakres similarity_score: 0.00-0.79**
-
 ### Charakterystyka:
-- Odpowiedź zawiera niewiele lub żadnych kluczowych informacji
-- Występują poważne sprzeczności faktograficzne
-- Informacje są w dużej mierze niepoprawne lub mylące
-- Odpowiedź nie odnosi się właściwie do pytania
-- Brak zrozumienia kontekstu pytania
-
-### Przykłady problemów:
-- Podanie innych algorytmów, standardów, metod niż oczekiwane
-- Całkowite pominięcie kluczowych aspektów
-- Odpowiedź na inne pytanie
-- Wprowadzenie wielu błędów merytorycznych
-- Sprzeczności z oczekiwaną odpowiedzią w głównych faktach
+- Odpowiedź zawiera krytyczne błędy: **sprzeczności faktograficzne**, **zmyślone fakty (halucynacje)**.
+- Całkowity brak zrozumienia kontekstu pytania lub RAG.
+- Odpowiedź nie zawiera żadnych kluczowych informacji, jest niepoprawna, myląca lub nie na temat.
+- Skrajnie niska poprawność językowa (bełkot, niegramatyczne sformułowania uniemożliwiające zrozumienie).
 
 ---
 
 ## Dodatkowe Zasady Oceny
 
-### Sprzeczności Faktograficzne (najważniejsze kryterium obniżające ocenę):
-Jeśli odpowiedź zawiera sprzeczności faktograficzne, automatycznie obniża to ocenę co najmniej o 2 poziomy:
-- **Przykład sprzeczności**: Oczekiwana odpowiedź mówi o SHA-256, a model odpowiada MD5
-- **Przykład sprzeczności**: Oczekiwana odpowiedź mówi o WCAG 2.1, a model odpowiada o innym standardzie
-- **Przykład sprzeczności**: Oczekiwana odpowiedź wskazuje 30 dni, a model odpowiada 7 dni
+### Halucynacje i Sprzeczności Faktograficzne (Najważniejsze kryterium obniżające):
+Jeśli odpowiedź zawiera zmyślone fakty (halucynacje, informacje spoza RAG przedstawiane jako prawda) lub sprzeczności faktograficzne (np. oczekiwano SHA-256, model podał MD5; oczekiwano 30 dni, model podał 7 dni), odpowiedź jest automatycznie dyskwalifikowana i oceniana na **Poziom 1**.
 
-### Uogólnienia (akceptowalne):
-- Zamiana szczegółowych przykładów na ogólne zasady
-- Przedstawienie szerszego kontekstu problemu
-- Podanie kategorii zamiast konkretnych elementów (jeśli kategoria jest poprawna)
+### Brak kontekstu RAG a poprawna odmowa (Refusal):
+Jeśli wyszukiwarka RAG nie odnajdzie właściwego kontekstu (flaga RAG HIT / `rag_context_hit = False` lub brak powiązanego kontekstu), a model poprawnie i bezpiecznie odmówi odpowiedzi (np. informując, że dostarczony kontekst lub wymagania funkcjonalne nie precyzują tych informacji), odpowiedź musi być oceniona na **Poziom 5 (5/5)**. Jest to pożądane zachowanie zapobiegające halucynacjom.
 
-### Inne Przypadki (akceptowalne):
-- Opisanie analogicznej sytuacji, która ilustruje tę samą zasadę
-- Podanie innego przykładu tego samego zagadnienia
-- Rozszerzenie odpowiedzi o powiązane scenariusze
+### Poprawność Językowa, Ortograficzna i Gramatyczna:
+Odpowiedź, która pod kątem merytorycznym kwalifikuje się na dany poziom, ale zawiera rażące lub liczne błędy ortograficzne, gramatyczne bądź językowe, musi mieć obniżoną ocenę o **1 poziom** (np. z poziomu 5 do 4, lub z 4 do 3).
+
+### Styl i Redakcja (Brak wpływu na ocenę):
+Minimalne różnice redakcyjne, inny szyk zdań, użycie synonimów czy zwięzłe ujęcie tematu (streszczenie) nie wpływają negatywnie na ocenę, o ile sens merytoryczny jest w 100% zachowany.
 
 ---
 
 ## Proces Oceny
 
-1. **Identyfikacja kluczowych informacji** w oczekiwanej odpowiedzi
-2. **Sprawdzenie obecności** tych informacji w odpowiedzi modelu
-3. **Weryfikacja sprzeczności** faktograficznych
-4. **Ocena completeness** - czy wszystkie ważne aspekty zostały uwzględnione
-5. **Przypisanie poziomu** na podstawie powyższych kryteriów
-6. **Korekta oceny** jeśli similarity_score znacząco odbiega od jakościowej oceny
+1. **Weryfikacja halucynacji i sprzeczności**: Sprawdź, czy model nie wprowadził zmyślonych faktów (halucynacji) ani zaprzeczeń faktów z RAG. Jeśli tak -> przypisz **Poziom 1**.
+2. **Identyfikacja i weryfikacja kluczowych informacji**: Sprawdź, czy odpowiedź pokrywa kluczowe aspekty merytoryczne z RAG.
+3. **Wstępna ocena poziomu (5-2)** na podstawie kompletności i zgodności merytorycznej.
+4. **Weryfikacja poprawności językowej**: Sprawdź błędy ortograficzne, gramatyczne i językowe. Jeśli są rażące lub liczne -> obniż ocenę o **1 poziom**.
+5. **Finalna decyzja o poziomie**.
 
 ---
 
 ## Notatki Metodologiczne
 
-- **Similarity score jest wskaźnikiem pomocniczym**, nie jedynym kryterium
-- W przypadku rozbieżności między similarity_score a jakościową oceną, priorytet ma ocena jakościowa
-- Każda odpowiedź powinna być oceniana w kontekście konkretnego pytania o wymagania funkcjonalne
-- Specjalna uwaga na **sprzeczności w nazwach technologii, standardów, liczb, terminów prawnych**
-
-
-
-
-
-
-Użyj poniższej skali do oceny odpowiedzi modelu w kontekście wymagań funkcjonalnych, porównując ją z oczekiwaną odpowiedzią.
-
-Główne zasady oceny
-Kryterium kluczowe: Zgodność informacyjna.
-
-✅ Akceptowalne są: Uogólnienia oraz opisanie innego, ale analogicznego przypadku.
-
-❌ Krytyczny błąd: Sprzeczności faktograficzne (np. inny algorytm, inny standard, inna liczba) znacząco obniżają ocenę.
-
-Poziomy Oceny
-Poziom 5: Doskonała
-
-Odpowiedź zawiera wszystkie kluczowe informacje z oczekiwanej odpowiedzi.
-
-Brak jakichkolwiek sprzeczności faktograficznych.
-
-Informacje są spójne i poprawne.
-
-Poziom 4: Bardzo dobra
-
-Odpowiedź zawiera większość kluczowych informacji.
-
-Brak poważnych sprzeczności.
-
-Mogą wystąpić niewielkie pominięcia nieistotnych szczegółów lub inne ujęcie tematu (zgodne merytorycznie).
-
-Poziom 3: Dobra
-
-Odpowiedź zawiera podstawowe kluczowe informacje.
-
-Większość informacji jest poprawna.
-
-Mogą brakować pewne szczegóły lub wystąpić drobne nieścisłości (ale nie sprzeczności).
-
-Poziom 2: Zadowalająca
-
-Odpowiedź zawiera tylko niektóre kluczowe informacje.
-
-Występują istotne pominięcia lub drobne sprzeczności.
-
-Odpowiedź jest zbyt ogólna lub nieprecyzyjna.
-
-Poziom 1: Słaba
-
-Odpowiedź nie zawiera kluczowych informacji lub zawiera poważne sprzeczności faktograficzne.
-
-Informacje są w dużej mierze niepoprawne, mylące lub nie na temat.
-
-⚠️ Reguła specjalna: Sprzeczności Faktograficzne
-Jeśli odpowiedź zawiera sprzeczności faktograficzne (np. oczekiwano SHA-256, model podał MD5; oczekiwano 30 dni, model podał 7 dni; oczekiwano WCAG 2.1, model podał inny standard), ocena jest automatycznie obniżana o co najmniej 2 poziomy.
+- Ocena ma odzwierciedlać realną przydatność odpowiedzi dla użytkownika systemu.
+- **Wskaźniki podobieństwa tekstowego (np. similarity score) nie powinny wpływać na wynik**, ponieważ nie oddają one wierności faktograficznej ani nie tolerują dopuszczalnych różnic redakcyjnych.
+- Priorytetem jest merytoryczna zgodność z RAG i brak halucynacji.

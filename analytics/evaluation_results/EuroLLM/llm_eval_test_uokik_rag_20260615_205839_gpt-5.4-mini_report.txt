@@ -1,0 +1,410 @@
+======================================================================
+RAPORT EWALUACJI LLM-AS-A-JUDGE (OpenAI)
+======================================================================
+Zestaw testowy:      D:/MGR_2026/model_training/eurollm_new/test_results\test_uokik_rag_20260615_205839.json
+Model testowany:     d:/MGR_2026/model_training/eurollm_new/model_uokik_v5
+Model sędziujący:    gpt-5.4-mini
+Średnia ocena (1-5): 3.590
+Sprzeczności faktograficzne: 24
+Oceny ≥4 (wysoka jakość):    73.0%
+
+ID: 1 | Sim: 0.9281 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem RAG i trafnie wskazuje, że komunikat ma opisywać nieprawidłowy format oraz konkretne pola wymagające poprawy. Nie zawiera sprzeczności ani zmyślonych informacji, a język jest poprawny i zrozumiały.
+----------------------------------------
+ID: 2 | Sim: 0.9277 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność faktograficzną względem oczekiwanego wzorca: dodaje warunek „przed otwarciem strony głównej”, którego nie ma w kontekście ani w oczekiwanej odpowiedzi. Merytorycznie trzon jest podobny, ale obecność zmyślonego/uszczegółowionego faktu dyskwalifikuje odpowiedź zgodnie z zasadami. Językowo odpowiedź jest zrozumiała, choć zawiera błąd składniowy („warunkiem konieczny” zamiast „warunkiem koniecznym”).
+----------------------------------------
+ID: 3 | Sim: 0.9071 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem RAG i poprawnie wskazuje, że warunkiem dodania odnośnika do „Polityki prywatności” jest wcześniejsze wprowadzenie akapitu/akapity tekstu oraz zapisanie zmian. Nie zawiera sprzeczności faktograficznych ani halucynacji; językowo jest zrozumiała, choć ma drobną literówkę w słowie „odnoSnika”.
+----------------------------------------
+ID: 4 | Sim: 0.9540 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem RAG: poprawnie wskazuje, że po wyborze opcji przeglądania plików system wyświetla strukturę danych i zawartość repozytorium w przejrzysty sposób. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale ma wyraźne błędy językowe i ortograficzne, które obniżają jakość formy, choć nie utrudniają pełnego zrozumienia sensu.
+----------------------------------------
+ID: 5 | Sim: 0.9445 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: poprawnie wskazuje, że po usunięciu oryginalnego pliku system zachowuje dostępność powiązanej miniatury. Nie zawiera sprzeczności ani halucynacji, a język jest poprawny i naturalny, choć odpowiedź jest nieco bardziej rozbudowana niż wzorcowa.
+----------------------------------------
+ID: 6 | Sim: 0.9651 | Ocena: 3/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zasadniczo zgodna z oczekiwanym sensem: po zapisaniu zmian system aktualizuje szablon i pokazuje komunikat potwierdzający pomyślną zmianę. Zawiera jednak niepotwierdzony w kontekście element o „weryfikacji poprawności wprowadzonych zmian”, co nie wynika z RAG ani z odpowiedzi wzorcowej, oraz ma zauważalny błąd językowy („szablone”, „pomyślanej”).
+----------------------------------------
+ID: 7 | Sim: 0.9104 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność względem kontekstu: zamiast „zarejestruje zgodę i zachowa ją w historii zamówienia” pojawia się „zarejestruje zgodność oraz zapisze ją w bazie danych”, co wprowadza inną treść merytoryczną i element niewystępujący w RAG. Jest to halucynacja/fakt spoza kontekstu, więc zgodnie z zasadami ocena musi zostać obniżona do poziomu 1. Językowo odpowiedź jest poprawna, ale nie rekompensuje to błędu merytorycznego.
+----------------------------------------
+ID: 8 | Sim: 0.9620 | Ocena: 3/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zasadniczo zgodna z kontekstem: podaje, że system sprawdza kompletność danych przed utworzeniem konta. Brakuje jednak ważnego doprecyzowania, że chodzi o zgodność z określonymi wymaganiami oraz konkretnych danych z kontekstu (login, hasło, email, rola); przez to odpowiedź jest zbyt ogólna. Występuje też drobny błąd językowy: „weryfikuję” zamiast „weryfikuje”.
+----------------------------------------
+ID: 9 | Sim: 0.9353 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zasadniczo zgodna z kontekstem: wskazuje, że dodawanie nowych materiałów wymaga odpowiednich ról i uprawnień do pracy z bazą publikacji. Jest jednak mniej precyzyjna niż odpowiedź wzorcowa, ponieważ pomija powiązanie z użytkownikiem modułu zamówień i nie doprecyzowuje, że chodzi o edycję zawartości bazy. Językowo odpowiedź jest poprawna i zrozumiała.
+----------------------------------------
+ID: 10 | Sim: 0.9198 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem: poprawnie wskazuje weryfikację danych przed zapisem oraz informowanie o błędach formularza. Brakuje jednak pełnego odniesienia do sprawdzania zgodności z wymaganiami walidacyjnymi, a sformułowanie „na formularzy” jest niepoprawne językowo.
+----------------------------------------
+ID: 11 | Sim: 0.9421 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje, że warunkiem jest posiadanie wygenerowanego unikalnego linku umożliwiającego dostęp do tej samej wersji poglądowej. Nie zawiera halucynacji ani sprzeczności, ale jest językowo nie w pełni poprawna — występują błędy fleksyjne i stylistyczne, np. „Warunkiem konieczny”, „dostęp do wersji przeglądowej”, „wygenerowanego unikalne łącza”.
+----------------------------------------
+ID: 12 | Sim: 0.8903 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje redaktora treści jako osobę uprawnioną do publikacji podstrony w wersji roboczej. Jest też poprawna językowo i zrozumiała, choć mniej precyzyjna niż odpowiedź oczekiwana, ponieważ nie wspomina o skutku publikacji, czyli zmianie statusu na opublikowaną i aktualizacji dostępności w serwisie.
+----------------------------------------
+ID: 13 | Sim: 0.9108 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź częściowo trafia w sens aktualizacji łącznej wartości koszyka po usunięciu produktu, ale dodaje nieuzasadnione informacje o „sprawdzaniu warunków technicznych przed zapisaniem zmian”, których nie ma w kontekście RAG. Nie odpowiada też na pytanie o weryfikację daty, więc zawiera istotne pominięcie merytoryczne. Język jest ogólnie zrozumiały, ale występują błędy gramatyczno-ortograficzne („łączna”, „zamnównienia”).
+----------------------------------------
+ID: 14 | Sim: 0.9445 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem: poprawnie wskazuje, że system publikuje wybrane zdjęcie w oryginalnym rozmiarze/formacie zgodnie z wyborem użytkownika. Jest też zrozumiała i językowo poprawna, choć dodanie „na stronie internetowej” oraz uzasadnienie o „lepszej prezentacji treści” wykracza poza oczekiwaną odpowiedź i nie wynika wprost z RAG.
+----------------------------------------
+ID: 15 | Sim: 0.9797 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje, że do powiększenia zdjęcia potrzebne jest użycie klawisza Enter na wybranym zdjęciu w otwartym sliderze. Zawiera jednak drobną niepoprawność językową i składniową („Warunkiem konieczny do powiększenie”), przez co nie osiąga poziomu 5.
+----------------------------------------
+ID: 16 | Sim: 0.9642 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: zachowuje sens, że po dołączeniu do sesji i posiadaniu potwierdzenia uczestnictwa redaktor otrzymuje dostęp do materiałów. Jest jednak mniej precyzyjna od oczekiwanej odpowiedzi, ponieważ pomija wyraźny etap weryfikacji potwierdzenia udziału przez system. Język jest zrozumiały, choć sformułowanie „szkoleniowym” brzmi nienaturalnie.
+----------------------------------------
+ID: 17 | Sim: 0.9779 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje, że po wpisaniu tytułu już istniejącej podstrony system przypisuje unikalny adres URL. Nie zawiera sprzeczności ani halucynacji, ale jest nieco mniej precyzyjna od wzorca i ma drobne błędy językowe oraz redakcyjne.
+----------------------------------------
+ID: 18 | Sim: 0.9596 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zasadniczo zgodna z kontekstem: wskazuje, że identyfikacja problemów odbywa się na podstawie analizy wyników testów funkcjonalnych. Brakuje jednak ważnego elementu z oczekiwanej odpowiedzi, czyli wyraźnego odniesienia do wykrywania nieprawidłowości oraz priorytetyzacji problemów, a sformułowanie o „przypisywaniu problemów do odpowiednich funkcji” jest dopowiedzeniem nieobecnym w RAG. Językowo odpowiedź zawiera błąd ortograficzno-gramatyczny („weryfikuję”, „identyfikacje”), ale nie utrudnia on zrozumienia.
+----------------------------------------
+ID: 19 | Sim: 0.9717 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem RAG i poprawnie wskazuje, że po poprawnym wypełnieniu pól oraz kliknięciu „Wyślij” system zaakceptuje zgłoszenie i pokaże potwierdzenie. Nie zawiera halucynacji ani sprzeczności faktograficznych; różnice są wyłącznie redakcyjne i nie zmieniają sensu.
+----------------------------------------
+ID: 20 | Sim: 0.9217 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: po poprawnym wypełnieniu formularza system zapisuje nową instytucję w bazie danych i aktualizuje informacje w systemie. Nie zawiera halucynacji ani sprzeczności faktograficznych, a język jest poprawny i naturalny.
+----------------------------------------
+ID: 21 | Sim: 0.9391 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem RAG i poprawnie wskazuje, że zdjęcie po publikacji ma pojawić się w miejscu publikacji na portalu. Zachowuje sens oczekiwanego rezultatu, choć parafrazuje go bardziej ogólnie i dodaje neutralne doprecyzowanie o stronie internetowej, bez wprowadzania sprzecznych faktów. Język jest poprawny i zrozumiały.
+----------------------------------------
+ID: 22 | Sim: 0.9527 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje, że brak poprawnego drugiego czynnika podczas logowania skutkuje blokadą dostępu do konta na określony czas. Sens odpowiedzi odpowiada oczekiwanemu wzorcowi, a różnice są wyłącznie redakcyjne i nie wprowadzają sprzeczności. Język jest poprawny, naturalny i zrozumiały.
+----------------------------------------
+ID: 23 | Sim: 0.9291 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem RAG i oddaje sens oczekiwanej informacji: przy ponownej wizycie system potwierdza zapis wcześniej zaakceptowanych cookies. Nie zawiera halucynacji ani sprzeczności faktograficznych, a język jest poprawny i naturalny.
+----------------------------------------
+ID: 24 | Sim: 0.9587 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem: system weryfikuje dane przed zatwierdzeniem i przy niepoprawnych wartościach pokazuje komunikat o błędzie. Nie zawiera sprzeczności merytorycznych, ale jest mniej precyzyjna niż wzorzec, bo pomija wskazanie administratora oraz używa nienaturalnego sformułowania „komunikat błędny”. Język jest zrozumiały, choć stylistycznie nie w pełni poprawny.
+----------------------------------------
+ID: 25 | Sim: 0.9432 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zasadniczo zgodna z kontekstem: odnosi się do wyboru formatu i zakresu dat oraz sugeruje wygenerowanie danych dla wskazanego okresu. Jest jednak mniej precyzyjna niż oczekiwana odpowiedź, ponieważ zamiast jasno powiedzieć, że system wygeneruje raport zawierający szczegółowe dane w wybranym formacie, używa bardziej ogólnego sformułowania o wyliczeniu statystyk i ich wyświetleniu. Językowo odpowiedź jest poprawna i zrozumiała.
+----------------------------------------
+ID: 26 | Sim: 0.9671 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje administratora jako osobę uprawnioną do edycji istniejących instytucji w panelu administracyjnym. Nie zawiera halucynacji ani sprzeczności, ale jest lekko niechlujna językowo i zawiera drobne błędy typograficzne/ortograficzne, np. „paneli” zamiast „panelu” oraz rozbite/niepoprawne zapisy słów.
+----------------------------------------
+ID: 27 | Sim: 0.8986 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem: wskazuje, że po zapisaniu zmian system zapisze modyfikacje i wyświetli komunikat potwierdzający pomyślne zapisanie. Nie dodaje żadnych sprzecznych ani zmyślonych informacji, a sens merytoryczny odpowiada oczekiwanemu rezultatowi. Język jest poprawny i naturalny; jedyną drobną usterką jest literówka w słowie „potwierdzjący”, która nie utrudnia zrozumienia.
+----------------------------------------
+ID: 28 | Sim: 0.9611 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z oczekiwaną treścią: wskazuje na potrzebę posiadania gotowych danych z innych modułów oraz wyboru przez administratora opcji analizy statystyk. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale ma drobne błędy językowe i fleksyjne („konieczny” zamiast „konieczne”, „z pozostałych modułu”, „analizy statystyki”), które obniżają jakość formy.
+----------------------------------------
+ID: 29 | Sim: 0.9783 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność faktograficzną względem kontekstu: zamiast „co najmniej dwie miniaturki” podaje „co najwyżej dwie miniatury”, co zmienia sens wymagania. Dodatkowo występuje błąd językowy i stylistyczny („process”, „automatyczne”, „miniatury”, „administrację”), ale kluczowy jest błąd merytoryczny, który dyskwalifikuje odpowiedź.
+----------------------------------------
+ID: 30 | Sim: 0.9380 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem: system aktualizuje listę podstron po próbie usunięcia i nie usuwa wcześniej przypisanej podstrony. Jest jednak mniej precyzyjna od oczekiwanej odpowiedzi, bo nie wyraża wprost, że podstrona nie jest usuwana, tylko pozostaje przypisana; sens merytoryczny pozostaje zachowany. Językowo odpowiedź jest poprawna i naturalna.
+----------------------------------------
+ID: 31 | Sim: 0.9744 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem, ponieważ opisuje sytuację po usunięciu ostatniego produktu z koszyka i wskazuje na jego opróżnienie. Jest jednak mniej precyzyjna niż oczekiwany rezultat, bo nie zawiera wprost komunikatu, że koszyk jest pusty. Językowo odpowiedź jest poprawna i naturalna.
+----------------------------------------
+ID: 32 | Sim: 0.8946 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność z kontekstem: zamiast opisać brak możliwości ograniczenia wyników do jednej wersji językowej, błędnie twierdzi, że system użyje wszystkich wersji jako domyślnego filtra. To jest merytoryczna halucynacja, więc zgodnie z zasadami odpowiedź musi zostać oceniona na poziom 1. Językowo wypowiedź jest poprawna i zrozumiała, ale nie rekompensuje błędu faktograficznego.
+----------------------------------------
+ID: 33 | Sim: 0.9667 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i zachowuje ten sam sens co odpowiedź oczekiwana: system weryfikuje dostępność w magazynie oraz limity dla danej publikacji. Nie ma tu halucynacji ani sprzeczności faktograficznych, a różnice są jedynie stylistyczne. Język jest poprawny i naturalny.
+----------------------------------------
+ID: 34 | Sim: 0.9737 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem: wskazuje, że uprawnienie do edycji ma administrator i że korzysta z dedykowanego interfejsu. Nie zawiera sprzeczności faktograficznych ani halucynacji, a sens merytoryczny jest zachowany w pełni. Język jest poprawny i zrozumiały, choć występuje nietypowe słowo „edycjonowania”, które nie obniża istotnie czytelności.
+----------------------------------------
+ID: 35 | Sim: 0.9226 | Ocena: 3/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zasadniczo zgodna z kontekstem, ponieważ wskazuje na konieczność zablokowanego konta oraz próbę logowania przez użytkownika. Jest jednak niepełna, bo nie uwzględnia kluczowego warunku z kontekstu i oczekiwanej odpowiedzi: związku z 30 dniami nieaktywności. Językowo odpowiedź jest poprawna i zrozumiała.
+----------------------------------------
+ID: 36 | Sim: 0.8733 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest bezpieczną odmową, co jest właściwe przy braku trafnego kontekstu RAG. Nie wprowadza zmyślonych faktów ani sprzeczności z dostarczonym materiałem, a język jest poprawny i zrozumiały.
+----------------------------------------
+ID: 37 | Sim: 0.9492 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: poprawnie wskazuje, że po wyborze obszaru system wyświetla listę dostępnych wiadomości dla tego obszaru. Jest kompletna w głównym zakresie, choć zawiera lekkie odejście od wzorca datasetu („wszystkich” oraz „dalszą konfigurację” zamiast bardziej precyzyjnego opisu przeglądania i zarządzania treściami). Język jest zrozumiały, ale występuje błąd gramatyczny/ortograficzny: „wybierzy” zamiast „wybierze”, co obniża ocenę o 1 poziom.
+----------------------------------------
+ID: 38 | Sim: 0.8977 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność faktograficzną względem kontekstu: zamiast informacji o przetwarzaniu haseł funkcją skrótu kryptograficznego i zakazie przechowywania ich w jawnym tekście, mówi o „akceptowalnym algorytmie szyfrowania” oraz soli. To jest halucynacja, ponieważ kontekst nie wspiera stwierdzenia o szyfrowaniu, a właściwa odpowiedź dotyczy haszowania. Językowo odpowiedź jest poprawna, ale błąd merytoryczny dyskwalifikuje ją do poziomu 1.
+----------------------------------------
+ID: 39 | Sim: 0.8068 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest bezpieczną odmową, zgodną z sytuacją, w której RAG HIT = fałsz i brak jest trafnego kontekstu w bazie wiedzy. Nie wprowadza żadnych zmyślonych faktów ani sprzeczności z kontekstem, a język jest poprawny i naturalny.
+----------------------------------------
+ID: 40 | Sim: 0.9386 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem co do głównego efektu akcji: usunięcia produktu i wyświetlenia potwierdzenia pomyślnego zakończenia operacji. Nieprecyzyjnie jednak opisuje miejsce usunięcia, wskazując „z listy produktów” zamiast „z bazy danych”, co jest istotnym, choć nie krytycznym uproszczeniem merytorycznym. Językowo odpowiedź jest poprawna i naturalna.
+----------------------------------------
+ID: 41 | Sim: 0.9719 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: poprawnie wskazuje, że wybór wersji językowej ogranicza wyniki wyszukiwania do wybranego języka. Brakuje jednak precyzji względem kontekstu RAG, który mówi o dokumentach przetłumaczonych na wybraną wersję językową, a nie tylko o ogólnie „dostępnych” wynikach w danym języku. Językowo odpowiedź jest zrozumiała, ale zawiera drobne błędy fleksyjne i składniowe.
+----------------------------------------
+ID: 42 | Sim: 0.9357 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź wprowadza nieuzasadniony fakt o „sprawdzeniu zgodności formatu danych”, którego nie ma w dostarczonym kontekście RAG. Dodatkowo nie odzwierciedla kluczowego elementu z kontekstu, czyli identyfikacji dostępnych nośników informacji i umożliwienia zapisu na odpowiednim, powszechnie stosowanym nośniku.
+----------------------------------------
+ID: 43 | Sim: 0.9699 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje zakończenie prac konserwacyjnych jako warunek dostarczenia zaktualizowanych nośników instalacyjnych. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale jest nieco mniej precyzyjna niż wzorzec i ma błędy językowe/ortograficzne.
+----------------------------------------
+ID: 44 | Sim: 0.9530 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje administratora modułu FAQ jako osobę uprawnioną do aktywacji i dezaktywacji wpisów. Ujęcie jest nieco mniej precyzyjne niż odpowiedź wzorcowa, ale nie zawiera sprzeczności ani halucynacji. Język jest zrozumiały, choć występuje błąd ortograficzny „dezaktivacji” oraz drobne niezgrabności stylistyczne.
+----------------------------------------
+ID: 45 | Sim: 0.9533 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że uprawniony jest każdy użytkownik mający dostęp do strony z opublikowaną treścią. Sens merytoryczny został zachowany, a różnica w sformułowaniu („otwarta strona z publikacją” zamiast „strona z opublikowaną treścią”) nie zmienia znaczenia. Językowo odpowiedź jest poprawna i zrozumiała.
+----------------------------------------
+ID: 46 | Sim: 0.9863 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje, że po anulowaniu zmiany szablonu formularz nie zostanie zmieniony i pozostanie w poprzednim stanie. Jest też zrozumiała i nie zawiera halucynacji, ale ma zauważalny błąd językowy w zwrocie „zmianę szablonowego”, który obniża jakość formy.
+----------------------------------------
+ID: 47 | Sim: 0.9509 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: opisuje weryfikację spełnienia wymagań ustawowych przed publikacją, co odpowiada oczekiwanej idei sprawdzania zgodności z przepisami BIP. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale jest nieco mniej precyzyjna niż odpowiedź wzorcowa, bo nie wspomina o potwierdzeniu możliwości publikacji po pozytywnym wyniku weryfikacji. Językowo wypowiedź jest poprawna i zrozumiała.
+----------------------------------------
+ID: 48 | Sim: 0.9694 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje aktywną stronę modułu wiadomości oraz wybór trybu listy jako warunki konieczne do wyświetlenia artykułów w formacie listy. Jakość obniża jedynie rażąco niepoprawna forma językowa i literówki („konieczny”, „wyświetlenie”, „modem”), które nie zmieniają sensu, ale pogarszają profesjonalizm wypowiedzi.
+----------------------------------------
+ID: 49 | Sim: 0.9129 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: poprawnie wskazuje, że po utworzeniu galerii użytkownik może sprawdzić jej zawartość, a system wyświetli zdjęcia w ustalonej kolejności i liczbie kolumn. Nie zawiera halucynacji ani sprzeczności, jednak wprowadza niepotrzebne doprecyzowanie „na portalu społecznościowym”, którego nie ma w kontekście, oraz brzmi nieco mniej precyzyjnie niż odpowiedź oczekiwana.
+----------------------------------------
+ID: 50 | Sim: 0.9500 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zasadniczo zgodna z kontekstem: mówi o zapisaniu nowego wpisu po uzupełnieniu wymaganych pól, co odpowiada oczekiwanej reakcji systemu. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale ma lekkie odchylenie redakcyjne względem wzorca oraz drobny błąd językowy („w formularzy”).
+----------------------------------------
+ID: 51 | Sim: 0.9085 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem RAG: wskazuje, że kliknięcie przycisku wydruku uruchamia proces drukowania wybranych informacji publicznych. Nie ma halucynacji ani sprzeczności faktograficznych, a język jest poprawny i zrozumiały, choć sformułowanie „fizyczne odtworzenie” jest nieco mniej naturalne niż prostszy opis wydruku.
+----------------------------------------
+ID: 52 | Sim: 0.9468 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem: poprawnie wskazuje rejestrację zgody, zapis w historii zamówienia oraz możliwość kontynuowania procesu. Nie zawiera sprzeczności ani halucynacji, ale nieco odchodzi od oczekiwanego sformułowania „system potwierdzi zaznaczenie i umożliwi przejście do dalszych kroków zamówienia”, przez co jest nieznacznie mniej precyzyjna. Język jest poprawny i naturalny.
+----------------------------------------
+ID: 53 | Sim: 0.9653 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem i trafnie oddaje zasadę weryfikacji aktywności adresu IP przed jego usunięciem. Nie zawiera sprzeczności ani halucynacji, a sens oczekiwanej odpowiedzi został zachowany. Język jest poprawny, zrozumiały i naturalny.
+----------------------------------------
+ID: 54 | Sim: 0.9460 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z oczekiwaniem w zakresie walidacji formatu adresu e-mail i nie wprowadza sprzecznych ani zmyślonych informacji. Brakuje jednak ważnego elementu z kontekstu: system ma też sprawdzać, czy adres nie jest pusty przed wysłaniem wiadomości. Język jest poprawny i naturalny.
+----------------------------------------
+ID: 55 | Sim: 0.8791 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź jest niezgodna z kontekstem: zamiast opisu weryfikacji wyboru konkretnej daty przez analizę danych statystycznych, dotyczy walidacji zakresu dat (data rozpoczęcia vs data zakończenia) i zapisu ustawień. To stanowi sprzeczność faktograficzną i halucynację, więc zgodnie z zasadami ocena musi wynosić 1. Językowo odpowiedź jest zrozumiała, ale to nie rekompensuje błędu merytorycznego.
+----------------------------------------
+ID: 56 | Sim: 0.9762 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: poprawnie wskazuje, że po włączeniu modułu „Mapa strony” system automatycznie generuje mapę wszystkich podstron w wersjach językowych. Nieco odbiega stylistycznie od odpowiedzi wzorcowej, ale nie wprowadza sprzeczności ani halucynacji; obniżenie wynika z drobnych błędów językowych i niezręcznej formy.
+----------------------------------------
+ID: 57 | Sim: 0.9432 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: poprawnie wskazuje, że do aktualizacji istniejącego klikalnego elementu konieczna jest zmiana jego danych, takich jak nazwa, ikona lub URL. Nie zawiera halucynacji ani sprzeczności faktograficznych, a jedynie drobny błąd językowy w formie „Warunkiem konieczny” oraz niefortunny zapis „odno śnik”.
+----------------------------------------
+ID: 58 | Sim: 0.9811 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z oczekiwanym sensem: opisuje rejestrację numeru IP oraz czasu logowania w module aktywności użytkowników. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale ma zauważalne błędy językowe i literówki („redaktoryczny”, „administracyjni”, „sytemu”, „rejestruję”, „Aktywość”), które obniżają jakość formy.
+----------------------------------------
+ID: 59 | Sim: 0.9707 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem: poprawnie wskazuje, że przy nieaktywnym module „Minimal POPUP” nie pojawią się nowe warstwy/notyfikacje dla użytkownika. Jest merytorycznie wierna oczekiwanemu rezultatowi, choć nie wspomina wprost o braku dostępu do istotnych informacji. Język jest poprawny i naturalny.
+----------------------------------------
+ID: 60 | Sim: 0.9480 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z oczekiwaniem: wskazuje aktywne konto redaktora jako warunek konieczny oraz poprawnie odnosi się do rejestracji nieuprawnionej próby w dzienniku zmian i komunikatu błędu. Nie zawiera sprzeczności faktograficznych ani halucynacji, ale jest nieco mniej precyzyjna od wzorca i ma drobne uchybienie językowe („Warunkiem konieczny” zamiast „Warunkiem koniecznym”).
+----------------------------------------
+ID: 61 | Sim: 0.9655 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje potwierdzenie wyboru statusu przez administratora jako warunek konieczny do wyświetlenia banerów dla wybranego statusu. Zachowuje pełny sens oczekiwanej odpowiedzi, dodając jedynie równoważne doprecyzowanie o filtrowaniu listy banerów. Język jest poprawny i naturalny, bez istotnych błędów.
+----------------------------------------
+ID: 62 | Sim: 0.9551 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem RAG i trafnie wskazuje, że po analizie potrzeb użytkowników należy zaproponować odpowiednie zmiany w systemie uwzględniające ich wymagania. Zachowuje sens oczekiwanej odpowiedzi, jedynie lekko parafrazuje fragment o „zmianach funkcjonalnych”, co nie stanowi błędu. Język jest poprawny, naturalny i bez istotnych uchybień.
+----------------------------------------
+ID: 63 | Sim: 0.9515 | Ocena: 3/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź jest bliska oczekiwanemu rezultatowi, ale zawiera sprzeczność merytoryczną: zamiast „ostatnich 30 dni” podaje „ostatni miesiąc”, co nie jest dokładnym odwzorowaniem kontekstu RAG. Treść jest zrozumiała i poprawna językowo, jednak przez tę nieścisłość nie spełnia poziomu wysokiej zgodności faktograficznej.
+----------------------------------------
+ID: 64 | Sim: 0.9094 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność z oczekiwanym kontekstem: zamiast warunku koniecznego dotyczącego zgodności nowego hasła z regulaminem i braku powtórzenia ostatnich 20 haseł, podaje aktywne konto oraz upływ 91 dni. To jest halucynacja i błąd merytoryczny, a dodatkowo odpowiedź nie odpowiada na pytanie o warunek konieczny do aktualizacji hasła.
+----------------------------------------
+ID: 65 | Sim: 0.9285 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem: wskazuje, że użytkownik portalu może przeszukiwać portal według preferowanej wersji językowej, co odpowiada brakowi dodatkowych ograniczeń ról lub uprawnień. Nie zawiera sprzeczności faktograficznych ani halucynacji, a sens merytoryczny jest zachowany mimo zwięzłej formy. Językowo odpowiedź jest poprawna i zrozumiała.
+----------------------------------------
+ID: 66 | Sim: 0.9011 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera halucynację: zamiast opisu zapisu poprawnych danych w bazie danych i aktualizacji rekordów mówi o aktualizacji statystyk oraz wizualizacji działań Urzędu, czego nie ma w kontekście. To jest sprzeczność merytoryczna względem oczekiwanej odpowiedzi, więc zgodnie z zasadami obniża ocenę do poziomu 1. Językowo odpowiedź jest zrozumiała, ale zawiera błąd ortograficzny „statystki”.
+----------------------------------------
+ID: 67 | Sim: 0.9196 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź jest sprzeczna z oczekiwanym kontekstem merytorycznym, ponieważ wskazuje jako warunek „wystąpienie problemu podczas wykonywania testów” oraz „dostęp do systemu”, podczas gdy w danych referencyjnych warunkiem koniecznym jest udostępnienie przez Wykonawcę pierwszej wersji testowej. Dodatkowo występuje błąd językowy i literówki, ale decydująca jest halucynacja/sprzeczność faktograficzna.
+----------------------------------------
+ID: 68 | Sim: 0.8710 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź jest sprzeczna z kontekstem RAG: zamiast opisać potwierdzenie publikacji komunikatem sukcesu, wprowadza nieznane z kontekstu mechanizmy weryfikacji formatu obrazu i limitów wielkości plików. To stanowi halucynację i bezpośrednio zaniża trafność merytoryczną do poziomu krytycznego. Dodatkowo występuje błąd językowy w formie „weryfikuję” zamiast „weryfikuje”.
+----------------------------------------
+ID: 69 | Sim: 0.9567 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem: opisuje weryfikację formatu danych według reguł walidacji oraz wyświetlanie komunikatów błędu przy niepoprawnych danych. Zachowuje sens oczekiwanej odpowiedzi, nie wprowadza sprzecznych ani zmyślonych informacji i jest poprawna językowo.
+----------------------------------------
+ID: 70 | Sim: 0.9832 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje administratora systemu jako osobę uprawnioną do edycji istniejących elementów menu. Zachowuje też sens oczekiwanej odpowiedzi, choć jest nieco mniej precyzyjna, bo pomija wprost informację o dostępie do sekcji zarządzania menu. Językowo jest poprawna, a jedyny drobny problem to brak polskich znaków w słowie „elementow”.
+----------------------------------------
+ID: 71 | Sim: 0.9356 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź nie zgadza się z kontekstem RAG: zamiast opisu weryfikacji przez kliknięcie zdjęcia i jego powiększenie podaje ogólne „sprawdzenie zaznaczenia” przed przejściem do ustawień galerii. To sprzeczność merytoryczna oraz częściowe pominięcie kluczowego mechanizmu z datasetu, dlatego ocena musi być niska. Językowo odpowiedź jest zrozumiała, choć zawiera błąd fleksyjny „weryfikuję” zamiast „weryfikuje”.
+----------------------------------------
+ID: 72 | Sim: 0.8224 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest bezpieczną odmową i nie wprowadza żadnych zmyślonych faktów ani sprzeczności z kontekstem. W tym przypadku jednak jest nieadekwatna do dostępnego RAG, ponieważ kontekst precyzuje, że po braku potwierdzenia usunięcie nie następuje, a obszar pozostaje w bazie danych. Językowo odpowiedź jest poprawna, ale merytorycznie zbyt ogólna.
+----------------------------------------
+ID: 73 | Sim: 0.9514 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje, że po przełączeniu języka system pokaże nagłówek w odpowiedniej wersji językowej zgodnie z motywem. Nie zawiera sprzeczności ani halucynacji, ale jest mniej precyzyjna niż oczekiwana odpowiedź i dodaje nieznacznie inne sformułowanie („spójność wizualna”), które nie wynika wprost z RAG. Językowo jest poprawna i zrozumiała, choć sformułowanie „wersję językową nagłówki” jest nieco niezgrabne gramatycznie.
+----------------------------------------
+ID: 74 | Sim: 0.9279 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność faktograficzną: zamiast „zmiany kolejności elementów” mówi o „zmianie koloru elementów”, czego nie ma w kontekście RAG ani w oczekiwanej odpowiedzi. Dodatkowo pojawia się błąd językowy („Warunkiem konieczny”, „metody strzały”), ale kluczowy jest błąd merytoryczny, który dyskwalifikuje odpowiedź.
+----------------------------------------
+ID: 75 | Sim: 0.9497 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem: opisuje, że treść przypisana do wielu kategorii pojawia się w wynikach wyszukiwania po przeszukaniu jednej z nich. Zachowuje sens oczekiwanej odpowiedzi, nie wprowadza sprzecznych ani zmyślonych informacji, a język jest poprawny i zrozumiały.
+----------------------------------------
+ID: 76 | Sim: 0.9148 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera istotne sprzeczności z kontekstem i halucynacje: zamiast użytkownika pojawia się „administrator”, zamiast CSV jest „format kabli”, a także użyto zniekształconej formy „exportu przefiltrwanych”. To dyskwalifikuje odpowiedź merytorycznie mimo ogólnego trafienia w temat eksportu danych z filtrami.
+----------------------------------------
+ID: 77 | Sim: 0.9580 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność z kontekstem, ponieważ podaje dodatkowy warunek „po zakończeniu prac projektowych lub wykonawczych”, którego nie ma w RAG ani w odpowiedzi oczekiwanej. Dodatkowo jest niezgodna z wzorcem merytorycznym: poprawna odpowiedź wskazuje Wykonawcę posiadającego gotową dokumentację powykonawczą, a model zmienił treść i znaczenie. Występują też błędy językowe i literówki, m.in. „Wykonawiec”, „Zmawiającego”.
+----------------------------------------
+ID: 78 | Sim: 0.9364 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź jest częściowo zgodna z kontekstem, bo odnosi się do usunięcia obszaru i bazy danych, ale nie odpowiada precyzyjnie na to, jak system to weryfikuje. Wprowadza też element „sprawdzenia, czy obszar został faktycznie skasowany z bazy przed zakończeniem operacji”, którego nie ma w kontekście, zamiast opisu potwierdzenia działania administratora przed usunięciem. Językowo odpowiedź jest poprawna, ale merytorycznie zbyt ogólna i nie w pełni wierna RAG.
+----------------------------------------
+ID: 79 | Sim: 0.9562 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź częściowo dotyka tematu filtrów, ale wprowadza niezgodny z kontekstem fakt o sprawdzaniu uprawnień użytkownika, którego nie ma w RAG ani w oczekiwanej odpowiedzi. Brakuje też kluczowej informacji, że system zapewnia opcje wyboru filtrów do zastosowania przed przeszukiwaniem logów, więc odpowiedź jest zbyt ogólna i merytorycznie nietrafiona. Dodatkowo występuje błąd językowy („weryfikuję”, „filtrowania logowań”), a sformułowanie jest nienaturalne.
+----------------------------------------
+ID: 80 | Sim: 0.9892 | Ocena: 4/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź jest bardzo bliska oczekiwanej i zachowuje sens merytoryczny: wskazuje administratora lokalnego z dostępem do funkcji wersjonowania. Występuje jednak drobna, ale istotna rozbieżność redakcyjno-merytoryczna: „panel zarządzania” oraz „funkcje wersjonowanie” nie są dokładnym odpowiednikiem „panelu wersjonowania”, a sformułowanie jest nieco niegramatyczne.
+----------------------------------------
+ID: 81 | Sim: 0.9617 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje na konieczność posiadania zaktualizowanego/aktualnego rejestru z danymi oraz wybrania formatu pliku przed eksportem. Nie zawiera halucynacji ani sprzeczności, ale jest językowo niepoprawna i niezręczna stylistycznie, co obniża ocenę o 1 poziom.
+----------------------------------------
+ID: 82 | Sim: 0.9209 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem: wskazuje, że hasło niespełniające kryteriów blokuje dalszy proces i wymaga poprawy. Jest merytorycznie poprawna, choć mniej precyzyjna od oczekiwanej odpowiedzi, bo nie wspomina wprost o komunikacie o błędzie ani o wymaganiach dotyczących długości i złożoności; dodatkowo zawiera drobną literówkę „hasza”.
+----------------------------------------
+ID: 83 | Sim: 0.9635 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem w tym sensie, że wskazuje na pojawienie się notyfikacji przy spadku stanu magazynowego poniżej progu oraz na wysyłkę mailową do administratora. Jednocześnie nie uwzględnia kluczowego elementu z oczekiwanej odpowiedzi, czyli wyświetlenia notyfikacji w górnej części panelu administracyjnego, a sformułowanie jest miejscami niepoprawne językowo.
+----------------------------------------
+ID: 84 | Sim: 0.9608 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: opisuje otwarcie nowej warstwy z notyfikacjami po zajściu okoliczności oraz obecność przycisku „X” do zamknięcia. Brakuje jednak wyraźnego wskazania, że warstwa służy do zapoznania się z istotnymi informacjami, a także nie wspomina o zachowaniu po najechaniu myszy poza obszar warstwy; to obniża kompletność względem kontekstu. Dodatkowo widoczne są liczne błędy zapisu wielkości liter i cudzysłowów, ale przekaz pozostaje zrozumiały.
+----------------------------------------
+ID: 85 | Sim: 0.9458 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź częściowo trafia w sens oczekiwanego rezultatu, ale wprowadza niezgodne z kontekstem sformułowanie „zweryfikuje te modyfikacje” zamiast prostego zaktualizowania zmian i potwierdzenia zapisu, a także dodaje „aktualizację struktury danych”, czego nie ma w RAG. Merytorycznie jest więc tylko częściowo zgodna z kontekstem, a obecna jest też literówka „repozytorum”, obniżająca jakość językową.
+----------------------------------------
+ID: 86 | Sim: 0.9556 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: przy wykryciu niekompatybilności system ma zostać zaktualizowany do nowszej wersji silnika bazy danych, co zapewnia zgodność techniczną. Nie zawiera sprzeczności ani halucynacji, a jedyna zauważalna wada to drobne błędy językowe i literówki, które nie zmieniają sensu wypowiedzi.
+----------------------------------------
+ID: 87 | Sim: 0.9507 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z sensem kontekstowym: wskazuje, że uprawniony jest użytkownik systemu, który może rozpocząć dodawanie wielu plików. Nie zawiera sprzeczności ani halucynacji, ale dopowiada niepotrzebny szczegół o opcji „Dodaj” dla każdego pliku, którego nie ma w kontekście RAG. Język jest zrozumiały, choć pojawia się drobna niezręczność składniowa („dodawanie” zamiast „dodawania”).
+----------------------------------------
+ID: 88 | Sim: 0.9561 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność z kontekstem, ponieważ dodaje nieuzasadniony warunek „co najmniej trzech różnych przeglądarkach”, którego nie ma w RAG ani w oczekiwanej odpowiedzi. Dodatkowo forma językowa jest bardzo słaba: występują błędy fleksyjne i składniowe oraz zlepienie słów „czcionkizwracających”, co utrudnia odbiór.
+----------------------------------------
+ID: 89 | Sim: 0.9400 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: opisuje weryfikację wyboru strony i rejestru przed osadzeniem oraz samo umieszczenie rejestru na wskazanej stronie. Nie zawiera sprzeczności ani halucynacji, a język jest poprawny, zrozumiały i naturalny.
+----------------------------------------
+ID: 90 | Sim: 0.9522 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: poprawnie wskazuje, że po wybraniu opcji „Generuj PDF” system rozpoczyna tworzenie pliku PDF zawierającego treść strony. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale ma błąd językowy i literówkę („Generuj PFD”, „rozpaczy”), przez co nie spełnia poziomu 5.
+----------------------------------------
+ID: 91 | Sim: 0.9401 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: opisuje automatyczną zmianę statusu zamówienia na anulowane oraz przywrócenie publikacji do stanu magazynowego. Ocena nie jest wyższa głównie z powodu zauważalnych błędów językowych i literówek, które obniżają jakość formy, ale nie zmieniają sensu przekazu.
+----------------------------------------
+ID: 92 | Sim: 0.8965 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje na aktualizację komponentów systemu zgodnie z zatwierdzonym planem, co odpowiada oczekiwanemu rezultatowi. Zawiera jednak dodatkowe, niepotwierdzone w kontekście elementy („odpowiednie uprawnienia dostępu”, „przyjęty harmonogram”) oraz pomija wzmiankę o zapewnieniu prawidłowego funkcjonowania systemu i statusie zakończenia procesu aktualizacji. Językowo odpowiedź jest poprawna i zrozumiała.
+----------------------------------------
+ID: 93 | Sim: 0.9719 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem i poprawnie wskazuje, że rozpoczęcie procesu przywracania wymaga wybrania konkretnej kopii zapasowej z listy dostępnych kopii. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale ma drobne błędy językowe i gramatyczne („konieczny” zamiast „konieczne”, „rozpoczęcie”, „kopi zapasowyh”), które obniżają jakość formy.
+----------------------------------------
+ID: 94 | Sim: 0.9244 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem i poprawnie opisuje mechanizm zmiany ilości produktu w koszyku na podstawie wpisanej wartości oraz użycia przycisków plus/minus. Brakuje jednak ważnego elementu z oczekiwanej odpowiedzi, czyli informacji o przeliczeniu łącznej wartości zamówienia, dlatego nie jest to poziom 5. Język jest poprawny, choć sformułowanie „w odpowiednim polu tekstowych” jest niezgrabne stylistycznie.
+----------------------------------------
+ID: 95 | Sim: 0.9323 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem: wskazuje, że po zmianie konfiguracji system aktualizuje widok i wyświetlane elementy zgodnie z nowymi ustawieniami. Nie zawiera sprzeczności ani halucynacji, a sens merytoryczny odpowiada oczekiwanej reakcji systemu. Język jest poprawny i zrozumiały, choć sformułowanie jest nieco bardziej ogólne niż w odpowiedzi wzorcowej.
+----------------------------------------
+ID: 96 | Sim: 0.9219 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź trafnie wskazuje, że do przejścia dalej trzeba wypełnić wszystkie obowiązkowe pola formularza, co jest zgodne z kontekstem. Dodała jednak element „bez błędów formatowania danych”, który nie wynika wprost z warunku koniecznego dla przejścia do następnego kroku i miesza ten warunek z osobnym kryterium poprawności danych. Językowo odpowiedź jest zrozumiała, ale zawiera błędy fleksyjne i ortograficzne.
+----------------------------------------
+ID: 97 | Sim: 0.9243 | Ocena: 3/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zasadniczo zgodna z kontekstem: odnosi się do weryfikacji danych o plikach i liczbie pobrań przed generowaniem raportu, więc zachowuje sens merytoryczny oczekiwanej odpowiedzi. Jest jednak zbyt ogólna i nie oddaje dokładnie mechanizmu opisanego w RAG, czyli przeszukiwania bazy danych oraz wyświetlania listy plików z liczbą pobrań; dodatkowo zawiera błąd językowy „pobrañ” i niepoprawną formę „weryfikuję”.
+----------------------------------------
+ID: 98 | Sim: 0.8937 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność z oczekiwanym kontekstem: zamiast warunku koniecznego do pobrania raportu wskazuje treść samego raportu, czyli dokument z błędami i działaniami naprawczymi. To halucynacja/niezgodność merytoryczna, więc zgodnie z zasadami ocena musi spaść do poziomu 1. Językowo odpowiedź jest zrozumiała, ale ma błąd fleksyjny („warunkiem konieczny” zamiast „warunkiem koniecznym”).
+----------------------------------------
+ID: 99 | Sim: 0.9331 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: poprawnie wskazuje, że bez zapisu system nie zatwierdzi zmian. Zawiera jednak drobne uchybienie językowe („zakończy edycją”) oraz literówkę („Biulkecie”), co obniża jakość formy, ale nie wpływa na zrozumiałość.
+----------------------------------------
+ID: 100 | Sim: 0.8613 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź modelu jest sprzeczna z kontekstem RAG, ponieważ z dostępnych kryteriów wynika jedynie brak podpowiedzi przy braku znaków, a nie to, że system „nie będzie mógł rozpocząć procesu wyszukiwania”. Dodatkowo pomija ona istotny element oczekiwanej odpowiedzi, że bez kryteriów system może zwrócić wszystkie dostępne treści, co prowadzi do mniej trafnych wyników. Język jest zrozumiały, ale zawiera błąd gramatyczny („żadnych znaku”).
+----------------------------------------

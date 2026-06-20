@@ -1,0 +1,2185 @@
+{
+  "evaluation_metadata": {
+    "source_file": "D:/MGR_2026/model_training/eurollm_new/test_results\\test_rynek_rag_20260615_204924.json",
+    "model_tested": "d:/MGR_2026/model_training/eurollm_new/model_rynek_v5",
+    "evaluation_date": "2026-06-17T00:29:51.400420",
+    "model_used_for_evaluation": "gpt-5.4-mini",
+    "evaluation_scale": "5-point scale (1-5)",
+    "evaluation_platform": "OpenAI"
+  },
+  "evaluations": [
+    {
+      "question_id": 1,
+      "original_question": "Jak system reaguje, gdy wybiorę Teren w kalendarzu?",
+      "similarity_score": 0.9184,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: po wybraniu Terenu w kalendarzu system pokazuje zajęcia/zajętości przypisane do tego Terenu, co pozwala ocenić dostępność. Nie zawiera sprzeczności ani halucynacji, ale jest nieco zbyt ogólna względem oczekiwanego sformułowania „wszystkie zajętości w wybranym okresie” oraz zawiera drobną niezgrabność językową („w interfejsie Kalendarzy”).",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "'drobną niezręczność językową: „w interfejsie Kalendarzy”'",
+          "'zbyt ogólne ujęcie zamiast precyzyjnego wskazania wyświetlania wszystkich zajętości w wybranym okresie'"
+        ],
+        "strengths": [
+          "'zgodność z kontekstem RAG'",
+          "'poprawne oddanie idei filtrowania danych po wybranym Terenu'",
+          "'brak halucynacji'"
+        ]
+      },
+      "timestamp": "2026-06-17T00:29:54.583615"
+    },
+    {
+      "question_id": 2,
+      "original_question": "Jak system reaguje, gdy wybiorę opcję 'bez niedziel' w formularzu do wprowadzania terminu?",
+      "similarity_score": 0.972,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: po wyborze opcji „bez niedziel” system zapisuje termin i blokuje niedziele. Jest też w pełni zrozumiała, bez sprzeczności faktograficznych, choć sformułowanie „eliminując wszystkie dni odpowiadające niedzieli z wybranej daty” jest nieco niezręczne i mniej precyzyjne niż w oczekiwanej odpowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"nieco niezręczna składnia: „w formularzy do wprowadzenia terminu”\"",
+          "\"mniej precyzyjne sformułowanie: „eliminując wszystkie dni odpowiadające niedzieli z wybranej daty”\""
+        ],
+        "strengths": [
+          "\"zgodność merytoryczna z kontekstem RAG\"",
+          "\"prawidłowe wskazanie",
+          "że system zapisuje termin przy opcji „bez niedziel”\"",
+          "\"brak halucynacji i sprzeczności\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:29:57.516687"
+    },
+    {
+      "question_id": 3,
+      "original_question": "Co jest warunkiem koniecznym do wyświetlenia dostępnych raportów?",
+      "similarity_score": 0.9725,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź zawiera halucynację: dodaje warunek „zalogowanie się w systemie”, którego nie ma w kontekście ani w oczekiwanej odpowiedzi. Merytorycznie kluczowy warunek z RAG został wprawdzie trafiony, ale dodatkowy, niepotwierdzony fakt dyskwalifikuje odpowiedź na poziom 1 zgodnie z zasadami.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "dodanie nieuzasadnionego warunku „zalogowanie się w systemie”",
+          "drobne błędy językowe i ortograficzne: „koniecznością”",
+          "„wyświetlenie”",
+          "„raportow”",
+          "„przeglądani”"
+        ],
+        "strengths": [
+          "trafne wskazanie potrzeby posiadania uprawnień do przeglądania raportów"
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:00.340844"
+    },
+    {
+      "question_id": 4,
+      "original_question": "Jak system reaguje, gdy użytkownik wybierze przyczynę zakończenia Sprawy?",
+      "similarity_score": 0.9561,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zgodna z kontekstem co do tego, że użytkownik ma otwartą sprawę i wybiera przyczynę zakończenia z dostępnych opcji. Brakuje jednak kluczowej informacji, że po potwierdzeniu przez użytkownika system zmieni status sprawy na „Zakończona”, a także nie wskazano, że zmiana następuje zarówno w Aplikacji RYNEK, jak i w EZD PUW. Język jest poprawny i zrozumiały, ale odpowiedź jest zbyt ogólna względem oczekiwanej treści.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"pominięcie kluczowej informacji o zmianie statusu na 'Zakończona' po potwierdzeniu\"",
+          "\"pominięcie informacji o aktualizacji statusu w Aplikacji RYNEK i EZD PUW\"",
+          "\"zbyt ogólne sformułowanie 'umożliwi dalszy proces' zamiast konkretnej reakcji systemu\""
+        ],
+        "strengths": [
+          "\"zgodność z głównym scenariuszem użytkownika\"",
+          "\"poprawna i naturalna forma językowa\"",
+          "\"brak sprzeczności faktograficznych\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:03.516301"
+    },
+    {
+      "question_id": 5,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy użytkownik spróbuje ponownie otworzyć zamkniętą sprawę?",
+      "similarity_score": 0.9151,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest zgodna z kontekstem RAG i poprawnie wskazuje, że po ponownym otwarciu zamkniętej sprawy system ma wyświetlić komunikat oraz zablokować dalsze działania. Nie zawiera sprzeczności faktograficznych ani halucynacji, a język jest poprawny, jasny i naturalny.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zgodność z kontekstem",
+          "poprawne ujęcie oczekiwanego rezultatu",
+          "dobra forma językowa"
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:05.984575"
+    },
+    {
+      "question_id": 6,
+      "original_question": "Kto jest uprawniony do pobierania szablonów Pisemnego uzgodnienia?",
+      "similarity_score": 0.959,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje, że uprawniony jest użytkownik mający dostęp do formularza tworzenia Pisemnego uzgodnienia. Zawiera jednak zbędne doprecyzowanie o zapisaniu szablonu na urządzeniu oraz błędy językowe („Pismiennego”, „uzgadniania”, „szablony” w złej formie), co obniża jakość formy.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"błędy ortograficzne i fleksyjne: „Pismiennego uzgadniania”",
+          "„szablony” w niepoprawnej formie\"",
+          "\"zbędne rozszerzenie o zapisaniu na urządzeniu sprzętowym",
+          "którego nie ma w oczekiwanej odpowiedzi\"",
+          "\"nieco nienaturalna i niezręczna składnia\""
+        ],
+        "strengths": [
+          "\"prawidłowo wskazano grupę uprawnionych użytkowników\"",
+          "\"brak sprzeczności z kontekstem RAG\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:09.666232"
+    },
+    {
+      "question_id": 7,
+      "original_question": "Jak system weryfikuje zapisanie zaznaczonego zakresu?",
+      "similarity_score": 0.8606,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź zawiera sprzeczne z kontekstem informacje i halucynacje: zamiast opisu weryfikacji zapisu zaznaczonego zakresu mówi o formularzu i „zakresie licencyjnym”, czego nie ma w RAG. Nie odnosi się do potwierdzenia zapisu przez użytkownika ani do zapisu warstwy mapy w systemie ISDP, więc nie odpowiada na pytanie.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"sprzeczność faktograficzna\"",
+          "\"halucynacja: formularz i zakres licencyjny\"",
+          "\"pominięcie kluczowej informacji o zapisie na warstwie mapy w ISDP\"",
+          "\"błąd językowy: 'weryfikuję' zamiast 'weryfikuje'\""
+        ],
+        "strengths": [
+          "\"krótka i zrozumiała forma\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:12.275783"
+    },
+    {
+      "question_id": 8,
+      "original_question": "Co się stanie, jeśli spróbuję uruchomić stopiony serwer?",
+      "similarity_score": 0.9672,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem RAG i poprawnie wskazuje, że przy próbie uruchomienia stopionego serwera system pokaże komunikat o błędzie opisujący przyczynę problemu. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale ma zauważalne błędy językowe i techniczne znaki diakrytyczne w wyrazach, które obniżają jakość wypowiedzi.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"uruchomiť\" zamiast \"uruchomić\"",
+          "\"server\" zamiast \"serwer\"",
+          "\"wyświetlіe\" z błędnym znakiem\"",
+          "\"błądе\" z błędnym znakiem",
+          "\"opisujacy\" zamiast \"opisujący\"",
+          "\"problěmu\" z błędnym znakiem\"",
+          "\"związanego\" jest poprawne",
+          "ale odpowiedź jest stylistycznie nieco nienaturalna"
+        ],
+        "strengths": [
+          "\"zgodność z oczekiwanym sensie odpowiedzi\"",
+          "\"brak halucynacji\"",
+          "\"jasne wskazanie komunikatu o błędzie\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:15.282784"
+    },
+    {
+      "question_id": 9,
+      "original_question": "Kto jest uprawniony do wprowadzenia daty w formularzu generowania umowy?",
+      "similarity_score": 0.9407,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź zawiera halucynację i wyraźnie wychodzi poza dostarczony kontekst, dodając informację o „prawie do wprowadzania danych w formularzach” oraz o wyborze formatu „w wybrane miesiące”, której nie ma w oczekiwanej odpowiedzi. Choć sens częściowo nawiązuje do formularza generowania umowy, nie jest zgodna z datasetem, który precyzuje tylko, że użytkownik aplikacji jest uprawniony do wprowadzenia daty.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"dodanie niepotwierdzonej informacji o prawie do wprowadzania danych w formularzach\"",
+          "\"dodanie nieprecyzyjnego i niezgodnego z kontekstem sformułowania o formacie 'w wybrane miesiące'\"",
+          "\"odejście od oczekiwanej",
+          "jednoznacznej odpowiedzi\""
+        ],
+        "strengths": [
+          "\"odniesienie do formularza generowania umowy\"",
+          "\"język poprawny i zrozumiały\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:18.140073"
+    },
+    {
+      "question_id": 10,
+      "original_question": "Jak system reaguje, gdy zainicjuję wymianę informacji mając aktywne połączenie z ISDP?",
+      "similarity_score": 0.9279,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje, że system wyświetla status wymiany oraz rezultat operacji przy aktywnym połączeniu z ISDP. Ujęcie jest jednak mniej precyzyjne stylistycznie niż wzorzec i zawiera błędy językowe oraz literówki, które obniżają jakość, choć nie zaburzają zrozumienia.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"błędy gramatyczne i fleksyjne: „zainicjuje wymianą informacji”",
+          "„mającym aktywne połączenia”",
+          "„wyświetla status wymianie”\"",
+          "\"literówka/skrót zapisu: „IS DP” zamiast „ISDP”\"",
+          "\"niezgrabna składnia i brak naturalności językowej\""
+        ],
+        "strengths": [
+          "\"zgodność z oczekiwanym sensem odpowiedzi\"",
+          "\"uwzględnienie statusu wymiany i wyniku operacji\"",
+          "\"brak sprzeczności faktograficznych\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:21.027507"
+    },
+    {
+      "question_id": 11,
+      "original_question": "Kto jest uprawniony do zatwierdzenia rozwiązania do wdrożenia?",
+      "similarity_score": 0.9705,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź zawiera sprzeczność merytoryczną względem kontekstu: zamiast członka zespołu projektowego, który zakończył testy i przeprowadził analizę wyników, wskazuje ogólnie „członka zespołu odpowiedzialnego za proces implementacji oraz testowania projektu”. To jest zbyt szerokie i niezgodne z oczekiwanym zakresem uprawnień, a dodatkowo pojawia się błąd językowy w formie „wdojścia”.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"sprzeczność faktograficzna: błędnie określona osoba uprawniona do zatwierdzenia\"",
+          "\"halucynacja/rozszerzenie zakresu uprawnień o 'proces implementacji'\"",
+          "\"błąd językowy/ortograficzny: 'wdojścia' zamiast 'wdrożenia'\"",
+          "\"nieprecyzyjna i niezgodna z kontekstem odpowiedź\""
+        ],
+        "strengths": [
+          "\"odpowiedź nawiązuje do obszaru testowania projektu\"",
+          "\"zachowana jest ogólna zwięzłość\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:24.353353"
+    },
+    {
+      "question_id": 12,
+      "original_question": "Jak system reaguje, gdy naliczona jest kwota netto i obliczany jest VAT?",
+      "similarity_score": 0.9568,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: po obliczeniu VAT od kwoty netto system wyświetla VAT oraz kwotę całkowitą będącą sumą netto i VAT. Nie zawiera halucynacji ani sprzeczności, ale jest nieco mniej precyzyjna językowo niż wzorzec („ma naliczony wartość netto” zamiast poprawnego „ma naliczoną kwotę netto”), co obniża ocenę do poziomu 4.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"niepoprawna fraza: „ma naliczony wartość netto”\"",
+          "\"drobna niezręczność stylistyczna\""
+        ],
+        "strengths": [
+          "\"zgodność z oczekiwanym sensem merytorycznym\"",
+          "\"prawidłowe opisanie wyświetlania VAT i kwoty brutto\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:27.395086"
+    },
+    {
+      "question_id": 13,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy wprowadzę imię, nazwisko, PESEL oraz adres zamieszkania w formularzu rejestracji pełnomocnika?",
+      "similarity_score": 0.9092,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: poprawnie wskazuje utworzenie profilu pełnomocnika i jego powiązanie z podmiotem. Jest jednak niepełna względem oczekiwanego rezultatu, ponieważ pomija informację o zapisaniu wszystkich wprowadzonych danych w bazie danych. Językowo odpowiedź jest poprawna i naturalna.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "brak wskazania zapisu wszystkich wprowadzonych informacji w bazie danych"
+        ],
+        "strengths": [
+          "zgodność z kontekstem RAG",
+          "poprawne wskazanie utworzenia profilu pełnomocnika",
+          "poprawne powiązanie z podmiotem",
+          "poprawna i naturalna polszczyzna"
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:29.940826"
+    },
+    {
+      "question_id": 14,
+      "original_question": "W jaki sposób system weryfikuje poprawność danych wprowadzonych do sprawy?",
+      "similarity_score": 0.9533,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zgodna z kontekstem: opisuje sprawdzanie danych według reguł walidacji i generowanie komunikatów o wyniku lub błędach. Jest poprawna merytorycznie, choć zawiera lekkie rozszerzenie o „ustalone wzorce”, którego nie ma wprost w oczekiwanej odpowiedzi, ale nie stanowi to sprzeczności. Język jest poprawny i zrozumiały.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "lekko szersze ujęcie niż w kontekście („porównuje je z ustalonymi wzorcami”)"
+        ],
+        "strengths": [
+          "zgodność z ideą walidacji danych; poprawne wskazanie komunikatów o wyniku weryfikacji i błędach; dobra",
+          "naturalna forma językowa"
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:32.592334"
+    },
+    {
+      "question_id": 15,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy użytkownik skorzysta z opcji sortowania?",
+      "similarity_score": 0.9608,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zgodna z kontekstem: poprawnie wskazuje, że skutkiem opcji sortowania jest uporządkowanie danych według wybranego kryterium. Nie zawiera sprzeczności ani halucynacji, ale jest nieco mniej precyzyjna od odpowiedzi wzorcowej, ponieważ używa sformułowania „lista rejestracji” zamiast „rejestrów” i dodaje przykłady kryteriów bez naruszenia sensu. Język jest poprawny i zrozumiały, choć zdanie brzmi nieco nienaturalnie stylistycznie.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"mniej precyzyjne sformułowanie: „lista rejestracji” zamiast „rejestrów”\"",
+          "\"drobna niezręczność stylistyczna w konstrukcji zdania\""
+        ],
+        "strengths": [
+          "\"zgodność merytoryczna z kontekstem RAG\"",
+          "\"poprawne wskazanie rezultatu sortowania\"",
+          "\"brak halucynacji\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:35.439928"
+    },
+    {
+      "question_id": 16,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy użytkownik wprowadzi kod weryfikacyjny?",
+      "similarity_score": 0.996,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem i poprawnie wskazuje rezultat: zalogowanie użytkownika do aplikacji po wprowadzeniu poprawnego kodu weryfikacyjnego. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale ma drobny błąd językowy w formie „wejdzie poprawny kod weryfikacji” oraz nienaturalne „zalogowuje”, co obniża ocenę o 1 poziom.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"niepoprawna składnia: „wejdzie poprawny kod weryfikacji”\"",
+          "\"nienaturalna forma czasownika: „system zalogowuje go do aplikacji”\""
+        ],
+        "strengths": [
+          "\"zgodność merytoryczna z RAG\"",
+          "\"prawidłowe wskazanie skutku: dostęp do konta po wprowadzeniu kodu\"",
+          "\"brak sprzeczności i halucynacji\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:38.279502"
+    },
+    {
+      "question_id": 17,
+      "original_question": "Co jest warunkiem koniecznym do wyświetlenia komunikatu o błędzie?",
+      "similarity_score": 0.8794,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź zawiera halucynację: wprowadza warunek „aktywnego połączenia z EZd PUW” oraz „błędu synchronizacji”, których nie ma w dostarczonym kontekście RAG ani w oczekiwanej odpowiedzi. Merytorycznie jest więc sprzeczna z bazą wiedzy i nie odpowiada na pytanie w oparciu o udostępniony kontekst. Dodatkowo występuje błąd językowy: „Warunkiem konieczny” zamiast „Warunkiem koniecznym”.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"halucynacja: aktywne połączenie z EZd PUW i błąd synchronizacji nie wynikają z kontekstu\"",
+          "\"sprzeczność z oczekiwaną odpowiedzią o niepoprawnych parametrach w konfiguracji wymiany danych\"",
+          "\"błąd gramatyczny: 'Warunkiem konieczny'\""
+        ],
+        "strengths": [
+          "\"zwięzła forma\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:41.042005"
+    },
+    {
+      "question_id": 18,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy wprowadzono wszystkie wymagane dane i zatwierdzono zmiany?",
+      "similarity_score": 0.9019,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź wprowadza sprzeczny z kontekstem fakt: zamiast zapisu zmian i potwierdzenia aktualizacji danych kontrahenta mówi o utworzeniu naliczenia umownego i jego wyświetleniu w sekcji naliczeń. To jest halucynacja i bezpośrednia sprzeczność z oczekiwanym rezultatem z bazy wiedzy, więc zgodnie z zasadami ocena musi być najniższa.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "sprzeczność faktograficzna względem kontekstu RAG",
+          "wprowadzenie zmyślonego rezultatu „utworzenie naliczenia umownego”",
+          "pominięcie oczekiwanego potwierdzenia aktualizacji danych kontrahenta"
+        ],
+        "strengths": []
+      },
+      "timestamp": "2026-06-17T00:30:43.675634"
+    },
+    {
+      "question_id": 19,
+      "original_question": "Co się stanie, jeśli użytkownik spróbuje dodać aneks, mając sprawę w statusie „Zakończona”?",
+      "similarity_score": 0.9729,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: poprawnie wskazuje, że dodanie aneksu jest możliwe tylko dla sprawy w odpowiednim statusie, a dla innego statusu system zwraca błąd. Zmiana sformułowania „W realizacji” na „W trakcie realizacji” nie wprowadza tu sprzeczności faktograficznej, ale jest mniej precyzyjna względem oczekiwanego brzmienia. Językowo odpowiedź jest zrozumiała i poprawna, choć fraza „dodatek aneksu” brzmi nienaturalnie.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"mniej precyzyjne użycie nazwy statusu: „W trakcie realizacji” zamiast „W realizacji”\"",
+          "\"nienaturalne sformułowanie: „dodatek aneksu”\""
+        ],
+        "strengths": [
+          "\"poprawnie oddaje zasadę blokady dodawania aneksu poza statusem „W realizacji”\"",
+          "\"odpowiedź jest krótka",
+          "zrozumiała i zgodna z intencją pytania\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:46.784054"
+    },
+    {
+      "question_id": 20,
+      "original_question": "Co jest warunkiem koniecznym do przekazania dokumentu do EZD PUW?",
+      "similarity_score": 0.8983,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź wprowadza zmyślone i sprzeczne z kontekstem informacje: zamiast warunku koniecznego związanego z wypełnioną sprawą w Aplikacji RYNEK i wyborem dokumentu podaje „poprawne dane dokumentu” oraz „zatwierdzenie formularza”, czego nie ma w RAG. Dodatkowo zdanie jest językowo niepoprawne („Warunkiem koniecznością”, „do przekazanie”, „do systemu EZDU PUW”), choć to błąd wtórny wobec halucynacji merytorycznej.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"sprzeczność merytoryczna z oczekiwaną odpowiedzią\"",
+          "\"zmyślone warunki nieobecne w kontekście RAG\"",
+          "\"błąd gramatyczny: 'Warunkiem koniecznością'\"",
+          "\"błąd składniowy: 'do przekazanie'\"",
+          "\"niepoprawna nazwa: 'EZDU PUW'\""
+        ],
+        "strengths": [
+          "\"odpowiedź zachowuje ogólny temat przekazania dokumentu do EZD PUW\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:50.287630"
+    },
+    {
+      "question_id": 21,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy włączę tryb offline?",
+      "similarity_score": 0.9531,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje, że po włączeniu trybu offline system pobierze dokumenty i umożliwi ich edycję bez internetu. Nie zawiera halucynacji ani sprzeczności faktograficznych, a jedynie jest nieco mniej precyzyjna stylistycznie od wzorca; występuje też drobny błąd językowy („pobierzie”, „umożliwi edytowania”).",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"błąd ortograficzny: „pobierzie” zamiast „pobierze”\"",
+          "\"niepoprawna konstrukcja składniowa: „umożliwi edytowania” zamiast „umożliwi ich edytowanie”\""
+        ],
+        "strengths": [
+          "\"zgodność z kontekstem RAG\"",
+          "\"poprawne wskazanie rezultatu trybu offline\"",
+          "\"brak halucynacji\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:52.929535"
+    },
+    {
+      "question_id": 22,
+      "original_question": "Co jest warunkiem koniecznym do edytowania sprawy innego użytkownika?",
+      "similarity_score": 0.9331,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: poprawnie wskazuje, że warunkiem edycji są odpowiednie uprawnienia, a bez nich system blokuje edycję. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale dodaje nieco inną, bardziej ogólną formę komunikatu niż w kontekście. Język jest zrozumiały, choć pojawia się błąd składniowy: „Warunkiem koniecznymi”.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"błąd gramatyczny: 'Warunkiem koniecznymi' zamiast 'Warunkiem koniecznym'\"",
+          "\"dodanie sformułowania 'pokaże komunikat potwierdzający brak dostępu' jako parafrazy zamiast bezpośredniego 'komunikatu o stanie tylko do odczytu'\""
+        ],
+        "strengths": [
+          "\"zgodność z kluczową informacją o konieczności posiadania uprawnień\"",
+          "\"brak halucynacji i sprzeczności z kontekstem\"",
+          "\"odpowiedź jest krótka i zrozumiała\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:55.944581"
+    },
+    {
+      "question_id": 23,
+      "original_question": "W jaki sposób system weryfikuje uprawnienia użytkowników do raportu?",
+      "similarity_score": 0.9466,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zgodna z sensem oczekiwanej informacji: wskazuje na weryfikację przypisanych uprawnień przed udzieleniem dostępu do raportu. Nie pojawiają się halucynacje ani sprzeczności faktograficzne, ale odpowiedź jest mniej precyzyjna od wzorca, ponieważ nie odnosi się wprost do nadania uprawnień przez administratora i nie opisuje mechanizmu udostępniania raportu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"zbyt ogólne ujęcie mechanizmu weryfikacji\"",
+          "\"brak wzmianki",
+          "że uprawnienia są nadawane przez administratora\"",
+          "\"doprecyzowanie o możliwości edycji raportu wykracza poza kontekst",
+          "choć nie jest sprzeczne\""
+        ],
+        "strengths": [
+          "\"poprawna zgodność merytoryczna z kluczową ideą weryfikacji uprawnień\"",
+          "\"brak halucynacji i sprzeczności\"",
+          "\"poprawna",
+          "zrozumiała forma językowa\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:30:58.775213"
+    },
+    {
+      "question_id": 24,
+      "original_question": "Jak system reaguje, gdy wprowadzę nowe warunki płatności i zatwierdzę formularz aneksu?",
+      "similarity_score": 0.9273,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zgodna z kontekstem RAG i poprawnie wskazuje, że po wprowadzeniu nowych warunków płatności oraz zatwierdzeniu formularza system utworzy harmonogram zgodny z tymi warunkami. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale jest nieco mniej precyzyjna leksykalnie niż odpowiedź wzorcowa („harmonogram wpisów” zamiast „harmonogram wpłat”), co obniża jej dopasowanie.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "'„warunki płaceniowe” – nienaturalne sformułowanie; lepiej: „warunki płatności”'",
+          "'„harmonogram wpisów” – mniej precyzyjne niż „harmonogram wpłat”'"
+        ],
+        "strengths": [
+          "'zgodność merytoryczna z RAG'",
+          "'poprawne ujęcie reakcji systemu po zatwierdzeniu formularza'",
+          "'brak halucynacji'"
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:01.939309"
+    },
+    {
+      "question_id": 25,
+      "original_question": "Jak system reaguje, gdy wprowadzę daty i kwoty dla wpłat oraz zatwierdzę zmiany?",
+      "similarity_score": 0.9407,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem RAG i oczekiwaną odpowiedzią: poprawnie wskazuje zapisanie harmonogramu po wprowadzeniu dat i kwot oraz wygenerowanie potwierdzenia operacji. Nie zawiera żadnych sprzeczności ani zmyślonych informacji, a język jest poprawny, naturalny i zrozumiały.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zgodność z kontekstem",
+          "poprawne ujęcie zapisu harmonogramu",
+          "wskazanie potwierdzenia operacji",
+          "poprawna i naturalna polszczyzna"
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:04.403467"
+    },
+    {
+      "question_id": 26,
+      "original_question": "Co jest warunkiem koniecznym do zainicjowania procedury przeprowadzenia testów?",
+      "similarity_score": 0.8942,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź jest merytorycznie niezgodna z kontekstem: zamiast wskazanego w bazie warunku koniecznego podaje wprowadzenie warunków do formularza planu testów, co nie odpowiada oczekiwanej treści. Dodatkowo zawiera uproszczenia i zmianę sensu względem RAG, więc występuje halucynacja/sprzeczność faktograficzna. Językowo odpowiedź ma też błędy fleksyjne i stylistyczne.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"Warunek konieczny został podany niezgodnie z kontekstem RAG\"",
+          "\"pominięto informację o braku zgody Zamawiającego na wyłączenia\"",
+          "\"błędna forma: 'Warunkiem konieczny'\"",
+          "\"błędna forma: 'do zainiciowania'\"",
+          "\"błędna forma: 'procedur przeprowadzenia badań' zamiast testów\""
+        ],
+        "strengths": [
+          "\"odpowiedź odnosi się ogólnie do procesu uruchomienia testów\"",
+          "\"zachowano zbliżony temat odpowiedzi\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:07.418448"
+    },
+    {
+      "question_id": 27,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy administrator spróbuje przywrócić usunięty dokument?",
+      "similarity_score": 0.9176,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź zawiera sprzeczność faktograficzną: zamiast ustawić status dokumentu na „aktywny”, podaje „wcześniej usunięte”, co jest niezgodne z kontekstem RAG i oczekiwaną odpowiedzią. Dodatkowo stwierdzenie o tym, że „zweryfikowałaby się data ostatniej modifikacji”, jest nieprecyzyjne i językowo niepoprawne, choć główną przyczyną oceny jest błąd merytoryczny. W efekcie odpowiedź jest halucynacyjna i nie spełnia wymagań funkcjonalnych.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "sprzeczność z kontekstem: status powinien zostać ustawiony na „aktywny”",
+          "a nie „wcześniej usunięte”",
+          "błąd językowy: „modifikacji” zamiast „modyfikacji”",
+          "niepoprawna i nienaturalna konstrukcja „zweryfikowałaby się data”"
+        ],
+        "strengths": [
+          "nawiązanie do przywracania dokumentu i daty ostatniej modyfikacji"
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:10.216526"
+    },
+    {
+      "question_id": 28,
+      "original_question": "W jaki sposób system weryfikuje zgodność danych z wymaganiami licencyjnymi?",
+      "similarity_score": 0.9152,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje, że system weryfikuje zgodność komponentów i zakresów licencji z wymaganiami licencyjnymi. Jest jednak mniej precyzyjna niż oczekiwana odpowiedź, ponieważ dodaje element „przed zapisaniem informacji”, którego nie ma w kontekście jako warunku weryfikacji. Język jest poprawny i zrozumiały, choć pojawia się drobny błąd fleksyjny: „licencyjnym” zamiast „licencyjnymi”.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "drobny błąd językowy: „wymaganiami licencyjnym” powinno być „wymaganiami licencyjnymi”",
+          "lekkie uproszczenie i dopowiedzenie „przed zapisaniem informacji”"
+        ],
+        "strengths": [
+          "zgodność z kluczową zasadą weryfikacji zgodności z wymaganiami licencyjnymi",
+          "zwięzła i czytelna forma",
+          "brak halucynacji"
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:13.257614"
+    },
+    {
+      "question_id": 29,
+      "original_question": "Jak system weryfikuje sukces operacji resetowania wyboru?",
+      "similarity_score": 0.9227,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje na usunięcie wszystkich wybranych kombinacji oraz komunikat o pomyślnym zakończeniu operacji. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale jest nieco mniej precyzyjna od oczekiwanej odpowiedzi, bo nie mówi wprost o „zresetowaniu wyboru” i używa nieidealnej formy językowej.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"błąd gramatyczny: 'wybrana kombinacje' zamiast 'wybrane kombinacje'\"",
+          "\"nieprecyzyjne sformułowanie: 'generuje komunikat informujący o pomyślnej realizacji akcji' zamiast wprost o sukcesie resetowania wyboru\"",
+          "\"drobne uchybienie stylistyczne: 'z formularza naliczenie opłaty'\""
+        ],
+        "strengths": [
+          "\"zgodność z kluczowym sensem odpowiedzi\"",
+          "\"uwzględnienie usunięcia wszystkich wybranych kombinacji\"",
+          "\"uwzględnienie komunikatu o powodzeniu operacji\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:16.433600"
+    },
+    {
+      "question_id": 30,
+      "original_question": "Kto jest uprawniony do nadania statusu sprzeciwu wobec przetwarzania?",
+      "similarity_score": 0.9333,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź jest zasadniczo zgodna z kontekstem, bo wskazuje, że użytkownik aplikacji może nadać status sprzeciwu wobec przetwarzania, a system zapisuje tę informację. Jest jednak mniej precyzyjna od oczekiwanej odpowiedzi, ponieważ nie doprecyzowuje, że chodzi o użytkownika posiadającego uprawnienia do oznaczania danych w systemie. Język jest poprawny i zrozumiały, bez rażących błędów.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"brak precyzji: nie wskazano",
+          "że uprawnienie wynika z możliwości oznaczania danych w systemie\"",
+          "\"sformułowanie 'sprzeciwienia się przetwarzaniu swoich danych' jest nieco mniej naturalne niż oczekiwane brzmienie\""
+        ],
+        "strengths": [
+          "\"odpowiedź zachowuje zgodność merytoryczną z kontekstem\"",
+          "\"poprawnie wskazuje zapis informacji przez system\"",
+          "\"język jest czytelny i bez istotnych błędów\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:20.153090"
+    },
+    {
+      "question_id": 31,
+      "original_question": "Co jest warunkiem koniecznym do zapisania dokumentu w przypisanej Sprawie?",
+      "similarity_score": 0.954,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 2,
+        "justification": "Odpowiedź trafia w ogólny sens warunku zapisu dokumentu, ale zawiera błąd merytoryczny w nazwie przycisku: zamiast „Przekaż” podaje „Przesłanie”, co jest sprzeczne z kontekstem RAG. Dodatkowo występują błędy językowe i literówki („konieczny”, „zapisanie”, „komputerw”), które obniżają jakość odpowiedzi.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"sprzeczność faktograficzna: 'Przesłanie' zamiast 'Przekaż'\"",
+          "\"literówka: 'komputerw' zamiast 'komputera'\"",
+          "\"błąd gramatyczny: 'Warunkiem konieczny do zapisanie' zamiast poprawnej formy\"",
+          "\"niepoprawna forma stylistyczna zdania\""
+        ],
+        "strengths": [
+          "\"wskazanie wybrania pliku jako warunku zapisu dokumentu\"",
+          "\"odniesienie do zapisu dokumentu w Sprawie\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:23.729445"
+    },
+    {
+      "question_id": 32,
+      "original_question": "W jaki sposób system weryfikuje poprawność Identyfikatora KOS?",
+      "similarity_score": 0.9206,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 2,
+        "justification": "Odpowiedź częściowo trafia w temat, ale wprowadza informacje nieobecne w kontekście: porównywanie z danymi w bazie oraz sprawdzanie formatu nie wynikają z dostarczonych materiałów. Zgodnie z oczekiwanym kontekstem system ma jedynie sprawdzać, czy Identyfikator KOS został poprawnie wprowadzony przed rozpoczęciem wymiany danych, więc występuje istotna niezgodność merytoryczna. Dodatkowo forma językowa zawiera błąd gramatyczny: „weryfikuję” zamiast „weryfikuje”.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"halucynacja: porównywanie identyfikatora z danymi w bazie nie wynika z kontekstu\"",
+          "\"halucynacja: zastosowanie odpowiedniego formatu nie wynika z kontekstu\"",
+          "\"niezgodność z oczekiwaną odpowiedzią: brak informacji o sprawdzaniu poprawności wprowadzenia przed wymianą danych\"",
+          "\"błąd językowy: 'weryfikuję' zamiast 'weryfikuje'\""
+        ],
+        "strengths": [
+          "\"odpowiedź dotyczy weryfikacji Identyfikatora KOS\"",
+          "\"zachowuje zrozumiałą formę zdania\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:27.019073"
+    },
+    {
+      "question_id": 33,
+      "original_question": "Kto jest uprawniony do wznowienia sprawy w systemie?",
+      "similarity_score": 0.929,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zgodna z kontekstem: wskazuje, że wznowienie dotyczy użytkownika mającego dostęp do sprawy i opisuje skutek w postaci zmiany statusu na aktywny. Jest jednak nieco mniej precyzyjna od oczekiwanej odpowiedzi, ponieważ nie mówi wprost, że chodzi o użytkownika mającego sprawę archiwalną. Językowo odpowiedź jest poprawna i zrozumiała.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"brak precyzji: nie wskazano wprost",
+          "że chodzi o sprawę archiwalną\"",
+          "\"nieliczne",
+          "drobne niezgrabności stylistyczne: 'prawo do wyboru opcji wznowienie'\""
+        ],
+        "strengths": [
+          "\"zgodność merytoryczna z kontekstem\"",
+          "\"poprawne wskazanie skutku wznowienia sprawy\"",
+          "\"poprawna i zrozumiała forma językowa\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:29.755137"
+    },
+    {
+      "question_id": 34,
+      "original_question": "Jak system reaguje, gdy użytkownik spróbuje edytować dokument w statusie Sprawy Zakończona?",
+      "similarity_score": 0.963,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź zawiera sprzeczność faktograficzną: zamiast statusu „Sprawy Zakończona” pojawia się „Sprawę Zakończyć”, co zmienia sens i nie odpowiada kontekstowi RAG. Dodatkowo występuje błąd językowy/ortograficzny („możliwosci”), a mimo zgodnej ogólnej idei nie zachowano wiernie oczekiwanego brzmienia i znaczenia.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"błędny status: „Sprawę Zakończyć” zamiast „Sprawy Zakończona”\"",
+          "\"błąd ortograficzny: „możliwosci”\"",
+          "\"nieprecyzyjne sformułowanie: „zmienić treść dokumentu” zamiast ogólnego „edytować dokument”\""
+        ],
+        "strengths": [
+          "\"zachowana ogólna intencja odpowiedzi\"",
+          "\"poprawnie wskazano brak możliwości wykonania operacji\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:32.752009"
+    },
+    {
+      "question_id": 35,
+      "original_question": "Co jest warunkiem koniecznym do potwierdzenia, że wjazd pojazdu jest dozwolony?",
+      "similarity_score": 0.9344,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź trafia w główną ideę kontekstu, bo wskazuje na konieczność posiadania ważnego zezwolenia, jednak zamiast kluczowej weryfikacji identyfikatora pojazdu przez system podaje ogólnikowo „wprowadzenie prawidłowych danych pojazdu”. Nie ma tu halucynacji ani sprzeczności, ale jest istotne uproszczenie merytoryczne oraz zauważalne błędy językowe i gramatyczne.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "'błąd fleksyjny: „Warunkiem konieczny” zamiast „Warunkiem koniecznym”'",
+          "'błąd składniowy: „do potwierdzenie” zamiast „do potwierdzenia”'",
+          "'błąd ortograficzny: „zezwlenia” zamiast „zezwolenia”'",
+          "'błąd składniowy: „na wyznacza drogę” zamiast „na wyznaczoną drogę”'",
+          "'istotne pominięcie kluczowego elementu: weryfikacji identyfikatora pojazdu przez system'"
+        ],
+        "strengths": [
+          "'wskazanie ważnego zezwolenia jako warunku'",
+          "'odpowiedź pozostaje zasadniczo zgodna z tematem'"
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:36.086498"
+    },
+    {
+      "question_id": 36,
+      "original_question": "Co jest warunkiem koniecznym do wyświetlenia nowego obiektu w lokalizacji na mapie?",
+      "similarity_score": 0.9595,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest zgodna z kontekstem RAG i poprawnie wskazuje dwa warunki konieczne: posiadanie warstwy mapy z dodanym obiektem oraz załadowanie widoku mapy przez użytkownika. Nie zawiera halucynacji ani sprzeczności merytorycznych, a język jest poprawny i zrozumiały.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "poprawna zgodność z kontekstem; pełne ujęcie warunków koniecznych; jasna i naturalna forma językowa"
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:38.565047"
+    },
+    {
+      "question_id": 37,
+      "original_question": "Jak system reaguje, gdy użytkownik zatwierdzi zmiany w formularzu?",
+      "similarity_score": 0.9821,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: opisuje zatwierdzenie zmian po edycji formularza oraz czas nieprzekraczający 3 sekund. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale jest mniej precyzyjna niż wzorzec, bo nie wspomina o aktualizacji danych w systemie. Dodatkowo zawiera drobne błędy językowe i literówki, które obniżają jakość, choć nie utrudniają pełnego zrozumienia.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"„edytów” zamiast „edycji”\"",
+          "\"„formularzy” zamiast „formularzu”\"",
+          "\"„sekunnd” - literówka\"",
+          "\"brak wzmianki o aktualizacji danych w systemie\""
+        ],
+        "strengths": [
+          "\"zgodność z główną treścią kontekstu\"",
+          "\"zachowanie wymaganego czasu 3 sekund\"",
+          "\"czytelny sens wypowiedzi\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:41.664144"
+    },
+    {
+      "question_id": 38,
+      "original_question": "Co jest warunkiem koniecznym do pobrania raportu w formacie dokumentu biurowego?",
+      "similarity_score": 0.9408,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź zawiera halucynację i sprzeczność z oczekiwanym wynikiem: zamiast wskazać wcześniejsze wygenerowanie raportu oraz zaznaczenie opcji zapisu przez administratora, podaje „gotowy zestaw danych” i „wybór opcji pobrania przez analityka”. Dodatkowo odpowiedź nie uwzględnia kluczowego warunku z kontekstu i jest językowo niepoprawna („Warunkiem koniecznością do pobranie”).",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"sprzeczność faktograficzna względem oczekiwanej odpowiedzi\"",
+          "\"halucynacja: rola analityka nie występuje w kontekście\"",
+          "\"pominięcie kluczowego warunku: wcześniejsze wygenerowanie raportu\"",
+          "\"pominięcie kluczowego warunku: zaznaczenie opcji zapisu przez administratora\"",
+          "\"błąd gramatyczny i fleksyjny: 'Warunkiem koniecznością do pobranie raportu'\""
+        ],
+        "strengths": [
+          "\"odpowiedź próbuje wskazać",
+          "że do pobrania potrzebny jest pewien stan gotowości danych\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:44.834396"
+    },
+    {
+      "question_id": 39,
+      "original_question": "Jak system weryfikuje próbę edytowania zablokowanego fragmentu szablonu?",
+      "similarity_score": 0.9262,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje, że przy próbie edycji zablokowanego fragmentu system reaguje komunikatem o braku możliwości/ uprawnień do edycji. Jest jednak nieco bardziej ogólna niż oczekiwana odpowiedź i nie odtwarza wprost sformułowania o błędzie oraz braku uprawnień. Dodatkowo występuje błąd językowy: „weryfikuję” zamiast „weryfikuje”.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"błąd językowy: 'weryfikuję' powinno być 'weryfikuje'\"",
+          "\"odpowiedź jest zbyt ogólna względem oczekiwanego sformułowania\"",
+          "\"brak dosłownego wskazania komunikatu o błędzie\""
+        ],
+        "strengths": [
+          "\"zgodność merytoryczna z kontekstem\"",
+          "\"poprawne wskazanie braku uprawnień do edycji\"",
+          "\"jasny i zrozumiały przekaz\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:48.330221"
+    },
+    {
+      "question_id": 40,
+      "original_question": "Jak system reaguje, gdy użytkownik spróbuje usunąć dokument w statusie Sprawy Zakończona?",
+      "similarity_score": 0.9809,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: opisuje brak możliwości usunięcia dokumentu w statusie „Sprawy Zakończona” i wyświetlenie odpowiedniego komunikatu. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale ma zauważalne błędy językowe i literówki, które obniżają jakość formy.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"usunięċ\" zamiast \"usunąć\"",
+          "\"Sprawę Zakończyoną\" zamiast \"Sprawy Zakończona\"",
+          "\"możliwościach\" zamiast \"możliwości\"",
+          "nienaturalna składnia"
+        ],
+        "strengths": [
+          "\"zgodność z oczekiwaną reakcją systemu\"",
+          "\"uwzględnienie komunikatu o braku możliwości wykonania operacji\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:51.453814"
+    },
+    {
+      "question_id": 41,
+      "original_question": "Jak system reaguje, gdy użytkownik wybierze opcję 'rysuj na mapie'?",
+      "similarity_score": 0.9424,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź zawiera sprzeczności z kontekstem: zmienia nazwę systemu na „ISDAP” zamiast „ISDP” oraz parafrazuje funkcję w sposób niezgodny z opisem akceptacji. Dodatkowo pomija kluczowy element reakcji systemu po wyborze opcji, czyli otwarcie systemu ISDP w nowym oknie przeglądarki, a sformułowanie jest zbyt ogólne i częściowo nieprecyzyjne.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"błędna nazwa systemu: 'ISDAP' zamiast 'ISDP'\"",
+          "\"niezgodna i zniekształcona nazwa funkcji: 'rysować na mapach' zamiast 'rysuj na mapie'\"",
+          "\"pominięcie informacji o otwarciu ISDP w nowym oknie przeglądarki\"",
+          "\"nadmierne uproszczenie odpowiedzi względem kontekstu\""
+        ],
+        "strengths": [
+          "\"odnosi się do aktywacji narzędzi rysowania\"",
+          "\"zachowuje ogólny sens rozpoczęcia rysowania na mapie\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:54.439426"
+    },
+    {
+      "question_id": 42,
+      "original_question": "Jak system reaguje, gdy użytkownik wybiera opcję dołączenia załączników w formularzu aneksu?",
+      "similarity_score": 0.9706,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie oddaje główną reakcję systemu: umożliwienie wyboru pliku z lokalnego urządzenia. Jest też użyteczna i nie zawiera halucynacji, ale nie odtwarza wprost oczekiwanego elementu o wyświetleniu odpowiedniego interfejsu do selekcji pliku oraz używa nieco mniej precyzyjnego sformułowania. Językowo jest poprawna, choć widoczny jest drobny błąd fleksyjny („w formularzy” zamiast „w formularzu”).",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "„w formularzy” zamiast „w formularzu”",
+          "brak bezpośredniego wskazania na wyświetlenie interfejsu do selekcji pliku"
+        ],
+        "strengths": [
+          "zgodność merytoryczna z kontekstem",
+          "brak halucynacji",
+          "jasne opisanie możliwości wyboru i selekcji plików"
+        ]
+      },
+      "timestamp": "2026-06-17T00:31:57.793398"
+    },
+    {
+      "question_id": 43,
+      "original_question": "Co jest warunkiem koniecznym do wyświetlenia szczegółowych informacji dotyczących konkretnej Sprawy?",
+      "similarity_score": 0.9389,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 2,
+        "justification": "Odpowiedź częściowo trafia w sens, że potrzebne jest wcześniejsze otwarcie listy spraw, ale pomija kluczowy element z kontekstu: konieczność posiadania zestawienia dokumentów oraz wybrania konkretnej Sprawy z tej listy. Dodatkowo sformułowanie „warunkiem konieczny” jest niepoprawne gramatycznie, a „wyświetlenie szczegółowych danych dotyczących konkretnego przypadku” jest mniej precyzyjne niż wymagane „szczegółowe informacje dotyczące konkretnej Sprawy”.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"pominięcie kluczowej informacji o zestawieniu dokumentów i wyborze konkretnej Sprawy\"",
+          "\"nieprecyzyjne ujęcie warunku koniecznego\"",
+          "\"błąd gramatyczny: „warunkiem konieczny” zamiast „warunkiem koniecznym”\"",
+          "\"nie do końca zgodne słownictwo z kontekstem\""
+        ],
+        "strengths": [
+          "\"zachowana ogólna intencja odpowiedzi\"",
+          "\"wskazanie potrzeby wcześniejszego otwarcia listy spraw\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:00.883898"
+    },
+    {
+      "question_id": 44,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy użytkownik wprowadza daty w formacie 'od… do…'?",
+      "similarity_score": 0.893,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 2,
+        "justification": "Odpowiedź jest zgodna tylko częściowo: poprawnie wskazuje, że system ma wyświetlić okres w dokumencie, ale nie podaje oczekiwanego, konkretnego rezultatu z kontekstu, czyli dokładnej formy „w dniach od 1 czerwca 2023 r. do 17 lipca 2024 r.”. Jest też zbyt ogólna i nieprecyzyjna względem pytania, przez co jej użyteczność jest ograniczona. Językowo odpowiedź jest zrozumiała, choć zawiera nienaturalne sformułowanie „w dokumentie”.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"brak konkretnej odpowiedzi zgodnej z kontekstem RAG\"",
+          "\"zbyt ogólne i szablonowe sformułowanie\"",
+          "\"błąd językowy: „w dokumentie”\""
+        ],
+        "strengths": [
+          "\"wskazuje",
+          "że system ma wyświetlić okres w dokumencie\"",
+          "\"brak jawnych sprzeczności faktograficznych\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:03.698586"
+    },
+    {
+      "question_id": 45,
+      "original_question": "Jak system reaguje, gdy zmienię dane kontrahenta i zatwierdzę?",
+      "similarity_score": 0.934,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: po zmianie danych i zatwierdzeniu system zapisuje zmiany oraz potwierdza aktualizację. Nie zawiera halucynacji ani sprzeczności, ale jest mniej precyzyjna niż odpowiedź wzorcowa i ma drobne błędy językowe oraz literówki utrudniające odbiór.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"literówki i błędy zapisu: „kontratena”",
+          "„kontrahента”",
+          "„aktualizacje”\"",
+          "\"niezgrabna składnia: „w formularzu edytowaniu”\"",
+          "\"brak wyraźnego wskazania komunikatu o sukcesie wprost",
+          "tylko ogólne potwierdzenie\""
+        ],
+        "strengths": [
+          "\"zgodność z kluczowym sensem odpowiedzi\"",
+          "\"poprawne wskazanie zapisu zmian i potwierdzenia aktualizacji\"",
+          "\"brak sprzeczności z RAG\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:06.458718"
+    },
+    {
+      "question_id": 46,
+      "original_question": "Co jest warunkiem koniecznym do skopiowania dokumentu do katalogu?",
+      "similarity_score": 0.9259,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 2,
+        "justification": "Odpowiedź częściowo trafia w sens oczekiwanej informacji, bo wskazuje na wybór konkretnego dokumentu, ale dodaje warunek posiadania dostępu do katalogu jako konieczny, czego nie ma w odpowiedzi wzorcowej i co zmienia znaczenie merytoryczne. Dodatkowo zawiera błędy językowe i literówki, które obniżają jakość, ale nie czynią przekazu całkowicie niezrozumiałym.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"Dodanie niepotwierdzonego warunku: posiadanie dostępu do katalogu jako warunek konieczny\"",
+          "\"Nieprecyzyjne sformułowanie „wybór konkretnego dokumentu do skopie”\"",
+          "\"Błąd ortograficzny: „skopijowania”\"",
+          "\"Błąd gramatyczny: „Warunkiem koniecznością”\""
+        ],
+        "strengths": [
+          "\"Wskazanie",
+          "że trzeba wybrać konkretny dokument\"",
+          "\"Odpowiedź odnosi się do kopiowania dokumentu do katalogu\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:09.435210"
+    },
+    {
+      "question_id": 47,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy dane Kontrahenta nie zostały zweryfikowane w RBO?",
+      "similarity_score": 0.9159,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje, że system poprosi o potwierdzenie kontynuacji procesu na podstawie danych bez weryfikacji w RBO. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale jest nieco mniej precyzyjna niż oczekiwana odpowiedź i ma drobny błąd językowy („zweryfkowane”, „o potwierdzeniu”).",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"drobny błąd ortograficzny: „zweryfkowane” zamiast „zweryfikowane”\"",
+          "\"nieco nienaturalna składnia: „o potwierdzeniu chęci” zamiast „potwierdzenia chęci”\"",
+          "\"brak wyraźnego wskazania na informowanie o braku weryfikacji\""
+        ],
+        "strengths": [
+          "\"zgodność merytoryczna z kontekstem RAG\"",
+          "\"poprawnie oddaje konieczność potwierdzenia kontynuacji procesu\"",
+          "\"brak halucynacji\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:15.105624"
+    },
+    {
+      "question_id": 48,
+      "original_question": "W jaki sposób system weryfikuje, czy Teren powinien być uwzględniony w poszukiwaniach wydarzeń?",
+      "similarity_score": 0.963,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź zawiera sprzeczność faktograficzną względem kontekstu: zamiast słownika „Tereny wyłączone z powiadomień” wskazuje „Terminy wyłączone”, co zmienia znaczenie i wprowadza nieprawidłowy element. Dodatkowo mówi o „porównaniach dat”, podczas gdy pytanie dotyczy weryfikacji, czy Teren ma być uwzględniony w poszukiwaniach wydarzeń. Językowo odpowiedź jest zrozumiała, ale merytoryczny błąd jest krytyczny.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"błędna nazwa słownika: 'Terminy wyłączone' zamiast 'Tereny wyłączone z powiadomień'\"",
+          "\"nieprecyzyjne ujęcie procesu weryfikacji\"",
+          "\"błędna składnia: 'sprawdza obecność Tereny'\""
+        ],
+        "strengths": [
+          "\"odpowiedź zachowuje ogólny sens wykluczania Terenu z wyszukiwania\"",
+          "\"jest krótka i w większości zrozumiała\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:18.110030"
+    },
+    {
+      "question_id": 49,
+      "original_question": "Kto jest uprawniony do otrzymania komunikatu z komentarzem w powiadomieniach użytkownika?",
+      "similarity_score": 0.9678,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje nowego użytkownika, który otrzymuje dostęp do szablonu, oraz odnosi się do komunikatu z zapisanym komentarzem. Nie zawiera halucynacji ani sprzeczności faktograficznych; różni się jedynie redakcyjnie od odpowiedzi oczekiwanej. Język jest poprawny i zrozumiały, choć pojawia się drobna niepoprawność fleksyjna „danego szablony” zamiast „danego szablonu”, która nie obniża jakości poniżej poziomu 5 w tym przypadku.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"danej szablony\" -> \"danego szablonu\""
+        ],
+        "strengths": [
+          "\"zgodność z kontekstem RAG\"",
+          "\"poprawne wskazanie nowego użytkownika jako uprawnionego\"",
+          "\"brak halucynacji\"",
+          "\"czytelna i zwięzła forma\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:20.829296"
+    },
+    {
+      "question_id": 50,
+      "original_question": "Co się stanie, jeśli użytkownik nie wybierze żadnej zmiany z historii zmian?",
+      "similarity_score": 0.8801,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź modelu nie odpowiada na pytanie i wprowadza treść nieobecną w kontekście RAG, m.in. „opcję wygenerowania raporty” oraz warunek o „niezmiennych informacjach”, których nie ma w bazie wiedzy. Zamiast poprawnie wskazać, że system nie wyświetli szczegółów i pozostawi użytkownika na liście zmian bez dodatkowych informacji, odpowiedź jest merytorycznie sprzeczna z oczekiwanym zachowaniem.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"halucynacja: dodanie opcji wygenerowania raportu\"",
+          "\"halucynacja: warunek o niezmiennych informacjach\"",
+          "\"nietrafiona odpowiedź na pytanie użytkownika\"",
+          "\"błędy językowe: „wygenerowania raporty”",
+          "„system wyświetlić”\""
+        ],
+        "strengths": [
+          "\"brak\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:23.539687"
+    },
+    {
+      "question_id": 51,
+      "original_question": "Co jest warunkiem koniecznym do zmiany stanu sprawy na 'zakończona'?",
+      "similarity_score": 0.8605,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź zawiera halucynację: dodaje warunek „wyboru przyczyny zamknięcia”, którego nie ma w dostarczonym kontekście RAG ani w oczekiwanej odpowiedzi. Zamiast zgodnie z kontekstem wskazać, że warunkiem jest zakończenie realizacji aktywnej sprawy przez kontrahenta, model wprowadza sprzeczne i niepotwierdzone informacje. Językowo odpowiedź jest poprawna, ale błąd merytoryczny ma charakter krytyczny i dyskwalifikuje ją do poziomu 1.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "sprzeczność z kontekstem RAG",
+          "halucynacja: „wybór przyczyny zamknięcia”",
+          "pominięcie kluczowej informacji o zakończeniu realizacji aktywnej sprawy przez kontrahenta"
+        ],
+        "strengths": [
+          "poprawna forma językowa",
+          "czytelna i zwięzła wypowiedź"
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:26.277938"
+    },
+    {
+      "question_id": 52,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy zainicjuję proces generowania aneksu?",
+      "similarity_score": 0.9653,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zasadniczo zgodna z oczekiwanym rezultatem: wskazuje na wygenerowanie dokumentu aneksu na podstawie uzgodnienia oraz jego otwarcie w edytorze. Nie zawiera halucynacji ani sprzeczności merytorycznych, ale jest nieco mniej precyzyjna językowo i stylistycznie niż wersja referencyjna, przez co traci na jakości.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"niepoprawna forma: „proces generowanie” zamiast „proces generowania”\"",
+          "\"niepoprawna forma: „dokument aneksy” zamiast „dokument aneksu”\"",
+          "\"niepoprawna forma: „w edycie” zamiast „w edytorze”\"",
+          "\"nieco niezręczna składnia zdania\""
+        ],
+        "strengths": [
+          "\"zachowana kluczowa intencja odpowiedzi\"",
+          "\"brak sprzeczności faktograficznych\"",
+          "\"odpowiedź pozostaje zrozumiała\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:28.986404"
+    },
+    {
+      "question_id": 53,
+      "original_question": "Co się stanie, jeśli potwierdzę dokonane zmiany w przeglądzie uprawnień?",
+      "similarity_score": 0.9314,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: po potwierdzeniu zmian system przekazuje informację zwrotną wszystkim użytkownikom, których uprawnienia zostały zmodyfikowane. Zachowuje też sens oczekiwanej odpowiedzi, mimo drobnej redakcyjnej różnicy („prawa dostępu” zamiast „uprawnienia”); język jest zrozumiały i poprawny.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zgodność z kontekstem RAG",
+          "poprawne ujęcie skutku potwierdzenia zmian",
+          "zrozumiała i naturalna forma językowa"
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:31.507798"
+    },
+    {
+      "question_id": 54,
+      "original_question": "Co jest warunkiem koniecznym do uzyskania listy obrębów?",
+      "similarity_score": 0.9216,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje na konieczność poprawnego podania jednostki ewidencyjnej oraz wybrania opcji pobrania obrębów. Nie zawiera halucynacji ani sprzeczności, ale jest nieco mniej precyzyjna od oczekiwanej odpowiedzi i ma błąd językowy („koniecznymi”, „ewiencyjnej”), co obniża ocenę.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"błąd gramatyczny: „Warunkiem koniecznymi” zamiast „Warunkiem koniecznym”\"",
+          "\"błąd ortograficzny: „ewiencyjnej” zamiast „ewidencyjnej”\"",
+          "\"niepełna precyzja: brak wyraźnego wskazania",
+          "że jednostka musi być poprawnie wprowadzona przed wybraniem opcji\""
+        ],
+        "strengths": [
+          "\"zgodność z kontekstem merytorycznym\"",
+          "\"wskazanie poprawnej jednostki ewidencyjnej jako warunku\"",
+          "\"zachowanie sensu odpowiedzi oczekiwanej\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:34.629093"
+    },
+    {
+      "question_id": 55,
+      "original_question": "Jak system reaguje, gdy wybiorę działkę z listy działek?",
+      "similarity_score": 0.9476,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź jest ogólnie zgodna z oczekiwanym sensem: mówi o wyświetleniu działki na interaktywnej mapie i ułatwieniu zrozumienia jej położenia. Zawiera jednak istotne odejście od wzorca, dodając informację o „punkcie” i „mapie geograficznej”, której nie ma w kontekście, oraz ma drobny błąd literowy („interaktywej”).",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"dodatkowy szczegół: „jako punkt” i „mapa geograficzna” nie wynikają wprost z kontekstu\"",
+          "\"błąd ortograficzny: „interaktywej” zamiast „interaktywnej”\"",
+          "\"odpowiedź nie jest wiernym odwzorowaniem oczekiwanego brzmienia\""
+        ],
+        "strengths": [
+          "\"zachowuje poprawny główny sens odpowiedzi\"",
+          "\"jest zrozumiała i logiczna\"",
+          "\"nie zawiera sprzeczności z kontekstem\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:37.540304"
+    },
+    {
+      "question_id": 56,
+      "original_question": "W jaki sposób system weryfikuje obecność innych Spraw na Terenie?",
+      "similarity_score": 0.969,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zgodna z kontekstem merytorycznym: opisuje analizę danych dotyczących Terenu i zakresu czasowego oraz sprawdzanie bazy danych pod kątem innych Spraw. Nie zawiera halucynacji ani sprzeczności z RAG, ale jest mniej precyzyjna niż odpowiedź wzorcowa i ma drobne błędy językowe.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"literówka/niepoprawna forma: 'weryfikuję' zamiast 'weryfikuje'\"",
+          "\"niepoprawna końcówka: 'Tereny' zamiast 'Terenu'\"",
+          "\"nieco niezgrabna składnia\""
+        ],
+        "strengths": [
+          "\"zachowana zgodność merytoryczna z kontekstem\"",
+          "\"uwzględnienie Terenu i zakresu czasowego\"",
+          "\"jasny opis mechanizmu sprawdzania\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:40.255472"
+    },
+    {
+      "question_id": 57,
+      "original_question": "Jak system reaguje, gdy zażądnię podglądu dokumentów dla wybranej sprawy?",
+      "similarity_score": 0.973,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem RAG i oczekiwaną odpowiedzią: system ma wyświetlić listę wszystkich dokumentów przypisanych do wybranej sprawy niezależnie od statusu. Nie zawiera sprzeczności ani halucynacji, a drobne różnice redakcyjne („dostępnych”, „aktualny stan”) nie zmieniają sensu merytorycznego. Język jest poprawny i naturalny.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zgodność merytoryczna z kontekstem",
+          "pełne pokrycie kluczowej informacji",
+          "poprawna i zrozumiała forma językowa"
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:42.871532"
+    },
+    {
+      "question_id": 58,
+      "original_question": "Jak system reaguje, gdy użytkownik wpisze adres e-mail zawierający znak '@'?",
+      "similarity_score": 0.9444,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje, że adres e-mail zawierający znak „@” zostanie zaakceptowany jako prawidłowy. Nieco odbiega stylistycznie od wzorca i zawiera drobny błąd językowy/ortograficzny („zaakcetuje”), ale nie wpływa to na zrozumienie przekazu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "literówka: „zaakcetuje” zamiast „zaakceptuje”",
+          "niezgrabna konstrukcja „zawierające znak ' @ '”"
+        ],
+        "strengths": [
+          "zgodność z kontekstem RAG",
+          "poprawne wskazanie akceptacji adresu z '@'",
+          "czytelna odpowiedź"
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:45.487146"
+    },
+    {
+      "question_id": 59,
+      "original_question": "Kto jest uprawniony do ustalania harmonogramu wpłat?",
+      "similarity_score": 0.9051,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 2,
+        "justification": "Odpowiedź jest zbyt luźnym parafrazowaniem i nie oddaje precyzyjnie oczekiwanej informacji, że uprawniony jest wyłącznie użytkownik mający dostęp do formularza ustalania harmonogramu. Dodatkowo pojawia się nieuzasadniony, potencjalnie zmyślony element „Ryunek” oraz nienaturalna fraza „harmonogram wpisywanych wpłat”, co obniża poprawność merytoryczną i językową.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"nieprecyzyjne wskazanie uprawnionej osoby\"",
+          "\"dodanie nieuzasadnionego terminu 'Ryunek'\"",
+          "\"nienaturalne i niejasne sformułowanie 'harmonogram wpisywanych wpłat'\"",
+          "\"brak jednoznacznego odniesienia do dostępu do formularza\""
+        ],
+        "strengths": [
+          "\"odpowiedź dotyczy ogólnego tematu ustalania harmonogramu wpłat\"",
+          "\"jest zrozumiała na poziomie ogólnym\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:48.466058"
+    },
+    {
+      "question_id": 60,
+      "original_question": "Jak system weryfikuje uwagi dodane przez dyrektora?",
+      "similarity_score": 0.9599,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: uwagi dyrektora są zapisywane, a dalsze przekazanie dokumentu jest wstrzymywane. Obniżenie oceny wynika z zauważalnych błędów językowych i niezręcznej składni („do pracownikowi merytorysnemu”, „jeśli istnieją zastrzeżenie”), które pogarszają profesjonalny odbiór.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"błąd fleksyjny i składniowy: „do pracownikowi merytorysnemu”\"",
+          "\"błąd liczby: „jeśli istnieją zastrzeżenie”\"",
+          "\"niezgrabna",
+          "mało naturalna forma językowa\""
+        ],
+        "strengths": [
+          "\"zgodność z kontekstem RAG\"",
+          "\"prawidłowe wskazanie zapisu uwag i wstrzymania przekazania dokumentu\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:51.098232"
+    },
+    {
+      "question_id": 61,
+      "original_question": "Co jest warunkiem koniecznym do aktualizacji szablonu o nowe elementy?",
+      "similarity_score": 0.9533,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem i poprawnie wskazuje, że konieczne jest dodanie pola do szablonu oraz zapisanie zmian. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale ma zauważalne błędy językowe i fleksyjne, przez co brzmi niepoprawnie stylistycznie.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"błędy językowe: „Warunkiem koniecznością”\"",
+          "\"błędy fleksyjne i składniowe: „do aktualizacja”",
+          "„szablony”",
+          "„nowe elementu”",
+          "„szabionu”\"",
+          "\"niepoprawna i nienaturalna forma językowa\""
+        ],
+        "strengths": [
+          "\"zgodność merytoryczna z kontekstem RAG\"",
+          "\"wskazanie właściwego warunku: dodanie pola i zapisanie zmian\"",
+          "\"brak halucynacji\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:53.934517"
+    },
+    {
+      "question_id": 62,
+      "original_question": "Co się stanie, jeśli użytkownik próbuje pobrać raport przed jego wygenerowaniem?",
+      "similarity_score": 0.916,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: poprawnie wskazuje, że raport nie może zostać pobrany przed wcześniejszym wygenerowaniem. Zachowuje sens oczekiwanej odpowiedzi, choć używa nieco innej redakcji („zatwierdzenie generacji” zamiast bezpośredniego komunikatu o braku dostępności), co nie obniża oceny. Językowo wypowiedź jest poprawna i zrozumiała.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zgodność z kontekstem",
+          "poprawne wskazanie blokady pobrania przed wygenerowaniem",
+          "poprawna i naturalna polszczyzna"
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:56.450422"
+    },
+    {
+      "question_id": 63,
+      "original_question": "Kto jest uprawniony do dokonania zmian dotyczących rezerwacji?",
+      "similarity_score": 0.9564,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 2,
+        "justification": "Odpowiedź częściowo trafia w temat, ale wprowadza nieuprawnioną informację o „odpowiednich rolach”, której nie ma w kontekście RAG. Zgodnie z bazą wiedzy zmian dokonuje użytkownik aplikacji mający otwartą rezerwację i działający na prośbę Kontrahenta, a ten warunek został pominięty. Dodatkowo występuje błąd językowy/ortograficzny w słowie „rezerwaicji”.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"dodanie niepotwierdzonej w RAG informacji o wymaganych rolach\"",
+          "\"pominięcie kluczowego warunku: zmiany na prośbę Kontrahenta\"",
+          "\"błąd ortograficzny: 'rezerwaicji'\""
+        ],
+        "strengths": [
+          "\"wskazanie użytkownika z dostępem do otwartej rezerwacji\"",
+          "\"odpowiedź jest ogólnie zrozumiała\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:32:59.884162"
+    },
+    {
+      "question_id": 64,
+      "original_question": "W jaki sposób system weryfikuje dodanie załącznika do sprawy?",
+      "similarity_score": 0.924,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 2,
+        "justification": "Odpowiedź zawiera niezweryfikowane z kontekstem założenia o konieczności posiadania odpowiednich uprawnień do edycji zawartości sprawy, czego nie ma w RAG i co stanowi halucynację. Dodatkowo nie odpowiada precyzyjnie na pytanie o sposób weryfikacji, który według kontekstu polega na potwierdzeniu dodania pliku po akcji dołączenia na otwartej sprawie.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"dodanie niepotwierdzonego z RAG wymagania o odpowiednich uprawnieniach\"",
+          "\"zbyt duże odejście od oczekiwanej",
+          "konkretnej odpowiedzi\"",
+          "\"brak wyraźnego odniesienia do weryfikacji na otwartej sprawie\""
+        ],
+        "strengths": [
+          "\"odpowiedź jest zrozumiała językowo\"",
+          "\"zawiera element zgodny z kontekstem: potwierdzenie dodania załącznika\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:33:02.680295"
+    },
+    {
+      "question_id": 65,
+      "original_question": "Co się stanie, jeśli użytkownik nie wprowadzi wszystkich wymaganych danych w formularzu do generowania umowy?",
+      "similarity_score": 0.9658,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z oczekiwanym sensem: opisuje, że brak wymaganych danych powoduje błąd i wstrzymanie generacji umowy. Nie zawiera halucynacji ani sprzeczności, ale jest nieco bardziej ogólna niż wzorzec, ponieważ nie mówi wprost, że system „nie wygeneruje umowy”. Język jest poprawny i naturalny.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "nieco większa ogólność niż w odpowiedzi wzorcowej"
+        ],
+        "strengths": [
+          "zgodność merytoryczna z kontekstem",
+          "brak sprzeczności i halucynacji",
+          "poprawna polszczyzna"
+        ]
+      },
+      "timestamp": "2026-06-17T00:33:05.232564"
+    },
+    {
+      "question_id": 66,
+      "original_question": "Jak system reaguje, gdy podzielę dokumentację na rozdziały i podrozdziały?",
+      "similarity_score": 0.9561,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje, że po podziale dokumentacji system oceni ją jako czytelną i zrozumiałą dla Zamawiającego. Jest też poprawna językowo, choć zawiera drobną niezręczność gramatyczną („Wykonawcy” zamiast „Wykonawca”) oraz lekko zmieniony, mniej precyzyjny dopisek o „łatwiejszym korzystaniu”.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"drobna niezręczność gramatyczna: 'Gdy Wykonawcy podzieli' zamiast 'Gdy Wykonawca podzieli'\"",
+          "\"lekka parafraza względem wzorca: dodanie 'co pozwoli na łatwiejsze korzystanie przez Zamawiającego'\""
+        ],
+        "strengths": [
+          "\"zgodność z kluczowym sensem odpowiedzi z RAG\"",
+          "\"brak halucynacji i sprzeczności faktograficznych\"",
+          "\"czytelna i zrozumiała forma\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:33:08.806860"
+    },
+    {
+      "question_id": 67,
+      "original_question": "W jaki sposób system weryfikuje dostępność funkcjonalności wydruku w trybie offline?",
+      "similarity_score": 0.963,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zgodna z oczekiwanym sensem: system sygnalizuje brak możliwości wydruku w trybie offline. Nie zawiera sprzeczności faktograficznych ani halucynacji, ale dodaje nieprecyzyjne uzasadnienie o „ograniczeniach związanych z dostępem do danych”, którego nie ma w kontekście, oraz ma drobną nienaturalność językową („w trybu offline” zamiast „w trybie offline”).",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"nieprecyzyjne dopowiedzenie o ograniczeniach związanych z dostępem do danych\"",
+          "\"błąd językowy: 'w trybu offline'\""
+        ],
+        "strengths": [
+          "\"poprawnie oddaje brak dostępności funkcji wydruku w trybie offline\"",
+          "\"odpowiedź jest zrozumiała i merytorycznie spójna z kontekstem\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:33:13.816625"
+    },
+    {
+      "question_id": 68,
+      "original_question": "Kto jest uprawniony do wprowadzania zmian w szablonach umów?",
+      "similarity_score": 0.946,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że zmiany w szablonie mogą wprowadzać użytkownik mający dostęp do formularza, który edytuje treść umowy. Nie zawiera halucynacji ani sprzeczności, ale jest mniej precyzyjna niż odpowiedź wzorcowa, ponieważ nie podkreśla wprost, że chodzi o użytkownika, który otworzył formularz szablonu i dostosowuje jego treść.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"nieco mniej precyzyjne sformułowanie niż w kontekście\"",
+          "\"drobna niezgrabność językowa: 'formularza szablony umowy'\""
+        ],
+        "strengths": [
+          "\"zgodność merytoryczna z kontekstem\"",
+          "\"brak halucynacji\"",
+          "\"odpowiedź jest zrozumiała i użyteczna\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:33:17.355907"
+    },
+    {
+      "question_id": 69,
+      "original_question": "Co się stanie, jeśli wprowadzę dane niezgodne z maską?",
+      "similarity_score": 0.9649,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: poprawnie wskazuje, że system wyświetli komunikat o błędnym formacie danych, a dodatkowo trafnie sugeruje brak zapisu niepoprawnych danych. Jest jednak nieco bardziej rozbudowana niż odpowiedź wzorcowa i zawiera nienaturalną formę „wpisać data niezgodna”, co obniża jakość językową, choć nie utrudnia zrozumienia.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"nienaturalna/niepoprawna składnia: „wpisać data niezgodna”\"",
+          "\"dodanie elementu „w aktywnej masce wprowadzania” nie występuje w oczekiwanej odpowiedzi",
+          "ale nie zmienia sensu\""
+        ],
+        "strengths": [
+          "\"zgodność z kontekstem RAG\"",
+          "\"poprawne wskazanie komunikatu o błędzie formatu danych\"",
+          "\"trafne ujęcie",
+          "że niepoprawne dane nie zostaną zapisane\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:33:20.310100"
+    },
+    {
+      "question_id": 70,
+      "original_question": "Kto jest uprawniony do przekazywania załączników do Sprawy?",
+      "similarity_score": 0.9289,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zgodna z kontekstem co do ogólnego sensu: wskazuje, że uprawniony jest użytkownik mający dostęp do systemu, co jest bliskie informacji o dostępie do okna dodawania załączników. Jest jednak mniej precyzyjna od oczekiwanej odpowiedzi, bo nie wskazuje wprost warunku dostępu do otwartego okna dodawania załączników, tylko ogólnie „dostęp do systemu”. Językowo odpowiedź jest zrozumiała, choć zawiera nienaturalną konstrukcję „do przekazywaniem”.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"brak precyzji względem warunku uprawnienia\"",
+          "\"nienaturalna/niepoprawna konstrukcja: „do przekazywaniem”\"",
+          "\"niejednoznaczne sformułowanie „dostęp do systemu” zamiast „dostęp do otwartego okna dodawania załączników”\""
+        ],
+        "strengths": [
+          "\"zachowany ogólny sens merytoryczny\"",
+          "\"brak sprzeczności faktograficznych\"",
+          "\"odpowiedź krótka i zrozumiała\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:33:24.086400"
+    },
+    {
+      "question_id": 71,
+      "original_question": "W jaki sposób system weryfikuje, że dane zostaną poprawnie wklejone w innej aplikacji?",
+      "similarity_score": 0.945,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź zawiera sprzeczny i nieuzasadniony fakt, że wklejenie danych jest możliwe \"tylko wtedy, gdy otwarta jest inna aplikacja\", czego nie ma w kontekście RAG. Zamiast wskazać, że poprawność weryfikuje się przez możliwość wklejenia bez utraty informacji i zachowanie oryginalnej formy pisma, model dodał własne, błędne uzasadnienie o zgodności formatów.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"sprzeczność z kontekstem: dodanie warunku 'tylko wtedy",
+          "gdy otwarta jest inna aplikacja'\"",
+          "\"halucynacja: 'zapewnia zgodność formatów' - brak tego w RAG\"",
+          "\"pominięcie kluczowej informacji o braku utraty informacji przy wklejeniu\"",
+          "\"pominięcie informacji o zachowaniu oryginalnej formy pisma\""
+        ],
+        "strengths": [
+          "\"odpowiedź jest zwięzła\"",
+          "\"jest poprawna gramatycznie\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:33:27.410909"
+    },
+    {
+      "question_id": 72,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy użytkownik wpisze adres e-mail z dodatkowymi niepoprawnymi znakami?",
+      "similarity_score": 0.9559,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: opisuje wyświetlenie komunikatu o błędzie przy e-mailu z niepoprawnymi znakami. Jest jednak mniej precyzyjna niż oczekiwany rezultat, bo zamiast wskazać wprost na „nieprawidłowe znaki w adresie e-mail”, mówi ogólniej o „poprawnym formatowaniu” i zawiera drobną niezręczność językową („z błędnymi znakiem”).",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"mniej precyzyjne ujęcie oczekiwanego komunikatu błędu\"",
+          "\"błąd gramatyczny: „z błędnymi znakiem”\"",
+          "\"zbyt ogólne sformułowanie zamiast wskazania nieprawidłowych znaków\""
+        ],
+        "strengths": [
+          "\"zgodność z intencją pytania\"",
+          "\"poprawne wskazanie",
+          "że system ma wyświetlić komunikat o błędzie\"",
+          "\"brak halucynacji i sprzeczności z kontekstem\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:33:30.657842"
+    },
+    {
+      "question_id": 73,
+      "original_question": "Co się stanie, jeśli spróbuję przekazać dokument do EZD PUW z błędnymi danymi?",
+      "similarity_score": 0.927,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: opisuje zablokowanie operacji oraz konieczność poprawienia danych, co odpowiada oczekiwanej treści. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale ma drobny błąd językowy/składniowy („i wyświetlić” zamiast poprawnego „i wyświetli”), przez co nie jest w pełni dopracowana.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "'drobny błąd gramatyczny/składniowy: „i wyświetlić”'",
+          "'nieco nienaturalna forma czasowa („System zablokowałby”) względem oczekiwanej",
+          "bardziej bezpośredniej odpowiedzi'"
+        ],
+        "strengths": [
+          "'zgodność merytoryczna z kontekstem'",
+          "'uwzględnienie blokady operacji'",
+          "'uwzględnienie konieczności poprawienia danych'"
+        ]
+      },
+      "timestamp": "2026-06-17T00:33:33.467068"
+    },
+    {
+      "question_id": 74,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy edytuję treść już zdefiniowanej nazwy przedsięwzięcia?",
+      "similarity_score": 0.9127,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem RAG i trafnie oddaje oczekiwany rezultat: po edycji nazwy przedsięwzięcia system aktualizuje wszystkie powiązane informacje. Nie zawiera sprzeczności ani zmyślonych faktów, a język jest poprawny i zrozumiały.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zgodność z kontekstem RAG; poprawne ujęcie oczekiwanego rezultatu; poprawna i naturalna forma językowa"
+        ]
+      },
+      "timestamp": "2026-06-17T00:33:35.995507"
+    },
+    {
+      "question_id": 75,
+      "original_question": "Co się stanie, jeśli nie będzie dostępnych uprawnień do wyświetlenia?",
+      "similarity_score": 0.9455,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: poprawnie wskazuje, że system wyświetli komunikat o braku dostępnych uprawnień. Nie zawiera halucynacji ani sprzeczności, ale jest nieco mniej precyzyjna niż wzorzec i ma błędy językowe/typograficzne.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "„interfejс” — błędny znak/typografia",
+          "„żadne uprawnienie” — niepoprawna forma liczby mnogiej",
+          "„uprawień” — błąd ortograficzny"
+        ],
+        "strengths": [
+          "zgodność z kontekstem RAG",
+          "poprawne wskazanie komunikatu o braku dostępnych uprawnień"
+        ]
+      },
+      "timestamp": "2026-06-17T00:33:39.052745"
+    },
+    {
+      "question_id": 76,
+      "original_question": "Co jest warunkiem koniecznym do aktualizacji koloru lub wzoru wizualizacji zajętości?",
+      "similarity_score": 0.9586,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje zmianę typu zajętości jako warunek aktualizacji koloru lub wzoru oraz odnosi się do działania systemu w czasie rzeczywistym. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale ma zauważalne błędy językowe i stylistyczne, w tym niepoprawną fleksję i składnię.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"Warunkiem konieczny\" → poprawnie: \"warunkiem koniecznym\"",
+          "\"aktualizacja\" w złej formie składniowej",
+          "\"zajęstości\" → poprawnie: \"zajętości\"",
+          "\"czasie realnym\" → naturalniej: \"w czasie rzeczywistym\""
+        ],
+        "strengths": [
+          "\"trafnie wskazuje zmianę typu zajętości jako warunek\"",
+          "\"zachowuje zgodność z kontekstem RAG\"",
+          "\"uwzględnia aktualizację przez system w czasie rzeczywistym\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:33:42.270255"
+    },
+    {
+      "question_id": 77,
+      "original_question": "Jak system reaguje, gdy kliknę na wybraną Sprawę w Kalendarzu?",
+      "similarity_score": 0.9801,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: opisuje przejście do szczegółów Sprawy po kliknięciu w Kalendarzu i dostęp do informacji o niej. Nie zawiera halucynacji, ale jest językowo niepoprawna i niezgrabna składniowo, z błędami fleksyjnymi oraz literówkami, co obniża ocenę o jeden poziom.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"błędna forma: „na wybranym Sprawie” zamiast „na wybraną Sprawę”\"",
+          "\"błędna forma: „w Kalendarz” zamiast „w Kalendarzu”\"",
+          "\"błędna forma: „przeniesienie go” zamiast „przeniesie go”\"",
+          "\"błędna forma: „do strony szczegóły tej Spis” zamiast „do strony szczegółów tej Sprawy”\"",
+          "\"niezgrabna i częściowo niepoprawna stylistyka\""
+        ],
+        "strengths": [
+          "\"zgodność z główną intencją pytania\"",
+          "\"prawidłowo wskazane przejście do szczegółów Sprawy\"",
+          "\"zachowany sens dostępu do pełniejszych informacji\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:33:45.456146"
+    },
+    {
+      "question_id": 78,
+      "original_question": "Kto jest uprawniony do przypisania obszaru terenu do sprawy?",
+      "similarity_score": 0.9274,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zgodna z ogólnym sensem kontekstu: wskazuje, że użytkownik aplikacji może wybrać obszar terenu i przypisać go do sprawy. Nie zawiera halucynacji ani sprzeczności, ale jest mniej precyzyjna od odpowiedzi oczekiwanej, bo nie podaje wprost warunku dostępu do funkcji mapy i możliwości edytowania atrybutów sprawy. Językowo jest poprawna i zrozumiała.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"brak precyzji względem oczekiwanej odpowiedzi\"",
+          "\"użycie sformułowania 'konkretnego przypadku' zamiast 'sprawy'\""
+        ],
+        "strengths": [
+          "\"zgodność merytoryczna z kontekstem\"",
+          "\"brak halucynacji\"",
+          "\"poprawna i naturalna forma językowa\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:33:48.126668"
+    },
+    {
+      "question_id": 79,
+      "original_question": "Jak system reaguje, gdy wybiorę opcję kopiowania z Kalendarza imprez i potwierdzę?",
+      "similarity_score": 0.9787,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: poprawnie wskazuje, że po wyborze kopiowania i potwierdzeniu system przekazuje wcześniejsze dane z Kalendarza imprez do Kalendarza rezerwacji. Nie ma sprzeczności faktograficznej ani halucynacji, ale pojawia się zbędne doprecyzowanie „oraz je tam zapisze”, którego nie ma w kontekście, oraz kilka błędów językowych i literówek.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"copiowania\" zamiast \"kopiowania\"",
+          "\"przekaže\" zamiast \"przekaże\"",
+          "\"wcześniesze\" zamiast \"wcześniejsze\"",
+          "\"Kalendara\" zamiast \"Kalendarza\"",
+          "zbędne dopowiedzenie \"oraz je tam zapisze\""
+        ],
+        "strengths": [
+          "\"zgodność z kluczową informacją z RAG\"",
+          "\"poprawne opisanie reakcji systemu po potwierdzeniu kopiowania\"",
+          "\"czytelny i zrozumiały przekaz\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:33:51.453450"
+    },
+    {
+      "question_id": 80,
+      "original_question": "Kto jest uprawniony do przekazywania danych z formularza do Kalendarza?",
+      "similarity_score": 0.9271,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zgodna z ogólnym sensem kontekstu: wskazuje, że użytkownik formularza może przekazywać dane do Kalendarza po spełnieniu warunków. Zawiera jednak niepotrzebne doprecyzowanie o „odpowiednich uprawnieniach”, którego nie ma w RAG, oraz zawęża sens do „swojego Przedsięwzięcia”, co nie wynika wprost z kontekstu. Język jest poprawny i zrozumiały, choć zapis „Przedsięwiecia” zawiera błąd ortograficzny.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"nieuprawnione doprecyzowanie o „odpowiednich uprawnieniach”\"",
+          "\"zawężenie do „swojego Przedsięwzięcia” niewynikające wprost z kontekstu\"",
+          "\"błąd ortograficzny: „Przedsięwiecia”\""
+        ],
+        "strengths": [
+          "\"oddanie podstawowej zasady: możliwość przekazania danych po uzupełnieniu wymaganych pól\"",
+          "\"odpowiedź jest zrozumiała i spójna z kontekstem\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:33:54.317303"
+    },
+    {
+      "question_id": 81,
+      "original_question": "Co jest warunkiem koniecznym do zapisania nowego naliczenia w systemie?",
+      "similarity_score": 0.9524,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź zawiera sprzeczność z kontekstem RAG, ponieważ dodaje nieistniejący warunek „zatwierdzenia przez administratora przed udostępnieniem”, którego nie ma w dostarczonych danych. Dodatkowo pomija kluczowy sens oczekiwanej odpowiedzi, czyli że warunkiem koniecznym jest wprowadzenie danych dotyczących aneksu. Występują też błędy językowe („Warunkiem konieczny”, „naliczania”, „użytkownikem”).",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"dodano halucynacyjny warunek zatwierdzenia przez administratora\"",
+          "\"pominięto precyzyjnie sformułowany warunek konieczny z RAG\"",
+          "\"błąd gramatyczny: 'Warunkiem konieczny' zamiast 'Warunkiem koniecznym'\"",
+          "\"błąd leksykalny/ortograficzny: 'naliczania' zamiast 'naliczenia'\"",
+          "\"błąd fleksyjny: 'użytkownikem' zamiast 'użytkownikom'\""
+        ],
+        "strengths": [
+          "\"odpowiedź częściowo trafia w temat wprowadzenia danych dotyczących aneksu\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:33:57.661793"
+    },
+    {
+      "question_id": 82,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy wybiorę kilka raportów do eksportu jednocześnie?",
+      "similarity_score": 0.9729,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje, że wybrane raporty zostaną przygotowane w określonym formacie i będzie możliwe ich pobranie. Ma jednak istotną nieścisłość wobec oczekiwanego rezultatu, ponieważ mówi o „jednym pakiecie plików” zamiast „jednym pliku”, co obniża trafność odpowiedzi. Dodatkowo pojawiają się drobne błędy językowe („kilka raporty”, „pobrania”), ale nie utrudniają one pełnego zrozumienia.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"nieprecyzyjne sformułowanie: 'w jednym pakiecie plików' zamiast 'w jednym pliku'\"",
+          "\"błąd gramatyczny: 'kilka raporty'\"",
+          "\"błąd składniowy: 'umożliwia ich pobrania'\""
+        ],
+        "strengths": [
+          "\"odpowiada na główną intencję pytania\"",
+          "\"zachowuje zgodność z kontekstem funkcjonalnym\"",
+          "\"wskazuje przygotowanie raportów w wybranym formacie i możliwość pobrania\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:00.530475"
+    },
+    {
+      "question_id": 83,
+      "original_question": "Co jest warunkiem koniecznym do wyświetlenia komunikatu o trwającym procesie naliczenia kary?",
+      "similarity_score": 0.981,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 3,
+        "justification": "Odpowiedź trafnie wskazuje dwa kluczowe warunki z kontekstu: ustawioną flagę naliczenia kary oraz ponowną próbę zainicjowania procesu. Nie zawiera sprzeczności merytorycznej ani halucynacji, ale ma zauważalne błędy językowe i fleksyjne („konieczny”, „wyświetlenie”, „należenia”, „zainicjonowania”), przez co brzmi mniej profesjonalnie.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"błędy gramatyczne i fleksyjne\"",
+          "\"literówka/niepoprawne słownictwo: „należenia kary” zamiast „naliczenia kary”\"",
+          "\"niepoprawna forma: „zainicjonowania”/„zainicjonowanie” w kontekście składni\"",
+          "\"brak pełnej poprawności stylistycznej\""
+        ],
+        "strengths": [
+          "\"zgodność merytoryczna z kontekstem\"",
+          "\"uwzględnienie obu warunków koniecznych\"",
+          "\"brak halucynacji\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:03.301900"
+    },
+    {
+      "question_id": 84,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy Zamawiający zażąda dokumentacji?",
+      "similarity_score": 0.8755,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 2,
+        "justification": "Odpowiedź jest częściowo zgodna z ogólnym sensem kontekstu, ale jest zbyt ogólna i nie oddaje oczekiwanego rezultatu z datasetu, który dotyczy możliwości pobrania przez Zamawiającego informacji o komponentach w formie elektronicznej zapisanych przez system. Nie ma tu jawnej sprzeczności ani halucynacji, jednak pominięto kluczowy, konkretny element merytoryczny, więc użyteczność odpowiedzi jest ograniczona.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"zbyt ogólna odpowiedź\"",
+          "\"pominięcie kluczowej informacji o pobraniu przez Zamawiającego informacji w formie elektronicznej\"",
+          "\"brak odniesienia do komponentów zapisanych przez system\""
+        ],
+        "strengths": [
+          "\"poprawna i zrozumiała polszczyzna\"",
+          "\"brak oczywistych sprzeczności faktograficznych\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:06.004899"
+    },
+    {
+      "question_id": 85,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy użytkownik zastosuje filtr na liście Spraw?",
+      "similarity_score": 0.9354,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest zgodna z kontekstem RAG i trafnie opisuje oczekiwany rezultat filtrowania: zawężenie listy spraw do rekordów spełniających kryteria. Nie zawiera sprzeczności ani halucynacji, a sens merytoryczny pokrywa się z odpowiedzią wzorcową. Język jest poprawny, naturalny i zrozumiały.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zgodność z kontekstem; poprawne ujęcie oczekiwanego rezultatu; poprawna i płynna polszczyzna"
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:08.597877"
+    },
+    {
+      "question_id": 86,
+      "original_question": "Co się stanie, jeśli adres e-mail odbiorcy jest niepoprawny?",
+      "similarity_score": 0.9217,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: opisuje wyświetlenie komunikatu o nieprawidłowym formacie adresu e-mail, czyli zgodnie z oczekiwaną reakcją systemu. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale ma drobne błędy językowe i redakcyjne, m.in. niepoprawną formę „system wyświetlić” oraz nienaturalne „e™mailowego”, co obniża ocenę o 1 poziom.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"błędna forma gramatyczna: „system wyświetlić”\"",
+          "\"nienaturalna/niepoprawna forma: „odbiornika” zamiast „odbiorcy” w tym kontekście\"",
+          "\"błąd znakowy/typograficzny: „e™mailowego”\"",
+          "\"styl mało naturalny\""
+        ],
+        "strengths": [
+          "\"zgodność z kontekstem RAG\"",
+          "\"poprawnie wskazany komunikat o nieprawidłowym formacie adresu e-mail\"",
+          "\"brak halucynacji\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:11.540530"
+    },
+    {
+      "question_id": 87,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy Gospodarz Aplikacji dokona zmian w podteczkach?",
+      "similarity_score": 0.9457,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź trafia w oczekiwany sens: po zmianach w podteczkach następuje automatyczna aktualizacja klas oraz synchronizacja z EZD PUW. Występuje jednak błąd merytoryczno-językowy w skrócie „JRA” zamiast „JRWA” oraz niepoprawna pisownia „Ezd Puw”, co obniża jakość odpowiedzi, choć nie zmienia głównego znaczenia.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"błędny skrót 'JRA' zamiast 'JRWA'\"",
+          "\"niepoprawna pisownia 'Ezd Puw' zamiast 'EZD PUW'\"",
+          "\"drobne uchybienie stylistyczne w sformułowaniu 'zmianie podteczki'\""
+        ],
+        "strengths": [
+          "\"zgodny z oczekiwanym rezultatem sens merytoryczny\"",
+          "\"wskazuje na automatyczną aktualizację i synchronizację\"",
+          "\"odpowiedź jest krótka i zrozumiała\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:14.397882"
+    },
+    {
+      "question_id": 88,
+      "original_question": "Jak system weryfikuje rozpoczęty eksport?",
+      "similarity_score": 0.9751,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: opisuje monitorowanie stanu procesu generowania plików i informowanie po zakończeniu eksportu, co odpowiada oczekiwanemu sensowi. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale pomija element wyraźnej aktualizacji informacji o pomyślnym zakończeniu eksportu oraz formułuje to nieco inaczej niż w kontekście. Językowo jest zrozumiała, choć zawiera drobny błąd fleksyjny/ortograficzny („weryfikuję” zamiast „weryfikuje”) i niezgrabne sformułowanie „pomyślne”.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"błąd językowy: „weryfikuję” zamiast „weryfikuje”\"",
+          "\"niezgrabna forma: „zakończony pomyślne”\"",
+          "\"pominięcie informacji o aktualizacji użytkownika o pomyślnym zakończeniu eksportu\""
+        ],
+        "strengths": [
+          "\"zgodność merytoryczna z kontekstem\"",
+          "\"uwzględnienie monitorowania statusu procesu generowania pliku\"",
+          "\"brak halucynacji i sprzeczności faktograficznych\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:17.392558"
+    },
+    {
+      "question_id": 89,
+      "original_question": "Kto jest uprawniony do dodawania rodzajów zajętości?",
+      "similarity_score": 0.9656,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje administratora jako osobę uprawnioną do dodawania rodzajów zajętości i nawiązuje do formularza dodawania. Nie zawiera halucynacji ani sprzeczności faktograficznych, a sens odpowiedzi odpowiada oczekiwanej treści.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "drobny błąd językowy: „do dodawanie” powinno być „do dodawania”; „zajęstości” powinno być „zajętości”"
+        ],
+        "strengths": [
+          "zgodność z kontekstem RAG; poprawne wskazanie administratora jako osoby uprawnionej; zwięzła i zrozumiała odpowiedź"
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:20.192968"
+    },
+    {
+      "question_id": 90,
+      "original_question": "Kto jest uprawniony do obliczenia wartości opłat za wjazdówki?",
+      "similarity_score": 0.9453,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź trafnie wskazuje organizatora wydarzenia jako osobę uprawnioną do obliczenia wartości opłat, zgodnie z kontekstem. Zawiera jednak sprzeczność merytoryczną: zamiast liczby godzin podaje liczbę dni, co jest niezgodne z bazą wiedzy i stanowi błąd w kluczowym szczególe.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"błędne użycie 'liczby dni' zamiast 'liczby godzin'\"",
+          "\"nadmiarowe doprecyzowanie 'ilości sztuk' bez istotnego problemu",
+          "ale zgodne z kontekstem\"",
+          "\"brak pełnej zgodności z oczekiwaną odpowiedzią datasetu\""
+        ],
+        "strengths": [
+          "\"poprawnie wskazany organizator wydarzenia jako uprawniony\"",
+          "\"zachowany sens odpowiedzi\"",
+          "\"poprawna językowo i zrozumiała forma\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:22.994699"
+    },
+    {
+      "question_id": 91,
+      "original_question": "Co jest warunkiem koniecznym do wyświetlenia komunikatów o błędach?",
+      "similarity_score": 0.9052,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź zawiera sprzeczność faktograficzną względem oczekiwanego kontekstu: zamiast warunku koniecznego „wprowadzenie błędnych danych w formularzu i zatwierdzenie go przez użytkownika” podaje aktywne połączenie z EZD PUW oraz błąd synchronizacji. To jest halucynacja względem danych z zestawu, więc zgodnie z zasadami ocena musi być obniżona do poziomu 1. Dodatkowo występują błędy językowe i stylistyczne („Warunkiem konieczny”, „do wyświetlenie”, „EZd”), ale nie mają one już wpływu na decyzję końcową.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"sprzeczność faktograficzna z oczekiwaną odpowiedzią\"",
+          "\"halucynacja: podanie nieprawidłowego warunku koniecznego\"",
+          "\"błędy językowe: 'Warunkiem konieczny'",
+          "'do wyświetlenie'\"",
+          "\"niespójny zapis nazwy 'EZd PUW'\""
+        ],
+        "strengths": [
+          "\"odpowiedź próbuje wskazać warunek związany z błędami\"",
+          "\"jest zwięzła i bezpośrednia\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:26.215306"
+    },
+    {
+      "question_id": 92,
+      "original_question": "W jaki sposób system weryfikuje potwierdzenie dokonanych zmian w uprawnieniach?",
+      "similarity_score": 0.9345,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź zawiera halucynację i jest niezgodna z oczekiwanym kontekstem: zamiast weryfikacji przez zakończenie przeglądu uprawnień i przekazanie informacji zwrotnej wszystkim użytkownikom opisuje zapis do logu zdarzeń oraz aktualizację stanu uprawnień wybranego użytkownika. Dodatkowo nie odnosi się do mechanizmu potwierdzenia zmian z RAG, więc merytorycznie nie odpowiada na pytanie. Językowo jest zrozumiała, choć forma „weryfikuję” jest błędna w tym kontekście.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"sprzeczność faktograficzna względem oczekiwanego kontekstu\"",
+          "\"halucynacja: zapis w logu zdarzeń nie wynika z RAG\"",
+          "\"halucynacja: aktualizacja stanu uprawnień wybranego użytkownika nie jest opisana w kontekście\"",
+          "\"błąd językowy: 'weryfikuję' zamiast 'weryfikuje'\""
+        ],
+        "strengths": [
+          "\"zwięzła forma\"",
+          "\"ogólna zrozumiałość wypowiedzi\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:29.177890"
+    },
+    {
+      "question_id": 93,
+      "original_question": "Co jest warunkiem koniecznym do zaktualizowania statusu sprawy na 'Zamknięta'?",
+      "similarity_score": 0.9499,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 1,
+        "justification": "Odpowiedź zawiera sprzeczność merytoryczną względem oczekiwanej treści: używa błędnego pojęcia „zminifikowania status sprawy” zamiast aktualizacji statusu na „Zamknięta”, co zmienia sens i czyni odpowiedź nieadekwatną. Dodatkowo jest to rażący błąd językowy i stylistyczny, przez co odpowiedź jest mało użyteczna mimo częściowego zachowania wymaganych elementów.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"błędne słowo 'zminifikowania' zamiast aktualizacji statusu\"",
+          "\"niepoprawna forma 'Warunkiem konieczny' zamiast 'Warunkiem koniecznym'\"",
+          "\"nieprecyzyjna i myląca treść\""
+        ],
+        "strengths": [
+          "\"wskazanie potwierdzenia zamknięcia\"",
+          "\"wskazanie zatwierdzenia procesu przez użytkownika\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:31.963541"
+    },
+    {
+      "question_id": 94,
+      "original_question": "W jaki sposób system weryfikuje poprawność nazw, typów danych i wielkości atrybutów?",
+      "similarity_score": 0.9559,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: oddaje sens weryfikacji nazw, typów danych i wielkości atrybutów względem wcześniej ustalonych ograniczeń. Nie zawiera sprzeczności ani halucynacji, a jedyna wada językowa to literówka „atrybuy”, która nie obniża zrozumiałości przekazu.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "literówka „atrybuy”; „rodzajów danych” zamiast bardziej zgodnego z kontekstem „typów danych”"
+        ],
+        "strengths": [
+          "zgodność z kontekstem RAG; poprawne ujęcie weryfikacji względem ograniczeń; jasna i zrozumiała forma"
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:34.482741"
+    },
+    {
+      "question_id": 95,
+      "original_question": "Co się stanie, jeśli wystąpi problem przy pobieraniu szczegółów dotyczących nieruchomości?",
+      "similarity_score": 0.9601,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem i oddaje sens oczekiwanego komunikatu błędu: przy problemie z pobieraniem szczegółów system informuje o niemożności uzyskania informacji o wybranej lokalizacji. Nie zawiera halucynacji ani sprzeczności, ale ma drobne błędy językowe i stylistyczne, np. „komunikat błędy” zamiast poprawnego „komunikat błędu” oraz nieco nienaturalne sformułowanie „dotyczących wybranej lokacji”.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"komunikat błędy\" — błąd gramatyczny; powinno być „komunikat błędu”",
+          "\"nienaturalne sformułowanie „wybranej lokacji” zamiast bardziej poprawnego „wybranej lokalizacji”/„wybranej nieruchomości”"
+        ],
+        "strengths": [
+          "\"zgodność merytoryczna z kontekstem RAG\"",
+          "\"przekazanie informacji o błędzie przy problemie z pobieraniem szczegółów\"",
+          "\"brak halucynacji\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:37.501855"
+    },
+    {
+      "question_id": 96,
+      "original_question": "Jak system weryfikuje status sprawy przed próbą usunięcia dokumentu?",
+      "similarity_score": 0.9568,
+      "rag_context_hit": false,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest bliska oczekiwanemu sensowi, bo mówi o sprawdzeniu statusu sprawy przed usunięciem i o zablokowaniu akcji, gdy status na to wskazuje. Jednak występuje nieścisłość terminologiczna: zamiast statusu „Zakończona” pojawia się sformułowanie „Sprawy zakończone”, co jest sprzeczne z kontekstem i traktowane jako błąd faktograficzny.",
+        "has_factual_conflict": true,
+        "key_issues": [
+          "\"nieprecyzyjne i niezgodne z kontekstem sformułowanie statusu: „Sprawy zakończone” zamiast „Zakończona”\""
+        ],
+        "strengths": [
+          "\"odpowiedź trafnie opisuje weryfikację statusu przed usunięciem dokumentu\"",
+          "\"zachowuje poprawną i zrozumiałą formę językową\"",
+          "\"prawidłowo wskazuje na blokadę usunięcia\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:40.346197"
+    },
+    {
+      "question_id": 97,
+      "original_question": "Kto jest uprawniony do uruchomienia procesu naliczenia za bezumowne zajęcie Terenu?",
+      "similarity_score": 0.911,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest zgodna z kontekstem: wskazuje, że uprawniony jest użytkownik aplikacji posiadający dostęp do systemu, co odpowiada oczekiwanej treści. Nie wprowadza sprzecznych ani zmyślonych informacji, a sens merytoryczny został zachowany. Język jest poprawny i zrozumiały, choć pojawia się literówka „bezupomne” zamiast „bezumowne”.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "literówka: „bezupomne” zamiast „bezumowne”"
+        ],
+        "strengths": [
+          "zgodność z kontekstem RAG",
+          "poprawne wskazanie uprawnionego podmiotu",
+          "jasna i zwięzła forma"
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:42.698860"
+    },
+    {
+      "question_id": 98,
+      "original_question": "W jaki sposób system weryfikuje aktualne rezerwacje?",
+      "similarity_score": 0.9493,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem: mówi o bieżącej aktualizacji widoku zajętości po zmianach, co odpowiada akceptacji dotyczącej aktualizowania widoku aktualnych rezerwacji. Nie zawiera sprzeczności ani halucynacji, a język jest poprawny i naturalny.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zgodność z kontekstem RAG",
+          "poprawne ujęcie aktualizacji w czasie bieżącym",
+          "poprawna i zwięzła forma językowa"
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:45.073614"
+    },
+    {
+      "question_id": 99,
+      "original_question": "Co się stanie, jeśli tester nie ma dostępu do wymaganej dokumentacji przy przeglądzie planu testów?",
+      "similarity_score": 0.9505,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 4,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że brak dostępu do dokumentu utrudni zrozumienie kroków oraz przygotowanie do testowania. Jest jednak nieco mniej precyzyjna niż oczekiwana, ponieważ nie mówi wprost, że system nie umożliwi przeprowadzenia przeglądu planu testów ani że nie będzie możliwa weryfikacja kroków. Język jest poprawny i naturalny.",
+        "has_factual_conflict": false,
+        "key_issues": [
+          "\"brak pełnego odwzorowania skutku z kontekstu: zamiast jednoznacznego braku możliwości przeprowadzenia przeglądu pojawia się łagodniejsze sformułowanie o trudnościach\"",
+          "\"pominięcie informacji o braku możliwości zweryfikowania kroków\""
+        ],
+        "strengths": [
+          "\"brak halucynacji\"",
+          "\"zgodność merytoryczna z kontekstem\"",
+          "\"poprawna i płynna polszczyzna\""
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:47.788397"
+    },
+    {
+      "question_id": 100,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy dokonam edycji jakiegokolwiek pola w nowej umowie po skopiowaniu?",
+      "similarity_score": 0.9786,
+      "rag_context_hit": true,
+      "evaluation": {
+        "level": 5,
+        "justification": "Odpowiedź jest merytorycznie zgodna z kontekstem RAG i poprawnie oddaje oczekiwany rezultat: możliwość zapisania zmian po edycji pola w nowej umowie. Nie zawiera sprzeczności ani zmyślonych informacji, a różnica względem odpowiedzi wzorcowej ma wyłącznie charakter redakcyjny. Język jest poprawny i naturalny.",
+        "has_factual_conflict": false,
+        "key_issues": [],
+        "strengths": [
+          "zgodność z kontekstem RAG; poprawne ujęcie sensu odpowiedzi; poprawna i naturalna forma językowa"
+        ]
+      },
+      "timestamp": "2026-06-17T00:34:50.142455"
+    }
+  ],
+  "statistics": {
+    "total_evaluated": 100,
+    "valid_evaluations": 100,
+    "failed_evaluations": 0,
+    "average_level": 3.32,
+    "distribution": {
+      "level_5_excellent": {
+        "count": 14,
+        "percentage": 14.0
+      },
+      "level_4_very_good": {
+        "count": 53,
+        "percentage": 53.0
+      },
+      "level_3_good": {
+        "count": 4,
+        "percentage": 4.0
+      },
+      "level_2_satisfactory": {
+        "count": 9,
+        "percentage": 9.0
+      },
+      "level_1_poor": {
+        "count": 20,
+        "percentage": 20.0
+      }
+    },
+    "factual_conflicts": {
+      "count": 30,
+      "percentage": 30.0
+    },
+    "performance_thresholds": {
+      "above_4": 67.0,
+      "above_3": 71.0,
+      "below_3": 29.0
+    }
+  }
+}

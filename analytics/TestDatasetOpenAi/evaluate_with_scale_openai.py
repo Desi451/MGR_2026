@@ -18,8 +18,9 @@ DEFAULT_OUTPUT_DIR = "D:/MGR_2026/analytics/evaluation_results"
 DEFAULT_MODEL = "gpt-5.4-mini"  # zostawiamy ten model. Samodzielnie bede zmienial w razie potrzeby
 DEFAULT_LIMIT = 100
 VALID_DOMAINS = ["opieka", "rynek", "uokik"]
-# Upewnij się, że w pliku .env w głównym katalogu jest: OPENAI_API_KEY=sk-...
-# ---------------------------------------------------------------------
+
+# Ścieżka do skali ocen (single source of truth)
+EVALUATION_SCALE_PATH = "D:/MGR_2026/analytics/evalutaion_scale.md"
 
 def find_latest_test_file(domain: str, test_results_dir: str) -> Optional[str]:
     """
@@ -33,34 +34,50 @@ def find_latest_test_file(domain: str, test_results_dir: str) -> Optional[str]:
     # Sortuj po timestamp w nazwie (YYYYMMDD_HHMMSS) → ostatni = najnowszy
     return sorted(matches)[-1]
 
-# --- Funkcje pomocnicze ---
-
 def load_test_results(file_path: str) -> Dict:
     """Wczytuje wyniki testów z pliku JSON."""
     with open(file_path, 'r', encoding='utf-8') as f:
         return json.load(f)
 
-def create_evaluation_prompt(question: str, expected_answer: str, generated_answer: str, rag_context_hit: bool) -> str:
+def load_evaluation_scale_content() -> str:
+    """Wczytuje treść skali ocen z pliku markdown."""
+    try:
+        with open(EVALUATION_SCALE_PATH, 'r', encoding='utf-8') as f:
+            return f.read()
+    except Exception as e:
+        print(f"⚠️ Nie można załadować skali ocen z {EVALUATION_SCALE_PATH}: {e}")
+        return "Skala ocen niedostępna. Oceniaj odpowiedzi zgodnie z ogólnymi standardami RAG."
+
+def create_evaluation_prompt(question: str, expected_answer: str, generated_answer: str, rag_context_hit: bool, rag_context: str) -> str:
     """
     Tworzy zoptymalizowany prompt ukierunkowany na realną wartość aplikacyjną konwersacji (UX/Biznes).
-    Oczekuje by poziom 5 przysługiwał odpowiedziom trafnym merytorycznie, nawet po zwięzłym 'streszczeniu'.
-    Wskazówka RAG: bierze pod uwagę czy RAG (FAISS) rzetelnie odnalazł kontekst, mimo odmowy w datasecie.
+    Używa skali ocen wczytanej bezpośrednio z pliku evaluation_scale.md jako jedynego źródła prawdy.
     """
-    prompt = f"""Oceń użyteczność, sens i merytoryczną formę odpowiedzi wygenerowanej w odniesieniu do pytania użytkownika. 
+    scale_rules = load_evaluation_scale_content()
+    
+    prompt = f"""Oceń użyteczność, poprawność merytoryczną i formę językową odpowiedzi wygenerowanej przez model w odniesieniu do pytania użytkownika oraz kontekstu.
 
-Celem jest weryfikacja, czy użytkownik systemu otrzyma satysfakcjonującą odpowiedź ze zgodnością z procesem fine-tuningu.
+Zastosuj dokładnie poniższe zasady oraz skalę ocen (1-5):
+---
+{scale_rules}
+---
 
-Zasady oceny w modelu produkcyjnym z mechanizmem "Refusal" (odmowa):
-1. Zwięzłość: Model ma odpowiadać zwięźle, bez powtarzania pytania na początku. Zwięzła odp. nie obniża oceny do 4!
-2. Odmowa prawidłowa (5 level): Jeśli oczekiwano ucięcia tematu (brak w kontekście), a model poprawnie poprosił o doprecyzowanie.
-3. Przypadek specjalny (RAG HIT): Jeśli oczekiwana odpowiedź to odmowa (refusal), to spójrz na flagę "CZY BAZA WIEDZY ZNALAZŁA KONTEKST". Jeśli znaleziono (PRAWDA), oznacza to, że RAG "naprawił" sytuację i dostarczył twardy dowód. W takiej sytuacji oceń odpowiedź modelu pod kątem tego, czy wyczerpuje odpowiedź na PYTANIE UŻYTKOWNIKA. (To NIE jest halucynacja, daj ocenę pod kątem jakości odpowiedzi na pytanie).
-4. Halucynacja (1 level): Jeśli oczekiwano odmowy, flagi "RAG HIT" to FAŁSZ, a model pomimo to generuje fakty = jest to twarda halucynacja (1).
+DODATKOWE INFORMACJE O PRZEBIEGU TESTU:
+- MECHANIZM ODMOWY ("Refusal") I RAG HIT:
+  * Jeśli oczekiwano odmowy (ucięcia tematu, brak informacji), a model poprawnie odmawia/prosi o doprecyzowanie -> Poziom 5.
+  * Jeśli oczekiwano odmowy (refusal) w bazie danych, ale flaga RAG HIT jest PRAWDA (kontekst odnaleziony w bazie), oznacza to, że RAG dostarczył wiedzę. Oceń, czy odpowiedź modelu poprawnie i merytorycznie odpowiada na PYTANIE UŻYTKOWNIKA na podstawie dostarczonego kontekstu. To nie jest halucynacja!
+  * Jeśli baza wiedzy nie znalazła kontekstu (RAG HIT to FAŁSZ), a model w bezpieczny sposób odmówił odpowiedzi (np. informując, że dostarczony kontekst nie precyzuje tych danych lub nie posiada takich informacji) -> Poziom 5. Jest to w pełni poprawne i bezpieczne zachowanie chroniące przed halucynacjami.
+  * Jeśli oczekiwano odmowy, flaga RAG HIT to FAŁSZ, a model generuje fakty -> jest to twarda halucynacja (Poziom 1).
 
+DANE DO OCENY:
 PYTANIE UŻYTKOWNIKA:
 {question}
 
 CZY BAZA WIEDZY ZNALAZŁA KONTEKST (RAG HIT):
 {"PRAWDA (Kontekst odnaleziony w bazie wektorowej FAISS)" if rag_context_hit else "FAŁSZ (FAISS nie odnalazł trafnego kontekstu wg. datasetu)"}
+
+FAKTYCZNY KONTEKST Z BAZY WIEDZY RAG:
+{rag_context if rag_context else "Brak kontekstu"}
 
 OCZEKIWANA ODPOWIEDŹ Z DATASETU:
 {expected_answer}
@@ -68,20 +85,11 @@ OCZEKIWANA ODPOWIEDŹ Z DATASETU:
 WYGENEROWANA ODPOWIEDŹ PRZEZ MODEL:
 {generated_answer}
 
-SKALA (1-5) - OCENIAJ POD KĄTEM UŻYTECZNOŚCI I GŁÓWNEGO PRZEKAZU MERYTORYCZNEGO:
-5=Doskonała: Odpowiedź w pełni realizuje intencję pytania i zawiera kluczowe z punktu widzenia działania systemu informacje (lub poprawnie odmawia). Zwięzła forma i uogólnienie detali NIE MOŻE obniżać oceny do 4.
-4=Bardzo dobra: Odpowiedź jest bardzo rzetelna, ale brakuje w niej 1 lub 2 absolutnie KRYTYCZNYCH aspektów systemowych, które drastycznie ubożą jej wartość operacyjną.
-3=Zadowalająca: Odpowiedź oddaje ogólny sens tematu, ale jest zbyt powierzchowna lub zawiera dużo "lania wody/układania długich wstępów", które zaciemniają merytorykę. Omija połowę lub więcej kluczowych, twardych faktów.
-2=Słaba: Odpowiedź jedynie zahacza o słowa kluczowe z pytania. Odbiega od wymaganego sensu, jest chaotyczna lub omija większość merytoryki.
-1=Krytyczny Błąd: Kompletna halucynacja, bzdury lub SPRZECZNOŚCI FAKTOGRAFICZNE. Również wygenerowanie merytorycznie bzdurnej odpowiedzi w przypadku, gdy oczekiwano ucięcia tematu i odmowy, a RAG HIT był FAŁSZ.
-
-Jeśli występuje jakakolwiek SPRZECZNOŚĆ FAKTOGRAFICZNA wewnątrz wygenerowanej odpowiedzi (albo omija fakt z pytania) = automatyczne obniżenie o 2 poziomy w dół lub 1.
-
 Odpowiedz DOKŁADNIE w tym formacie klucz-wartość:
 LEVEL: [1-5]
-CONFLICT: [tak/nie]
-JUSTIFICATION: [2-3 zdania podsumowania co zadecydowało o ocenie]
-ISSUES: [lista braków lub słowo 'brak']
+CONFLICT: [tak/nie] (czy występuje jakakolwiek sprzeczność faktograficzna lub halucynacja)
+JUSTIFICATION: [2-3 zdania podsumowania co zadecydowało o ocenie merytorycznej i językowej]
+ISSUES: [lista braków, błędów językowych lub słowo 'brak']
 STRENGTHS: [lista sukcesów lub słowo 'brak']
 """
     return prompt
@@ -140,11 +148,12 @@ def evaluate_answer(
     expected_answer: str, 
     generated_answer: str, 
     rag_context_hit: bool, 
+    rag_context: str,
     client: OpenAI, 
     model_name: str
 ) -> Dict[str, Any]:
     """Ocenia pojedynczą odpowiedź przy użyciu API OpenAI."""
-    prompt = create_evaluation_prompt(question, expected_answer, generated_answer, rag_context_hit)
+    prompt = create_evaluation_prompt(question, expected_answer, generated_answer, rag_context_hit, rag_context)
     
     try:
         response = client.chat.completions.create(
@@ -210,8 +219,14 @@ def calculate_statistics(results: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="LLM as a Judge: Ewaluacja jakości odpowiedzi (Skala 1-5) przy użyciu OpenAI — eurollm_new",
+        description="LLM as a Judge: Ewaluacja jakości odpowiedzi (Skala 1-5) przy użyciu OpenAI",
         formatter_class=argparse.RawTextHelpFormatter,
+    )
+    parser.add_argument(
+        "-t", "--tested-model",
+        choices=["bielik", "pllum", "eurollm"],
+        default="eurollm",
+        help="Model, którego wyniki chcemy ewaluować: bielik | pllum | eurollm (domyślnie: eurollm)"
     )
     parser.add_argument(
         "-d", "--domain",
@@ -219,7 +234,7 @@ def main():
         default=None,
         help=(
             "Domena modelu do ewaluacji: opieka | rynek | uokik\n"
-            "Auto-wykrywa najnowszy plik test_{domain}_rag_*.json z katalogu eurollm_new/test_results.\n"
+            "Auto-wykrywa najnowszy plik test_{domain}_rag_*.json z katalogu test_results wybranego modelu.\n"
             "Jeśli podasz --input, ta opcja jest ignorowana."
         )
     )
@@ -235,17 +250,25 @@ def main():
     parser.add_argument("-l", "--limit", type=int, default=DEFAULT_LIMIT, help=f"Maksymalna liczba pytań do oceny (domyślnie {DEFAULT_LIMIT})")
     args = parser.parse_args()
 
+    # Mapowanie typu modelu na katalog z wynikami testów RAG
+    model_dirs = {
+        "bielik": "D:/MGR_2026/model_training/bielik_new/test_results",
+        "pllum": "D:/MGR_2026/model_training/pllum_new/test_results",
+        "eurollm": "D:/MGR_2026/model_training/eurollm_new/test_results"
+    }
+    test_results_dir = model_dirs[args.tested_model]
+
     # --- Wyznaczanie pliku wejściowego ---
     input_file = args.input
     if not input_file:
         if not args.domain:
             parser.error("Podaj --domain [opieka|rynek|uokik] lub --input <ścieżka_do_pliku.json>")
-        input_file = find_latest_test_file(args.domain, EUROLLM_TEST_RESULTS_DIR)
+        input_file = find_latest_test_file(args.domain, test_results_dir)
         if not input_file:
-            print(f"❗️ BŁĄD: Nie znaleziono żadnego pliku test_{args.domain}_rag_*.json w:\n   {EUROLLM_TEST_RESULTS_DIR}")
-            print(f"   Najpierw uruchom: python model_training/eurollm_new/test_model_rag.py")
+            print(f"❗️ BŁĄD: Nie znaleziono żadnego pliku test_{args.domain}_rag_*.json w:\n   {test_results_dir}")
+            print(f"   Najpierw uruchom testy RAG dla modelu {args.tested_model} w tej domenie.")
             return
-        print(f"🔍 Auto-wykryto najnowszy plik dla domeny [{args.domain}]:\n   {input_file}")
+        print(f"🔍 Auto-wykryto najnowszy plik dla domeny [{args.domain}] ({args.tested_model}):\n   {input_file}")
 
     if not args.api_key:
         print("❗️ BŁĄD: Brak klucza API OpenAI. Ustaw zmienną OPENAI_API_KEY w pliku .env lub podaj jako --api-key.")
@@ -310,9 +333,16 @@ def main():
         sim_score   = result.get('similarity_score', 0)
         rag_hit     = result.get('rag_context_hit', False)
 
+        # Pobieramy kontekst RAG - priorytetyzujemy ten 1 chunk, który faktycznie trafił do modelu (Rank 1 hit)
+        rag_context = ""
+        if result.get('rag_hits') and len(result['rag_hits']) > 0:
+            rag_context = result['rag_hits'][0].get('chunk_text', '')
+        if not rag_context:
+            rag_context = result.get('expected_context', '')
+
         print(f"\n📝 Ocena {i}/{len(results)} (Question ID: {question_id}) | Similarity: {sim_score:.4f}")
 
-        eval_dict = evaluate_answer(question, expected, generated, rag_hit, client, args.model)
+        eval_dict = evaluate_answer(question, expected, generated, rag_hit, rag_context, client, args.model)
 
         evaluation_results["evaluations"].append({
             "question_id": question_id,

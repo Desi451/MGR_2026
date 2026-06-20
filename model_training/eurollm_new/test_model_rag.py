@@ -348,13 +348,25 @@ def sample_questions(dataset: list, num_questions: int, seed: int = SEED) -> lis
     return sampled_answerable
 
 
-def build_prompt(question: str, context: str, system_message: str) -> str:
+def build_prompt(question: str, context: str, system_message: str, tokenizer) -> str:
     user_content = f"Kontekst:\n{context}\n\nPytanie: {question}"
-    return (
-        f"<|im_start|>system\n{system_message}<|im_end|>\n"
-        f"<|im_start|>user\n{user_content}<|im_end|>\n"
-        f"<|im_start|>assistant\n"
-    )
+    messages = []
+    if system_message:
+        messages.append({"role": "system", "content": system_message})
+    messages.append({"role": "user", "content": user_content})
+    
+    try:
+        # Próba automatycznego użycia szablonu czatu zapisanego w tokenizerze
+        prompt = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+        return prompt
+    except Exception:
+        # Fallback do ChatML (EuroLLM) w przypadku braku szablonu w tokenizerze
+        sys_part = f"<|im_start|>system\n{system_message}<|im_end|>\n" if system_message else ""
+        return (
+            f"{sys_part}"
+            f"<|im_start|>user\n{user_content}<|im_end|>\n"
+            f"<|im_start|>assistant\n"
+        )
 
 
 class StopOnTokens(StoppingCriteria):
@@ -370,15 +382,15 @@ def generate_response(model, tokenizer, prompt: str, max_new_tokens: int = 512) 
     inputs = {k: v.to(model.device) for k, v in inputs.items()}
     input_length = inputs["input_ids"].shape[1]
 
-    # Stop na <|im_end|> (EOS EuroLLM) i na </s>
-    stop_token_ids = [
-        tid for tid in [
-            tokenizer.eos_token_id,
-            tokenizer.convert_tokens_to_ids("<|im_end|>"),
-            tokenizer.convert_tokens_to_ids("</s>"),
-        ]
-        if tid is not None and tid >= 0
-    ]
+    # Dynamiczne budowanie stop_token_ids na podstawie tokenizera
+    stop_tokens = ["<|im_end|>", "<|eot_id|>", "</s>"]
+    stop_token_ids = {tokenizer.eos_token_id}
+    for token in stop_tokens:
+        tid = tokenizer.convert_tokens_to_ids(token)
+        if tid is not None and tid >= 0:
+            stop_token_ids.add(tid)
+            
+    stop_token_ids = list(stop_token_ids - {None})
     stopping_criteria = StoppingCriteriaList([StopOnTokens(stop_token_ids)])
 
     with torch.no_grad():
@@ -408,18 +420,46 @@ def calculate_similarity(text1: str, text2: str, sim_model) -> float:
 
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(description="Test RAG dla modelu EuroLLM")
+    parser.add_argument("--base-model", type=str, default=BASE_MODEL_NAME, help="Nazwa lub ścieżka modelu bazowego")
+    parser.add_argument("--adapter-path", type=str, default=None, help="Ścieżka do adaptera LoRA")
+    parser.add_argument("--domain", type=str, default=None, help="Domena testowa (uokik / rynek / opieka). Jeśli brak, wykrywa z adaptera.")
+    parser.add_argument("--num-questions", type=int, default=NUM_QUESTIONS_TO_TEST, help="Liczba pytań do przetestowania")
+    parser.add_argument("--output-dir", type=str, default=TEST_OUTPUT_DIR, help="Katalog wyjściowy na wyniki")
+    
+    args = parser.parse_args()
+
+    # Przypisanie argumentów / dynamiczne wyznaczenie ścieżek
+    base_model_name = args.base_model
+    
+    if args.domain:
+        domain = args.domain
+        model_path = args.adapter_path if args.adapter_path else f"d:/MGR_2026/model_training/eurollm_new/model_{domain}_v5"
+    else:
+        model_path = args.adapter_path if args.adapter_path else MODEL_PATH
+        # Auto-wykryj domenę ze ścieżki modelu (np. model_uokik_v5 → uokik)
+        domain_match = re.search(r'model_(uokik|rynek|opieka)', model_path)
+        domain = domain_match.group(1) if domain_match else "uokik"
+
+    dataset_path = f"d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_{domain}_with_ctx.jsonl"
+    faiss_index_path = f"d:/MGR_2026/RAG_NEW/{domain}/preprocessing_faiss_index.bin"
+    doc_chunks_path = f"d:/MGR_2026/RAG_NEW/{domain}/preprocessing_doc_chunks.json"
+    num_questions = args.num_questions
+    output_dir = args.output_dir
+
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Używane urządzenie: {device}")
     if torch.cuda.is_available():
         print(f"GPU: {torch.cuda.get_device_name(0)}")
 
     # System message z datasetu
-    system_message = get_system_message_from_dataset(DATASET_PATH)
+    system_message = get_system_message_from_dataset(dataset_path)
     print(f"\nSystem message (pierwsze 100 znaków): {system_message[:100]}...")
 
     rag_retriever = RAGRetriever(
-        index_path=FAISS_INDEX_PATH,
-        chunks_path=DOC_CHUNKS_PATH,
+        index_path=faiss_index_path,
+        chunks_path=doc_chunks_path,
         device=device,
     )
 
@@ -437,13 +477,13 @@ def main():
             print("Kontynuacja bez rerankera...")
             reranker = None
 
-    print(f"\nŁadowanie tokenizera: {BASE_MODEL_NAME}...")
-    tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL_NAME, trust_remote_code=True)
+    print(f"\nŁadowanie tokenizera: {base_model_name}...")
+    tokenizer = AutoTokenizer.from_pretrained(base_model_name, trust_remote_code=True)
     # NIE nadpisujemy pad_token — EuroLLM ma natywny </s> (id=2), EOS to <|im_end|> (id=4)
     print(f"pad_token: {repr(tokenizer.pad_token)} (id={tokenizer.pad_token_id})")
     print(f"eos_token: {repr(tokenizer.eos_token)} (id={tokenizer.eos_token_id})")
 
-    print(f"\nŁadowanie modelu bazowego: {BASE_MODEL_NAME}...")
+    print(f"\nŁadowanie modelu bazowego: {base_model_name}...")
     quant_config = BitsAndBytesConfig(
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
@@ -452,7 +492,7 @@ def main():
     )
 
     base_model = AutoModelForCausalLM.from_pretrained(
-        BASE_MODEL_NAME,
+        base_model_name,
         quantization_config=quant_config,
         device_map="auto",
         trust_remote_code=True,
@@ -460,19 +500,19 @@ def main():
         pretraining_tp=1,
     )
 
-    print(f"Ładowanie adaptera LoRA z: {MODEL_PATH}...")
-    model = PeftModel.from_pretrained(base_model, MODEL_PATH)
+    print(f"Ładowanie adaptera LoRA z: {model_path}...")
+    model = PeftModel.from_pretrained(base_model, model_path)
     model.eval()
     print("Model gotowy.\n")
 
     print("Ładowanie modelu podobieństwa semantycznego...")
     similarity_model = SentenceTransformer("intfloat/multilingual-e5-large", device=device)
 
-    print(f"\nWczytywanie datasetu: {DATASET_PATH}")
-    dataset = load_jsonl(DATASET_PATH)
+    print(f"\nWczytywanie datasetu: {dataset_path}")
+    dataset = load_jsonl(dataset_path)
     print(f"Łącznie próbek w datasecie: {len(dataset)}")
 
-    test_samples = sample_questions(dataset, NUM_QUESTIONS_TO_TEST)
+    test_samples = sample_questions(dataset, num_questions)
     print(f"Wylosowano do testu: {len(test_samples)} pytań (seed={SEED})\n")
 
     results_list = []
@@ -516,7 +556,7 @@ def main():
         hit_info = compute_context_hit(expected_context, final_hits)
         context_hits.append(hit_info["context_hit"])
 
-        prompt = build_prompt(raw_question, retrieved_context_str, system_message)
+        prompt = build_prompt(raw_question, retrieved_context_str, system_message, tokenizer)
         generated = generate_response(model, tokenizer, prompt)
         similarity = calculate_similarity(generated, expected_answer, similarity_model)
         similarities.append(similarity)
@@ -540,7 +580,7 @@ def main():
     rag_precision = float(np.mean(context_hits)) if context_hits else 0.0
     n_hits = sum(context_hits)
 
-    print(f"\n--- Podsumowanie Testu RAG ---")
+    print(f"\n--- Podsumowanie Testu RAG ({domain}) ---")
     print(f"Przetestowano pytań:                {len(results_list)}")
     print(f"Średnie podobieństwo semantyczne:   {avg_similarity:.4f}")
     print(f"RAG Precision@{TOP_K_RETRIEVER}:             {rag_precision:.4f}  ({n_hits}/{len(context_hits)} trafień)")
@@ -549,11 +589,11 @@ def main():
     final_result = {
         "metadata": {
             "test_type": "RAG_EVALUATION",
-            "model_tested": MODEL_PATH,
-            "base_model": BASE_MODEL_NAME,
-            "dataset_questions": DATASET_PATH,
-            "faiss_index": FAISS_INDEX_PATH,
-            "doc_chunks_path": DOC_CHUNKS_PATH,
+            "model_tested": model_path,
+            "base_model": base_model_name,
+            "dataset_questions": dataset_path,
+            "faiss_index": faiss_index_path,
+            "doc_chunks_path": doc_chunks_path,
             "top_k_retriever": TOP_K_RETRIEVER,
             "use_reranker": USE_RERANKER,
             "reranker_model": RERANKER_MODEL if USE_RERANKER else None,
@@ -568,15 +608,15 @@ def main():
         "results": results_list,
     }
 
-    os.makedirs(TEST_OUTPUT_DIR, exist_ok=True)
+    os.makedirs(output_dir, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    output_file = os.path.join(TEST_OUTPUT_DIR, f"test_{DOMAIN}_rag_{timestamp}.json")
+    output_file = os.path.join(output_dir, f"test_{domain}_rag_{timestamp}.json")
 
     with open(output_file, "w", encoding="utf-8") as f:
         json.dump(final_result, f, ensure_ascii=False, indent=4)
 
     print(f"\n=== Wyniki RAG zapisano w: {output_file} ===")
-    print(f"   Następny krok: python analytics/evaluate_with_scale_openai.py --domain {DOMAIN}")
+    print(f"   Następny krok: python analytics/evaluate_with_scale_openai.py --domain {domain}")
 
 
 if __name__ == "__main__":

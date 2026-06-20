@@ -194,7 +194,24 @@ def save_training_results(metrics, output_dir, model_name, loss_monitor: LossMon
     percentage_targets = [i * 10 for i in range(1, 11)]
     current_percentage_index = 0
 
-    for log_entry in loss_monitor.logged_metrics:
+    # Rekonstrukcja logged_metrics z trainer_state.log_history (obsługa wznawiania treningu)
+    history_by_step = {}
+    log_history = trainer_state.log_history if trainer_state and getattr(trainer_state, "log_history", None) else loss_monitor.logged_metrics
+    for entry in log_history:
+        step = entry.get('step')
+        if step is None:
+            continue
+        if step not in history_by_step:
+            history_by_step[step] = {'step': step, 'loss': None, 'eval_loss': None}
+        if 'loss' in entry:
+            history_by_step[step]['loss'] = entry['loss']
+        if 'eval_loss' in entry:
+            history_by_step[step]['eval_loss'] = entry['eval_loss']
+    
+    sorted_steps = sorted(history_by_step.keys())
+    logged_metrics = [history_by_step[step] for step in sorted_steps]
+
+    for log_entry in logged_metrics:
         step = log_entry['step']
 
         if log_entry['loss'] is not None:
