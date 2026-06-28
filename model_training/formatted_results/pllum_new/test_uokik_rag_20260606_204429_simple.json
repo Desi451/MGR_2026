@@ -1,0 +1,1716 @@
+{
+    "metadata": {
+        "test_type": "RAG_EVALUATION",
+        "model_tested": "d:/MGR_2026/model_training/pllum_new/model_uokik_v5",
+        "base_model": "CYFRAGOVPL/Llama-PLLuM-8B-instruct",
+        "dataset_questions": "d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_uokik_with_ctx.jsonl",
+        "faiss_index": "d:/MGR_2026/RAG_NEW/uokik/preprocessing_faiss_index.bin",
+        "doc_chunks_path": "d:/MGR_2026/RAG_NEW/uokik/preprocessing_doc_chunks.json",
+        "top_k_retriever": 5,
+        "num_questions": 100,
+        "avg_similarity_score": 0.963,
+        "rag_precision_at_k": 0.91,
+        "rag_hits_count": 91,
+        "seed": 42,
+        "timestamp": "2026-06-06T20:44:29.839763"
+    },
+    "results": [
+        {
+            "question_id": 1,
+            "raw_question": "Jakie informacje powinny znajdować się w komunikacie o błędzie związanym z niewłaściwym formatem danych w formularzu?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako zamawiający, chcę mieć pewność, że wszystkie pola formularza są poprawnie zwalidowane, aby uniknąć błędów podczas składania zamówienia.",
+                "Kryteria akceptacji:",
+                "- Mając formularz zamówienia, Gdy wypełnię niewłaściwe dane w polu, Wtedy system wyświetli szczegółowy komunikat o błędzie wskazujący przyczynę błędu.",
+                "- Mając formularz zamówienia, Gdy nie wypełnię obligatoryjnych pól, Wtedy system zablokuje możliwość przejścia do następnego kroku i poinformuje mnie o tym.",
+                "- Mając formularz zamówienia, Gdy wprowadzę dane w niewłaściwym formacie, Wtedy system zaznaczy te pola na czerwono i wymusi ich poprawienie przed kontynuowaniem."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 2,
+            "rag_match_type": "prefix",
+            "expected_answer": "Komunikat o błędzie powinien zawierać szczegółowy opis przyczyny błędu, wskazując na niewłaściwy format danych, aby zamawiający mógł poprawić błędne wpisy.",
+            "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+            "similarity_score": 0.8163
+        },
+        {
+            "question_id": 2,
+            "raw_question": "Co jest warunkiem koniecznym do wyświetlenia treści odpowiadających zastosowanym filtrom?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako redaktor treści, chcę mieć możliwość kategoryzowania i tagowania treści, aby ułatwić ich późniejsze wyszukiwanie i organizację na portalu.",
+                "Kryteria akceptacji:",
+                "- Mając formularz edycji treści, Gdy wprowadzę kategorię i odpowiednie tagi, Wtedy system zapisze te informacje wraz z treścią i wyświetli je w odpowiednich sekcjach na stronie.",
+                "- Mając listę wszystkich publikacji, Gdy zastosuję filtry według kategorii i tagów, Wtedy system wyświetli tylko te treści, które odpowiadają wybranym kryteriom.",
+                "- Mając dodane kategorie i tagi, Gdy otworzę stronę główną, Wtedy widzę sekcję z najnowszymi treściami z każdej kategorii."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 4,
+            "rag_match_type": "prefix",
+            "expected_answer": "Warunkiem koniecznym do wyświetlenia treści odpowiadających zastosowanym filtrom jest wprowadzenie filtrów według kategorii i tagów przez redaktora w liście wszystkich publikacji.",
+            "generated_answer": "Warunkiem koniecznym do wyświetlenia treści odpowiadających zastosowanym filtrom jest zastosowanie filtrów według kategorii i tagów w liście wszystkich publikacji, co spowoduje wyświetlenie tylko tych treści, które spełniają wybrane kryteria.",
+            "similarity_score": 0.9768
+        },
+        {
+            "question_id": 3,
+            "raw_question": "Co jest warunkiem koniecznym do umieszczenia odnośnika do „Polityki prywatności”?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę mieć możliwość wprowadzenia 1-3 akapitów tekstu w części administracyjnej, aby dostarczyć informacje użytkownikom.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty formularz edycji treści, Gdy wprowadzę 1-3 akapity tekstu i zapiszę zmiany, Wtedy system zaktualizuje zawartość strony, wyświetlając wprowadzone akapity użytkownikom.",
+                "- Mając wprowadzone akapity, Gdy dodam odnośnik do „Polityki prywatności” i zapiszę zmiany, Wtedy system umieści odnośnik w odpowiednim miejscu, a użytkownicy będą mogli go zobaczyć.",
+                "- Mając formularz edycji treści, Gdy wprowadzę więcej niż 3 akapity tekstu i zapiszę zmiany, Wtedy system wyświetli komunikat o błędzie informujący o przekroczeniu dozwolonej liczby akapitów."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Warunkiem koniecznym do umieszczenia odnośnika do „Polityki prywatności” jest wcześniejsze wprowadzenie akapitów tekstu w formularzu edycji treści oraz zapisanie zmian.",
+            "generated_answer": "Warunkiem koniecznym do umieszczenia odnośnika do „Polityki prywatności” jest wprowadzenie akapitów tekstu oraz zapisanie zmian przez administratora.",
+            "similarity_score": 0.9762
+        },
+        {
+            "question_id": 4,
+            "raw_question": "Jak system reaguje, gdy wybiorę opcję przeglądania plików?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość korzystania z interfejsu użytkownika repozytorium, aby łatwo operować na danych.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty interfejs użytkownika repozytorium, Gdy wybiorę opcję przeglądania plików, Wtedy system wyświetli strukturę danych oraz zawartość repozytorium w przejrzysty sposób.",
+                "- Mając dostęp do interfejsu repozytorium, Gdy wybiorę opcję dodawania pliku, Wtedy system umożliwi mi wybór pliku z lokalnego urządzenia i wprowadzenie dodatkowych informacji o nim.",
+                "- Mając interfejs użytkownika repozytorium, Gdy dokonam zmian w zawartości repozytorium, Wtedy system zaktualizuje te zmiany i potwierdzi ich zapis w repozytorium."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy użytkownik wybierze opcję przeglądania plików w interfejsie użytkownika repozytorium, system wyświetli strukturę danych oraz zawartość repozytorium w przejrzysty sposób, umożliwiając łatwe poruszanie się po dostępnych plikach.",
+            "generated_answer": "Gdy użytkownik wybierze opcję przeglądania plików w interfejsie użytkownika repozytorium, system wyświetli strukturę danych oraz zawartość repozytorium w przejrzysty sposób, co pozwala na łatwe zrozumienie dostępnych zasobów.",
+            "similarity_score": 0.9944
+        },
+        {
+            "question_id": 5,
+            "raw_question": "Jak system reaguje, gdy oryginalny plik graficzny zostanie usunięty z repozytorium?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć pewność, że miniatury zdjęć nie zostaną usunięte po usunięciu oryginalnego pliku graficznego, aby zachować dostęp do ich użycia.",
+                "Kryteria akceptacji:",
+                "- Mając oryginalny plik graficzny oraz miniaturę, Gdy usunę oryginalny plik graficzny z repozytorium, Wtedy system pozostawi miniaturę zdjęcia dostępna na portalu, jeśli była wykorzystana w treści.",
+                "- Mając miniaturę zdjęcia, Gdy sprawdzę, czy oryginalny plik graficzny został usunięty, Wtedy system nie usunie miniatury, informując mnie o jej dalszym istnieniu.",
+                "- Mając usunięty oryginalny plik graficzny, Gdy spróbuję odszukać miniaturę na portalu, Wtedy system potwierdzi jej obecność i dostępność."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy użytkownik usunie oryginalny plik graficzny z repozytorium, system pozostawi miniaturę zdjęcia dostępną na portalu, jeśli była wykorzystana w treści.",
+            "generated_answer": "Gdy oryginalny plik graficzny zostanie usunięty z repozytorium, system pozostawi miniaturę zdjęcia dostępną na portalu, jeśli była ona wykorzystana w treści, co zapewnia ciągłość dostępu do miniatury.",
+            "similarity_score": 0.9875
+        },
+        {
+            "question_id": 6,
+            "raw_question": "Jaki jest oczekiwany rezultat, gdy zapiszę zmiany w edytowanym szablonie?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator modułu, chcę edytować szablony notyfikacji mailowych, aby dostosować treść komunikacji do zamawiających.",
+                "Kryteria akceptacji:",
+                "- Mając dział szablonów notyfikacji, Gdy wybiorę szablon do edycji, Wtedy system otworzy formularz edycji z aktualną treścią szablonu.",
+                "- Mając edytowany szablon, Gdy wprowadzę zmiany w treści notyfikacji i zapiszę je, Wtedy system zaktualizuje szablon i poinformuje mnie o pomyślnej zmianie.",
+                "- Mając szablon notyfikacji, Gdy wybiorę opcję podglądu, Wtedy system wyświetli aktualną wersję notyfikacji tak, jak byłaby ona wysyłana do zamawiającego."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy administrator zapisze zmiany w edytowanym szablonie, system zaktualizuje dany szablon oraz wyświetli komunikat o pomyślnej zmianie.",
+            "generated_answer": "Oczekiwanym rezultatem po zapisaniu zmian w edytowanym szablonie jest aktualizacja szablonu oraz wyświetlenie komunikatu o pomyślnej zmianie przez system.",
+            "similarity_score": 0.9541
+        },
+        {
+            "question_id": 7,
+            "raw_question": "Co się stanie, jeśli zaznaczę checkbox dotyczący przetwarzania danych osobowych?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako zamawiający, chcę mieć możliwość zaznaczenia zgody na przetwarzanie danych osobowych, aby umożliwić realizację procesu obsługi zamówienia.",
+                "Kryteria akceptacji:",
+                "- Mając formularz zamówienia, Gdy zaznaczę checkbox dotyczący przetwarzania danych osobowych, Wtedy system potwierdzi zaznaczenie i umożliwi przejście do dalszych kroków zamówienia.",
+                "- Mając formularz zamówienia, Gdy nie zaznaczę checkboxa dotyczącego przetwarzania danych osobowych, Wtedy system wyświetli komunikat o błędzie i uniemożliwi dokończenie zamówienia.",
+                "- Mając formularz zamówienia, Gdy zaznaczę checkbox dotyczący przetwarzania danych osobowych, Wtedy system rejestruje zgodę i zachowuje ją w historii zamówienia."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy zaznaczę checkbox dotyczący przetwarzania danych osobowych, system zarejestruje zgodę i zachowa ją w historii zamówienia.",
+            "generated_answer": "Gdy zaznaczę checkbox dotyczący przetwarzania danych osobowych, system potwierdzi zaznaczenie i umożliwi przejście do dalszych kroków zamówienia, rejestrując jednocześnie zgodę w historii zamówienia.",
+            "similarity_score": 0.9812
+        },
+        {
+            "question_id": 8,
+            "raw_question": "W jaki sposób system weryfikuje dane konieczne do utworzenia konta użytkownika?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako Wykonawca, chcę mieć możliwość tworzenia, modyfikowania oraz usuwania kont użytkowników na żądanie Zamawiającego, aby dostosować dostępność systemu.",
+                "Kryteria akceptacji:",
+                "- Mając złożone żądanie od Zamawiającego, Gdy dokonam zmiany w koncie użytkownika, Wtedy system zaktualizuje dane użytkownika, a Zamawiający otrzyma powiadomienie o dokonanej zmianie.",
+                "- Mając pełne dane konta użytkownika, Gdy Zamawiający zażąda usunięcia konta, Wtedy system usunie konto i potwierdzi to wykonanie akcji.",
+                "- Mając prośbę o utworzenie konta użytkownika, Gdy wprowadzę wymagane dane, Wtedy system utworzy nowe konto oraz wyśle potwierdzenie o jego aktywacji do Zamawiającego."
+            ],
+            "rag_context_hit": false,
+            "rag_best_match_rank": null,
+            "rag_match_type": "none",
+            "expected_answer": "System weryfikuje dane wymagane do utworzenia konta użytkownika poprzez sprawdzenie, czy wprowadzone informacje są kompletne i zgodne z określonymi wymaganiami, zanim przystąpi do jego utworzenia.",
+            "generated_answer": "System weryfikuje dane konieczne do utworzenia konta użytkownika poprzez sprawdzenie, czy wprowadzone dane, takie jak login, hasło, adres e-mail i rola, są poprawne pod względem formatu i długości, a następnie tworzy nowe konto, jeśli wszystkie dane są poprawne.",
+            "similarity_score": 0.9634
+        },
+        {
+            "question_id": 9,
+            "raw_question": "Kto jest uprawniony do dodawania nowych materiałów do bazy publikacji?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik modułu zamówień, chcę mieć dostęp do bazy publikacji, aby móc zamawiać dostępne materiały.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty moduł zamówień, Gdy wyświetli się lista dostępnych publikacji, Wtedy system pokaże wszystkie publikacje, broszury i ulotki z aktualnej bazy danych.",
+                "- Mając złożone zamówienie, Gdy zakończę proces zamówienia, Wtedy system zaktualizuje bazę danych, aby odzwierciedlić zmiany po każdym zamówieniu.",
+                "- Mając bazę dostępnych publikacji, Gdy dodam nowy materiał, Wtedy system automatycznie zaktualizuje listę publikacji wyświetlaną użytkownikom."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Uprawnienie do dodawania nowych materiałów do bazy publikacji przysługuje użytkownikowi modułu zamówień, który ma odpowiednie role i uprawnienia do edytowania zawartości bazy.",
+            "generated_answer": "Uprawnionym do dodawania nowych materiałów do bazy publikacji jest użytkownik modułu zamówień, który ma dostęp do tej funkcji.",
+            "similarity_score": 0.9827
+        },
+        {
+            "question_id": 10,
+            "raw_question": "Jak system weryfikuje wprowadzone informacje w formularzu edycji instytucji?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę mieć możliwość edytowania istniejących instytucji w bazie danych, aby móc aktualizować informacje.",
+                "Kryteria akceptacji:",
+                "- Mając dostęp do sekcji edytowania instytucji w panelu administracyjnym, Gdy wprowadzę zmiany w formularzu edycji, Wtedy system zaktualizuje dane instytucji w bazie oraz zapisze nową datę edycji.",
+                "- Mając formularz edycji instytucji, Gdy wprowadzę błędne informacje, Wtedy system poinformuje mnie o błędach na formularzu.",
+                "- Mając formularz edycji instytucji, Gdy dokonam zmian, Wtedy system automatycznie uzupełni pole 'historia zmian'."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "System weryfikuje wprowadzone informacje w formularzu edycji instytucji poprzez sprawdzenie zgodności danych z wymaganiami walidacyjnymi, a w przypadku błędów generuje komunikaty informujące o konieczności korekty.",
+            "generated_answer": "System weryfikuje wprowadzone informacje w formularzu edycji instytucji, a w przypadku błędów wyświetla odpowiednie komunikaty informujące administratora o konieczności poprawy.",
+            "similarity_score": 0.9779
+        },
+        {
+            "question_id": 11,
+            "raw_question": "Co jest warunkiem koniecznym do uzyskania dostępu do wersji poglądowej przez innych użytkowników?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako redaktor treści, chcę mieć możliwość wygenerowania unikalnego linku dla wersji poglądowej, aby móc ją łatwo udostępniać innym użytkownikom.",
+                "Kryteria akceptacji:",
+                "- Mając podgląd wersji roboczej, Gdy wybiorę opcję generowania unikalnego linku, Wtedy system utworzy unikalny identyfikator dla tej wersji oraz wyświetli link.",
+                "- Mając wygenerowany unikalny link, Gdy przesyłam go innym użytkownikom, Wtedy oni mogą uzyskać dostęp do tej samej wersji poglądowej podstrony.",
+                "- Mając wersję poglądową, Gdy próbuję użyć tego samego linku w różnych sesjach, Wtedy system pozwoli na jednoczesny dostęp do podglądu dla wielu użytkowników."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Warunkiem koniecznym do uzyskania dostępu do wersji poglądowej przez innych użytkowników jest przesłanie im wygenerowanego unikalnego linku, który jest powiązany z odpowiednią wersją roboczą.",
+            "generated_answer": "Warunkiem koniecznym do uzyskania dostępu do wersji poglądowej przez innych użytkowników jest przesłanie im wygenerowanego unikalnego linku, który umożliwia dostęp do tej samej wersji podstrony.",
+            "similarity_score": 0.9778
+        },
+        {
+            "question_id": 12,
+            "raw_question": "Kto jest uprawniony do publikacji podstrony w wersji roboczej?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako redaktor treści, chcę mieć możliwość podglądu tworzonych treści podstron, aby móc je ocenić przed publikacją.",
+                "Kryteria akceptacji:",
+                "- Mając tworzony szkic podstrony, Gdy wybiorę opcję podglądu, Wtedy system wyświetli wersję poglądową z użyciem odpowiedniego formatu i stylizacji.",
+                "- Mając podstronę w wersji poglądowej, Gdy zmienię zawartość, Wtedy system zaktualizuje podgląd, aby odzwierciedlał wprowadzone zmiany.",
+                "- Mając podstronę w wersji roboczej, Gdy zdecyduję się na jej publikację, Wtedy system zmieni status podstrony na opublikowaną i zaktualizuje jej dostępność w serwisie."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Redaktor treści ma prawo do publikacji podstrony w wersji roboczej, co nadaje jej status opublikowanej oraz aktualizuje jej dostępność w serwisie.",
+            "generated_answer": "Redaktor treści jest uprawniony do publikacji podstrony w wersji roboczej, co skutkuje zmianą statusu podstrony na opublikowaną oraz aktualizacją jej dostępności w serwisie.",
+            "similarity_score": 0.9887
+        },
+        {
+            "question_id": 13,
+            "raw_question": "W jaki sposób system weryfikuje datę i wartość zamówienia po usunięciu produktu?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość usuwania produktów z koszyka, aby móc edytować moje zamówienie.",
+                "Kryteria akceptacji:",
+                "- Mając koszyk z produktami, Gdy kliknę przycisk 'Usuń' obok produktu, Wtedy system usunie wybrany produkt z koszyka i zaktualizuje łączną wartość zamówienia.",
+                "- Mając koszyk, Gdy usunę ostatni produkt, Wtedy system wyświetli komunikat informujący o tym, że koszyk jest pusty.",
+                "- Mając koszyk z produktami, Gdy kliknę przycisk 'Leć z powrotem do ekranu produktów', Wtedy system przeniesie mnie do ekranu z produktami do wyboru."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "System weryfikuje datę i wartość zamówienia automatycznie po usunięciu produktu, co jest realizowane podczas aktualizacji łącznej wartości zamówienia w momencie wywołania akcji usunięcia.",
+            "generated_answer": "System weryfikuje datę i wartość zamówienia po usunięciu produktu poprzez aktualizację łącznej wartości zamówienia oraz daty realizacji, która może ulec zmianie w zależności od usuniętego produktu.",
+            "similarity_score": 0.9804
+        },
+        {
+            "question_id": 14,
+            "raw_question": "Jak system reaguje, gdy użytkownik wybierze zdjęcie i opcję publikacji w oryginalnym rozmiarze?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość publikacji zdjęcia z repozytorium w oryginalnym rozmiarze, aby zwiększyć atrakcyjność treści.",
+                "Kryteria akceptacji:",
+                "- Mając dostęp do repozytorium, Gdy wybiorę zdjęcie i wybiorę opcję publikacji w oryginalnym rozmiarze, Wtedy system opublikuje zdjęcie w oryginalnym rozmiarze na portalu.",
+                "- Mając dostęp do repozytorium, Gdy wybiorę zdjęcie i wybiorę opcję publikacji w oryginalnym rozmiarze, Wtedy system wyświetli komunikat potwierdzający sukces operacji.",
+                "- Mając opublikowane zdjęcie w oryginalnym rozmiarze, Gdy przejrzę treść portalu, Wtedy zdjęcie będzie widoczne w miejscu, w którym je opublikowałem."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "System opublikuje zdjęcie w oryginalnym rozmiarze na portalu, zgodnie z wybraną opcją przez użytkownika.",
+            "generated_answer": "Gdy użytkownik wybierze zdjęcie i opcję publikacji w oryginalnym rozmiarze, system opublikuje zdjęcie w oryginalnym rozmiarze na portalu oraz wyświetli komunikat potwierdzający sukces operacji.",
+            "similarity_score": 0.963
+        },
+        {
+            "question_id": 15,
+            "raw_question": "Co jest warunkiem koniecznym do powiększenia zdjęcia w sliderze?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość nawigacji po sliderze przy użyciu klawiatury, aby ułatwić sobie przeglądanie zdjęć.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty slider zdjęć, Gdy naciśnę klawisz strzałki w prawo, Wtedy system przełączy się na następne zdjęcie w sliderze.",
+                "- Mając otwarty slider zdjęć, Gdy naciśnę klawisz strzałki w lewo, Wtedy system przełączy się na poprzednie zdjęcie w sliderze.",
+                "- Mając otwarty slider zdjęć, Gdy naciśnę klawisz enter na wybranym zdjęciu, Wtedy system powiększy to zdjęcie, umożliwiając jego dokładniejsze oglądanie."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Warunkiem koniecznym do powiększenia zdjęcia jest naciśnięcie klawisza enter na wybranym zdjęciu w otwartym sliderze.",
+            "generated_answer": "Warunkiem koniecznym do powiększenia zdjęcia w sliderze jest naciśnięcie klawisza enter na wybranym zdjęciu, co spowoduje, że system powiększy to zdjęcie.",
+            "similarity_score": 0.9869
+        },
+        {
+            "question_id": 16,
+            "raw_question": "Jak system reaguje, gdy redaktor dołączy do sesji stacjonarnej lub zdalnej?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako redaktor, chcę uczestniczyć w szkoleniu z obsługi systemu, aby sprawnie zarządzać wybranymi modułami.",
+                "Kryteria akceptacji:",
+                "- Mając potwierdzenie udziału w szkoleniu, Gdy dołączę do sesji stacjonarnej lub zdalnej, Wtedy otrzymam dostęp do materiałów dotyczących obsługi systemu.",
+                "- Mając sesję szkoleniową, Gdy będę uczestniczyć w instruktażu, Wtedy zdobędę praktyczne umiejętności dotyczące zarządzania wybranymi modułami.",
+                "- Mając ukończone szkolenie, Gdy wykonam test sprawdzający, Wtedy system potwierdzi moją zdolność do efektywnej obsługi modułów."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy redaktor dołączy do sesji stacjonarnej lub zdalnej, system zweryfikuje jego potwierdzenie udziału w szkoleniu, a następnie przyzna mu dostęp do materiałów dotyczących obsługi systemu.",
+            "generated_answer": "Gdy redaktor dołączy do sesji stacjonarnej lub zdalnej, system potwierdzi jego udział w szkoleniu oraz zapewni dostęp do materiałów dotyczących obsługi systemu.",
+            "similarity_score": 0.9859
+        },
+        {
+            "question_id": 17,
+            "raw_question": "Jak system reaguje, gdy redaktor wprowadza tytuł już istniejącej podstrony?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako redaktor treści, chcę mieć możliwość tworzenia podstron z tymi samymi nazwami, aby uniknąć problemów z duplikatami.",
+                "Kryteria akceptacji:",
+                "- Mając formularz tworzenia podstrony, Gdy wprowadzę tytuł już istniejącej podstrony, Wtedy system automatycznie przypisze unikalny adres URL do nowej podstrony.",
+                "- Mając listę stworzonych podstron, Gdy spróbuję dodać nową podstronę z tą samą nazwą, Wtedy system wyświetli komunikat informujący o konieczności użycia innego adresu URL.",
+                "- Mając podstrony o tych samych tytułach, Gdy przeglądam ich zawartość, Wtedy system pokaże mi odpowiednie adresy URL oraz statusy każdej z podstron."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy redaktor wprowadzi tytuł już istniejącej podstrony w formularzu tworzenia podstrony, system automatycznie przypisze unikalny adres URL do nowej podstrony, eliminując problem duplikatu.",
+            "generated_answer": "Gdy redaktor wprowadzi tytuł już istniejącej podstrony w formularzu tworzenia podstrony, system automatycznie przypisze unikalny adres URL do nowej podstrony, zapobiegając powstaniu duplikatu.",
+            "similarity_score": 0.9927
+        },
+        {
+            "question_id": 18,
+            "raw_question": "W jaki sposób system weryfikuje identyfikację problemów?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako Wykonawca, chcę przeprowadzić testy funkcjonalne, aby upewnić się, że system spełnia wymagania.",
+                "Kryteria akceptacji:",
+                "- Mając pierwszą wersję testową, Gdy Wykonawca rozpocznie testy funkcjonalne, Wtedy system rejestruje wszystkie przeprowadzone testy oraz ich wyniki.",
+                "- Mając wyniki testów, Gdy wszystkie funkcje są testowane, Wtedy system generuje raport z diagnozą wszystkich napotkanych problemów.",
+                "- Mając identyfikację problemów, Gdy Wykonawca wprowadzi poprawki zgodnie z wynikami testów, Wtedy system umożliwia ponowne testowanie tych funkcji."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 5,
+            "rag_match_type": "prefix",
+            "expected_answer": "System weryfikuje identyfikację problemów poprzez analizę wyników testów, które wskazują na nieprawidłowości w działaniu funkcji, umożliwiając Wykonawcy identyfikację oraz priorytetyzację napotkanych problemów.",
+            "generated_answer": "System weryfikuje identyfikację problemów poprzez analizę wyników testów funkcjonalnych, które generują raport z diagnozą wszystkich napotkanych problemów.",
+            "similarity_score": 0.958
+        },
+        {
+            "question_id": 19,
+            "raw_question": "Jaki jest oczekiwany rezultat, gdy wypełnię wszystkie pola poprawnie i nacisnę przycisk 'Wyślij'?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik formularza, chcę mieć możliwość wypełnienia pól z etykietami i określoną walidacją, aby zgłaszane informacje były zgodne z wymaganiami.",
+                "Kryteria akceptacji:",
+                "- Mając formularz z polem 'email', Gdy wprowadzę niepoprawny adres email i spróbuję wysłać zgłoszenie, Wtedy system wyświetli komunikat o błędzie, informujący o nieprawidłowym formacie adresu email.",
+                "- Mając formularz z polem 'imię' ustawionym jako obowiązkowe, Gdy spróbuję wysłać zgłoszenie bez wypełnienia tego pola, Wtedy system wyświetli komunikat o wymaganym polu 'imię'.",
+                "- Mając formularz z różnymi typami pól, Gdy wypełnię wszystkie pola poprawnie i nacisnę przycisk 'Wyślij', Wtedy system zaakceptuje zgłoszenie i wyświetli potwierdzenie jego przesłania."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 2,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy użytkownik wypełni wszystkie pola poprawnie i naciśnie przycisk 'Wyślij', system zaakceptuje zgłoszenie i wyświetli potwierdzenie jego przesłania.",
+            "generated_answer": "Gdy wszystkie pola formularza zostaną wypełnione poprawnie i użytkownik naciśnie przycisk 'Wyślij', system zaakceptuje zgłoszenie oraz wyświetli potwierdzenie jego przesłania.",
+            "similarity_score": 0.9923
+        },
+        {
+            "question_id": 20,
+            "raw_question": "Jak system reaguje, gdy administrator wypełni formularz dodawania instytucji poprawnymi danymi?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę mieć możliwość dodawania nowych instytucji do bazy danych, aby zapewnić aktualność informacji.",
+                "Kryteria akceptacji:",
+                "- Mając dostęp do panelu administracyjnego, Gdy wypełnię formularz dodawania instytucji poprawnymi danymi, Wtedy system zapisze nową instytucję w bazie danych.",
+                "- Mając formularz dodawania instytucji, Gdy wprowadzę nieprawidłowe dane, Wtedy system wyświetli komunikat o błędzie wskazujący na problem z walidacją danych.",
+                "- Mając formularz dodawania instytucji, Gdy wprowadzę dane i zapiszę zmiany, Wtedy system automatycznie uzupełni pola 'kto wprowadził', 'data wprowadzenia', 'data edycji' oraz 'historia zmian'."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "System zapisze nową instytucję w bazie danych, aktualizując tym samym informacje o instytucjach w systemie.",
+            "generated_answer": "Gdy administrator wypełni formularz dodawania instytucji poprawnymi danymi, system zapisze nową instytucję w bazie danych, co pozwoli na jej pełną integrację z systemem.",
+            "similarity_score": 0.9242
+        },
+        {
+            "question_id": 21,
+            "raw_question": "Jaki jest oczekiwany rezultat, gdy zdjęcie zostanie opublikowane w oryginalnym rozmiarze?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość publikacji zdjęcia z repozytorium w oryginalnym rozmiarze, aby zwiększyć atrakcyjność treści.",
+                "Kryteria akceptacji:",
+                "- Mając dostęp do repozytorium, Gdy wybiorę zdjęcie i wybiorę opcję publikacji w oryginalnym rozmiarze, Wtedy system opublikuje zdjęcie w oryginalnym rozmiarze na portalu.",
+                "- Mając dostęp do repozytorium, Gdy wybiorę zdjęcie i wybiorę opcję publikacji w oryginalnym rozmiarze, Wtedy system wyświetli komunikat potwierdzający sukces operacji.",
+                "- Mając opublikowane zdjęcie w oryginalnym rozmiarze, Gdy przejrzę treść portalu, Wtedy zdjęcie będzie widoczne w miejscu, w którym je opublikowałem."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Po publikacji zdjęcia w oryginalnym rozmiarze, użytkownik może je zobaczyć na portalu w miejscu, w którym zostało opublikowane.",
+            "generated_answer": "Gdy zdjęcie zostanie opublikowane w oryginalnym rozmiarze, system wyświetli komunikat potwierdzający sukces operacji, informując użytkownika o pomyślnym dodaniu zdjęcia na portalu.",
+            "similarity_score": 0.9227
+        },
+        {
+            "question_id": 22,
+            "raw_question": "Co się stanie, jeśli nie wprowadzę poprawnego drugiego czynnika uwierzytelnienia?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość włączenia dodatkowej identyfikacji, aby zwiększyć bezpieczeństwo mojego konta.",
+                "Kryteria akceptacji:",
+                "- Mając otwartą stronę ustawień konta, Gdy zaznaczę opcję włączenia dodatkowej identyfikacji, Wtedy system poprosi mnie o wybranie metody dodatkowej identyfikacji, np. uwierzytelnienie dwuetapowe.",
+                "- Mając aktywną funkcję dodatkowej identyfikacji, Gdy zaloguję się na swoje konto, Wtedy system wymusi wprowadzenie drugiego czynnika uwierzytelnienia.",
+                "- Mając włączoną dodatkową identyfikację, Gdy nie wprowadzę poprawnego drugiego czynnika, Wtedy system zablokuje dostęp do konta na określony czas."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Jeśli użytkownik nie wprowadzi poprawnego drugiego czynnika uwierzytelnienia, system zablokuje dostęp do konta na określony czas, co uniemożliwi dalsze logowanie.",
+            "generated_answer": "Jeśli użytkownik nie wprowadzi poprawnego drugiego czynnika uwierzytelnienia, system zablokuje dostęp do konta na określony czas, co ma na celu zwiększenie bezpieczeństwa.",
+            "similarity_score": 0.9862
+        },
+        {
+            "question_id": 23,
+            "raw_question": "Jak system weryfikuje, że wszystkie wcześniejsze cookies są zapisane?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość zaakceptowania plików cookies, aby moje urządzenie mogło zapisywać wszystkie cookies na stronie.",
+                "Kryteria akceptacji:",
+                "- Mając stronę z komunikatem o plikach cookies, Gdy kliknę przycisk „Akceptuj pliki cookies”, Wtedy system zapisze wszystkie cookies na moim urządzeniu.",
+                "- Mając zaakceptowane pliki cookies, Gdy odwiedzę stronę ponownie, Wtedy system potwierdzi, że wszystkie wcześniejsze cookies są zapisane.",
+                "- Mając przycisk „Akceptuj pliki cookies”, Gdy nie naciśnuję go, Wtedy system nie zapisze żadnych cookies, które nie są niezbędne."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy użytkownik odwiedza stronę ponownie, system sprawdza, czy pliki cookies zostały wcześniej zaakceptowane, a następnie potwierdza ich zapisane status w komunikacie.",
+            "generated_answer": "Gdy użytkownik odwiedza stronę po zaakceptowaniu plików cookies, system potwierdza, że wszystkie wcześniejsze cookies są zapisane, co zapewnia użytkownikowi informację o statusie zapisanych danych.",
+            "similarity_score": 0.9519
+        },
+        {
+            "question_id": 24,
+            "raw_question": "W jaki sposób system weryfikuje poprawność danych w formularzu do modyfikacji strony?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę mieć możliwość samodzielnego modyfikowania zawartości strony, aby dostosować informacje do aktualnych potrzeb.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty edytor zawartości, Gdy wprowadzę zmiany w treści strony i zatwierdzę je, Wtedy system zaktualizuje stronę, a zmodyfikowana zawartość będzie widoczna dla wszystkich użytkowników.",
+                "- Mając formularz do modyfikacji strony, Gdy wprowadzę niepoprawne dane i spróbuję zatwierdzić zmiany, Wtedy system wyświetli komunikat o błędzie informujący o konieczności wprowadzenia prawidłowych danych.",
+                "- Mając zapisane zmiany, Gdy otworzę stronę w trybie podglądu, Wtedy zobaczę zaktualizowaną treść zgodnie z wprowadzonymi modyfikacjami."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 2,
+            "rag_match_type": "prefix",
+            "expected_answer": "System sprawdza wprowadzone dane i, jeśli są one niepoprawne, wyświetla komunikat o błędzie informujący administratora o konieczności ich poprawy.",
+            "generated_answer": "System weryfikuje poprawność danych w formularzu do modyfikacji strony poprzez sprawdzenie, czy wprowadzone dane są zgodne z określonymi regułami walidacji, a w przypadku błędów wyświetla odpowiedni komunikat informujący użytkownika o konieczności wprowadzenia prawidłowych danych.",
+            "similarity_score": 0.9274
+        },
+        {
+            "question_id": 25,
+            "raw_question": "Jak system reaguje, gdy wybiorę format raportu oraz zakres dat?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę mieć możliwość generowania raportów ze statystyk, aby analizować efektywność działania portalu.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty moduł raportów, Gdy wybiorę format raportu oraz zakres dat, Wtedy system wygeneruje raport zawierający szczegółowe dane w wybranym formacie.",
+                "- Mając formularz wyboru statystyk, Gdy wskażę interesujące mnie dane oraz format (pdf, xls, csv), Wtedy system wygeneruje raport i umożliwi jego pobranie.",
+                "- Mając dane statystyczne, Gdy wybiorę widok dotyczący unikalnych użytkowników, Wtedy system przedstawi te dane w formie wykresu."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy administrator ma otwarty moduł raportów i wybierze format oraz zakres dat, system wygeneruje raport, który zawiera szczegółowe dane w wybranym formacie.",
+            "generated_answer": "Gdy administrator wybierze format raportu oraz zakres dat, system wygeneruje raport zawierający szczegółowe dane w wybranym formacie, co umożliwia analizę efektywności działania portalu.",
+            "similarity_score": 0.9546
+        },
+        {
+            "question_id": 26,
+            "raw_question": "Kto jest uprawniony do edytowania istniejących instytucji w bazie danych?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę mieć możliwość edytowania istniejących instytucji w bazie danych, aby móc aktualizować informacje.",
+                "Kryteria akceptacji:",
+                "- Mając dostęp do sekcji edytowania instytucji w panelu administracyjnym, Gdy wprowadzę zmiany w formularzu edycji, Wtedy system zaktualizuje dane instytucji w bazie oraz zapisze nową datę edycji.",
+                "- Mając formularz edycji instytucji, Gdy wprowadzę błędne informacje, Wtedy system poinformuje mnie o błędach na formularzu.",
+                "- Mając formularz edycji instytucji, Gdy dokonam zmian, Wtedy system automatycznie uzupełni pole 'historia zmian'."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Uprawnionym do edytowania istniejących instytucji w bazie danych jest administrator, który posiada stosowne uprawnienia w panelu administracyjnym.",
+            "generated_answer": "Uprawnionym do edytowania istniejących instytucji w bazie danych jest administrator, który ma dostęp do sekcji edytowania instytucji w panelu administracyjnym.",
+            "similarity_score": 0.989
+        },
+        {
+            "question_id": 27,
+            "raw_question": "Jaki jest oczekiwany rezultat, gdy redaktor zapisuje zmiany w treści podstrony?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako redaktor, chcę mieć możliwość edytowania treści w ramach przydzielonych uprawnień, aby aktualizować informacje na wybranych podstronach.",
+                "Kryteria akceptacji:",
+                "- Mając otwartą sekcję edycji treści, Gdy wprowadzę zmiany w treści podstrony i zapiszę, Wtedy system zapisze zmiany i wyświetli komunikat potwierdzający pomyślne zapisanie.",
+                "- Mając dostęp do mediów, Gdy dodam nowe pliki i załączam je do treści, Wtedy system zaktualizuje listę dostępnych plików do wykorzystania w treści.",
+                "- Mając edytowaną treść, Gdy próbuję usunąć swoją edytowaną treść, Wtedy system wyświetli komunikat o błędzie, informując, że nie posiadam wystarczających uprawnień do tej operacji."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Oczekiwanym rezultatem jest zapisanie zmian w systemie oraz wyświetlenie komunikatu potwierdzającego, że operacja została zakończona pomyślnie.",
+            "generated_answer": "Oczekiwanym rezultatem po zapisaniu zmian w treści podstrony jest zapisanie wprowadzonych modyfikacji przez system oraz wyświetlenie komunikatu potwierdzającego pomyślne zapisanie.",
+            "similarity_score": 0.9454
+        },
+        {
+            "question_id": 28,
+            "raw_question": "Co jest warunkiem koniecznym do przedstawienia danych w formie zestawienia?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator portalu, chcę mieć możliwość gromadzenia danych z innych modułów, aby osiągnąć bardziej kompleksowy obraz zachowań użytkowników.",
+                "Kryteria akceptacji:",
+                "- Mając aktywny moduł statystyk, Gdy dane z innych modułów staną się dostępne, Wtedy system automatycznie zaktualizuje statystyki, aby uwzględnić te informacje.",
+                "- Mając gotowe dane z innych modułów, Gdy administrator wybierze opcję analizy statystyk, Wtedy system przedstawi dane w formie zestawienia z zachowaniami użytkowników z różnych części portalu.",
+                "- Mając statystyki z różnych modułów, Gdy administrator podejmie decyzję o zmianach w treści lub strukturze portalu, Wtedy system umożliwi mu ich wykonanie na podstawie zebranych danych."
+            ],
+            "rag_context_hit": false,
+            "rag_best_match_rank": null,
+            "rag_match_type": "none",
+            "expected_answer": "Warunkiem koniecznym do przedstawienia danych w formie zestawienia jest posiadanie gotowych danych z innych modułów oraz wybranie przez administratora opcji analizy statystyk.",
+            "generated_answer": "Warunkiem koniecznym do przedstawienia danych w formie zestawienia jest wybór widoku dotyczącego unikalnych użytkowników przez administratora, co spowoduje, że system przedstawi te dane w formie wykresu.",
+            "similarity_score": 0.9195
+        },
+        {
+            "question_id": 29,
+            "raw_question": "Jaki jest oczekiwany rezultat, gdy zakończy się proces uploadu plików graficznych?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość wgrywania materiałów multimedialnych pojedynczo i hurtowo, aby łatwo dodać różnorodne treści do systemu.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty formularz uploadu, Gdy wybiorę pliki do wgrania i potwierdzę ich przesłanie, Wtedy system zainicjuje proces uploadu i wyświetli stan sukcesu lub błędu operacji.",
+                "- Mając formularz uploadu, Gdy przesyłam pliki multimedialne, Wtedy system obsłuży zarówno pliki audio, wideo, jak i grafiki oraz fotogalerie zgodnie z ich typami.",
+                "- Mając wgrane pliki graficzne, Gdy zakończy się proces uploadu, Wtedy system automatycznie stworzy co najmniej dwie miniaturki w określonych przez administratora wymiarach."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Po zakończeniu procesu uploadu plików graficznych, system automatycznie stworzy co najmniej dwie miniaturki w wymiarach określonych przez administratora.",
+            "generated_answer": "Gdy zakończy się proces uploadu plików graficznych, system automatycznie stworzy co najmniej dwie miniaturki w określonych przez administratora wymiarach, zapewniając ich dostępność na portalu.",
+            "similarity_score": 0.9833
+        },
+        {
+            "question_id": 30,
+            "raw_question": "W jaki sposób system weryfikuje próbę usunięcia przypisanej podstrony przez administratora?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator obszaru, chcę mieć możliwość zarządzania wydzielonym obszarem systemu, aby dostosowywać dostęp do wybranych podstron.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty panel zarządzania obszarem, Gdy wybiorę konkretne podstrony do zarządzania i zatwierdzę wybór, Wtedy system zapisze przypisanie wybranych podstron do danego obszaru.",
+                "- Mając przypisane podstrony, Gdy chcę dodać nową podstronę do zarządzania, Wtedy system umożliwi mi jej dodanie i zaktualizuje listę dostępnych podstron.",
+                "- Mając przypisane podstrony, Gdy spróbuję usunąć podstronę, którą wcześniej przypisałem, Wtedy system zaktualizuje listę podstron w obszarze bez usuwania podstrony."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "System aktualizuje listę podstron w obszarze, ale nie usuwa podstrony, którą wcześniej przypisano, zapewniając, że dane pozostają spójne.",
+            "generated_answer": "Gdy administrator spróbuje usunąć podstronę, która została wcześniej przypisana do obszaru, system zaktualizuje listę podstron w obszarze, ale nie usunie samej podstrony, co zapewnia, że pozostaje ona nadal przypisana do obszaru.",
+            "similarity_score": 0.9519
+        },
+        {
+            "question_id": 31,
+            "raw_question": "Jaki jest oczekiwany rezultat, gdy usunę ostatni produkt z koszyka?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość usuwania produktów z koszyka, aby móc edytować moje zamówienie.",
+                "Kryteria akceptacji:",
+                "- Mając koszyk z produktami, Gdy kliknę przycisk 'Usuń' obok produktu, Wtedy system usunie wybrany produkt z koszyka i zaktualizuje łączną wartość zamówienia.",
+                "- Mając koszyk, Gdy usunę ostatni produkt, Wtedy system wyświetli komunikat informujący o tym, że koszyk jest pusty.",
+                "- Mając koszyk z produktami, Gdy kliknę przycisk 'Leć z powrotem do ekranu produktów', Wtedy system przeniesie mnie do ekranu z produktami do wyboru."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy użytkownik usunie ostatni produkt z koszyka, system wyświetli komunikat informujący, że koszyk jest pusty, co wskazuje na brak produktów w zamówieniu.",
+            "generated_answer": "Gdy usunę ostatni produkt z koszyka, system wyświetli komunikat informujący o tym, że koszyk jest pusty, co umożliwi użytkownikowi dalsze działania.",
+            "similarity_score": 0.977
+        },
+        {
+            "question_id": 32,
+            "raw_question": "Co się stanie, jeśli użytkownik nie wybierze wersji językowej przed wyszukiwaniem?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość przeszukiwania portalu według wersji językowej, aby łatwiej znaleźć potrzebne informacje.",
+                "Kryteria akceptacji:",
+                "- Mając otwartą stronę wyszukiwania, Gdy wybiorę wersję językową, Wtedy system ograniczy wyniki wyszukiwania do wybranej wersji językowej.",
+                "- Mając otwartą stronę wyszukiwania, Gdy wprowadzę zapytanie, Wtedy system wyświetli listę wyników przeszukanych zgodnie z wybraną wersją językową."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "W takim przypadku system nie będzie mógł ograniczyć wyników do określonej wersji językowej, co może skutkować wyświetleniem dokumentów w różnych językach, co naraża użytkownika na niewłaściwe lub nieprzydatne wyniki.",
+            "generated_answer": "Jeśli użytkownik nie wybierze wersji językowej przed wyszukiwaniem, system nie ograniczy wyników do żadnej konkretnej wersji językowej, co może prowadzić do wyświetlenia treści w różnych językach.",
+            "similarity_score": 0.9342
+        },
+        {
+            "question_id": 33,
+            "raw_question": "Jak system reaguje, gdy wprowadzę liczbę publikacji do zamówienia?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość dokonywania zamówień, aby otrzymać wybrane publikacje.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty formularz zamówienia, Gdy wprowadzę liczbę publikacji do zamówienia, Wtedy system zweryfikuje, czy liczba ta mieści się w dostępnych stanach magazynowych oraz w zdefiniowanych limitach dla danej publikacji.",
+                "- Mając formularz zamówienia, Gdy wprowadzę niepoprawny adres e-mail, Wtedy system wyświetli komunikat o błędzie, informując, że adres e-mail jest nieprawidłowy lub jest kontem tymczasowym.",
+                "- Mając formularz zamówienia, Gdy wprowadzę dane osobowe i adres wysyłki, Wtedy system zapisze te informacje oraz zweryfikuje, czy wszystkie wymagane pola zostały wypełnione."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 2,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy użytkownik wprowadzi liczbę publikacji do zamówienia, system zweryfikuje, czy liczba ta mieści się w dostępnych stanach magazynowych oraz w zdefiniowanych limitach dla danej publikacji.",
+            "generated_answer": "Gdy użytkownik wprowadzi liczbę publikacji do zamówienia, system zweryfikuje, czy liczba ta mieści się w dostępnych stanach magazynowych oraz w zdefiniowanych limitach dla danej publikacji.",
+            "similarity_score": 1.0
+        },
+        {
+            "question_id": 34,
+            "raw_question": "Kto jest uprawniony do edytowania elementów w stopce?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę mieć możliwość edytowania elementów w stopce, aby móc dostosowywać treści prezentowane na stronie.",
+                "Kryteria akceptacji:",
+                "- Mając interfejs do edycji stopki, Gdy wprowadzę nowe teksty, linki lub obrazki, Wtedy system zaktualizuje wprowadzone elementy w stopce i wyświetli potwierdzenie dokonania zmian.",
+                "- Mając listę elementów w stopce, Gdy wybiorę element do usunięcia, Wtedy system usunie ten element ze stopki i wyświetli komunikat wskazujący na pomyślne usunięcie.",
+                "- Mając element w stopce, Gdy dodam nowy element, Wtedy system umieści go na liście oraz umożliwi jego sortowanie według priorytetu, co zmieni sposób ich wyświetlania na stronie."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Uprawnienie do edytowania elementów w stopce posiada administrator, który może wprowadzać zmiany za pomocą dedykowanego interfejsu.",
+            "generated_answer": "Uprawnionym do edytowania elementów w stopce jest administrator, który ma dostęp do interfejsu do edycji stopki.",
+            "similarity_score": 0.9839
+        },
+        {
+            "question_id": 35,
+            "raw_question": "Co jest warunkiem koniecznym do wyświetlenia komunikatu o blokadzie konta podczas próby logowania?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę, aby system automatycznie blokował konta użytkowników po 30 dniach nieaktywności, aby utrzymać porządek w bazie danych kont.",
+                "Kryteria akceptacji:",
+                "- Mając nieaktywne konto użytkownika przez 30 dni, Gdy administrator sprawdzi stan kont, Wtedy system wyświetli informację, że konto jest zablokowane z powodu braku aktywności.",
+                "- Mając konto, które zostało zablokowane, Gdy użytkownik spróbuje się zalogować, Wtedy system wyświetli komunikat o blokadzie konta z informacją o przyczynie.",
+                "- Mając zablokowane konto, Gdy administrator zainicjuje procedurę odblokowania, Wtedy system przywróci aktywność konta i umożliwi ponowne zalogowanie."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 2,
+            "rag_match_type": "prefix",
+            "expected_answer": "Konto musi być zablokowane, a użytkownik musi spróbować się zalogować po 30 dniach nieaktywności.",
+            "generated_answer": "Warunkiem koniecznym do wyświetlenia komunikatu o blokadzie konta podczas próby logowania jest posiadanie zablokowanego konta użytkownika, co system potwierdza i informuje użytkownika o statusie blokady oraz czasie jej trwania.",
+            "similarity_score": 0.895
+        },
+        {
+            "question_id": 36,
+            "raw_question": "Jak system weryfikuje postęp pobierania pliku?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik systemu, chcę widzieć pliki do pobrania w sekcji 'Pliki do pobrania', aby szybko uzyskać dostęp do potrzebnych dokumentów.",
+                "Kryteria akceptacji:",
+                "- Mając sekcję 'Pliki do pobrania', Gdy nowy plik zostanie dodany do repozytorium, Wtedy system automatycznie odświeży tę sekcję, aby dodać nowy plik do listy.",
+                "- Mając sekcję 'Pliki do pobrania', Gdy kliknę na dowolny plik, Wtedy system rozpocznie pobieranie wybranego pliku i wyświetli odpowiedni komunikat o postępie.",
+                "- Mając sekcję 'Pliki do pobrania', Gdy nie będzie żadnych plików w repozytorium, Wtedy system wyświetli komunikat informujący o braku dostępnych plików do pobrania."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "System rozpoczyna pobieranie wybranego pliku i jednocześnie wyświetla odpowiedni komunikat o postępie, informując użytkownika o statusie pobierania, co poprawia przejrzystość tego procesu.",
+            "generated_answer": "System weryfikuje postęp pobierania pliku poprzez monitorowanie operacji pobierania i aktualizowanie odpowiedniego licznika pobrań w bazie danych, co umożliwia śledzenie statystyk pobierania.",
+            "similarity_score": 0.9055
+        },
+        {
+            "question_id": 37,
+            "raw_question": "Jak system reaguje, gdy administrator wybierze obszar do edycji w panelu zarządzania modułem?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator portalu, chcę mieć możliwość zarządzania wyświetlaniem modułu wiadomości w podziale na obszary, aby dostosować treści do potrzeb użytkowników.",
+                "Kryteria akceptacji:",
+                "- Mając dostęp do panelu zarządzania modułem, Gdy wybiorę obszar do edycji, Wtedy system powinien wyświetlić pełną listę dostępnych wiadomości dla tego obszaru.",
+                "- Mając wybraną wiadomość do wyświetlenia, Gdy zmienię jej status na widoczną lub niewidoczną w danym obszarze, Wtedy system zaktualizuje wyświetlanie tej wiadomości w czasie rzeczywistym.",
+                "- Mając skonfigurowane obszary, Gdy wprowadzę zmiany w treści wiadomości, która jest przypisana do danego obszaru, Wtedy system powinien natychmiast zaktualizować prezentację tej wiadomości w odpowiednim obszarze."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "System wyświetli pełną listę dostępnych wiadomości dla wybranego obszaru, umożliwiając administratorowi przeglądanie i zarządzanie konkretnymi treściami.",
+            "generated_answer": "Gdy administrator wybierze obszar do edycji w panelu zarządzania modułem, system wyświetli pełną listę dostępnych wiadomości dla tego obszaru, co umożliwi administratorowi zarządzanie treściami.",
+            "similarity_score": 0.9492
+        },
+        {
+            "question_id": 38,
+            "raw_question": "Jak system zabezpiecza zapisane hasła?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik systemu, chcę móc tworzyć silne hasła, aby zwiększyć bezpieczeństwo swojego konta.",
+                "Kryteria akceptacji:",
+                "- Mając formularz rejestracji, Gdy wprowadzę hasło składające się z co najmniej 8 znaków, w tym znaków specjalnych i cyfr, Wtedy system zaakceptuje to hasło jako zgodne z wymaganiami bezpieczeństwa.",
+                "- Mając formularz zmiany hasła, Gdy wprowadzę hasło, które jest za krótkie lub nie zawiera wymaganych znaków, Wtedy system wyświetli stosowny komunikat o błędzie.",
+                "- Mając zapisane hasło, Gdy system sprawdzi jego bezpieczeństwo, Wtedy hasło nie może być przechowywane w formie jawnego tekstu w systemie, lecz musi zostać przetworzone przy użyciu funkcji skrótu kryptograficznego."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 2,
+            "rag_match_type": "prefix",
+            "expected_answer": "System nie przechowuje haseł w formie jawnego tekstu, lecz przetwarza je przy użyciu funkcji skrótu kryptograficznego, aby zwiększyć ich bezpieczeństwo.",
+            "generated_answer": "System zabezpiecza zapisane hasła poprzez ich przetwarzanie przy użyciu funkcji skrótu kryptograficznego, co uniemożliwia ich odczytanie w postaci jawnej.",
+            "similarity_score": 0.9453
+        },
+        {
+            "question_id": 39,
+            "raw_question": "Co się stanie, jeśli administrator spróbuje przywrócić system, nie mając zalogowanej sesji?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako wykonawca, chcę administrować systemem, aby zapewnić jego niezawodność i bezpieczeństwo.",
+                "Kryteria akceptacji:",
+                "- Mając dostęp do panelu administracyjnego, Gdy wykonam polecenie tworzenia kopii zapasowej, Wtedy system zapisze aktualny stan systemu w bezpiecznej lokalizacji.",
+                "- Mając zalogowaną sesję jako administrator, Gdy wybiorę opcję odtworzenia systemu z kopii zapasowej, Wtedy system przywróci poprzedni stan operacyjny do momentu wykonania kopii.",
+                "- Mając zgłoszenie dotyczące problemu w systemie, Gdy przeprowadzę diagnostykę, Wtedy system wyświetli szczegóły dotyczące nieprawidłowości oraz zaproponuje dalsze kroki w celu ich usunięcia."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 2,
+            "rag_match_type": "prefix",
+            "expected_answer": "Jeśli administrator nie będzie miał zalogowanej sesji, system uniemożliwi mu dostęp do opcji odtworzenia systemu z kopii zapasowej, co zabezpieczy proces przed nieautoryzowanymi działaniami.",
+            "generated_answer": "Jeśli administrator nie ma zalogowanej sesji, system nie będzie mógł rozpocząć procesu przywracania, ponieważ wymaga zalogowania do panelu administracyjnego.",
+            "similarity_score": 0.9306
+        },
+        {
+            "question_id": 40,
+            "raw_question": "Jak system reaguje, gdy administrator wybierze produkt do usunięcia i potwierdzi akcję?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator modułu, chcę mieć możliwość usuwania produktów, aby zarządzać ofertą.",
+                "Kryteria akceptacji:",
+                "- Mając listę produktów, Gdy wybiorę produkt do usunięcia i potwierdzę akcję, Wtedy system usunie produkt z bazy danych oraz wyświetli potwierdzenie o pomyślnym usunięciu.",
+                "- Mając listę produktów, Gdy wybiorę produkt, który jest aktualnie zamówiony, Wtedy system zablokuje możliwość jego usunięcia i wyświetli komunikat informujący o tym.",
+                "- Mając komunikat o usunięciu produktu, Gdy produkt został usunięty, Wtedy system przekaże informację o usunięciu do wszystkich powiązanych procesów."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy administrator wybierze produkt do usunięcia i potwierdzi akcję, system usunie produkt z bazy danych oraz wyświetli potwierdzenie o pomyślnym usunięciu na ekranie.",
+            "generated_answer": "Gdy administrator wybierze produkt do usunięcia i potwierdzi akcję, system usunie produkt z bazy danych oraz wyświetli potwierdzenie o pomyślnym usunięciu na ekranie.",
+            "similarity_score": 1.0
+        },
+        {
+            "question_id": 41,
+            "raw_question": "Jak system reaguje, gdy wybiorę wersję językową na stronie wyszukiwania?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość przeszukiwania portalu według wersji językowej, aby łatwiej znaleźć potrzebne informacje.",
+                "Kryteria akceptacji:",
+                "- Mając otwartą stronę wyszukiwania, Gdy wybiorę wersję językową, Wtedy system ograniczy wyniki wyszukiwania do wybranej wersji językowej.",
+                "- Mając otwartą stronę wyszukiwania, Gdy wprowadzę zapytanie, Wtedy system wyświetli listę wyników przeszukanych zgodnie z wybraną wersją językową."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy użytkownik wybierze wersję językową na stronie wyszukiwania, system ograniczy wyniki wyszukiwania do dokumentów przetłumaczonych na wybraną wersję językową, zapewniając, że tylko odpowiednie informacje są wyświetlane.",
+            "generated_answer": "Gdy użytkownik wybierze wersję językową na stronie wyszukiwania, system ogranicza wyniki wyszukiwania do publikacji dostępnych w wybranej wersji językowej, co pozwala na efektywne przeszukiwanie zasobów.",
+            "similarity_score": 0.9708
+        },
+        {
+            "question_id": 42,
+            "raw_question": "W jaki sposób system weryfikuje opcję przesłania danych na nośnik?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik BIP, chcę mieć możliwość kopiowania informacji publicznej lub jej wydruku, aby łatwo zdobywać potrzebne dane.",
+                "Kryteria akceptacji:",
+                "- Mając informacje publiczne, Gdy wybiorę opcję kopiowania, Wtedy system umożliwi mi skopiowanie tekstu do schowka.",
+                "- Mając informacje publiczne, Gdy kliknę przycisk do wydruku, Wtedy system uruchomi proces drukowania wybranej informacji.",
+                "- Mając informacje publiczne, Gdy wybiorę opcję przesłania danych na nośnik, Wtedy system umożliwi im zapis na odpowiednim, powszechnie stosowanym nośniku informacji."
+            ],
+            "rag_context_hit": false,
+            "rag_best_match_rank": null,
+            "rag_match_type": "none",
+            "expected_answer": "System weryfikuje opcję przesłania danych na nośnik poprzez identyfikację dostępnych nośników informacji, a następnie umożliwia użytkownikowi zapis na odpowiednim, powszechnie stosowanym nośniku, zgodnie z wymogami funkcjonalnymi.",
+            "generated_answer": "System weryfikuje opcję przesłania danych na nośnik poprzez sprawdzenie, czy użytkownik ma dostęp do odpowiednich uprawnień oraz czy spełnione są warunki techniczne umożliwiające transfer danych.",
+            "similarity_score": 0.9559
+        },
+        {
+            "question_id": 43,
+            "raw_question": "Co jest warunkiem koniecznym do dostarczenia zaktualizowanych nośników instalacyjnych?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako wykonawca, chcę przekazywać aktualną dokumentację na żądanie zamawiającego, aby zapewnić mu dostęp do najnowszej wersji systemu.",
+                "Kryteria akceptacji:",
+                "- Mając żądanie zamawiającego o przekazanie dokumentacji, Gdy zrealizuję to żądanie, Wtedy przekażę aktualne dokumenty oraz nośniki instalacyjne w ciągu 14 dni roboczych.",
+                "- Mając obowiązek aktualizacji dokumentacji, Gdy zakończę realizację prac konserwacyjnych, Wtedy dostarczę zaktualizowane nośniki instalacyjne zgodnie z określonym harmonogramem.",
+                "- Mając na koniec roku kalendarzowego, Gdy sporządzę aktualną dokumentację oraz nośniki instalacyjne, Wtedy zapewnię ich przekaźnictwo w terminie do 31 grudnia każdego roku."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Warunkiem koniecznym do dostarczenia zaktualizowanych nośników instalacyjnych jest zakończenie realizacji prac konserwacyjnych przez wykonawcę, zgodnie z obowiązkiem aktualizacji dokumentacji.",
+            "generated_answer": "Warunkiem koniecznym do dostarczenia zaktualizowanych nośników instalacyjnych jest zakończenie realizacji prac konserwacyjnych przez Wykonawcę, co umożliwia spełnienie określonego harmonogramu aktualizacji.",
+            "similarity_score": 0.9876
+        },
+        {
+            "question_id": 44,
+            "raw_question": "Kto jest uprawniony do aktywacji i dezaktywacji wpisów FAQ?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator modułu FAQ, chcę mieć możliwość aktywacji i dezaktywacji elementów, aby zarządzać wyświetlaniem treści na portalu.",
+                "Kryteria akceptacji:",
+                "- Mając listę wpisów FAQ, Gdy zaznaczę kilka wpisów i wybiorę opcję aktywacji, Wtedy system zmieni status tych wpisów na aktywny i będą one widoczne dla użytkowników.",
+                "- Mając aktywne wpisy FAQ, Gdy zaznaczę wpis i wybiorę opcję dezaktywacji, Wtedy system zmieni status tego wpisu na nieaktywny i ukryje go przed użytkownikami.",
+                "- Mając formularz sortowania, Gdy wybiorę sposób sortowania według daty utworzenia, Wtedy system wyświetli listę wpisów FAQ posortowaną zgodnie z wybraną kryterium."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Tylko administrator modułu FAQ ma uprawnienia do zaznaczania oraz aktywowania lub dezaktywowania wpisów na portalu.",
+            "generated_answer": "Uprawnienie do aktywacji i dezaktywacji wpisów FAQ posiada administrator modułu FAQ, który ma dostęp do listy wpisów oraz opcji zarządzania ich statusem.",
+            "similarity_score": 0.9543
+        },
+        {
+            "question_id": 45,
+            "raw_question": "Kto jest uprawniony do wydania polecenia drukowania?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość wydrukowania dowolnej strony z opublikowaną treścią, aby uzyskać papierową wersję materiału.",
+                "Kryteria akceptacji:",
+                "- Mając otwartą stronę z opublikowaną treścią, Gdy wybiorę opcję 'Drukuj', Wtedy system wygeneruje podgląd wydruku oraz umożliwi mi potwierdzenie akcji wydruku.",
+                "- Mając otwartą stronę z opublikowaną treścią, Gdy wydam polecenie wydruku, Wtedy system przeprowadzi proces drukowania zgodnie z ustawieniami domyślnymi drukarki użytkownika.",
+                "- Mając otwartą stronę z opublikowaną treścią, Gdy proces wydruku zakończy się sukcesem, Wtedy system wyświetli komunikat potwierdzający dokonanie akcji."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Uprawnionym do wydania polecenia drukowania jest każdy użytkownik portalu, który ma dostęp do strony z opublikowaną treścią.",
+            "generated_answer": "Uprawnionym do wydania polecenia drukowania jest użytkownik, który ma dostęp do otwartej strony z opublikowaną treścią.",
+            "similarity_score": 0.9772
+        },
+        {
+            "question_id": 46,
+            "raw_question": "Co się stanie, jeśli anuluję zmianę szablonu graficznego?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę mieć możliwość wyboru szablonu graficznego dla formularza kontaktowego, aby dostosować jego wygląd.",
+                "Kryteria akceptacji:",
+                "- Mając formularz, Gdy wybiorę opcję zmiany szablonu graficznego, Wtedy system umożliwi mi wybór spośród dostępnych szablonów.",
+                "- Mając aktywny formularz, Gdy wybiorę nowy szablon graficzny i zatwierdzę zmiany, Wtedy system zaktualizuje wygląd formularza zgodnie z wybranym szablonem.",
+                "- Mając wybór szablonów graficznych, Gdy anuluję zmianę szablonu, Wtedy system nie wprowadzi żadnych zmian i pozostawi formularz w dotychczasowym stanie."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Jeśli administrator anuluję zmianę szablonu graficznego, system nie wprowadzi żadnych zmian i formularz pozostanie w dotychczasowym stanie, zachowując wcześniejszy szablon.",
+            "generated_answer": "Gdy administrator anuluje zmianę szablonu graficznego, system nie wprowadzi żadnych zmian i pozostawi formularz w dotychczasowym stanie, co zapewnia stabilność i spójność danych.",
+            "similarity_score": 0.9865
+        },
+        {
+            "question_id": 47,
+            "raw_question": "W jaki sposób system weryfikuje zgodność z wymogami ustawy dotyczącej BIP?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator BIP, chcę wydzielić Biuletyn Informacji Publicznej z obszaru własnej strony internetowej, aby zapewnić zgodność z przepisami.",
+                "Kryteria akceptacji:",
+                "- Mając stronę internetową, Gdy dokonam wydzielenia Biuletynu Informacji Publicznej, Wtedy oba adresy są połączone ze sobą za pomocą odnośników z przekierowaniem.",
+                "- Mając stronę internetową, Gdy strona spełnia wszystkie wymogi ustawy i rozporządzenia dotyczące BIP, Wtedy system potwierdzi zgodność i umożliwi publikację.",
+                "- Mając stronę internetową, Gdy instancja BIP wymaga infrastruktury, Wtedy użytkownik zobaczy komunikat o konieczności spełnienia wymogów prawnych."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 2,
+            "rag_match_type": "prefix",
+            "expected_answer": "System weryfikuje zgodność z wymogami ustawy, sprawdzając, czy strona internetowa spełnia wszystkie określone przepisy, a następnie potwierdza możliwość publikacji w przypadku pozytywnego wyniku weryfikacji.",
+            "generated_answer": "System weryfikuje zgodność z wymogami ustawy dotyczącej BIP poprzez sprawdzenie, czy strona internetowa spełnia wszystkie wymagane przepisy, a następnie potwierdza zgodność i umożliwia publikację informacji.",
+            "similarity_score": 0.9712
+        },
+        {
+            "question_id": 48,
+            "raw_question": "Co jest warunkiem koniecznym do wyświetlenia artykułów w formacie listy?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik portalu, chcę przeglądać artykuły w module wiadomości w formie kafelków oraz listy, aby mieć możliwość łatwego wyboru interesujących mnie treści.",
+                "Kryteria akceptacji:",
+                "- Mając otwartą stronę z modułem wiadomości, Gdy wybiorę tryb wyświetlania kafelków, Wtedy system powinien zaprezentować artykuły w formie kafelków.",
+                "- Mając aktywną stronę z modułem wiadomości, Gdy wybiorę tryb listy, Wtedy system powinien wyświetlić artykuły w formacie listy z odnośnikami do pełnych treści.",
+                "- Mając ustawiony moduł na wyświetlanie w formie kafelków, Gdy zmienię preferencje na widok listy, Wtedy system powinien natychmiast dostosować wyświetlanie artykułów w nowym formacie."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Warunkiem koniecznym do wyświetlenia artykułów w formacie listy jest aktywna strona z modułem wiadomości oraz wybór trybu listy przez użytkownika.",
+            "generated_answer": "Warunkiem koniecznym do wyświetlenia artykułów w formacie listy jest aktywna strona z modułem wiadomości oraz wybór trybu listy przez użytkownika.",
+            "similarity_score": 1.0
+        },
+        {
+            "question_id": 49,
+            "raw_question": "Jaki jest oczekiwany rezultat, gdy mam utworzoną galerię zdjęć?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość tworzenia galerii zdjęć z dowolnych zdjęć z repozytorium, aby móc je prezentować w estetyczny sposób.",
+                "Kryteria akceptacji:",
+                "- Mając dostęp do modułu galerii zdjęć, Gdy wybiorę opcję tworzenia nowej galerii, Wtedy system umożliwi mi wybór zdjęć z repozytorium.",
+                "- Mając wybrane zdjęcia do galerii, Gdy określę kolejność zdjęć oraz liczbę kolumn, Wtedy system zapisze te ustawienia i utworzy galerię z podanymi parametrami.",
+                "- Mając utworzoną galerię zdjęć, Gdy sprawdzę jej zawartość na portalu, Wtedy system wyświetli zdjęcia w ustalonej kolejności i odpowiedniej liczbie kolumn."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Oczekiwanym rezultatem, gdy użytkownik ma utworzoną galerię zdjęć, jest możliwość sprawdzenia jej zawartości na portalu, gdzie system wyświetli zdjęcia zgodnie z ustalonymi parametrami.",
+            "generated_answer": "Gdy użytkownik sprawdzi zawartość utworzonej galerii na portalu, system wyświetli zdjęcia w ustalonej kolejności oraz odpowiedniej liczbie kolumn, co zapewni estetyczną prezentację.",
+            "similarity_score": 0.9234
+        },
+        {
+            "question_id": 50,
+            "raw_question": "Jak system reaguje, gdy wprowadzę tytuł, treść, kategorię oraz oznaczę status wpisu w formularzu dodawania nowego wpisu FAQ?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako redaktor treści, chcę mieć możliwość dodawania wpisów typu FAQ, aby użytkownicy mogli łatwo znaleźć odpowiedzi na często zadawane pytania.",
+                "Kryteria akceptacji:",
+                "- Mając formularz dodawania nowego wpisu FAQ, Gdy wprowadzę tytuł, treść, kategorię oraz oznaczę status wpisu, Wtedy system zapisze nowy wpis w trwałym, transakcyjnym magazynie danych.",
+                "- Mając aktywną listę wpisów FAQ, Gdy zmienię status jednego z wpisów na nieaktywny, Wtedy system zaktualizuje widoczność tego wpisu, aby był niedostępny dla użytkowników.",
+                "- Mając formularz edycji wpisu FAQ, Gdy zmodyfikuję treść oraz datę modyfikacji i zatwierdzę zmiany, Wtedy system zaktualizuje istniejący wpis oraz zapisze rejestr zmian."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy redaktor wprowadzi wymagane pola w formularzu dodawania wpisu FAQ, system zapisze nowy wpis w trwałym, transakcyjnym magazynie danych, co zapewni jego integralność i dostępność.",
+            "generated_answer": "Gdy redaktor treści wprowadzi tytuł, treść, kategorię oraz oznaczy status wpisu w formularzu dodawania nowego wpisu FAQ, system zapisze nowy wpis w trwałym, transakcyjnym magazynie danych, co zapewnia jego trwałość i dostępność.",
+            "similarity_score": 0.9718
+        },
+        {
+            "question_id": 51,
+            "raw_question": "Jaki jest oczekiwany rezultat, gdy kliknę przycisk do wydruku?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik BIP, chcę mieć możliwość kopiowania informacji publicznej lub jej wydruku, aby łatwo zdobywać potrzebne dane.",
+                "Kryteria akceptacji:",
+                "- Mając informacje publiczne, Gdy wybiorę opcję kopiowania, Wtedy system umożliwi mi skopiowanie tekstu do schowka.",
+                "- Mając informacje publiczne, Gdy kliknę przycisk do wydruku, Wtedy system uruchomi proces drukowania wybranej informacji.",
+                "- Mając informacje publiczne, Gdy wybiorę opcję przesłania danych na nośnik, Wtedy system umożliwi im zapis na odpowiednim, powszechnie stosowanym nośniku informacji."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 2,
+            "rag_match_type": "prefix",
+            "expected_answer": "Oczekiwanym rezultatem jest uruchomienie przez system procesu drukowania, który pozwoli na wydruk wybranej informacji publicznej.",
+            "generated_answer": "Gdy użytkownik kliknie przycisk do wydruku, system uruchomi proces drukowania wybranej informacji publicznej, a następnie wyświetli komunikat potwierdzający rozpoczęcie operacji.",
+            "similarity_score": 0.9181
+        },
+        {
+            "question_id": 52,
+            "raw_question": "Jak system reaguje, gdy zaznaczę checkbox dotyczący przetwarzania danych osobowych?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako zamawiający, chcę mieć możliwość zaznaczenia zgody na przetwarzanie danych osobowych, aby umożliwić realizację procesu obsługi zamówienia.",
+                "Kryteria akceptacji:",
+                "- Mając formularz zamówienia, Gdy zaznaczę checkbox dotyczący przetwarzania danych osobowych, Wtedy system potwierdzi zaznaczenie i umożliwi przejście do dalszych kroków zamówienia.",
+                "- Mając formularz zamówienia, Gdy nie zaznaczę checkboxa dotyczącego przetwarzania danych osobowych, Wtedy system wyświetli komunikat o błędzie i uniemożliwi dokończenie zamówienia.",
+                "- Mając formularz zamówienia, Gdy zaznaczę checkbox dotyczący przetwarzania danych osobowych, Wtedy system rejestruje zgodę i zachowuje ją w historii zamówienia."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy zaznaczę checkbox dotyczący przetwarzania danych osobowych, system potwierdzi zaznaczenie i umożliwi przejście do dalszych kroków zamówienia.",
+            "generated_answer": "Gdy zaznaczę checkbox dotyczący przetwarzania danych osobowych, system potwierdzi zaznaczenie i umożliwi przejście do dalszych kroków zamówienia, rejestrując jednocześnie zgodę w historii zamówienia.",
+            "similarity_score": 0.99
+        },
+        {
+            "question_id": 53,
+            "raw_question": "W jaki sposób system weryfikuje, czy adres IP można usunąć z listy?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę mieć możliwość importowania list adresów IP z plików, aby łatwo blokować podejrzany ruch.",
+                "Kryteria akceptacji:",
+                "- Mając dostęp do sekcji zarządzania IP, Gdy wybiorę plik zawierający listę adresów IP, Wtedy system zaimportuje adresy IP i wyświetli potwierdzenie.",
+                "- Mając zaimportowaną listę adresów IP, Gdy ruch z danego IP pojawi się w systemie, Wtedy system zablokuje dostęp z tego adresu zgodnie z wcześniej zdefiniowanymi zasadami.",
+                "- Mając zablokowane adresy IP, Gdy spróbuję usunąć adres z listy, Wtedy system nie pozwoli na usunięcie adresu, jeżeli jest aktualnie aktywny."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "System weryfikuje możliwość usunięcia adresu IP z listy, sprawdzając, czy dany adres jest aktualnie aktywny. Jeśli adres jest aktywny, system zablokuje próbę usunięcia.",
+            "generated_answer": "System weryfikuje, czy adres IP może być usunięty z listy, sprawdzając, czy adres jest aktualnie aktywny; jeśli jest aktywny, system nie pozwala na jego usunięcie.",
+            "similarity_score": 0.9882
+        },
+        {
+            "question_id": 54,
+            "raw_question": "W jaki sposób system weryfikuje poprawność adresu e-mail wprowadzoną przez użytkownika?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość podzielenia się opublikowaną treścią za pomocą e-maila, aby łatwo przekazywać informacje innym.",
+                "Kryteria akceptacji:",
+                "- Mając otwartą stronę z opublikowaną treścią, Gdy wybiorę opcję 'Podziel się', Wtedy system umożliwi mi wprowadzenie adresu e-mail odbiorcy.",
+                "- Mając otwartą stronę z opublikowaną treścią, Gdy wprowadzę poprawny adres e-mail i wyślę treść, Wtedy system wyśle wiadomość e-mail zawierającą link do podstrony.",
+                "- Mając otwartą stronę z opublikowaną treścią, Gdy wysyłam e-mail, Wtedy system wyświetli komunikat potwierdzający wysłanie wiadomości."
+            ],
+            "rag_context_hit": false,
+            "rag_best_match_rank": null,
+            "rag_match_type": "none",
+            "expected_answer": "System sprawdza format wprowadzonego adresu e-mail oraz zapewnia, że adres nie jest pusty przed wysłaniem wiadomości.",
+            "generated_answer": "System weryfikuje poprawność adresu e-mail poprzez sprawdzenie formatu wprowadzonego adresu, a w przypadku błędu wyświetla odpowiedni komunikat informujący o nieprawidłowym formacie.",
+            "similarity_score": 0.9472
+        },
+        {
+            "question_id": 55,
+            "raw_question": "W jaki sposób system weryfikuje wybór konkretnej daty?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik, chcę móc przeglądać statystyki w różnych układach czasowych, aby analizować działanie portalu w wybranym okresie.",
+                "Kryteria akceptacji:",
+                "- Mając moduł przeglądania statystyk, Gdy wybiorę układ dzienny, Wtedy system wyświetli dane z ostatnich 24 godzin w odpowiedniej formie wizualizacji.",
+                "- Mając moduł przeglądania statystyk, Gdy wybiorę układ miesięczny, Wtedy system wyświetli dane z ostatnich 30 dni, uwzględniając ich podział według dni.",
+                "- Mając moduł przeglądania statystyk, Gdy wybiorę konkretną datę, Wtedy system wyświetli szczegółowe dane statystyczne dla wybranego dnia."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 5,
+            "rag_match_type": "prefix",
+            "expected_answer": "System weryfikuje wybór konkretnej daty, analizując powiązane dane statystyczne, a następnie wyświetla szczegółowe dane dotyczące wybranego dnia w odpowiedniej formie.",
+            "generated_answer": "Gdy użytkownik wybiera konkretną datę w module przeglądania statystyk, system wyświetla szczegółowe dane statystyczne dla tego wybranego dnia, co pozwala na analizę działania portalu w określonym okresie.",
+            "similarity_score": 0.9138
+        },
+        {
+            "question_id": 56,
+            "raw_question": "Jak system reaguje, gdy włączę moduł 'Mapa strony'?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator portalu, chcę mieć moduł 'Mapa strony', aby użytkownicy mogli łatwiej nawigować po portalu.",
+                "Kryteria akceptacji:",
+                "- Mając widok portalu, Gdy włączę moduł 'Mapa strony', Wtedy system automatycznie wygeneruje mapę z wszystkimi podstronami w wersjach językowych.",
+                "- Mając moduł 'Mapa strony', Gdy wybiorę wersję językową, Wtedy system wyświetli mapę strony dostosowaną do wybranej wersji językowej.",
+                "- Mając dostęp do modułu 'Mapa strony', Gdy dodam nową podstronę do portalu, Wtedy system automatycznie zaktualizuje mapę strony, aby zawierała nową podstronę."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy administrator włączy moduł 'Mapa strony', system automatycznie wygeneruje mapę z wszystkimi podstronami portalu w dostępnych wersjach językowych.",
+            "generated_answer": "Gdy administrator włączy moduł 'Mapa strony', system automatycznie wygeneruje mapę z wszystkimi podstronami w wersjach językowych dostępnych na portalu.",
+            "similarity_score": 0.999
+        },
+        {
+            "question_id": 57,
+            "raw_question": "Co jest warunkiem koniecznym do zaktualizowania istniejącego klikalnego elementu?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę mieć możliwość tworzenia klikalnych elementów, aby móc linkować do innych stron internetowych Urzędu.",
+                "Kryteria akceptacji:",
+                "- Mając formularz do tworzenia klikalnego elementu, Gdy wprowadzę nazwę, wybiorę ikonę i wprowadzę odnośnik URL, Wtedy system utworzy nowy klikalny element i wyświetli go na odpowiedniej stronie.",
+                "- Mając istniejący klikalny element, Gdy dokonam zmiany w nazwie, zmienię ikonę lub odnośnik URL, Wtedy system zaktualizuje dane tego klikalnego elementu i potwierdzi dokonanie zmian.",
+                "- Mając listę klikalnych elementów, Gdy wybiorę element do usunięcia, Wtedy system usunie ten element i wyświetli komunikat potwierdzający, że usunięcie zakończyło się sukcesem."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Warunkiem koniecznym jest dokonanie zmiany w nazwie, ikonie lub odnośniku URL istniejącego klikalnego elementu.",
+            "generated_answer": "Warunkiem koniecznym do zaktualizowania istniejącego klikalnego elementu jest dokonanie zmiany w nazwie, ikonie lub odnośniku URL, co skutkuje aktualizacją danych tego elementu przez system.",
+            "similarity_score": 0.9695
+        },
+        {
+            "question_id": 58,
+            "raw_question": "Jak system reaguje, gdy użytkownik redakcyjny lub administracyjny zaloguje się do systemu?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę mieć możliwość zbierania informacji o aktywności użytkowników, aby móc monitorować ich działanie w systemie.",
+                "Kryteria akceptacji:",
+                "- Mając moduł 'Aktywność użytkowników', Gdy użytkownik redakcyjny lub administracyjny zaloguje się do systemu, Wtedy system rejestruje numer IP oraz czas logowania tej aktywności.",
+                "- Mając zebrane dane o aktywności, Gdy wybiorę opcję filtrowania, Wtedy system umożliwia mi przefiltrowanie informacji po polach: IP, użytkownik, rodzaj aktywności oraz data aktywności.",
+                "- Mając przefiltrowane dane o aktywności, Gdy wybiorę opcję eksportu, Wtedy system generuje plik w formacie kabli z danymi zgodnie z wybranymi kryteriami."
+            ],
+            "rag_context_hit": false,
+            "rag_best_match_rank": null,
+            "rag_match_type": "none",
+            "expected_answer": "Gdy użytkownik redakcyjny lub administracyjny zaloguje się do systemu, system rejestruje numer IP oraz czas logowania tej aktywności w module 'Aktywność użytkowników'.",
+            "generated_answer": "Gdy użytkownik redakcyjny lub administracyjny zaloguje się do systemu, system sprawdzi jego dane uwierzytelniające i, jeśli są poprawne, zaloguje go na jego konto, a następnie wyświetli stronę główną lub odpowiedni moduł administracyjny.",
+            "similarity_score": 0.9038
+        },
+        {
+            "question_id": 59,
+            "raw_question": "Jaki jest oczekiwany rezultat, gdy moduł 'Minimal POPUP' nie jest aktywowany?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik systemu, chcę, aby moduł 'Minimal POPUP' wyświetlał dodatkowe informacje w nowej warstwie, aby łatwiej mi było zapoznać się z istotnymi informacjami.",
+                "Kryteria akceptacji:",
+                "- Mając aktywowany moduł 'Minimal POPUP', Gdy zajdą okoliczności wymagające wyświetlenia informacji, Wtedy system otworzy nową warstwę z notyfikacjami, które można zamknąć przyciskiem 'X'.",
+                "- Mając otwartą nową warstwę z notyfikacjami, Gdy kliknę przycisk 'X', Wtedy system zamknie warstwę z informacjami i przywróci poprzedni widok aplikacji.",
+                "- Mając otwartą nową warstwę z notyfikacjami, Gdy przesunę myszką poza obszar warstwy, Wtedy system pozostanie w trybie aktywnym i nie zamknie warstwy, aż nie kliknę przycisku 'X'."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy moduł 'Minimal POPUP' nie jest aktywowany, system nie wyświetli dodatkowych informacji ani nowej warstwy z notyfikacjami, co oznacza, że użytkownik nie będzie miał dostępu do istotnych informacji.",
+            "generated_answer": "Gdy moduł 'Minimal POPUP' nie jest aktywowany, system nie wyświetli dodatkowych informacji w nowej warstwie, co może skutkować brakiem dostępu do istotnych informacji dla użytkownika.",
+            "similarity_score": 0.9891
+        },
+        {
+            "question_id": 60,
+            "raw_question": "Co jest warunkiem koniecznym do zarejestrowania próby dokonania zmian przez nieuprawnioną osobę?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako redaktor BIP, chcę mieć dostęp do mechanizmu dziennika zmian w treści informacji publicznych, aby monitorować wszelkie modyfikacje.",
+                "Kryteria akceptacji:",
+                "- Mając moduł BIP, Gdy dokonam zmiany w treści informacji publicznych, Wtedy system automatycznie odnotuje tę zmianę w dzienniku zmian.",
+                "- Mając aktywne konto redaktora, Gdy nieuprawniona osoba spróbuje dokonać zmian, Wtedy system zarejestruje tę próbę w dzienniku zmian i wyświetli komunikat o błędzie.",
+                "- Mając historię zmian, Gdy przejrzę dziennik, Wtedy system wyświetli wszystkie zmiany z datą, czasem oraz osobą odpowiedzialną."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Warunkiem koniecznym do zarejestrowania próby zmian przez nieuprawnioną osobę jest posiadanie aktywnego konta redaktora, które umożliwia systemowi identyfikację i logowanie nieautoryzowanej próby.",
+            "generated_answer": "Warunkiem koniecznym do zarejestrowania próby dokonania zmian przez nieuprawnioną osobę jest posiadanie aktywnego konta redaktora, które umożliwia systemowi identyfikację i zarejestrowanie próby w dzienniku zmian.",
+            "similarity_score": 0.9869
+        },
+        {
+            "question_id": 61,
+            "raw_question": "Co jest warunkiem koniecznym do wyświetlenia banerów odpowiadających wybranemu statusowi?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator modułu, chcę mieć możliwość przeglądania banerów według statusu, aby efektywnie zarządzać ich wyświetlaniem.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty panel zarządzania banerami, Gdy wybiorę opcję przeglądania banerów według statusu, Wtedy system umożliwi mi wybranie jednego z dostępnych statusów.",
+                "- Mając wybrany status, Gdy potwierdzę wybór statusu, Wtedy system wyświetli tylko te banery, które odpowiadają wybranemu statusowi.",
+                "- Mając listę banerów według statusu, Gdy zmienię status jednego z banerów, Wtedy system zaktualizuje listę, aby odzwierciedlić nowy status tego banera."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Warunkiem koniecznym do wyświetlenia banerów odpowiadających wybranemu statusowi jest potwierdzenie wyboru statusu przez administratora.",
+            "generated_answer": "Warunkiem koniecznym do wyświetlenia banerów odpowiadających wybranemu statusowi jest potwierdzenie wyboru statusu przez administratora, co spowoduje, że system wyświetli tylko te banery, które mają ten status.",
+            "similarity_score": 0.987
+        },
+        {
+            "question_id": 62,
+            "raw_question": "Jaki jest oczekiwany rezultat, gdy wykonawca przeanalizuje potrzeby użytkowników?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako wykonawca, chcę udzielać konsultacji w zakresie eksploatacji systemu, aby zapewnić jego prawidłowe użytkowanie.",
+                "Kryteria akceptacji:",
+                "- Mając zapytanie od zamawiającego, Gdy rozpocznę konsultację, Wtedy będę mógł przekazać informacje dotyczące prawidłowego eksploatowania systemu.",
+                "- Mając zgłoszenie dotyczące zmian funkcjonalności, Gdy przeanalizuję potrzeby użytkowników, Wtedy zaproponuję odpowiednie zmiany w systemie uwzględniające ich wymagania.",
+                "- Mając sytuację awaryjną, Gdy udzielę pomocy w diagnostyce problemu, Wtedy system umożliwi mi zapisanie wskazanych nieprawidłowości oraz rekomendacji dla użytkowników."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 4,
+            "rag_match_type": "prefix",
+            "expected_answer": "Oczekiwanym rezultatem, gdy wykonawca przeanalizuje potrzeby użytkowników, jest propozycja odpowiednich zmian w systemie, które uwzględniają te wymagania.",
+            "generated_answer": "Oczekiwanym rezultatem analizy potrzeb użytkowników jest zaproponowanie odpowiednich zmian w systemie, które uwzględniają te wymagania.",
+            "similarity_score": 0.9663
+        },
+        {
+            "question_id": 63,
+            "raw_question": "Jaki jest oczekiwany rezultat, gdy wybiorę układ miesięczny?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik, chcę móc przeglądać statystyki w różnych układach czasowych, aby analizować działanie portalu w wybranym okresie.",
+                "Kryteria akceptacji:",
+                "- Mając moduł przeglądania statystyk, Gdy wybiorę układ dzienny, Wtedy system wyświetli dane z ostatnich 24 godzin w odpowiedniej formie wizualizacji.",
+                "- Mając moduł przeglądania statystyk, Gdy wybiorę układ miesięczny, Wtedy system wyświetli dane z ostatnich 30 dni, uwzględniając ich podział według dni.",
+                "- Mając moduł przeglądania statystyk, Gdy wybiorę konkretną datę, Wtedy system wyświetli szczegółowe dane statystyczne dla wybranego dnia."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy użytkownik wybierze układ miesięczny, oczekiwanym rezultatem jest wyświetlenie danych z ostatnich 30 dni, podzielonych według dni, co umożliwia dokładną analizę statystyk.",
+            "generated_answer": "Gdy użytkownik wybierze układ miesięczny, system wyświetli dane z ostatnich 30 dni, uwzględniając ich podział według dni, co pozwala na szczegółową analizę statystyk w tym okresie.",
+            "similarity_score": 0.987
+        },
+        {
+            "question_id": 64,
+            "raw_question": "Co jest warunkiem koniecznym do zaktualizowania hasła w systemie?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość ustawienia nowego hasła, które nie będzie podobne do poprzedniego, aby zapewnić unikalność zabezpieczeń.",
+                "Kryteria akceptacji:",
+                "- Mając formularz zmiany hasła, Gdy wprowadzę nowe hasło będące wariantem ostatniego hasła, Wtedy system wyświetli komunikat o błędzie informujący, że hasło nie może być podobne do poprzedniego.",
+                "- Mając dostęp do historii haseł, Gdy wprowadzę hasło będące powtórzeniem jakiegokolwiek hasła z ostatnich 20 zmian, Wtedy system zgłosi błąd z informacją o konieczności wprowadzenia innego hasła.",
+                "- Mając formularz zmiany hasła, Gdy wprowadzę zgodne z regulaminem hasło, Wtedy system zaktualizuje moje hasło w bazie danych."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 3,
+            "rag_match_type": "prefix",
+            "expected_answer": "Warunkiem koniecznym do zaktualizowania hasła jest wprowadzenie hasła zgodnego z regulaminem, które nie jest powtórzeniem ani wariantem żadnego z ostatnich 20 haseł.",
+            "generated_answer": "Warunkiem koniecznym do zaktualizowania hasła jest wprowadzenie nowego hasła oraz jego potwierdzenie przez użytkownika w formularzu zmiany hasła.",
+            "similarity_score": 0.9404
+        },
+        {
+            "question_id": 65,
+            "raw_question": "Kto jest uprawniony do przeszukiwania portalu według wersji językowej?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość przeszukiwania portalu według wersji językowej, aby łatwiej znaleźć potrzebne informacje.",
+                "Kryteria akceptacji:",
+                "- Mając otwartą stronę wyszukiwania, Gdy wybiorę wersję językową, Wtedy system ograniczy wyniki wyszukiwania do wybranej wersji językowej.",
+                "- Mając otwartą stronę wyszukiwania, Gdy wprowadzę zapytanie, Wtedy system wyświetli listę wyników przeszukanych zgodnie z wybraną wersją językową."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Każdy użytkownik portalu, który ma dostęp do funkcji wyszukiwania, jest uprawniony do przeszukiwania według wersji językowej, nie ma dodatkowych ograniczeń ról ani uprawnień.",
+            "generated_answer": "Użytkownik jest uprawniony do przeszukiwania portalu według wersji językowej, co umożliwia mu łatwiejsze znalezienie potrzebnych informacji w wybranej wersji językowej.",
+            "similarity_score": 0.9448
+        },
+        {
+            "question_id": 66,
+            "raw_question": "Jak system reaguje, gdy wprowadzone dane są poprawne i formularz zostaje zapisany?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik modułu, chcę mieć możliwość wprowadzenia tytułu i adresu URL, aby wzbogacić informacje o pozycji.",
+                "Kryteria akceptacji:",
+                "- Mając formularz do wprowadzenia tytułu i adresu URL, Gdy wpiszę odpowiednie dane i zapiszę formularz, Wtedy system pomyślnie zapisze wpisane informacje w bazie danych.",
+                "- Mając formularz, Gdy nie wprowadzę adresu URL, Wtedy system umożliwi zapis tytułu bez konieczności podawania adresu.",
+                "- Mając formularz z tytułem i adresem URL, Gdy wprowadzę nieprawidłowy format adresu URL, Wtedy system wyświetli odpowiedni komunikat o błędzie."
+            ],
+            "rag_context_hit": false,
+            "rag_best_match_rank": null,
+            "rag_match_type": "none",
+            "expected_answer": "Gdy użytkownik wpisze poprawny tytuł oraz adres URL w formularzu i zapisze go, system pomyślnie zapisze te informacje w bazie danych, aktualizując odpowiednie rekordy.",
+            "generated_answer": "Gdy formularz zostanie poprawnie wypełniony i zapisany, system zarejestruje wprowadzone dane oraz wyświetli komunikat potwierdzający zapisanie formularza, informując użytkownika o pomyślnym zakończeniu operacji.",
+            "similarity_score": 0.9074
+        },
+        {
+            "question_id": 67,
+            "raw_question": "Co jest warunkiem koniecznym do wysłania powiadomienia do Zamawiającego?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako Wykonawca, chcę stworzyć pierwszą wersję testową systemu i udostępnić ją Zamawiającemu, aby umożliwić testowanie funkcji.",
+                "Kryteria akceptacji:",
+                "- Mając harmonogram, Gdy ustalę datę na stworzenie pierwszej wersji testowej, Wtedy system automatycznie generuje wersję testową zgodnie z ustalonymi wymaganiami.",
+                "- Mając pierwszą wersję testową, Gdy Wykonawca udostępni ją Zamawiającemu, Wtedy system wysyła automatyczne powiadomienie do Zamawiającego z informacją o dostępności wersji testowej.",
+                "- Mając dostęp do wersji testowej, Gdy Zamawiający zgłosi uwagi do systemu, Wtedy system rejestruje uwagi i przekazuje je do Wykonawcy."
+            ],
+            "rag_context_hit": false,
+            "rag_best_match_rank": null,
+            "rag_match_type": "none",
+            "expected_answer": "Warunkiem koniecznym do wysłania powiadomienia do Zamawiającego jest udostępnienie przez Wykonawcę pierwszej wersji testowej.",
+            "generated_answer": "Warunkiem koniecznym do wysłania powiadomienia do Zamawiającego jest posiadanie informacji o trudności w wykonaniu testów oraz wystąpienie problemu, co uruchamia mechanizm generowania powiadomienia.",
+            "similarity_score": 0.9329
+        },
+        {
+            "question_id": 68,
+            "raw_question": "W jaki sposób system weryfikuje, że zdjęcie zostało opublikowane w oryginalnym rozmiarze?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość publikacji zdjęcia z repozytorium w oryginalnym rozmiarze, aby zwiększyć atrakcyjność treści.",
+                "Kryteria akceptacji:",
+                "- Mając dostęp do repozytorium, Gdy wybiorę zdjęcie i wybiorę opcję publikacji w oryginalnym rozmiarze, Wtedy system opublikuje zdjęcie w oryginalnym rozmiarze na portalu.",
+                "- Mając dostęp do repozytorium, Gdy wybiorę zdjęcie i wybiorę opcję publikacji w oryginalnym rozmiarze, Wtedy system wyświetli komunikat potwierdzający sukces operacji.",
+                "- Mając opublikowane zdjęcie w oryginalnym rozmiarze, Gdy przejrzę treść portalu, Wtedy zdjęcie będzie widoczne w miejscu, w którym je opublikowałem."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "System potwierdza publikację zdjęcia generowaniem komunikatu, który jest wyświetlany użytkownikowi po dokonaniu akcji.",
+            "generated_answer": "System weryfikuje, że zdjęcie zostało opublikowane w oryginalnym rozmiarze, porównując rozmiar wybranego zdjęcia z jego oryginalnymi metadanymi, a następnie aktualizuje zawartość portalu zgodnie z tym rozmiarem.",
+            "similarity_score": 0.8783
+        },
+        {
+            "question_id": 69,
+            "raw_question": "W jaki sposób system weryfikuje format danych w formularzu rejestracji?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę wspierać proces rejestracji użytkowników poprzez zarejestrowanie danych konta, aby umożliwić im dostęp do systemu.",
+                "Kryteria akceptacji:",
+                "- Mając formularz rejestracji użytkownika, Gdy wprowadzę poprawne dane takie jak login, hasło, email i rolę, Wtedy system utworzy nowe konto i wyśle link aktywacyjny na podany adres e-mail.",
+                "- Mając formularz rejestracji użytkownika, Gdy wprowadzę dane w nieprawidłowym formacie, Wtedy system wyświetli komunikaty o błędach wskazujące, jakie dane wymagają poprawy.",
+                "- Mając nowe konto z przypisanym jednorazowym hasłem, Gdy użytkownik aktywuje konto za pomocą linku aktywacyjnego, Wtedy system zmieni stan konta na aktywne i umożliwi użytkownikowi zalogowanie się."
+            ],
+            "rag_context_hit": false,
+            "rag_best_match_rank": null,
+            "rag_match_type": "none",
+            "expected_answer": "System weryfikuje format danych w formularzu rejestracji poprzez sprawdzenie, czy wprowadzone dane odpowiadają określonym kryteriom, a w przypadku błędów wyświetla odpowiednie komunikaty wskazujące, które dane wymagają poprawy.",
+            "generated_answer": "System weryfikuje format danych w formularzu rejestracji poprzez sprawdzenie, czy wprowadzone dane spełniają określone reguły walidacyjne, a w przypadku błędów wyświetla odpowiednie komunikaty o błędach.",
+            "similarity_score": 0.9888
+        },
+        {
+            "question_id": 70,
+            "raw_question": "Kto jest uprawniony do edytowania istniejących elementów menu?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator systemu, chcę mieć możliwość tworzenia różnych struktur dla menu głównego i dodatkowych, aby dostosować interfejs do różnych potrzeb użytkowników.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty panel administracyjny, Gdy przejdę do sekcji zarządzania menu, Wtedy system umożliwi mi dodanie nowych pozycji oraz edytowanie istniejących strukturalnych elementów menu.",
+                "- Mając utworzone menu, Gdy zapiszę zmiany, Wtedy system zaktualizuje struktury menu w interfejsie użytkownika zgodnie z wprowadzonymi zmianami.",
+                "- Mając skonfigurowane menu, Gdy aktywuję lub dezaktywuję określoną pozycję menu, Wtedy system natychmiast odzwierciedli tę zmianę w interfejsie użytkownika."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 2,
+            "rag_match_type": "prefix",
+            "expected_answer": "Uprawnionym do edytowania istniejących elementów menu jest administrator systemu, który ma dostęp do sekcji zarządzania menu.",
+            "generated_answer": "Uprawnionym do edytowania istniejących elementów menu jest administrator modułu 'Zarządzanie strukturą', który może wprowadzać zmiany w strukturze oraz elementach menu.",
+            "similarity_score": 0.9688
+        },
+        {
+            "question_id": 71,
+            "raw_question": "Jak system weryfikuje wybór zdjęcia w galerii?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość przeglądania zdjęć w galerii, aby łatwo znajdować interesujące mnie treści.",
+                "Kryteria akceptacji:",
+                "- Mając otwartą stronę z galerią, Gdy kliknę przycisk 'następne', Wtedy system wyświetli kolejne zdjęcie w galerii.",
+                "- Mając otwartą stronę z galerią, Gdy kliknę przycisk 'poprzednie', Wtedy system wyświetli wcześniejsze zdjęcie w galerii.",
+                "- Mając otwartą stronę z galerią, Gdy wybiorę zdjęcie, Wtedy system powiększy to zdjęcie, umożliwiając jego dokładniejsze oglądanie."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 3,
+            "rag_match_type": "prefix",
+            "expected_answer": "System weryfikuje wybór zdjęcia po tym, jak użytkownik je kliknie, co następnie powoduje powiększenie wybranego zdjęcia, umożliwiając dokładniejsze oglądanie.",
+            "generated_answer": "System weryfikuje wybór zdjęcia w galerii poprzez jego powiększenie, co umożliwia użytkownikowi dokładniejsze oglądanie wybranego zdjęcia.",
+            "similarity_score": 0.9779
+        },
+        {
+            "question_id": 72,
+            "raw_question": "Co się stanie, jeśli administrator nie potwierdzi usunięcia obszaru?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę mieć możliwość przeglądania listy obszarów, aby efektywnie zarządzać danymi w systemie.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty panel zarządzania obszarami, Gdy wybiorę opcję przeglądania obszarów, Wtedy system wyświetli pełną listę obszarów z ich nazwami oraz szczegółowymi informacjami.",
+                "- Mając listę obszarów, Gdy zastosuję filtr według nazwy obszaru, Wtedy system wyświetli tylko te obszary, które pasują do wprowadzonego filtrującego kryterium.",
+                "- Mając listę obszarów z dostępem do opcji edycji, Gdy wybiorę opcję usunięcia obszaru, Wtedy system potwierdzi moje działanie i po potwierdzeniu usunie wskazany obszar z bazy danych."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 2,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy administrator nie potwierdzi usunięcia obszaru, system nie wykona akcji usunięcia i obszar pozostanie w bazie danych.",
+            "generated_answer": "Jeśli administrator nie potwierdzi usunięcia obszaru, system nie usunie wskazanego obszaru z bazy danych, a lista obszarów pozostanie niezmieniona.",
+            "similarity_score": 0.9866
+        },
+        {
+            "question_id": 73,
+            "raw_question": "Co się stanie, jeśli użytkownik przełączy język na inny z zastosowanym motywem nagłówka?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator portalu, chcę mieć możliwość zmiany motywu graficznego nagłówka strony, aby dostosować wygląd portalu do różnych wersji językowych.",
+                "Kryteria akceptacji:",
+                "- Mając panel zarządzania szablonami, Gdy wybiorę plik motywu z repozytorium i przypiszę go do wersji językowej, Wtedy system zatwierdzi wybór i zastosuje nowy motyw do nagłówka w obrębie portalu.",
+                "- Mając aktywny motyw nagłówka, Gdy zmienię jego ustawienia na inny plik motywu, Wtedy system zaktualizuje wygląd nagłówka we wszystkich wersjach językowych, które zostały przypisane.",
+                "- Mając motyw nagłówka zastosowany do portalu, Gdy użytkownik przełączy język na inny, Wtedy system wyświetli nagłówek w odpowiedniej wersji językowej zgodnie z wybranym motywem."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy użytkownik przełączy język na inny, system wyświetli nagłówek w odpowiedniej wersji językowej, zgodnie z przypisanym motywem graficznym, zapewniając poprawne dostosowanie do wybranej wersji.",
+            "generated_answer": "Gdy użytkownik przełączy język na inny, system wyświetli nagłówek w odpowiedniej wersji językowej zgodnie z zastosowanym motywem, co zapewnia spójność wizualną portalu.",
+            "similarity_score": 0.9748
+        },
+        {
+            "question_id": 74,
+            "raw_question": "Co jest warunkiem koniecznym do zmiany kolejności elementów?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik modułu, chcę mieć możliwość wyboru elementów do wyświetlenia, aby dostosować interfejs do moich potrzeb.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty moduł, Gdy wprowadzę zmiany w wyborze elementów, Wtedy system zaktualizuje widoczne elementy zgodnie z dokonanym wyborem.",
+                "- Mając aktywną funkcję wyboru elementów, Gdy zdecyduję się zmienić kolejność elementów przy pomocy metody strzałki lub przeciągania, Wtedy system natychmiast zaktualizuje widok elementów według nowej kolejności.",
+                "- Mając możliwość aktywacji lub dezaktywacji elementów, Gdy wyłączę dany element, Wtedy system usunie go z widoku w interfejsie."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Warunkiem koniecznym do zmiany kolejności elementów jest aktywna funkcja wyboru elementów, która umożliwia ich przestawianie za pomocą metody strzałki lub przeciągania.",
+            "generated_answer": "Warunkiem koniecznym do zmiany kolejności elementów jest aktywna funkcja wyboru elementów oraz decyzja użytkownika o przesunięciu elementów za pomocą metody strzałki lub przeciągania.",
+            "similarity_score": 0.9903
+        },
+        {
+            "question_id": 75,
+            "raw_question": "Jak system reaguje, gdy treść przypisana do trzech kategorii jest przeszukiwana w jednej z nich?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik portalu, chcę, aby treści przypisane do wielu kategorii były dostępne w każdej z nich, aby łatwiej znaleźć pożądane informacje.",
+                "Kryteria akceptacji:",
+                "- Mając treść przypisaną do trzech różnych kategorii, Gdy przeszukam zawartość jednej z kategorii, Wtedy system wyświetli tę treść w wynikach wyszukiwania.",
+                "- Mając treść przypisaną do dwóch kategorii, Gdy wejdę na stronę jednej z kategorii, Wtedy system pokaże tę treść na liście dostępnych zasobów.",
+                "- Mając dostęp do kategorii, Gdy dodam nową treść i przypiszę ją do wielu kategorii, Wtedy system potwierdzi, że treść została przypisana do każdej z wybranych kategorii."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy użytkownik przeszukuje zawartość jednej z kategorii, system wyświetli treść przypisaną do trzech różnych kategorii w wynikach wyszukiwania, zapewniając dostęp do pożądanych informacji.",
+            "generated_answer": "Gdy treść przypisana do trzech różnych kategorii jest przeszukiwana w jednej z kategorii, system wyświetli tę treść w wynikach wyszukiwania, umożliwiając użytkownikowi jej odnalezienie.",
+            "similarity_score": 0.9776
+        },
+        {
+            "question_id": 76,
+            "raw_question": "Jaki jest oczekiwany rezultat, gdy wybiorę opcję eksportu przefiltrowanych danych?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę mieć możliwość zbierania informacji o aktywności użytkowników, aby móc monitorować ich działanie w systemie.",
+                "Kryteria akceptacji:",
+                "- Mając moduł 'Aktywność użytkowników', Gdy użytkownik redakcyjny lub administracyjny zaloguje się do systemu, Wtedy system rejestruje numer IP oraz czas logowania tej aktywności.",
+                "- Mając zebrane dane o aktywności, Gdy wybiorę opcję filtrowania, Wtedy system umożliwia mi przefiltrowanie informacji po polach: IP, użytkownik, rodzaj aktywności oraz data aktywności.",
+                "- Mając przefiltrowane dane o aktywności, Gdy wybiorę opcję eksportu, Wtedy system generuje plik w formacie kabli z danymi zgodnie z wybranymi kryteriami."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 3,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy wybiorę opcję eksportu przefiltrowanych danych o aktywności, system generuje plik w formacie CSV z danymi zgodnie z wybranymi kryteriami.",
+            "generated_answer": "Oczekiwanym rezultatem jest wygenerowanie pliku w formacie csv z danymi zgodnie z wybranymi kryteriami filtrów, co umożliwia dalszą analizę i raportowanie.",
+            "similarity_score": 0.9111
+        },
+        {
+            "question_id": 77,
+            "raw_question": "Kto jest uprawniony do dostarczenia dokumentacji do Zamawiającego?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako Wykonawca, chcę przekazać dokumentację powykonawczą, aby zapewnić dostęp do informacji o systemie.",
+                "Kryteria akceptacji:",
+                "- Mając gotową dokumentację, Gdy Wykonawca dostarczy dokumentacje do Zamawiającego, Wtedy system generuje potwierdzenie odbioru.",
+                "- Mając potwierdzenie, Gdy Zamawiający pobierze dokumentację, Wtedy system loguje datę i czas pobrania.",
+                "- Mając zakończoną wymianę dokumentacji, Gdy Wykonawca zakończy ostatnie poprawki, Wtedy system archiwizuje dokumentację w odpowiednim miejscu."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 2,
+            "rag_match_type": "prefix",
+            "expected_answer": "Uprawnionym do dostarczenia dokumentacji do Zamawiającego jest Wykonawca, który posiada gotową dokumentację powykonawczą.",
+            "generated_answer": "Uprawnionym do dostarczenia dokumentacji do Zamawiającego jest Wykonawca, który ma obowiązek przekazywania aktualnej dokumentacji na jego żądanie.",
+            "similarity_score": 0.9732
+        },
+        {
+            "question_id": 78,
+            "raw_question": "Jak system weryfikuje usunięcie obszaru?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę mieć możliwość przeglądania listy obszarów, aby efektywnie zarządzać danymi w systemie.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty panel zarządzania obszarami, Gdy wybiorę opcję przeglądania obszarów, Wtedy system wyświetli pełną listę obszarów z ich nazwami oraz szczegółowymi informacjami.",
+                "- Mając listę obszarów, Gdy zastosuję filtr według nazwy obszaru, Wtedy system wyświetli tylko te obszary, które pasują do wprowadzonego filtrującego kryterium.",
+                "- Mając listę obszarów z dostępem do opcji edycji, Gdy wybiorę opcję usunięcia obszaru, Wtedy system potwierdzi moje działanie i po potwierdzeniu usunie wskazany obszar z bazy danych."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "System potwierdza działanie administratora, gdy ten wybierze opcję usunięcia obszaru, a po jego potwierdzeniu usuwa wskazany obszar z bazy danych.",
+            "generated_answer": "System weryfikuje usunięcie obszaru poprzez potwierdzenie działania administratora przed faktycznym usunięciem, a następnie aktualizuje bazę danych, usuwając wskazany obszar.",
+            "similarity_score": 0.964
+        },
+        {
+            "question_id": 79,
+            "raw_question": "Jak system weryfikuje dostępność filtrów w module logów systemowych?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę mieć możliwość przeglądania logów systemowych, aby monitorować zdarzenia i błędy w systemie.",
+                "Kryteria akceptacji:",
+                "- Mając moduł 'Logi systemowe', Gdy wystąpi jakiekolwiek zdarzenie lub błąd w systemie, Wtedy system rejestruje szczegóły tego zdarzenia w dziennikach.",
+                "- Mając dostęp do logów systemowych, Gdy wybiorę dostępne filtry, Wtedy system umożliwia mi przeszukiwanie logów według daty oraz rodzaju zdarzenia.",
+                "- Mając zapisane logi, Gdy nastąpi integracja z rozwiązaniami zewnętrznymi, Wtedy system umożliwia przesyłanie zarejestrowanych logów do wybranych rozwiązań w celu dalszej analizy."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "System weryfikuje dostępność filtrów w module logów systemowych poprzez zapewnienie opcji wyboru filtrów, które użytkownik może zastosować przed przeszukiwaniem rzeczywistych logów.",
+            "generated_answer": "System weryfikuje dostępność filtrów w module logów systemowych poprzez analizę wcześniej zdefiniowanych kryteriów, które użytkownik może wybrać, a następnie prezentuje odpowiednie logi zgodne z wybranymi parametrami.",
+            "similarity_score": 0.9735
+        },
+        {
+            "question_id": 80,
+            "raw_question": "Kto jest uprawniony do zapisania nowej wersji systemu?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator lokalny, chcę mieć możliwość wersjonowania zmian systemu, aby móc śledzić historię modyfikacji.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty panel wersjonowania, Gdy wybiorę opcję 'Zapisz nową wersję', Wtedy system zapisze aktualny stan systemu jako nową wersję.",
+                "- Mając zapisane zmiany, Gdy wprowadzę nowe modyfikacje i zapiszę je, Wtedy system utworzy nową wersję uwzględniającą wszystkie zmiany.",
+                "- Mając historyczne wersje systemu, Gdy wybiorę konkretną wersję do porównania, Wtedy system wyświetli różnice w stosunku do bieżącej wersji."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Uprawnionym do zapisania nowej wersji systemu jest administrator lokalny, który posiada dostęp do panelu wersjonowania.",
+            "generated_answer": "Uprawnionym do zapisania nowej wersji systemu jest administrator lokalny, który ma dostęp do panelu wersjonowania.",
+            "similarity_score": 0.9998
+        },
+        {
+            "question_id": 81,
+            "raw_question": "Co jest warunkiem koniecznym do wygenerowania pliku eksportu?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość eksportowania danych z rejestru do pliku, aby móc łatwo udostępniać te informacje innym użytkownikom.",
+                "Kryteria akceptacji:",
+                "- Mając zaktualizowany rejestr z danymi, Gdy wybiorę opcję eksportu i zdefiniuję format pliku, Wtedy system wygeneruje plik w wybranym formacie i umożliwi mi jego pobranie.",
+                "- Mając rejestr, Gdy spróbuję wyeksportować dane, a w rejestrze nie będzie dostępnych danych, Wtedy system wyświetli komunikat o braku danych do eksportu.",
+                "- Mając zdefiniowane filtry w rejestrze, Gdy wykonam eksport danych, Wtedy system zapisze tylko dane spełniające zdefiniowane kryteria filtrów w pliku eksporterzy."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Warunkiem koniecznym do wygenerowania pliku eksportu jest posiadanie zaktualizowanego rejestru z danymi oraz zdefiniowanie formatu pliku.",
+            "generated_answer": "Warunkiem koniecznym do wygenerowania pliku eksportu jest posiadanie zaktualizowanego rejestru z danymi oraz wybór formatu pliku przez użytkownika.",
+            "similarity_score": 0.9882
+        },
+        {
+            "question_id": 82,
+            "raw_question": "Co się stanie, jeśli wprowadzę hasło, które jest za krótkie lub nie zawiera wymaganych znaków?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik systemu, chcę móc tworzyć silne hasła, aby zwiększyć bezpieczeństwo swojego konta.",
+                "Kryteria akceptacji:",
+                "- Mając formularz rejestracji, Gdy wprowadzę hasło składające się z co najmniej 8 znaków, w tym znaków specjalnych i cyfr, Wtedy system zaakceptuje to hasło jako zgodne z wymaganiami bezpieczeństwa.",
+                "- Mając formularz zmiany hasła, Gdy wprowadzę hasło, które jest za krótkie lub nie zawiera wymaganych znaków, Wtedy system wyświetli stosowny komunikat o błędzie.",
+                "- Mając zapisane hasło, Gdy system sprawdzi jego bezpieczeństwo, Wtedy hasło nie może być przechowywane w formie jawnego tekstu w systemie, lecz musi zostać przetworzone przy użyciu funkcji skrótu kryptograficznego."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 2,
+            "rag_match_type": "prefix",
+            "expected_answer": "System wyświetli stosowny komunikat o błędzie, informując, że wprowadzone hasło nie spełnia wymagań dotyczących bezpieczeństwa.",
+            "generated_answer": "System wyświetli stosowny komunikat o błędzie, informując użytkownika o konieczności poprawienia hasła zgodnie z określonymi wymaganiami.",
+            "similarity_score": 0.9609
+        },
+        {
+            "question_id": 83,
+            "raw_question": "Jak system reaguje, gdy stan magazynowy publikacji spadnie poniżej zdefiniowanego progu?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator modułu, chcę otrzymywać notyfikacje o niskim stanie magazynowym, aby móc odpowiednio reagować i dbać o dostępność publikacji.",
+                "Kryteria akceptacji:",
+                "- Mając zdefiniowany próg niskiego stanu magazynowego, Gdy stan magazynowy danej publikacji spadnie poniżej tego progu, Wtedy system wyświetli notyfikację w górnej części panelu administracyjnego.",
+                "- Mając zdefiniowany próg niskiego stanu magazynowego, Gdy stan magazynowy danej publikacji spadnie poniżej tego progu, Wtedy system wyśle mailową notyfikację do mnie jako administratora modułu.",
+                "- Mając aktywną notyfikację o niskim stanie magazynowym, Gdy otworzę panel administracyjny, Wtedy system wyświetli tę notyfikację w widocznym miejscu."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy stan magazynowy publikacji spadnie poniżej zdefiniowanego progu, system wyświetli notyfikację w górnej części panelu administracyjnego, informując administratora o niskim stanie magazynowym.",
+            "generated_answer": "Gdy stan magazynowy publikacji spadnie poniżej zdefiniowanego progu, system wyświetli notyfikację w górnej części panelu administracyjnego oraz wyśle mailową notyfikację do administratora modułu.",
+            "similarity_score": 0.9853
+        },
+        {
+            "question_id": 84,
+            "raw_question": "Jak system reaguje, gdy zajdą okoliczności wymagające wyświetlenia informacji w module 'Minimal POPUP'?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik systemu, chcę, aby moduł 'Minimal POPUP' wyświetlał dodatkowe informacje w nowej warstwie, aby łatwiej mi było zapoznać się z istotnymi informacjami.",
+                "Kryteria akceptacji:",
+                "- Mając aktywowany moduł 'Minimal POPUP', Gdy zajdą okoliczności wymagające wyświetlenia informacji, Wtedy system otworzy nową warstwę z notyfikacjami, które można zamknąć przyciskiem 'X'.",
+                "- Mając otwartą nową warstwę z notyfikacjami, Gdy kliknę przycisk 'X', Wtedy system zamknie warstwę z informacjami i przywróci poprzedni widok aplikacji.",
+                "- Mając otwartą nową warstwę z notyfikacjami, Gdy przesunę myszką poza obszar warstwy, Wtedy system pozostanie w trybie aktywnym i nie zamknie warstwy, aż nie kliknę przycisku 'X'."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy moduł 'Minimal POPUP' jest aktywowany, system otworzy nową warstwę z notyfikacjami, umożliwiając użytkownikowi zapoznanie się z istotnymi informacjami, a warstwa ta będzie zawierała przycisk 'X' do zamknięcia.",
+            "generated_answer": "Gdy zajdą okoliczności wymagające wyświetlenia informacji, system otworzy nową warstwę z notyfikacjami, które można zamknąć przyciskiem 'X'.",
+            "similarity_score": 0.9353
+        },
+        {
+            "question_id": 85,
+            "raw_question": "Jaki jest oczekiwany rezultat, gdy dokonam zmian w zawartości repozytorium?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość korzystania z interfejsu użytkownika repozytorium, aby łatwo operować na danych.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty interfejs użytkownika repozytorium, Gdy wybiorę opcję przeglądania plików, Wtedy system wyświetli strukturę danych oraz zawartość repozytorium w przejrzysty sposób.",
+                "- Mając dostęp do interfejsu repozytorium, Gdy wybiorę opcję dodawania pliku, Wtedy system umożliwi mi wybór pliku z lokalnego urządzenia i wprowadzenie dodatkowych informacji o nim.",
+                "- Mając interfejs użytkownika repozytorium, Gdy dokonam zmian w zawartości repozytorium, Wtedy system zaktualizuje te zmiany i potwierdzi ich zapis w repozytorium."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 4,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy użytkownik dokonuje zmian w zawartości repozytorium, system zaktualizuje te zmiany i potwierdzi ich zapis w repozytorium, aby zapewnić, że wszystkie dane są aktualne.",
+            "generated_answer": "Gdy użytkownik dokonuje zmian w zawartości repozytorium, system zaktualizuje te zmiany i potwierdzi ich zapis w repozytorium, co zapewnia, że nowe dane są dostępne.",
+            "similarity_score": 0.9872
+        },
+        {
+            "question_id": 86,
+            "raw_question": "Jakie jest oczekiwany rezultat, gdy system wykryje niekompatybilność z nowym systemem?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako Wykonawca, chcę dostosowywać system do nowszych wersji silnika bazy danych, aby zapewnić zgodność z infrastrukturą techniczną Zamawiającego.",
+                "Kryteria akceptacji:",
+                "- Mając aktualną wersję silnika bazy danych, Gdy Zamawiający złoży żądanie o aktualizację, Wtedy system zostanie dostosowany do nowszej wersji silnika bazy danych i potwierdzenie zostanie wysłane do Zamawiającego.",
+                "- Mając wcześniejszą wersję silnika bazy danych, Gdy nastąpi weryfikacja kompatybilności z nowym systemem, Wtedy system zaktualizuje się do nowszej wersji w przypadku wykrycia niekompatybilności.",
+                "- Mając wymagania dotyczące infrastruktury, Gdy nastąpi dostosowanie do nowszej wersji silnika, Wtedy Wykonawca przedstawi Zamawiającemu raport o zakończeniu procesu aktualizacji."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy system wykryje niekompatybilność, zostanie automatycznie zaktualizowany do nowszej wersji silnika bazy danych, zapewniając zgodność z wymaganiami technicznymi.",
+            "generated_answer": "Gdy system wykryje niekompatybilność z nowym systemem, zostanie automatycznie zaktualizowany do nowszej wersji, która zapewnia zgodność z wymaganiami technicznymi.",
+            "similarity_score": 0.971
+        },
+        {
+            "question_id": 87,
+            "raw_question": "Kto jest uprawniony do inicjowania procesu dodawania wielu plików?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość dodawania wielu plików do repozytorium jednocześnie, aby zaoszczędzić czas podczas przesyłania dokumentów.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty formularz dodawania plików, Gdy wybiorę wiele plików do przesłania, Wtedy system zainicjuje proces dodawania wszystkich wybranych plików jednocześnie i wyświetli postęp przesyłania.",
+                "- Mając formularz dodawania plików, Gdy spróbuję przesłać pliki, które przekraczają dozwolony rozmiar, Wtedy system wyświetli komunikat o błędzie informujący o przekroczeniu limitu rozmiaru pliku.",
+                "- Mając pełne repozytorium, Gdy dodam pliki, które nie są obsługiwane, Wtedy system wyświetli odpowiedni komunikat informujący o błędzie oraz lista dodawanych plików zostanie zaktualizowana, aby uwzględniała tylko poprawne pliki."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Inicjowanie procesu dodawania wielu plików jest uprawnieniem każdego użytkownika systemu, który ma dostęp do formularza dodawania plików.",
+            "generated_answer": "Uprawnionym do inicjowania procesu dodawania wielu plików jest każdy użytkownik systemu, który ma dostęp do formularza dodawania plików.",
+            "similarity_score": 0.9895
+        },
+        {
+            "question_id": 88,
+            "raw_question": "Co jest warunkiem koniecznym do zachowania pełnej funkcjonalności na różnych urządzeniach?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość powiększania czcionki, aby mogłem dostosować wyświetlanie do moich potrzeb.",
+                "Kryteria akceptacji:",
+                "- Mając otwartą stronę portalu, Gdy powiększę czcionkę maksymalnie do 200%, Wtedy cały interfejs zostanie poprawnie wyświetlony bez utraty zawartości.",
+                "- Mając różne urządzenia, Gdy przetestuję stronę na różnych przeglądarkach po powiększeniu, Wtedy system zachowa pełną funkcjonalność na wszystkich testowanych urządzeniach.",
+                "- Mając dostęp do oceny dostępności, Gdy ocenię zmiany po powiększeniu, Wtedy wszystkie elementy interfejsu będą czytelne i dostępne w niezmienionej formie."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 4,
+            "rag_match_type": "prefix",
+            "expected_answer": "Aby zachować pełną funkcjonalność na różnych urządzeniach, użytkownik musi przetestować stronę na różnych przeglądarkach po dokonaniu powiększenia czcionki.",
+            "generated_answer": "Warunkiem koniecznym do zachowania pełnej funkcjonalności na różnych urządzeniach jest przetestowanie strony na wszystkich przeglądarkach po powiększeniu czcionki, co zapewnia, że system działa poprawnie na każdym z nich.",
+            "similarity_score": 0.9606
+        },
+        {
+            "question_id": 89,
+            "raw_question": "W jaki sposób system weryfikuje osadzenie rejestru na stronie?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator portalu, chcę mieć możliwość osadzania rejestrów na dowolnej stronie, aby zwiększyć elastyczność prezentacji danych.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty panel zarządzania, Gdy wybiorę rejestr do osadzenia i wskazuję stronę, Wtedy system osadzi wybrany rejestr na wskazanej stronie i potwierdzi operację komunikatem.",
+                "- Mając stronę portalu, Gdy odświeżę ją po osadzeniu rejestru, Wtedy system wyświetli zaktualizowaną wersję strony z nowym rejestrem.",
+                "- Mając osadzony rejestr na stronie, Gdy użytkownik kliknie na jego element, Wtedy system wyświetli szczegóły osadzonego rejestru w dedykowanym widoku."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "System weryfikuje osadzenie rejestru, gdy administrator wskaże stronę, na której ma być osadzony rejestr, a następnie osadza go do wskazanej lokalizacji i potwierdza operację.",
+            "generated_answer": "System weryfikuje osadzenie rejestru na stronie poprzez sprawdzenie, czy rejestr został poprawnie umieszczony na wskazanej stronie oraz wyświetlenie komunikatu potwierdzającego operację.",
+            "similarity_score": 0.9656
+        },
+        {
+            "question_id": 90,
+            "raw_question": "Jak system reaguje, gdy wybiorę opcję 'Generuj PDF' na stronie z opublikowaną treścią?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość wygenerowania pliku PDF z dowolnej strony z opublikowaną treścią, aby móc przechowywać ją w formie elektronicznej.",
+                "Kryteria akceptacji:",
+                "- Mając otwartą stronę z opublikowaną treścią, Gdy wybiorę opcję 'Generuj PDF', Wtedy system rozpocznie proces tworzenia pliku PDF z treścią.",
+                "- Mając otwartą stronę z opublikowaną treścią, Gdy plik PDF zostanie wygenerowany, Wtedy system umożliwi mi zapisanie pliku na moim dysku komputera.",
+                "- Mając otwartą stronę z opublikowaną treścią, Gdy plik PDF zostanie zapisany, Wtedy system wyświetli komunikat potwierdzający zakończenie procesu."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy użytkownik wybierze opcję 'Generuj PDF', system rozpocznie proces tworzenia pliku PDF zawierającego treść aktualnie otwartej strony.",
+            "generated_answer": "Gdy użytkownik wybierze opcję 'Generuj PDF' na stronie z opublikowaną treścią, system rozpocznie proces tworzenia pliku PDF z zawartością tej strony.",
+            "similarity_score": 0.9764
+        },
+        {
+            "question_id": 91,
+            "raw_question": "Co się stanie, jeśli administrator anuluje zamówienie?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator modułu, chcę móc zarządzać zamówieniami, aby mieć kontrolę nad stanem i szczegółami zamówień.",
+                "Kryteria akceptacji:",
+                "- Mając listę zamówień, Gdy wybiorę zamówienie do edycji, Wtedy system umożliwi mi zmianę adresu dostawy zamówienia.",
+                "- Mając otwarte zamówienie, Gdy zmienię liczbę publikacji i zapiszę zmiany, Wtedy system zaktualizuje liczbę publikacji w bazie danych.",
+                "- Mając zamówienie, Gdy wybiorę opcję anulowania zamówienia, Wtedy system automatycznie zmieni status zamówienia na anulowane i przywróci dostępne publikacje do stanu magazynowego."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Jeśli administrator wybierze opcję anulowania zamówienia, system automatycznie zmieni status zamówienia na anulowane i przywróci dostępne publikacje do stanu magazynowego.",
+            "generated_answer": "Gdy administrator anuluje zamówienie, system automatycznie zmieni status zamówienia na anulowane oraz przywróci dostępne publikacje do stanu magazynowego.",
+            "similarity_score": 0.9869
+        },
+        {
+            "question_id": 92,
+            "raw_question": "Jakie jest oczekiwany rezultat, gdy operator wprowadzi poprawki do systemu zgodnie z planem?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako operator systemu, chcę przeprowadzić wprowadzenie poprawek i aktualizacji do systemu, aby zapewnić jego prawidłowe funkcjonowanie.",
+                "Kryteria akceptacji:",
+                "- Mając zatwierdzony plan implementacji, Gdy wdrażam poprawki, Wtedy system aktualizuje swoje komponenty według zaakceptowanego planu.",
+                "- Mając dostęp do systemu, Gdy wykonam aktualizację, Wtedy system zwraca status zakończenia procesu aktualizacji.",
+                "- Mając informacje o przeprowadzonych poprawkach, Gdy zakończę aktualizację, Wtedy dokumentacja systemu jest aktualizowana o nowe wersje oraz daty wprowadzenia zmian."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Oczekiwanym rezultatem jest zaktualizowanie komponentów systemu zgodnie z zatwierdzonym planem, co zapewnia prawidłowe funkcjonowanie systemu.",
+            "generated_answer": "Oczekiwanym rezultatem jest aktualizacja komponentów systemu zgodnie z zaakceptowanym planem implementacji, co zapewnia prawidłowe funkcjonowanie systemu.",
+            "similarity_score": 0.9827
+        },
+        {
+            "question_id": 93,
+            "raw_question": "Co jest warunkiem koniecznym do rozpoczęcia procesu przywracania systemu?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator lokalny, chcę mieć możliwość przywracania systemu z kopii zapasowej, aby móc naprawić błędy systemowe.",
+                "Kryteria akceptacji:",
+                "- Mając dostęp do panelu przywracania, Gdy wybiorę opcję 'Przywróć z kopii zapasowej', Wtedy system wyświetli dostępne kopie zapasowe do wyboru.",
+                "- Mając listę dostępnych kopii zapasowych, Gdy wybiorę konkretną kopię, Wtedy system rozpocznie proces przywracania z wybranej kopii zapasowej.",
+                "- Mając proces przywracania w trakcie, Gdy przywracanie zakończy się, Wtedy system wyświetli komunikat o statusie zakończenia oraz datę ostatniej kopii."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Warunkiem koniecznym do rozpoczęcia procesu przywracania systemu jest wybranie konkretnej kopii zapasowej z listy dostępnych kopii.",
+            "generated_answer": "Warunkiem koniecznym do rozpoczęcia procesu przywracania systemu jest posiadanie dostępu do panelu przywracania oraz wybór opcji 'Przywróć z kopii zapasowej'.",
+            "similarity_score": 0.9631
+        },
+        {
+            "question_id": 94,
+            "raw_question": "W jaki sposób system weryfikuje aktualizację ilości produktu w koszyku?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość dodawania produktów do koszyka, aby móc łatwo zarządzać moimi zamówieniami.",
+                "Kryteria akceptacji:",
+                "- Mając ekran produktu, Gdy kliknę przycisk 'Dodaj do koszyka', Wtedy system doda wybrany produkt do koszyka i wyświetli aktualny stan koszyka.",
+                "- Mając koszyk, Gdy dodam kilka produktów, Wtedy system wyświetli wszystkie dodane produkty z ich ilościami oraz łączną wartość zamówienia.",
+                "- Mając koszyk z produktami, Gdy wprowadzę liczbę w polu tekstowym i kliknę przycisk 'plus' lub 'minus', Wtedy system zaktualizuje ilość wybranego produktu w koszyku."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy użytkownik wprowadza liczbę w polu tekstowym i klika przycisk 'plus' lub 'minus', system aktualizuje ilość wybranego produktu w koszyku oraz przelicza łączną wartość zamówienia.",
+            "generated_answer": "System weryfikuje aktualizację ilości produktu w koszyku poprzez monitorowanie zmian wprowadzonych w polu tekstowym, a następnie zaktualizuje ilość wybranego produktu w koszyku, gdy użytkownik kliknie przycisk 'plus' lub'minus'.",
+            "similarity_score": 0.9589
+        },
+        {
+            "question_id": 95,
+            "raw_question": "Jak system reaguje, gdy administrator zmienia liczbę wyświetlanych elementów na liście?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę mieć możliwość konfigurowania liczby wyświetlanych elementów, aby dostosować interfejs do potrzeb użytkowników.",
+                "Kryteria akceptacji:",
+                "- Mając panel administracyjny, Gdy przejdę do ustawień wyświetlania, Wtedy mogę zmienić liczbę wyświetlanych elementów na liście.",
+                "- Mając ustawioną liczbę wyświetlanych elementów, Gdy zapiszę zmiany, Wtedy system odświeży widok, aby pokazać nową liczbę elementów.",
+                "- Mając różną liczbę elementów do wyświetlenia, Gdy zmienię konfigurację, Wtedy system prawidłowo zaktualizuje wyświetlanie zgodnie z nowymi ustawieniami."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Gdy administrator w panelu administracyjnym przejdzie do ustawień wyświetlania i zmieni liczbę wyświetlanych elementów, system po zapisaniu zmian odświeży widok, prezentując nową liczbę elementów zgodnie z konfiguracją.",
+            "generated_answer": "Gdy administrator zmienia liczbę wyświetlanych elementów na liście w panelu administracyjnym, system odświeży widok, aby pokazać nową liczbę elementów zgodnie z wprowadzoną konfiguracją.",
+            "similarity_score": 0.9827
+        },
+        {
+            "question_id": 96,
+            "raw_question": "Co jest warunkiem koniecznym do przejścia do następnego kroku formularza zamówienia?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako zamawiający, chcę mieć pewność, że wszystkie pola formularza są poprawnie zwalidowane, aby uniknąć błędów podczas składania zamówienia.",
+                "Kryteria akceptacji:",
+                "- Mając formularz zamówienia, Gdy wypełnię niewłaściwe dane w polu, Wtedy system wyświetli szczegółowy komunikat o błędzie wskazujący przyczynę błędu.",
+                "- Mając formularz zamówienia, Gdy nie wypełnię obligatoryjnych pól, Wtedy system zablokuje możliwość przejścia do następnego kroku i poinformuje mnie o tym.",
+                "- Mając formularz zamówienia, Gdy wprowadzę dane w niewłaściwym formacie, Wtedy system zaznaczy te pola na czerwono i wymusi ich poprawienie przed kontynuowaniem."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 3,
+            "rag_match_type": "prefix",
+            "expected_answer": "Warunkiem koniecznym jest wypełnienie wszystkich obligatoryjnych pól formularza; w przeciwnym razie system zablokuje możliwość kontynuacji procesu zakupu.",
+            "generated_answer": "Warunkiem koniecznym do przejścia do następnego kroku formularza zamówienia jest wypełnienie wszystkich wymaganych pól; w przypadku ich niewypełnienia system zablokuje możliwość kontynuacji i poinformuje o tym użytkownika.",
+            "similarity_score": 0.9596
+        },
+        {
+            "question_id": 97,
+            "raw_question": "W jaki sposób system weryfikuje dane o pobraniach przy generowaniu raportu?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator portalu, chcę mieć możliwość gromadzenia danych dotyczących liczby pobrań plików, aby ocenić zainteresowanie użytkowników zasobami.",
+                "Kryteria akceptacji:",
+                "- Mając moduł do zarządzania plikami, Gdy użytkownik pobiera plik, Wtedy system zwiększa licznik pobrań dla tego pliku w bazie danych.",
+                "- Mając dane o pobraniach, Gdy administrator przegląda raport, Wtedy system wyświetli listę plików wraz z liczbą pobrań dla każdego z nich.",
+                "- Mając zebrane informacje o pobraniach, Gdy administrator ustawi filtr na konkretne pliki, Wtedy system wygeneruje szczegółowy raport tylko dla wybranych plików."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "System weryfikuje dane o pobraniach, przeszukując bazę danych w celu zidentyfikowania plików oraz ich odpowiadającej liczby pobrań, a następnie wyświetla tę informację w raporcie.",
+            "generated_answer": "System weryfikuje dane o pobraniach poprzez przeszukiwanie bazy danych, a następnie wyświetla listę plików wraz z liczbą pobrań dla każdego z nich, gdy administrator przegląda raport.",
+            "similarity_score": 0.9757
+        },
+        {
+            "question_id": 98,
+            "raw_question": "Co jest warunkiem koniecznym do pobrania raportu?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator, chcę mieć możliwość generowania raportów ze statystyk, aby analizować efektywność działania portalu.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty moduł raportów, Gdy wybiorę format raportu oraz zakres dat, Wtedy system wygeneruje raport zawierający szczegółowe dane w wybranym formacie.",
+                "- Mając formularz wyboru statystyk, Gdy wskażę interesujące mnie dane oraz format (pdf, xls, csv), Wtedy system wygeneruje raport i umożliwi jego pobranie.",
+                "- Mając dane statystyczne, Gdy wybiorę widok dotyczący unikalnych użytkowników, Wtedy system przedstawi te dane w formie wykresu."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 2,
+            "rag_match_type": "prefix",
+            "expected_answer": "Warunkiem koniecznym do pobrania raportu jest wskazanie interesujących danych oraz formatu raportu (pdf, xls, csv) w formularzu wyboru statystyk.",
+            "generated_answer": "Warunkiem koniecznym do pobrania raportu jest wcześniejsze wybór formatu oraz zakresu dat, co umożliwia systemowi generowanie raportu zgodnego z preferencjami użytkownika.",
+            "similarity_score": 0.9342
+        },
+        {
+            "question_id": 99,
+            "raw_question": "Co się stanie, jeśli nie zapiszę zmian po edycji sekcji BIP?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako administrator systemu BIP, chcę mieć możliwość zarządzania strukturą Biuletynu Informacji Publicznej, aby spełniać wymogi prawne oraz zapewnić dostępność informacji.",
+                "Kryteria akceptacji:",
+                "- Mając otwarty moduł BIP, Gdy dodam nową sekcję do Biuletynu Informacji Publicznej, Wtedy system uwzględni tę sekcję w widoku publicznym.",
+                "- Mając strukturę BIP, Gdy wprowadzę zmiany do istniejących sekcji, Wtedy system zaktualizuje wyświetlaną zawartość w Biuletynie Informacji Publicznej.",
+                "- Mając rozpoczętą edycję sekcji BIP, Gdy zakończę edycję i zapiszę zmiany, Wtedy system zatwierdzi wprowadzone zmiany i poprawi widoczność sekcji w BIP."
+            ],
+            "rag_context_hit": true,
+            "rag_best_match_rank": 1,
+            "rag_match_type": "prefix",
+            "expected_answer": "Jeśli administrator nie zapisze zmian po edycji sekcji BIP, wprowadzone zmiany nie zostaną zatwierdzone, co wpłynie na poprawność i widoczność sekcji w Biuletynie.",
+            "generated_answer": "Jeśli administrator nie zapisze zmian po edycji sekcji BIP, system nie zaktualizuje wyświetlanej zawartości w Biuletynie Informacji Publicznej, a wprowadzone zmiany pozostaną tymczasowe.",
+            "similarity_score": 0.963
+        },
+        {
+            "question_id": 100,
+            "raw_question": "Co się stanie, jeśli nie wprowadzę żadnych kryteriów wyszukiwania przed użyciem funkcji?",
+            "expected_context": [
+                "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość korzystania z wyszukiwarki zaawansowanej, aby znaleźć treści zgodne z dodatkowymi kryteriami wyszukiwania.",
+                "Kryteria akceptacji:",
+                "- Mając otwartą funkcję wyszukiwania zaawansowanego, Gdy wprowadzę kryteria wyszukiwania takie jak obszar portalu, rodzaj treści oraz daty, Wtedy system wyświetli wyniki odpowiadające moim kryteriom.",
+                "- Mając wprowadzone dodatkowe kryteria, Gdy użyję wyszukiwania, Wtedy system przeszuka bazę danych i zwróci wyniki, które w jak największym stopniu spełniają te kryteria.",
+                "- Mając równą jakość spełnienia kryteriów, Gdy wyniki będą wyświetlane, Wtedy system uporządkuje je według daty, prezentując najnowsze treści jako pierwsze."
+            ],
+            "rag_context_hit": false,
+            "rag_best_match_rank": null,
+            "rag_match_type": "none",
+            "expected_answer": "W przypadku braku wprowadzonych kryteriów wyszukiwania, system może zwrócić wszystkie dostępne treści z bazy danych, co może prowadzić do mniej trafnych wyników związanych z oczekiwaniami użytkownika.",
+            "generated_answer": "Jeśli użytkownik nie wprowadzi żadnych kryteriów wyszukiwania, system nie zwróci żadnych wyników ani nie wyświetli podpowiedzi, co uniemożliwi przeszukiwanie bazy danych.",
+            "similarity_score": 0.9254
+        }
+    ]
+}
