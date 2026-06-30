@@ -19,13 +19,23 @@ DOMENY = {
     #"uokik": {"input": "dataset_uokik.txt",  "output_prefix": "dataset_uokik"},
 }
 
-# System prompt dla formatu ChatML (QLoRA fine-tuning)
-SYSTEM_PROMPT = (
-    "Jesteś wybitnym ekspertem od inżynierii wymagań i analizy systemowej. "
-    "Odpowiadaj zwięźle i precyzyjnie ściśle na podstawie dostarczonego kontekstu. "
-    "Jeżeli w kontekście brakuje informacji niezbędnych do udzielenia odpowiedzi, "
-    "stwierdź wprost brak danych."
-)
+# System prompt per domena (ChatML, QLoRA) — zgodny ze skryptami treningowymi finetune_*.py.
+# Źródło prawdy: prompt, którym faktycznie trenowano modele w danej domenie.
+SYSTEM_PROMPTS = {
+    "uokik": "Jesteś asystentem specjalizującym się w obsłudze platformy informacyjnej Urzędu Ochrony Konkurencji i Konsumentów (UOKiK). "
+             "Twoim zadaniem jest udzielanie precyzyjnych, rzeczowych odpowiedzi na pytania dotyczące wymagań funkcjonalnych systemu, "
+             "treści serwisu oraz informacji z zakresu ochrony konsumentów i konkurencji.",
+
+    "rynek": "Jesteś wybitnym ekspertem od inżynierii wymagań i analizy systemowej. "
+             "Odpowiadaj zwięźle, precyzyjnie i ściśle na podstawie dostarczonego kontekstu. "
+             "Nie używaj żadnych zwrotów wprowadzających (takich jak 'Na podstawie tekstu...', 'Zgodnie z wymaganiami...'). "
+             "Jeżeli w kontekście brakuje informacji niezbędnych do udzielenia odpowiedzi, "
+             "odpowiedz dokładnie: 'Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'",
+
+    "opieka": "Jesteś asystentem administracyjnym specjalizującym się w obsłudze systemu Opieka "
+              "Urzędu Miasta Krakowa. Twoim zadaniem jest udzielanie precyzyjnych, rzeczowych odpowiedzi "
+              "na pytania dotyczące procedur administracyjnych, obsługi spraw i wymagań funkcjonalnych systemu.",
+}
 
 # --- Logging ---
 logging.basicConfig(
@@ -116,7 +126,7 @@ def ekstrakcja_par_qa(sciezka_pliku):
 
 # === ZAPIS DO FORMATÓW TRENINGOWYCH ===
 
-def zapisz_jsonl_chatml(pary, sciezka, z_kontekstem=False):
+def zapisz_jsonl_chatml(pary, sciezka, system_prompt, z_kontekstem=False):
     """
     Zapisuje pary QA w formacie JSONL ChatML (kompatybilny z QLoRA).
     Format: system + user + assistant
@@ -137,7 +147,7 @@ def zapisz_jsonl_chatml(pary, sciezka, z_kontekstem=False):
 
             json_obj = {
                 "messages": [
-                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_content},
                     {"role": "assistant", "content": para["answer"]}
                 ]
@@ -194,6 +204,7 @@ def main():
     args = parsuj_argumenty()
 
     konfiguracja = DOMENY[args.domena]
+    system_prompt = SYSTEM_PROMPTS[args.domena]
     plik_wejsciowy = os.path.join(KATALOG_WEJSCIOWY, konfiguracja["input"])
     prefix = konfiguracja["output_prefix"]
 
@@ -215,8 +226,8 @@ def main():
     logger.info(f"Wyekstrahowano {len(pary)} par QA")
 
     # 2. Zapis do formatów treningowych
-    zapisz_jsonl_chatml(pary, sciezka_jsonl, z_kontekstem=False)
-    zapisz_jsonl_chatml(pary, sciezka_jsonl_ctx, z_kontekstem=True)
+    zapisz_jsonl_chatml(pary, sciezka_jsonl, system_prompt, z_kontekstem=False)
+    zapisz_jsonl_chatml(pary, sciezka_jsonl_ctx, system_prompt, z_kontekstem=True)
     zapisz_txt(pary, sciezka_txt)
 
     # 3. Raport

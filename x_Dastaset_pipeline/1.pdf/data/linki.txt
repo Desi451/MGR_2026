@@ -1,0 +1,22 @@
+Opieka: https://spzoz.home.pl/zam_publ/2024/Dostawa%20oprogramowania.htm
+https://ezamowienia.gov.pl/mp-client/search/list/ocds-148610-5c4b5cd9-28b5-42b1-a4ec-c04fc0e91cf2
+
+
+rynek: https://ezamowienia.gov.pl/mp-client/search/list/ocds-148610-1d2dd44a-b1ad-4b46-8d64-a500837f7440
+Specyfikacja Warunków Zamówienia (SWZ) wraz z załącznikami Plik: 18.24 Zał. nr 11 do SWZ - zał. nr 1 do wzoru umowy.pd
+
+
+uokik: https://platformazakupowa.pl/transakcja/605379
+profil zamawiającego: https://platformazakupowa.pl/pn/uokik
+
+
+=== DODATKOWE / POPRAWIONE ŹRÓDŁA ===
+
+opieka (właściwy przetarg - "Dostawa i wdrożenie Zintegrowanego Systemu Informatycznego", 2024/BZP 00564641):
+https://ezamowienia.gov.pl/mp-client/tenders/ocds-148610-a79f5965-3711-4925-b3d0-d1147719225c
+https://www.przetargi.egospodarka.pl/20056464101_Dostawa-i-wdrozenie-Zintegrowanego-Systemu-Informatycznego_2024_2.html
+
+uokik (ogłoszenie BZP, 23.10.2024):
+https://ezamowienia.gov.pl/mo-client-board/bzp/notice-details/id/08dcf377-fa19-8294-985c-bb000133e690
+https://uokik.gov.pl/bip/zamowienia-postepowania
+https://platformazakupowa.pl/pn/uokik/proceedings

@@ -42,8 +42,8 @@ USE_SYSTEM_PROMPT = os.getenv("FINETUNE_USE_SYSTEM_PROMPT", "False").lower() == 
 CURRENT_SYSTEM_PROMPT = ""
 
 # Parametry LoRA
-LORA_R = int(os.getenv("FINETUNE_LORA_R", "32"))
-LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "64"))
+LORA_R = int(os.getenv("FINETUNE_LORA_R", "16"))
+LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "32"))
 LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.05"))
 
 # Parametry treningu — zoptymalizowane pod stabilność GPU (unika freeze)
@@ -64,6 +64,16 @@ LORA_TARGET_MODULES = [
 MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "1024"))
 WEIGHT_DECAY = 0.05
 SEED = 42
+
+# bf16 natywny na Blackwell (RTX 50xx) — stabilniejszy od fp16, ten sam VRAM
+USE_BF16 = os.getenv("FINETUNE_USE_BF16", "True").lower() == "true"
+COMPUTE_DTYPE = torch.bfloat16 if USE_BF16 else torch.float16
+# max_grad_norm 1.0 (luźniej niż 0.5 — bf16 zdejmuje powód ciasnego clipu)
+MAX_GRAD_NORM = float(os.getenv("FINETUNE_MAX_GRAD_NORM", "1.0"))
+# Gęstsza ewaluacja: na małych domenach (np. uokik ~117 kroków) 50 dawało tylko 2 punkty.
+# Dla dużych domen (opieka) można podnieść: FINETUNE_EVAL_STEPS=50
+EVAL_STEPS = int(os.getenv("FINETUNE_EVAL_STEPS", "15"))
+EARLY_STOPPING_THRESHOLD = float(os.getenv("FINETUNE_EARLY_STOPPING_THRESHOLD", "0.001"))
 
 logging.set_verbosity_info()
 
@@ -109,7 +119,7 @@ def load_model_and_tokenizer():
     quant_config = BitsAndBytesConfig(
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
-        bnb_4bit_compute_dtype=torch.float16,
+        bnb_4bit_compute_dtype=COMPUTE_DTYPE,
         bnb_4bit_use_double_quant=True,
     )
 
@@ -118,7 +128,7 @@ def load_model_and_tokenizer():
         quantization_config=quant_config,
         device_map="auto",
         trust_remote_code=True,
-        torch_dtype=torch.float16,
+        torch_dtype=COMPUTE_DTYPE,
         pretraining_tp=1,
     )
     model.config.use_cache = False
@@ -426,20 +436,21 @@ def train(config: dict, dry_run: bool = False):
         warmup_ratio=WARMUP_RATIO,
         logging_steps=10,
         eval_strategy="steps",
-        eval_steps=50,
+        eval_steps=EVAL_STEPS,
         save_strategy="steps",
-        save_steps=50,
+        save_steps=EVAL_STEPS,
         save_total_limit=3,
         weight_decay=WEIGHT_DECAY,
         report_to="tensorboard",
-        fp16=True,
+        fp16=not USE_BF16,
+        bf16=USE_BF16,
         tf32=True,
         remove_unused_columns=False,
         gradient_checkpointing=True,
         optim="adamw_8bit",
         lr_scheduler_type="cosine",
         seed=SEED,
-        max_grad_norm=0.5,
+        max_grad_norm=MAX_GRAD_NORM,
         dataloader_num_workers=0,
         load_best_model_at_end=True,
         metric_for_best_model="eval_loss",
@@ -455,7 +466,7 @@ def train(config: dict, dry_run: bool = False):
             loss_monitor,
             EarlyStoppingCallback(
                 early_stopping_patience=3,
-                early_stopping_threshold=0.0001,
+                early_stopping_threshold=EARLY_STOPPING_THRESHOLD,
             ),
         ],
     )

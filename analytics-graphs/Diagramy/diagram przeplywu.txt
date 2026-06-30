@@ -1,0 +1,37 @@
+flowchart TD
+    %% Elementy wejściowe i magazyny danych
+    PDF[("Dokumenty źródłowe (PDF)")]
+    TXT_Output[("Magazyn: output/*.txt")]
+    Raw_Req_Output[("Magazyn: surowe wymagania (.json)")]
+    Audited_Req_Output[("Magazyn: wymagania funkcjonalne (.json)")]
+    QA_Output[("Magazyn: dataset_*.txt (pary QA)")]
+    ChatML_Output[("Magazyn: jsonl_with_context/")]
+    
+    %% Procesy
+    P1["P1: PDF_to_txt.py\n(Ekstrakcja tekstu)"]
+    P2["P2: generate_req.py\n(Synteza wymagań za pomocą LLM)"]
+    P3["P3: audit_requirements.py\n(Audyt czystości i spójności)"]
+    P4["P4: gen_qa.py\n(Generowanie par QA za pomocą LLM)"]
+    P5["P5: delete_duplitactes.py\n(Deduplikacja par QA)"]
+    P6["P6: create_dataset.py\n(Kompilacja do formatu ChatML)"]
+    P7["P7: check_length.py / update_system_prompt.py\n(Walidacja i modyfikacja promptu systemowego)"]
+
+    %% Przepływy
+    PDF --> P1
+    P1 --> TXT_Output
+    TXT_Output --> P2
+    P2 --> Raw_Req_Output
+    Raw_Req_Output --> P3
+    P3 --> Audited_Req_Output
+    Audited_Req_Output --> P4
+    P4 --> QA_Output
+    
+    %% Deduplikacja wczytuje i nadpisuje ten sam magazyn (pętla DFD)
+    QA_Output --> P5
+    P5 --> QA_Output
+    
+    %% Tworzenie datasetu pobiera oczyszczone dane
+    QA_Output --> P6
+    P6 --> ChatML_Output
+    ChatML_Output --> P7
+    P7 --> ChatML_Output

@@ -1,0 +1,38 @@
+sequenceDiagram
+    autonumber
+    
+    actor U as User
+    participant FT as finetune.py
+    participant TM as test_model_rag.py
+    participant EV as evaluate_with_scale_openai.py
+    participant OA as OpenAI API (GPT)
+    
+    %% Phase 1: Trening z raportem
+    U->>FT: Uruchomienie treningu dla wybranej domeny
+    activate FT
+    Note over FT: Wczytanie datasetu i dostrajanie modelu (QLoRA)
+    FT->>FT: Zapisanie modelu (adaptera LoRA)
+    FT->>FT: Zapisanie raportu z przebiegu treningu (.txt)
+    FT-->>U: Zwrócenie statusu zakończenia
+    deactivate FT
+    
+    %% Phase 2: Test treningu z RAG
+    U->>TM: Uruchomienie testów RAG na nowym adapterze
+    activate TM
+    Note over TM: Pobranie pytań oraz hybrydowe wyszukiwanie (FAISS + BM25 + Reranker)
+    Note over TM: Generowanie odpowiedzi przez model i wyliczenie podobieństwa semantycznego
+    TM->>TM: Zapisanie szczegółowych wyników testu (.json)
+    TM-->>U: Zwrócenie ścieżki do pliku z wynikami
+    deactivate TM
+    
+    %% Phase 3: Ewaluacja
+    U->>EV: Uruchomienie ewaluacji wyników (LLM-as-a-Judge)
+    activate EV
+    EV->>EV: Odczytanie skali ocen z evalutaion_scale.md
+    loop Dla każdego wyniku testu RAG
+        EV->>OA: Przesłanie promptu z pytaniem, odpowiedziami i skalą
+        OA-->>EV: Ocena modelu na podstawie evaluation_scale.md
+    end
+    EV->>EV: Zapis raportu końcowego (.json oraz _report.txt)
+    EV-->>U: Wyświetlenie zbiorczych statystyk jakościowych
+    deactivate EV
