@@ -22,18 +22,21 @@ BASE_MODEL = os.getenv(
     "speakleash/Bielik-11B-v3.0-Instruct",
 )
 
-# Ścieżki projektu RYNEK
+# Dynamiczne ścieżki względne dla zachowania reprodukowalności (D1)
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
+
 DATASET_PATH = os.getenv(
     "FINETUNE_DATASET_PATH",
-    "d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_rynek_with_ctx.jsonl"
+    os.path.join(PROJECT_ROOT, "x_Dastaset_pipeline", "4.dataset", "output", "jsonl_with_context", "dataset_rynek_with_ctx.jsonl")
 )
 OUTPUT_DIR = os.getenv(
     "FINETUNE_OUTPUT_DIR",
-    "d:/MGR_2026/model_training/bielik_new/model_rynek_v5"
+    os.path.join(SCRIPT_DIR, "model_rynek_v6")
 )
 RESULTS_DIR = os.getenv(
     "FINETUNE_RESULTS_DIR",
-    "d:/MGR_2026/model_training/bielik_new/training_results"
+    os.path.join(SCRIPT_DIR, "training_results")
 )
 
 # System prompt dopasowany do kontekstu wymagań aplikacji RYNEK
@@ -47,16 +50,16 @@ SYSTEM_PROMPT = os.getenv(
 )
 USE_SYSTEM_PROMPT = os.getenv("FINETUNE_USE_SYSTEM_PROMPT", "True").lower() == "true"
 
-# Parametry LoRA
-LORA_R = int(os.getenv("FINETUNE_LORA_R", "16"))
-LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "32"))
+# Parametry LoRA - zoptymalizowane pod kątem lepszych wyników (r=32, alpha=64)
+LORA_R = int(os.getenv("FINETUNE_LORA_R", "32"))
+LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "64"))
 LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.05"))
 
-# Parametry treningu — Bielik-11B: (VRAM dostosowany pod większy model)
+# Parametry treningu — Bielik-11B: (VRAM dostosowany pod większy model, wyższy LR dla szybszej zbieżności)
 BATCH_SIZE = int(os.getenv("FINETUNE_BATCH_SIZE", "2"))
 EVAL_BATCH_SIZE = int(os.getenv("FINETUNE_EVAL_BATCH_SIZE", "2"))
 GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))
-LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "2e-5"))
+LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "3e-5"))
 NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "3"))
 WARMUP_RATIO = float(os.getenv("FINETUNE_WARMUP_RATIO", "0.1"))
 
@@ -71,9 +74,9 @@ LORA_TARGET_MODULES = [
     "gate_proj", "up_proj", "down_proj",
 ]
 
-# Konfiguracja treningu
-MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "1024"))
-WEIGHT_DECAY = 0.05
+# Konfiguracja treningu - zmniejszona długość sekwencji (800) dla przyspieszenia treningu i oszczędności VRAM
+MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "800"))
+WEIGHT_DECAY = 0.1
 SEED = 42
 
 logging.set_verbosity_info()
@@ -129,6 +132,7 @@ def load_model_and_tokenizer():
         device_map="auto",
         trust_remote_code=True,
         torch_dtype=torch.float16,
+        attn_implementation="sdpa",
     )
     model.config.use_cache = False
 
@@ -192,7 +196,8 @@ def save_training_results(metrics, output_dir, model_name, loss_monitor: LossMon
 
     # Rekonstrukcja logged_metrics z trainer_state.log_history (obsługa wznawiania treningu)
     history_by_step = {}
-    for entry in trainer_state.log_history:
+    log_history = trainer_state.log_history if trainer_state and getattr(trainer_state, "log_history", None) else loss_monitor.logged_metrics
+    for entry in log_history:
         step = entry.get('step')
         if step is None:
             continue
@@ -343,7 +348,7 @@ def train(dry_run: bool = False):
                 full_text,
                 truncation=True,
                 max_length=MAX_SEQ_LENGTH,
-                padding="max_length",
+                padding=False,
                 return_offsets_mapping=True,
             )
 
@@ -441,6 +446,7 @@ def train(dry_run: bool = False):
 
     loss_monitor = LossMonitorCallback()
 
+    bf16_active = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
     training_args = TrainingArguments(
         output_dir=OUTPUT_DIR,
         num_train_epochs=NUM_EPOCHS,
@@ -457,10 +463,11 @@ def train(dry_run: bool = False):
         save_total_limit=3,
         weight_decay=WEIGHT_DECAY,
         report_to="tensorboard",
-        bf16=torch.cuda.is_bf16_supported(),
-        fp16=not torch.cuda.is_bf16_supported(),
+        bf16=bf16_active,
+        fp16=not bf16_active,
         remove_unused_columns=False,
         gradient_checkpointing=True,
+        gradient_checkpointing_kwargs={"use_reentrant": False},
         optim="paged_adamw_8bit",
         lr_scheduler_type="cosine",
         seed=SEED,
@@ -471,11 +478,22 @@ def train(dry_run: bool = False):
         greater_is_better=False,
     )
 
+    from transformers import DataCollatorForSeq2Seq
+    data_collator = DataCollatorForSeq2Seq(
+        tokenizer=tokenizer,
+        model=model,
+        padding=True,
+        pad_to_multiple_of=8,
+        label_pad_token_id=-100,
+        return_tensors="pt",
+    )
+
     trainer = Trainer(
         model=model,
         args=training_args,
         train_dataset=split_dataset["train"],
         eval_dataset=split_dataset["test"],
+        data_collator=data_collator,
         callbacks=[
             loss_monitor,
             EarlyStoppingCallback(

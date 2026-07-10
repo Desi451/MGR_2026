@@ -38,19 +38,19 @@ SYSTEM_PROMPTS = {
               "Urzędu Miasta Krakowa. Twoim zadaniem jest udzielanie precyzyjnych, rzeczowych odpowiedzi "
               "na pytania dotyczące procedur administracyjnych, obsługi spraw i wymagań funkcjonalnych systemu."
 }
-USE_SYSTEM_PROMPT = os.getenv("FINETUNE_USE_SYSTEM_PROMPT", "False").lower() == "true"
+USE_SYSTEM_PROMPT = os.getenv("FINETUNE_USE_SYSTEM_PROMPT", "True").lower() == "true"
 CURRENT_SYSTEM_PROMPT = ""
 
-# Parametry LoRA
-LORA_R = int(os.getenv("FINETUNE_LORA_R", "16"))
-LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "32"))
-LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.05"))
+# Parametry LoRA - zoptymalizowane pod kątem optymalnej zbieżności i redukcji niedouczenia (underfitting)
+LORA_R = int(os.getenv("FINETUNE_LORA_R", "32"))
+LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "64"))
+LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.08"))
 
-# Parametry treningu — zoptymalizowane pod stabilność GPU (unika freeze)
+# Parametry treningu — zoptymalizowane pod stabilność GPU (unika freeze, optymalny krok uczenia)
 BATCH_SIZE = int(os.getenv("FINETUNE_BATCH_SIZE", "2"))
 EVAL_BATCH_SIZE = int(os.getenv("FINETUNE_EVAL_BATCH_SIZE", "2"))
 GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))
-LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "5e-5"))
+LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "4.5e-5"))
 NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "3"))
 WARMUP_RATIO = float(os.getenv("FINETUNE_WARMUP_RATIO", "0.1"))
 
@@ -60,9 +60,9 @@ LORA_TARGET_MODULES = [
     "gate_proj", "up_proj", "down_proj",
 ]
 
-# Konfiguracja treningu
-MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "1024"))
-WEIGHT_DECAY = 0.05
+# Konfiguracja treningu - zmniejszona długość sekwencji (800) dla przyspieszenia treningu i oszczędności VRAM
+MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "800"))
+WEIGHT_DECAY = 0.08
 SEED = 42
 
 # bf16 natywny na Blackwell (RTX 50xx) — stabilniejszy od fp16, ten sam VRAM
@@ -129,7 +129,7 @@ def load_model_and_tokenizer():
         device_map="auto",
         trust_remote_code=True,
         torch_dtype=COMPUTE_DTYPE,
-        pretraining_tp=1,
+        attn_implementation="sdpa",
     )
     model.config.use_cache = False
 
@@ -191,7 +191,24 @@ def save_training_results(metrics, config, model_name, loss_monitor: LossMonitor
     percentage_targets = [i * 10 for i in range(1, 11)]
     current_percentage_index = 0
 
-    for log_entry in loss_monitor.logged_metrics:
+    # Rekonstrukcja logged_metrics z trainer_state.log_history (obsługa wznawiania treningu)
+    history_by_step = {}
+    log_history = trainer_state.log_history if trainer_state and getattr(trainer_state, "log_history", None) else loss_monitor.logged_metrics
+    for entry in log_history:
+        step = entry.get('step')
+        if step is None:
+            continue
+        if step not in history_by_step:
+            history_by_step[step] = {'step': step, 'loss': None, 'eval_loss': None}
+        if 'loss' in entry:
+            history_by_step[step]['loss'] = entry['loss']
+        if 'eval_loss' in entry:
+            history_by_step[step]['eval_loss'] = entry['eval_loss']
+    
+    sorted_steps = sorted(history_by_step.keys())
+    logged_metrics = [history_by_step[step] for step in sorted_steps]
+
+    for log_entry in logged_metrics:
         step = log_entry['step']
 
         if log_entry['loss'] is not None:
@@ -328,7 +345,7 @@ def train(config: dict, dry_run: bool = False):
                 full_text,
                 truncation=True,
                 max_length=MAX_SEQ_LENGTH,
-                padding="max_length",
+                padding=False,
                 return_offsets_mapping=True,
             )
 
@@ -447,7 +464,8 @@ def train(config: dict, dry_run: bool = False):
         tf32=True,
         remove_unused_columns=False,
         gradient_checkpointing=True,
-        optim="adamw_8bit",
+        gradient_checkpointing_kwargs={"use_reentrant": False},
+        optim="paged_adamw_8bit",
         lr_scheduler_type="cosine",
         seed=SEED,
         max_grad_norm=MAX_GRAD_NORM,
@@ -457,11 +475,22 @@ def train(config: dict, dry_run: bool = False):
         greater_is_better=False,
     )
 
+    from transformers import DataCollatorForSeq2Seq
+    data_collator = DataCollatorForSeq2Seq(
+        tokenizer=tokenizer,
+        model=model,
+        padding=True,
+        pad_to_multiple_of=8,
+        label_pad_token_id=-100,
+        return_tensors="pt",
+    )
+
     trainer = Trainer(
         model=model,
         args=training_args,
         train_dataset=split_dataset["train"],
         eval_dataset=split_dataset["test"],
+        data_collator=data_collator,
         callbacks=[
             loss_monitor,
             EarlyStoppingCallback(
@@ -527,15 +556,15 @@ if __name__ == "__main__":
         if not CURRENT_SYSTEM_PROMPT or not CURRENT_SYSTEM_PROMPT.strip():
             raise ValueError("USE_SYSTEM_PROMPT=True ale CURRENT_SYSTEM_PROMPT jest pusty! Ustaw SYSTEM_PROMPTS w konfiguracji.")
 
-    project_root = "d:/MGR_2026"
+    # Dynamiczne ścieżki względne dla zachowania reprodukowalności (D1)
+    SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+    PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
     
     config = {
         "domain": args.domain,
-        # x_Dastaset_pipeline — zaktualizowany system prompt i wymuszony pełny grounding
-        "dataset_path": os.path.join(project_root, f"x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_{args.domain}_with_ctx.jsonl"),
-        # v5 — odróżnia od poprzednich wersji (nowy precyzyjny system prompt)
-        "output_dir": os.path.join(project_root, f"model_training/eurollm_new/model_{args.domain}_v5"),
-        "results_dir": os.path.join(project_root, "model_training/eurollm_new/training_results")
+        "dataset_path": os.path.join(PROJECT_ROOT, "x_Dastaset_pipeline", "4.dataset", "output", "jsonl_with_context", f"dataset_{args.domain}_with_ctx.jsonl"),
+        "output_dir": os.path.join(SCRIPT_DIR, f"model_{args.domain}_v6"),
+        "results_dir": os.path.join(SCRIPT_DIR, "training_results")
     }
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

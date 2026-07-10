@@ -25,6 +25,7 @@ KATALOG_WYNIKOWY = os.path.join(KATALOG_BAZOWY, 'output')
 
 DOMENY = {
     "opieka": {"input": "opieka.txt", "output": "req_opieka.json"},
+    "opieka_v2": {"input": "opieka_v2.txt", "output": "req_opieka_v2.json"},
     "rynek":  {"input": "rynek.txt",  "output": "req_rynek.json"},
     "uokik": {"input": "uokik.txt",  "output": "req_uokik.json"},
 }

@@ -19,18 +19,21 @@ from datetime import datetime
 # --- KONFIGURACJA ---
 BASE_MODEL = "CYFRAGOVPL/Llama-PLLuM-8B-instruct"
 
-# Ścieżki projektu RYNEK
+# Dynamiczne ścieżki względne dla zachowania reprodukowalności (D1)
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
+
 DATASET_PATH = os.getenv(
     "FINETUNE_DATASET_PATH",
-    "d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_rynek_with_ctx.jsonl"
+    os.path.join(PROJECT_ROOT, "x_Dastaset_pipeline", "4.dataset", "output", "jsonl_with_context", "dataset_rynek_with_ctx.jsonl")
 )
 OUTPUT_DIR = os.getenv(
     "FINETUNE_OUTPUT_DIR",
-    "d:/MGR_2026/model_training/pllum_new/model_rynek_v5"
+    os.path.join(SCRIPT_DIR, "model_rynek_v8")
 )
 RESULTS_DIR = os.getenv(
     "FINETUNE_RESULTS_DIR",
-    "d:/MGR_2026/model_training/pllum_new/training_results"
+    os.path.join(SCRIPT_DIR, "training_results")
 )
 
 # System prompt dopasowany do kontekstu wymagań aplikacji RYNEK
@@ -45,16 +48,16 @@ SYSTEM_PROMPT = os.getenv(
 )
 USE_SYSTEM_PROMPT = os.getenv("FINETUNE_USE_SYSTEM_PROMPT", "True").lower() == "true"
 
-# Parametry LoRA
+# Parametry LoRA - zoptymalizowane pod kątem redukcji overfittingu po kroku 210
 LORA_R = int(os.getenv("FINETUNE_LORA_R", "32"))
-LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "64"))
-LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.05"))
+LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "32"))
+LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.15"))
 
-# Parametry treningu — zoptymalizowane pod stabilność GPU (unika freeze)
+# Parametry treningu — zoptymalizowane pod stabilność GPU (unika freeze, łagodniejsza zbieżność)
 BATCH_SIZE = int(os.getenv("FINETUNE_BATCH_SIZE", "2"))
 EVAL_BATCH_SIZE = int(os.getenv("FINETUNE_EVAL_BATCH_SIZE", "2"))
 GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))  # efektywny batch = 32
-LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "5e-5"))
+LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "3e-5"))
 NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "3"))
 WARMUP_RATIO = float(os.getenv("FINETUNE_WARMUP_RATIO", "0.1"))
 
@@ -73,8 +76,8 @@ LORA_TARGET_MODULES = [
 ]
 
 # Konfiguracja treningu
-MAX_SEQ_LENGTH = 1024
-WEIGHT_DECAY = 0.05
+MAX_SEQ_LENGTH = 800
+WEIGHT_DECAY = 0.15
 SEED = 42
 
 logging.set_verbosity_info()
@@ -137,6 +140,7 @@ def load_model_and_tokenizer():
         device_map="auto",
         trust_remote_code=True,
         torch_dtype=torch.float16,
+        attn_implementation="sdpa",
     )
     model.config.use_cache = False
 
@@ -351,7 +355,7 @@ def train(dry_run: bool = False):
                 full_text,
                 truncation=True,
                 max_length=MAX_SEQ_LENGTH,
-                padding="max_length",
+                padding=False,
                 return_offsets_mapping=True,
             )
 
@@ -452,6 +456,7 @@ def train(dry_run: bool = False):
 
     loss_monitor = LossMonitorCallback()
 
+    bf16_active = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
     training_args = TrainingArguments(
         output_dir=OUTPUT_DIR,
         num_train_epochs=NUM_EPOCHS,
@@ -462,16 +467,17 @@ def train(dry_run: bool = False):
         warmup_ratio=WARMUP_RATIO,
         logging_steps=10,
         eval_strategy="steps",
-        eval_steps=50,
+        eval_steps=20,
         save_strategy="steps",
-        save_steps=50,
+        save_steps=20,
         save_total_limit=3,
         weight_decay=WEIGHT_DECAY,
         report_to="tensorboard",
-        bf16=torch.cuda.is_bf16_supported(),
-        fp16=not torch.cuda.is_bf16_supported(),
+        bf16=bf16_active,
+        fp16=not bf16_active,
         remove_unused_columns=False,
         gradient_checkpointing=True,
+        gradient_checkpointing_kwargs={"use_reentrant": False},
         optim="paged_adamw_8bit",
         lr_scheduler_type="cosine",
         seed=SEED,
@@ -482,11 +488,22 @@ def train(dry_run: bool = False):
         greater_is_better=False,
     )
 
+    from transformers import DataCollatorForSeq2Seq
+    data_collator = DataCollatorForSeq2Seq(
+        tokenizer=tokenizer,
+        model=model,
+        padding=True,
+        pad_to_multiple_of=8,
+        label_pad_token_id=-100,
+        return_tensors="pt",
+    )
+
     trainer = Trainer(
         model=model,
         args=training_args,
         train_dataset=split_dataset["train"],
         eval_dataset=split_dataset["test"],
+        data_collator=data_collator,
         callbacks=[
             loss_monitor,
             EarlyStoppingCallback(

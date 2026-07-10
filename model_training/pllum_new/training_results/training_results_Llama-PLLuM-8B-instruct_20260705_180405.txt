@@ -1,0 +1,51 @@
+Wyniki treningu dla Llama-PLLuM-8B-instruct (RYNEK)
+Data i czas: 2026-07-05 18:04:05
+
+Metryki treningu:
+----------------
+Końcowa strata treningowa: 0.2997
+Czas trwania treningu: 7196.36 sekund
+Próbki na sekundę: 1.33
+
+Straty w interwałach:
+--------------------
+10% (Krok 30): Strata treningowa = 0.4069, Strata walidacyjna = 0.4164
+20% (Krok 60): Strata treningowa = 0.3096, Strata walidacyjna = 0.2924
+30% (Krok 90): Strata treningowa = 0.3002, Strata walidacyjna = 0.2801
+40% (Krok 120): Strata treningowa = 0.2640, Strata walidacyjna = 0.2707
+50% (Krok 150): Strata treningowa = 0.2690, Strata walidacyjna = 0.2664
+60% (Krok 180): Strata treningowa = 0.2601, Strata walidacyjna = 0.2628
+70% (Krok 210): Strata treningowa = 0.2450, Strata walidacyjna = 0.2610
+80% (Krok 240): Strata treningowa = 0.2409, Strata walidacyjna = 0.2614
+
+Parametry modelu LoRA:
+--------------------------
+Trainowalnych parametrów: 83,886,080 (1.81% wszystkich)
+Wszystkich parametrów: 4,624,502,784
+
+Konfiguracja modelu:
+--------------------
+Model: CYFRAGOVPL/Llama-PLLuM-8B-instruct
+Ranga LoRA (r): 32
+Alpha LoRA: 32
+Dropout LoRA: 0.15
+Moduły docelowe: q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj
+Zbiór danych: d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_rynek_with_ctx.jsonl
+
+System Prompt:
+--------------
+Używanie system prompt: TAK
+System prompt: Jesteś wybitnym ekspertem od inżynierii wymagań i analizy systemowej. Odpowiadaj zwięźle, precyzyjnie i ściśle na podstawie dostarczonego kontekstu. Nie używaj żadnych zwrotów wprowadzających (takich jak 'Na podstawie tekstu...', 'Zgodnie z wymaganiami...'). Jeżeli w kontekście brakuje informacji niezbędnych do udzielenia odpowiedzi, odpowiedz dokładnie: 'Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'
+
+Konfiguracja treningu:
+---------------------
+Rozmiar batcha (trening): 2
+Rozmiar batcha (ewaluacja): 2
+Współczynnik uczenia: 3e-05
+Liczba epok: 3
+Kroki akumulacji gradientu: 16
+Stosunek rozgrzewki (warmup ratio): 0.1
+Zanikanie wagi (weight decay): 0.15
+Maksymalna długość sekwencji: 800
+
+Katalog wyjściowy: d:\MGR_2026\model_training\pllum_new\model_rynek_v8
