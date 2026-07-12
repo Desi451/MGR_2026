@@ -20,3 +20,11 @@ uokik (ogłoszenie BZP, 23.10.2024):
 https://ezamowienia.gov.pl/mo-client-board/bzp/notice-details/id/08dcf377-fa19-8294-985c-bb000133e690
 https://uokik.gov.pl/bip/zamowienia-postepowania
 https://platformazakupowa.pl/pn/uokik/proceedings
+
+alternatywna:
+
+https://ezamowienia.gov.pl/mp-client/search/list/ocds-148610-21d1d097-5618-4d46-8457-ed56b3968f43
+
+
+Zaprojektowanie, wykonanie i wdrożenie aplikacji
+2023-04-01

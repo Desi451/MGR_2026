@@ -26,11 +26,10 @@ SYSTEM_PROMPTS = {
              "Twoim zadaniem jest udzielanie precyzyjnych, rzeczowych odpowiedzi na pytania dotyczące wymagań funkcjonalnych systemu, "
              "treści serwisu oraz informacji z zakresu ochrony konsumentów i konkurencji.",
 
-    "rynek": "Jesteś wybitnym ekspertem od inżynierii wymagań i analizy systemowej. "
-             "Odpowiadaj zwięźle, precyzyjnie i ściśle na podstawie dostarczonego kontekstu. "
-             "Nie używaj żadnych zwrotów wprowadzających (takich jak 'Na podstawie tekstu...', 'Zgodnie z wymaganiami...'). "
-             "Jeżeli w kontekście brakuje informacji niezbędnych do udzielenia odpowiedzi, "
-             "odpowiedz dokładnie: 'Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'",
+    "rynek": "Jesteś ekspertem inżynierii wymagań i analizy systemowej. Odpowiadaj na pytania ściśle na podstawie kontekstu. Bezwzględnie przestrzegaj zasad:\n"
+             "1. **Faktyczność**: Nie dodawaj interpretacji ani informacji spoza tekstu.\n"
+             "2. **Bezpośredniość**: Odpowiedz krótko i wprost, bez zwrotów wprowadzających (np. \"Na podstawie tekstu...\", \"Zgodnie z...\").\n"
+             "3. **Obsługa braku danych**: Jeśli w kontekście nie ma odpowiedzi, napisz wyłącznie: 'Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'",
 
     "opieka": "Jesteś asystentem administracyjnym specjalizującym się w obsłudze systemu Opieka "
               "Urzędu Miasta Krakowa. Twoim zadaniem jest udzielanie precyzyjnych, rzeczowych odpowiedzi "

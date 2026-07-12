@@ -33,14 +33,7 @@ RESULTS_DIR = os.getenv(
     "d:/MGR_2026/model_training/pllum_new/training_results"
 )
 
-# System prompt dopasowany do kontekstu aplikacji OPIEKA
-SYSTEM_PROMPT = os.getenv(
-    "FINETUNE_SYSTEM_PROMPT",
-    "Jesteś asystentem administracyjnym specjalizującym się w obsłudze systemu Opieka "
-    "Urzędu Miasta Krakowa. Twoim zadaniem jest udzielanie precyzyjnych, rzeczowych odpowiedzi "
-    "na pytania dotyczące procedur administracyjnych, obsługi spraw i wymagań funkcjonalnych systemu."
-)
-USE_SYSTEM_PROMPT = os.getenv("FINETUNE_USE_SYSTEM_PROMPT", "True").lower() == "true"
+
 
 # Parametry LoRA
 LORA_R = int(os.getenv("FINETUNE_LORA_R", "32"))
@@ -55,13 +48,7 @@ LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "5e-5"))
 NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "3"))
 WARMUP_RATIO = float(os.getenv("FINETUNE_WARMUP_RATIO", "0.1"))
 
-# Walidacja konfiguracji
-if USE_SYSTEM_PROMPT:
-    try:
-        if not SYSTEM_PROMPT or not SYSTEM_PROMPT.strip():
-            raise ValueError("USE_SYSTEM_PROMPT=True ale SYSTEM_PROMPT jest pusty! Ustaw SYSTEM_PROMPT w konfiguracji.")
-    except NameError:
-        raise ValueError("USE_SYSTEM_PROMPT=True ale SYSTEM_PROMPT nie jest zdefiniowany! Ustaw SYSTEM_PROMPT w konfiguracji.")
+
 
 # Konfiguracja LoRA (Llama 3 — PLLuM-8B-instruct)
 LORA_TARGET_MODULES = [
@@ -108,11 +95,7 @@ def format_instruction(example: dict) -> dict:
 
     prompt = "<|begin_of_text|>"
     if system_content:
-        # Możemy nadpisać system prompt z datasetu na zoptymalizowany, jeśli konfiguracja tego wymaga.
-        # Domyślnie używamy zoptymalizowanego SYSTEM_PROMPT, jeśli USE_SYSTEM_PROMPT=True,
-        # w przeciwnym wypadku bierzemy system prompt z datasetu.
-        sys_to_use = SYSTEM_PROMPT if USE_SYSTEM_PROMPT else system_content
-        prompt += f"<|start_header_id|>system<|end_header_id|>\n\n{sys_to_use}<|eot_id|>\n"
+        prompt += f"<|start_header_id|>system<|end_header_id|>\n\n{system_content}<|eot_id|>\n"
     
     prompt += f"<|start_header_id|>user<|end_header_id|>\n\n{user_content}<|eot_id|>\n"
     prompt += f"<|start_header_id|>assistant<|end_header_id|>\n\n"
@@ -180,6 +163,20 @@ class LossMonitorCallback(TrainerCallback):
 
 def save_training_results(metrics, output_dir, model_name, loss_monitor: LossMonitorCallback, trainer_state, trainable_params, all_params):
     """Zapisuje podsumowanie i wyniki treningu do pliku tekstowego."""
+    system_prompt_used = ""
+    try:
+        with open(DATASET_PATH, "r", encoding="utf-8") as f:
+            first_line = f.readline()
+            if first_line:
+                import json
+                first_sample = json.loads(first_line)
+                for msg in first_sample.get('messages', []):
+                    if msg.get('role') == 'system':
+                        system_prompt_used = msg.get('content', '')
+                        break
+    except Exception as e:
+        system_prompt_used = f"Błąd odczytu: {e}"
+
     os.makedirs(RESULTS_DIR, exist_ok=True)
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -267,13 +264,10 @@ Dropout LoRA: {LORA_DROPOUT}
 Moduły docelowe: {', '.join(LORA_TARGET_MODULES)}
 Zbiór danych: {DATASET_PATH}
 
-System Prompt:
---------------
-Używanie system prompt: {"TAK" if USE_SYSTEM_PROMPT else "NIE"}
+System prompt z datasetu:
+-------------------------
+{system_prompt_used}
 """
-    if USE_SYSTEM_PROMPT:
-        results_content += f"System prompt: {SYSTEM_PROMPT}\n"
-
     results_content += f"""
 Konfiguracja treningu:
 ---------------------

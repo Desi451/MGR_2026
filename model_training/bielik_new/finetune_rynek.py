@@ -32,41 +32,29 @@ DATASET_PATH = os.getenv(
 )
 OUTPUT_DIR = os.getenv(
     "FINETUNE_OUTPUT_DIR",
-    os.path.join(SCRIPT_DIR, "model_rynek_v6")
+    os.path.join(SCRIPT_DIR, "model_rynek_v7")
 )
 RESULTS_DIR = os.getenv(
     "FINETUNE_RESULTS_DIR",
     os.path.join(SCRIPT_DIR, "training_results")
 )
 
-# System prompt dopasowany do kontekstu wymagań aplikacji RYNEK
-SYSTEM_PROMPT = os.getenv(
-    "FINETUNE_SYSTEM_PROMPT",
-    "Jesteś wybitnym ekspertem od inżynierii wymagań i analizy systemowej. "
-    "Odpowiadaj zwięźle, precyzyjnie i ściśle na podstawie dostarczonego kontekstu. "
-    "Nie używaj żadnych zwrotów wprowadzających (takich jak 'Na podstawie tekstu...', 'Zgodnie z wymaganiami...'). "
-    "Jeżeli w kontekście brakuje informacji niezbędnych do udzielenia odpowiedzi, "
-    "odpowiedz dokładnie: 'Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'"
-)
-USE_SYSTEM_PROMPT = os.getenv("FINETUNE_USE_SYSTEM_PROMPT", "True").lower() == "true"
 
-# Parametry LoRA - zoptymalizowane pod kątem lepszych wyników (r=32, alpha=64)
+
+# Parametry LoRA - zoptymalizowane pod kątem zapobiegania overfittingowi (r=32, alpha=32)
 LORA_R = int(os.getenv("FINETUNE_LORA_R", "32"))
-LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "64"))
-LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.05"))
+LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "32"))
+LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.1"))
 
-# Parametry treningu — Bielik-11B: (VRAM dostosowany pod większy model, wyższy LR dla szybszej zbieżności)
+# Parametry treningu — Bielik-11B: (VRAM dostosowany pod większy model, stabilne tempo uczenia)
 BATCH_SIZE = int(os.getenv("FINETUNE_BATCH_SIZE", "2"))
 EVAL_BATCH_SIZE = int(os.getenv("FINETUNE_EVAL_BATCH_SIZE", "2"))
 GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))
-LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "3e-5"))
+LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "2e-5"))
 NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "3"))
 WARMUP_RATIO = float(os.getenv("FINETUNE_WARMUP_RATIO", "0.1"))
 
-# Walidacja konfiguracji
-if USE_SYSTEM_PROMPT:
-    if not SYSTEM_PROMPT or not SYSTEM_PROMPT.strip():
-        raise ValueError("USE_SYSTEM_PROMPT=True ale SYSTEM_PROMPT jest pusty! Ustaw SYSTEM_PROMPT w konfiguracji.")
+
 
 # Konfiguracja LoRA — Bielik-11B-v3.0-Instruct
 LORA_TARGET_MODULES = [
@@ -74,8 +62,8 @@ LORA_TARGET_MODULES = [
     "gate_proj", "up_proj", "down_proj",
 ]
 
-# Konfiguracja treningu - zmniejszona długość sekwencji (800) dla przyspieszenia treningu i oszczędności VRAM
-MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "800"))
+# Konfiguracja treningu - optymalna długość sekwencji (1024) chroniąca przed ucinaniem kontekstu wymagań
+MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "1024"))
 WEIGHT_DECAY = 0.1
 SEED = 42
 
@@ -109,8 +97,7 @@ def format_instruction(example: dict) -> dict:
 
     prompt = ""
     if system_content:
-        sys_to_use = SYSTEM_PROMPT if USE_SYSTEM_PROMPT else system_content
-        prompt += f"<|im_start|>system\n{sys_to_use}<|im_end|>\n"
+        prompt += f"<|im_start|>system\n{system_content}<|im_end|>\n"
     
     prompt += f"<|im_start|>user\n{user_content}<|im_end|>\n"
     prompt += f"<|im_start|>assistant\n"
@@ -180,6 +167,20 @@ class LossMonitorCallback(TrainerCallback):
 
 def save_training_results(metrics, output_dir, model_name, loss_monitor: LossMonitorCallback, trainer_state, trainable_params, all_params):
     """Zapisuje podsumowanie i wyniki treningu do pliku tekstowego."""
+    system_prompt_used = ""
+    try:
+        with open(DATASET_PATH, "r", encoding="utf-8") as f:
+            first_line = f.readline()
+            if first_line:
+                import json
+                first_sample = json.loads(first_line)
+                for msg in first_sample.get('messages', []):
+                    if msg.get('role') == 'system':
+                        system_prompt_used = msg.get('content', '')
+                        break
+    except Exception as e:
+        system_prompt_used = f"Błąd odczytu: {e}"
+
     os.makedirs(RESULTS_DIR, exist_ok=True)
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -267,13 +268,10 @@ Dropout LoRA: {LORA_DROPOUT}
 Moduły docelowe: {', '.join(LORA_TARGET_MODULES)}
 Zbiór danych: {DATASET_PATH}
 
-System Prompt:
---------------
-Używanie system prompt: {"TAK" if USE_SYSTEM_PROMPT else "NIE"}
+System prompt z datasetu:
+-------------------------
+{system_prompt_used}
 """
-    if USE_SYSTEM_PROMPT:
-        results_content += f"System prompt: {SYSTEM_PROMPT}\n"
-
     results_content += f"""
 Konfiguracja treningu:
 ---------------------

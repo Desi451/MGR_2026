@@ -22,24 +22,7 @@ BASE_MODEL = os.getenv(
     "utter-project/EuroLLM-9B-Instruct",
 )
 
-# System prompts dla poszczególnych domen
-SYSTEM_PROMPTS = {
-    "uokik": "Jesteś asystentem specjalizującym się w obsłudze platformy informacyjnej Urzędu Ochrony Konkurencji i Konsumentów (UOKiK). "
-             "Twoim zadaniem jest udzielanie precyzyjnych, rzeczowych odpowiedzi na pytania dotyczące wymagań funkcjonalnych systemu, "
-             "treści serwisu oraz informacji z zakresu ochrony konsumentów i konkurencji.",
-             
-    "rynek": "Jesteś wybitnym ekspertem od inżynierii wymagań i analizy systemowej. "
-             "Odpowiadaj zwięźle, precyzyjnie i ściśle na podstawie dostarczonego kontekstu. "
-             "Nie używaj żadnych zwrotów wprowadzających (takich jak 'Na podstawie tekstu...', 'Zgodnie z wymaganiami...'). "
-             "Jeżeli w kontekście brakuje informacji niezbędnych do udzielenia odpowiedzi, "
-             "odpowiedz dokładnie: 'Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'",
-             
-    "opieka": "Jesteś asystentem administracyjnym specjalizującym się w obsłudze systemu Opieka "
-              "Urzędu Miasta Krakowa. Twoim zadaniem jest udzielanie precyzyjnych, rzeczowych odpowiedzi "
-              "na pytania dotyczące procedur administracyjnych, obsługi spraw i wymagań funkcjonalnych systemu."
-}
-USE_SYSTEM_PROMPT = os.getenv("FINETUNE_USE_SYSTEM_PROMPT", "True").lower() == "true"
-CURRENT_SYSTEM_PROMPT = ""
+
 
 # Parametry LoRA - zoptymalizowane pod kątem optymalnej zbieżności i redukcji niedouczenia (underfitting)
 LORA_R = int(os.getenv("FINETUNE_LORA_R", "32"))
@@ -104,10 +87,8 @@ def format_instruction(example: dict) -> dict:
             break
 
     prompt = ""
-    if system_content or USE_SYSTEM_PROMPT:
-        sys_to_use = CURRENT_SYSTEM_PROMPT if USE_SYSTEM_PROMPT else system_content
-        if sys_to_use:
-            prompt += f"<|im_start|>system\n{sys_to_use}<|im_end|>\n"
+    if system_content:
+        prompt += f"<|im_start|>system\n{system_content}<|im_end|>\n"
     
     prompt += f"<|im_start|>user\n{user_content}<|im_end|>\n"
     prompt += f"<|im_start|>assistant\n"
@@ -176,6 +157,20 @@ class LossMonitorCallback(TrainerCallback):
 
 def save_training_results(metrics, config, model_name, loss_monitor: LossMonitorCallback, trainer_state, trainable_params, all_params):
     """Zapisuje podsumowanie i wyniki treningu do pliku tekstowego."""
+    system_prompt_used = ""
+    try:
+        with open(config["dataset_path"], "r", encoding="utf-8") as f:
+            first_line = f.readline()
+            if first_line:
+                import json
+                first_sample = json.loads(first_line)
+                for msg in first_sample.get('messages', []):
+                    if msg.get('role') == 'system':
+                        system_prompt_used = msg.get('content', '')
+                        break
+    except Exception as e:
+        system_prompt_used = f"Błąd odczytu: {e}"
+
     os.makedirs(config["results_dir"], exist_ok=True)
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -264,13 +259,10 @@ Dropout LoRA: {LORA_DROPOUT}
 Moduły docelowe: {', '.join(LORA_TARGET_MODULES)}
 Zbiór danych: {config["dataset_path"]}
 
-System Prompt:
---------------
-Używanie system prompt: {"TAK" if USE_SYSTEM_PROMPT else "NIE"}
+System prompt z datasetu:
+-------------------------
+{system_prompt_used}
 """
-    if USE_SYSTEM_PROMPT:
-        results_content += f"System prompt: {CURRENT_SYSTEM_PROMPT}\n"
-
     results_content += f"""
 Konfiguracja treningu:
 ---------------------
@@ -549,12 +541,7 @@ if __name__ == "__main__":
     parser.add_argument("--dry-run", action="store_true", help="Weryfikacja formatu danych bez uruchamiania treningu")
     args = parser.parse_args()
 
-    # Dynamiczne ustawienie system promptu dla wybranej domeny
-    CURRENT_SYSTEM_PROMPT = os.getenv("FINETUNE_SYSTEM_PROMPT", SYSTEM_PROMPTS[args.domain])
 
-    if USE_SYSTEM_PROMPT:
-        if not CURRENT_SYSTEM_PROMPT or not CURRENT_SYSTEM_PROMPT.strip():
-            raise ValueError("USE_SYSTEM_PROMPT=True ale CURRENT_SYSTEM_PROMPT jest pusty! Ustaw SYSTEM_PROMPTS w konfiguracji.")
 
     # Dynamiczne ścieżki względne dla zachowania reprodukowalności (D1)
     SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
