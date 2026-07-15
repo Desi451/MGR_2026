@@ -34,6 +34,37 @@ def find_latest_test_file(domain: str, test_results_dir: str) -> Optional[str]:
     # Sortuj po timestamp w nazwie (YYYYMMDD_HHMMSS) → ostatni = najnowszy
     return sorted(matches)[-1]
 
+def find_absolute_latest_test_file(domain: str, model_dirs: Dict[str, str]) -> Optional[tuple]:
+    """
+    Przeszukuje wszystkie katalogi wyników i zwraca ścieżkę do bezwzględnie najnowszego pliku testów RAG
+    dla podanej domeny wraz z typem modelu (bielik/pllum/eurollm).
+    """
+    latest_file = None
+    latest_model_key = None
+    latest_mtime = 0.0
+
+    for model_key, dir_path in model_dirs.items():
+        pattern = os.path.join(dir_path, f"test_{domain}_rag_*.json")
+        matches = glob.glob(pattern)
+        if matches:
+            # Znajdź najnowszy plik w tym katalogu na podstawie nazwy (timestampu)
+            newest_for_model = sorted(matches)[-1]
+            try:
+                mtime = os.path.getmtime(newest_for_model)
+                if mtime > latest_mtime:
+                    latest_mtime = mtime
+                    latest_file = newest_for_model
+                    latest_model_key = model_key
+            except Exception:
+                # Fallback: porównanie alfabetyczne nazw plików jeśli getmtime zawiedzie
+                if latest_file is None or os.path.basename(newest_for_model) > os.path.basename(latest_file):
+                    latest_file = newest_for_model
+                    latest_model_key = model_key
+
+    if latest_file and latest_model_key:
+        return latest_file, latest_model_key
+    return None
+
 def load_test_results(file_path: str) -> Dict:
     """Wczytuje wyniki testów z pliku JSON."""
     with open(file_path, 'r', encoding='utf-8') as f:
@@ -225,13 +256,13 @@ def main():
     parser.add_argument(
         "-t", "--tested-model",
         choices=["bielik", "pllum", "eurollm"],
-        default="eurollm",
-        help="Model, którego wyniki chcemy ewaluować: bielik | pllum | eurollm (domyślnie: eurollm)"
+        default="bielik",
+        help="Model, którego wyniki chcemy ewaluować: bielik | pllum | eurollm (domyślnie: bielik)"
     )
     parser.add_argument(
         "-d", "--domain",
         choices=VALID_DOMAINS,
-        default=None,
+        default="rynek",
         help=(
             "Domena modelu do ewaluacji: opieka | rynek | uokik\n"
             "Auto-wykrywa najnowszy plik test_{domain}_rag_*.json z katalogu test_results wybranego modelu.\n"
@@ -256,19 +287,34 @@ def main():
         "pllum": "D:/MGR_2026/model_training/pllum_new/test_results",
         "eurollm": "D:/MGR_2026/model_training/eurollm_new/test_results"
     }
-    test_results_dir = model_dirs[args.tested_model]
 
     # --- Wyznaczanie pliku wejściowego ---
     input_file = args.input
-    if not input_file:
-        if not args.domain:
-            parser.error("Podaj --domain [opieka|rynek|uokik] lub --input <ścieżka_do_pliku.json>")
-        input_file = find_latest_test_file(args.domain, test_results_dir)
-        if not input_file:
-            print(f"❗️ BŁĄD: Nie znaleziono żadnego pliku test_{args.domain}_rag_*.json w:\n   {test_results_dir}")
-            print(f"   Najpierw uruchom testy RAG dla modelu {args.tested_model} w tej domenie.")
-            return
-        print(f"🔍 Auto-wykryto najnowszy plik dla domeny [{args.domain}] ({args.tested_model}):\n   {input_file}")
+    tested_model_type = args.tested_model
+
+    if input_file:
+        # Próba automatycznego wykrycia typu modelu na podstawie ścieżki pliku wejściowego
+        normalized_path = input_file.replace("\\", "/").lower()
+        if "bielik" in normalized_path:
+            tested_model_type = "bielik"
+        elif "pllum" in normalized_path:
+            tested_model_type = "pllum"
+        elif "eurollm" in normalized_path:
+            tested_model_type = "eurollm"
+    else:
+        # Próba automatycznego znalezienia bezwzględnie najnowszego pliku testów we wszystkich modelach dla danej domeny
+        res = find_absolute_latest_test_file(args.domain, model_dirs)
+        if res:
+            input_file, tested_model_type = res
+            print(f"🔍 Auto-wykryto najnowszy plik testów dla domeny [{args.domain}] ({tested_model_type}):\n   {input_file}")
+        else:
+            # Fallback do tradycyjnego wykrywania dla wskazanego modelu
+            test_results_dir = model_dirs[tested_model_type]
+            input_file = find_latest_test_file(args.domain, test_results_dir)
+            if not input_file:
+                print(f"❗️ BŁĄD: Nie znaleziono żadnego pliku test_{args.domain}_rag_*.json w katalogu {test_results_dir}")
+                return
+            print(f"🔍 Używam najnowszego pliku dla domeny [{args.domain}] ({tested_model_type}):\n   {input_file}")
 
     if not args.api_key:
         print("❗️ BŁĄD: Brak klucza API OpenAI. Ustaw zmienną OPENAI_API_KEY w pliku .env lub podaj jako --api-key.")

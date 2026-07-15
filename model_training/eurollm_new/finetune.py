@@ -550,8 +550,8 @@ if __name__ == "__main__":
     config = {
         "domain": args.domain,
         "dataset_path": os.path.join(PROJECT_ROOT, "x_Dastaset_pipeline", "4.dataset", "output", "jsonl_with_context", f"dataset_{args.domain}_with_ctx.jsonl"),
-        "output_dir": os.path.join(SCRIPT_DIR, f"model_{args.domain}_v6"),
-        "results_dir": os.path.join(SCRIPT_DIR, "training_results")
+        "output_dir": os.getenv("FINETUNE_OUTPUT_DIR", os.path.join(SCRIPT_DIR, f"model_{args.domain}_v6")),
+        "results_dir": os.getenv("FINETUNE_RESULTS_DIR", os.path.join(SCRIPT_DIR, "training_results"))
     }
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

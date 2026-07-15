@@ -147,6 +147,11 @@ def main():
         action="store_true",
         help="Tylko testy RAG, bez treningu (implikuje --test). Skrót dla pełnego sweepu testów."
     )
+    parser.add_argument(
+        "--run-series",
+        action="store_true",
+        help="Uruchamia 3 serie eksperymentalne po 3 treningi (dla Bielik, PLLuM i EuroLLM) z różnymi parametrami"
+    )
     parser.add_argument("--skip-eurollm", action="store_true", help="Pomiń EuroLLM całkowicie (bez treningu i bez testu)")
     parser.add_argument("--skip-pllum", action="store_true", help="Pomiń PLLuM całkowicie (bez treningu i bez testu)")
     parser.add_argument("--skip-bielik", action="store_true", help="Pomiń Bielik całkowicie (bez treningu i bez testu)")
@@ -156,13 +161,54 @@ def main():
     if args.test_only:
         args.test = True
 
+    # Definicje 3 serii eksperymentalnych (parametry wstrzykiwane przez środowisko)
+    SERIES_CONFIGS = {
+        # 1: {
+        #     "nazwa": "Seria 1: R=32, Alpha=32, LR=2e-5 (EuroLLM 3e-5), Dropout=0.10, MaxLen=800",
+        #     "suffix": "_v7_s1",
+        #     "env": {
+        #         "FINETUNE_LORA_R": "32",
+        #         "FINETUNE_LORA_ALPHA": "32",
+        #         "FINETUNE_LORA_DROPOUT": "0.10",
+        #         "FINETUNE_LEARNING_RATE": "2e-5",
+        #         "FINETUNE_MAX_SEQ_LENGTH": "800"
+        #     }
+        # },
+        2: {
+            "nazwa": "Seria 2: R=32, Alpha=32, LR=1.5e-5 (EuroLLM 2.25e-5), Dropout=0.15, MaxLen=800",
+            "suffix": "_v7_s2",
+            "env": {
+                "FINETUNE_LORA_R": "32",
+                "FINETUNE_LORA_ALPHA": "32",
+                "FINETUNE_LORA_DROPOUT": "0.15",
+                "FINETUNE_LEARNING_RATE": "1.5e-5",
+                "FINETUNE_MAX_SEQ_LENGTH": "800"
+            }
+        },
+        3: {
+            "nazwa": "Seria 3: R=64, Alpha=64, LR=2e-5 (EuroLLM 3e-5), Dropout=0.10, MaxLen=800",
+            "suffix": "_v7_s3",
+            "env": {
+                "FINETUNE_LORA_R": "64",
+                "FINETUNE_LORA_ALPHA": "64",
+                "FINETUNE_LORA_DROPOUT": "0.10",
+                "FINETUNE_LEARNING_RATE": "2e-5",
+                "FINETUNE_MAX_SEQ_LENGTH": "800"
+            }
+        }
+    }
+
     drukuj_naglowek("ORKIESTRATOR TRENINGU I TESTOWANIA MODELI", "1;35")
-    if args.test_only:
+    
+    if args.run_series:
+        tryb = "TRENING 3 SERII EKSPERYMENTALNYCH"
+    elif args.test_only:
         tryb = "TYLKO TESTY (bez treningu)"
     elif args.dry_run:
         tryb = "DRY-RUN (szybka weryfikacja)"
     else:
         tryb = "PEŁNY PROCES"
+
     print(f"Parametry uruchomienia:")
     print(f"  Domena:    \033[1;34m{args.domain.upper()}\033[0m")
     print(f"  Tryb:      \033[1;34m{tryb}\033[0m")
@@ -170,73 +216,112 @@ def main():
     print(f"  Środowisko: {sys.executable}\n")
 
     statusy = []
+    series_list = sorted(SERIES_CONFIGS.keys()) if args.run_series else [None]
 
-    for i, cfg in enumerate(MODELE, 1):
-        skip = getattr(args, f"skip_{cfg['krotka']}")
-        domena = args.domain
-        drukuj_naglowek(f"ETAP {i}/{len(MODELE)}: {cfg['nazwa']}", cfg["kolor"])
+    for series_num in series_list:
+        series_env_base = {}
+        series_suffix = ""
+        if series_num is not None:
+            cfg_series = SERIES_CONFIGS[series_num]
+            drukuj_naglowek(f"ROZPOCZĘCIE SERII {series_num}: {cfg_series['nazwa']}", "1;33")
+            series_env_base = cfg_series["env"].copy()
+            series_suffix = cfg_series["suffix"]
 
-        if skip:
-            print(f"\033[1;30m[POMINIĘTO MODEL] {cfg['nazwa']} (--skip-{cfg['krotka']}: bez treningu i bez testu)\033[0m\n")
-            statusy.append({"etap": cfg['nazwa'], "status": "POMINIĘTO", "czas": 0.0})
-            continue
+        for i, cfg in enumerate(MODELE, 1):
+            skip = getattr(args, f"skip_{cfg['krotka']}")
+            domena = args.domain
+            
+            naglowek_prefix = f"SERIA {series_num} - " if series_num is not None else ""
+            drukuj_naglowek(f"{naglowek_prefix}ETAP {i}/{len(MODELE)}: {cfg['nazwa']}", cfg["kolor"])
 
-        # --- Trening ---
-        sukces = True  # przy --test-only nie trenujemy, więc nie blokujemy testu
-        if args.test_only:
-            print(f"\033[1;30m[POMINIĘTO TRENING] {cfg['nazwa']} (--test-only)\033[0m\n")
-            statusy.append({"etap": f"{cfg['nazwa']} (Trening)", "status": "POMINIĘTO", "czas": 0.0})
-        else:
-            trening = sciezka_skryptu(cfg["trening"].format(domena=domena))
-            argumenty = ["--domain", domena] if cfg["trening_domain_arg"] else []
-            if args.dry_run:
-                argumenty.append("--dry-run")
+            if skip:
+                print(f"\033[1;30m[POMINIĘTO MODEL] {cfg['nazwa']} (--skip-{cfg['krotka']}: bez treningu i bez testu)\033[0m\n")
+                statusy.append({"etap": f"{naglowek_prefix}{cfg['nazwa']}", "status": "POMINIĘTO", "czas": 0.0})
+                continue
 
+            # Przygotowanie zmiennych środowiskowych specyficznych dla serii i modelu
+            srodowisko = series_env_base.copy()
+            if series_num is not None:
+                # Dostosowanie uczenia dla EuroLLM (wyższy bazowy współczynnik)
+                if cfg["krotka"] == "eurollm":
+                    if series_num == 1:
+                        srodowisko["FINETUNE_LEARNING_RATE"] = "3e-5"
+                    elif series_num == 2:
+                        srodowisko["FINETUNE_LEARNING_RATE"] = "2.25e-5"
+                    elif series_num == 3:
+                        srodowisko["FINETUNE_LEARNING_RATE"] = "3e-5"
+                
+                # Wyznaczenie unikalnego katalogu wyjściowego
+                adapter_name = f"model_{domena}{series_suffix}"
+                series_output_dir = os.path.join(PROJECT_ROOT, "model_training", cfg["krotka"] + "_new", adapter_name)
+                srodowisko["FINETUNE_OUTPUT_DIR"] = series_output_dir
+
+            # --- Trening ---
+            sukces = True  # przy --test-only nie trenujemy, więc nie blokujemy testu
+            if args.test_only:
+                print(f"\033[1;30m[POMINIĘTO TRENING] {cfg['nazwa']} (--test-only)\033[0m\n")
+                statusy.append({"etap": f"{naglowek_prefix}{cfg['nazwa']} (Trening)", "status": "POMINIĘTO", "czas": 0.0})
+            else:
+                trening = sciezka_skryptu(cfg["trening"].format(domena=domena))
+                argumenty = ["--domain", domena] if cfg["trening_domain_arg"] else []
+                if args.dry_run:
+                    argumenty.append("--dry-run")
+
+                t0 = time.time()
+                sukces = uruchom_skrypt(f"{cfg['nazwa']} (Trening)", trening, argumenty, srodowisko)
+                statusy.append({
+                    "etap": f"{naglowek_prefix}{cfg['nazwa']} (Trening)",
+                    "status": "SUKCES" if sukces else "BŁĄD",
+                    "czas": time.time() - t0,
+                })
+
+            # --- Testy RAG ---
+            if not args.test:
+                continue
+
+            if not sukces:
+                print(f"\033[1;31m[POMINIĘTO TEST] {cfg['nazwa']}: trening zakończony błędem.\033[0m\n")
+                statusy.append({"etap": f"{naglowek_prefix}{cfg['nazwa']} (Testy RAG)", "status": "POMINIĘTO", "czas": 0.0})
+                continue
+
+            test = sciezka_skryptu(cfg["test"].format(domena=domena))
+            
+            # Wskazanie właściwego adaptera (własnego dla danej serii lub domyślnego)
+            if series_num is not None:
+                adapter = srodowisko["FINETUNE_OUTPUT_DIR"]
+            else:
+                adapter = sciezka_skryptu(cfg["adapter"].format(domena=domena))
+                
+            env_vars = {
+                cfg["adapter_env"]: adapter,
+                "TEST_NUM_QUESTIONS": "1" if args.dry_run else "100",
+            }
+            # Przekazanie konfiguracji parametrów serii do fazy testu (jeśli konieczne)
+            if series_num is not None:
+                env_vars.update(series_env_base)
+                
             t0 = time.time()
-            sukces = uruchom_skrypt(f"{cfg['nazwa']} (Trening)", trening, argumenty)
+            sukces_t = uruchom_skrypt(f"{cfg['nazwa']} (Testy RAG)", test, [], env_vars)
             statusy.append({
-                "etap": f"{cfg['nazwa']} (Trening)",
-                "status": "SUKCES" if sukces else "BŁĄD",
+                "etap": f"{naglowek_prefix}{cfg['nazwa']} (Testy RAG)",
+                "status": "SUKCES" if sukces_t else "BŁĄD",
                 "czas": time.time() - t0,
             })
-
-        # --- Testy RAG ---
-        if not args.test:
-            continue
-
-        if not sukces:
-            print(f"\033[1;31m[POMINIĘTO TEST] {cfg['nazwa']}: trening zakończony błędem.\033[0m\n")
-            statusy.append({"etap": f"{cfg['nazwa']} (Testy RAG)", "status": "POMINIĘTO", "czas": 0.0})
-            continue
-
-        test = sciezka_skryptu(cfg["test"].format(domena=domena))
-        adapter = sciezka_skryptu(cfg["adapter"].format(domena=domena))
-        env_vars = {
-            cfg["adapter_env"]: adapter,
-            "TEST_NUM_QUESTIONS": "1" if args.dry_run else "100",
-        }
-        t0 = time.time()
-        sukces_t = uruchom_skrypt(f"{cfg['nazwa']} (Testy RAG)", test, [], env_vars)
-        statusy.append({
-            "etap": f"{cfg['nazwa']} (Testy RAG)",
-            "status": "SUKCES" if sukces_t else "BŁĄD",
-            "czas": time.time() - t0,
-        })
 
     # --- PODSUMOWANIE ORKIESTRACJI ---
     drukuj_naglowek("PODSUMOWANIE URUCHOMIENIA ORKIESTRATORA", "1;32")
 
-    print(f"{'ETAP':35s} | {'STATUS':22s} | {'CZAS WYKONANIA':15s}")
-    print("-" * 80)
+    print(f"{'ETAP':55s} | {'STATUS':22s} | {'CZAS WYKONANIA':15s}")
+    print("-" * 100)
 
     laczny_czas = 0.0
     for stat in statusy:
         kolor = "32" if stat["status"] == "SUKCES" else ("31" if stat["status"] == "BŁĄD" else "30")
         status_str = f"\033[{kolor}m{stat['status']:22s}\033[0m"
-        print(f"{stat['etap']:35s} | {status_str} | {stat['czas']:.1f}s")
+        print(f"{stat['etap']:55s} | {status_str} | {stat['czas']:.1f}s")
         laczny_czas += stat["czas"]
 
-    print("-" * 80)
+    print("-" * 100)
     print(f"Łączny czas procesowania: \033[1;36m{laczny_czas:.1f}s\033[0m\n")
 
 

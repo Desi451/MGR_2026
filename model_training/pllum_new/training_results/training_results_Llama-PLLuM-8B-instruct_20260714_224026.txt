@@ -1,0 +1,53 @@
+Wyniki treningu dla Llama-PLLuM-8B-instruct (RYNEK)
+Data i czas: 2026-07-14 22:40:26
+
+Metryki treningu:
+----------------
+Końcowa strata treningowa: 0.2986
+Czas trwania treningu: 9966.07 sekund
+Próbki na sekundę: 0.96
+
+Straty w interwałach:
+--------------------
+10% (Krok 30): Strata treningowa = 0.4012, Strata walidacyjna = 0.4081
+20% (Krok 60): Strata treningowa = 0.3104, Strata walidacyjna = 0.2930
+30% (Krok 90): Strata treningowa = 0.3001, Strata walidacyjna = 0.2809
+40% (Krok 120): Strata treningowa = 0.2625, Strata walidacyjna = 0.2706
+50% (Krok 150): Strata treningowa = 0.2683, Strata walidacyjna = 0.2666
+60% (Krok 180): Strata treningowa = 0.2583, Strata walidacyjna = 0.2627
+70% (Krok 210): Strata treningowa = 0.2431, Strata walidacyjna = 0.2613
+80% (Krok 240): Strata treningowa = 0.2398, Strata walidacyjna = 0.2617
+
+Parametry modelu LoRA:
+--------------------------
+Trainowalnych parametrów: 167,772,160 (3.56% wszystkich)
+Wszystkich parametrów: 4,708,388,864
+
+Konfiguracja modelu:
+--------------------
+Model: CYFRAGOVPL/Llama-PLLuM-8B-instruct
+Ranga LoRA (r): 64
+Alpha LoRA: 64
+Dropout LoRA: 0.1
+Moduły docelowe: q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj
+Zbiór danych: D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_rynek_with_ctx.jsonl
+
+System prompt z datasetu:
+-------------------------
+Jesteś ekspertem inżynierii wymagań i analizy systemowej. Odpowiadaj na pytania ściśle na podstawie kontekstu. Bezwzględnie przestrzegaj zasad:
+1. **Faktyczność**: Nie dodawaj interpretacji ani informacji spoza tekstu.
+2. **Bezpośredniość**: Odpowiedz krótko i wprost, bez zwrotów wprowadzających (np. "Na podstawie tekstu...", "Zgodnie z...").
+3. **Obsługa braku danych**: Jeśli w kontekście nie ma odpowiedzi, napisz wyłącznie: 'Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'
+
+Konfiguracja treningu:
+---------------------
+Rozmiar batcha (trening): 2
+Rozmiar batcha (ewaluacja): 2
+Współczynnik uczenia: 2e-05
+Liczba epok: 3
+Kroki akumulacji gradientu: 16
+Stosunek rozgrzewki (warmup ratio): 0.1
+Zanikanie wagi (weight decay): 0.15
+Maksymalna długość sekwencji: 800
+
+Katalog wyjściowy: D:\MGR_2026\model_training\pllum_new\model_rynek_v7_s3
