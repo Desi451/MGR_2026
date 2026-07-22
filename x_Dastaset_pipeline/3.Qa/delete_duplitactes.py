@@ -13,6 +13,7 @@ KATALOG_QA = os.path.join(KATALOG_BAZOWY, 'output')
 
 DOMENY = {
     "opieka": "dataset_opieka.txt",
+    "opieka_v2": "dataset_opieka_v2.txt",
     "rynek":  "dataset_rynek.txt",
     "uokik": "dataset_uokik.txt",
 }

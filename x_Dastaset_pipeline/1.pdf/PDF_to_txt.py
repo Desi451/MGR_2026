@@ -5,21 +5,21 @@ from tqdm import tqdm
 
 # --- KONFIGURACJA PER-PDF ---
 PDF_CONFIGS = [
+    # {
+    #     'input': 'D:/MGR_2026/pdf_pipeline/data/rynek.pdf',
+    #     'output': 'D:/MGR_2026/xxx_Dataset_analysis/pdf/output/rynek.txt',
+    #     'start_page': 5,  # Spis treści na stronach 2-4
+    # },
     {
-        'input': 'D:/MGR_2026/pdf_pipeline/data/rynek.pdf',
-        'output': 'D:/MGR_2026/xxx_Dataset_analysis/pdf/output/rynek.txt',
-        'start_page': 5,  # Spis treści na stronach 2-4
-    },
-    {
-        'input': 'D:/MGR_2026/pdf_pipeline/data/opieka.pdf',
-        'output': 'D:/MGR_2026/xxx_Dataset_analysis/pdf/output/opieka.txt',
+        'input': 'D:/MGR_2026/pdf_pipeline/data/opieka_v2.pdf',
+        'output': 'D:/MGR_2026/xxx_Dataset_analysis/pdf/output/opieka_v2.txt',
         'start_page': 1,  # Brak dedykowanego spisu treści
     },
-    {
-        'input': 'D:/MGR_2026/pdf_pipeline/data/uokik.pdf',
-        'output': 'D:/MGR_2026/xxx_Dataset_analysis/pdf/output/uokik.txt',
-        'start_page': 3,  # Spis treści na stronach 1-2
-    },
+    # {
+    #     'input': 'D:/MGR_2026/pdf_pipeline/data/uokik.pdf',
+    #     'output': 'D:/MGR_2026/xxx_Dataset_analysis/pdf/output/uokik.txt',
+    #     'start_page': 3,  # Spis treści na stronach 1-2
+    # },
 ]
 
 # Minimalna długość chunka (w znakach) - krótsze chunki są pomijane

@@ -25,7 +25,7 @@ def main():
     parser = argparse.ArgumentParser(description="Test RAG dla modelu Bielik-11B")
     parser.add_argument("--base-model", default=BASE_MODEL, help="Nazwa lub ścieżka modelu bazowego")
     parser.add_argument("--adapter-path", default=DEFAULT_ADAPTER, help="Ścieżka do adaptera LoRA")
-    parser.add_argument("--domain", default=None, help="uokik|rynek|opieka (domyślnie wykrywane z adaptera)")
+    parser.add_argument("--domain", default=None, help="uokik|rynek|opieka|opieka_v2 (domyślnie wykrywane z adaptera)")
     parser.add_argument("--num-questions", type=int, default=int(os.getenv("TEST_NUM_QUESTIONS", "100")))
     parser.add_argument("--output-dir", default=OUTPUT_DIR)
     args = parser.parse_args()

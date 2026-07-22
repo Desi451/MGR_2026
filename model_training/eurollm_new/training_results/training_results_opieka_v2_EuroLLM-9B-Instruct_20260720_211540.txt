@@ -1,0 +1,52 @@
+Wyniki treningu dla EuroLLM-9B-Instruct (Domena: opieka_v2)
+Data i czas: 2026-07-20 21:15:40
+
+Metryki treningu:
+----------------
+Końcowa strata treningowa: 0.4547
+Czas trwania treningu: 14665.25 sekund
+Próbki na sekundę: 1.34
+
+Straty w interwałach:
+--------------------
+10% (Krok 70): Strata treningowa = 0.5090, Strata walidacyjna = 0.5116
+20% (Krok 130): Strata treningowa = 0.4397, Strata walidacyjna = 0.4566
+30% (Krok 190): Strata treningowa = 0.4507, Strata walidacyjna = 0.4402
+40% (Krok 250): Strata treningowa = 0.4094, Strata walidacyjna = 0.4327
+50% (Krok 310): Strata treningowa = 0.4126, Strata walidacyjna = 0.4253
+60% (Krok 375): Strata treningowa = 0.3875, Strata walidacyjna = 0.4222
+70% (Krok 435): Strata treningowa = 0.3965, Strata walidacyjna = 0.4199
+
+Parametry modelu LoRA:
+--------------------------
+Trainowalnych parametrów: 101,842,944 (1.96% wszystkich)
+Wszystkich parametrów: 5,202,464,768
+
+Konfiguracja modelu:
+--------------------
+Model: utter-project/EuroLLM-9B-Instruct
+Ranga LoRA (r): 32
+Alpha LoRA: 32
+Dropout LoRA: 0.1
+Moduły docelowe: q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj
+Zbiór danych: D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_opieka_v2_with_ctx.jsonl
+
+System prompt z datasetu:
+-------------------------
+Jesteś asystentem administracyjnym specjalizującym się w obsłudze systemu Opieka Urzędu Miasta Krakowa. Odpowiadaj na pytania ściśle na podstawie kontekstu. Bezwzględnie przestrzegaj zasad:
+1. **Faktyczność**: Nie dodawaj interpretacji ani informacji spoza tekstu.
+2. **Bezpośredniość**: Odpowiedz krótko i wprost, bez zwrotów wprowadzających (np. "Na podstawie tekstu...", "Zgodnie z...").
+3. **Obsługa braku danych**: Jeśli w kontekście nie ma odpowiedzi, napisz wyłącznie: 'Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'
+
+Konfiguracja treningu:
+---------------------
+Rozmiar batcha (trening): 2
+Rozmiar batcha (ewaluacja): 2
+Współczynnik uczenia: 3e-05
+Liczba epok: 3
+Kroki akumulacji gradientu: 16
+Stosunek rozgrzewki (warmup ratio): 0.1
+Zanikanie wagi (weight decay): 0.08
+Maksymalna długość sekwencji: 800
+
+Katalog wyjściowy: D:\MGR_2026\model_training\eurollm_new\model_opieka_v2_v7_s1

@@ -60,7 +60,7 @@ LORA_TARGET_MODULES = [
 ]
 
 # Konfiguracja treningu
-MAX_SEQ_LENGTH = 800
+MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "800"))
 WEIGHT_DECAY = 0.15
 SEED = 42
 
@@ -462,6 +462,7 @@ def train(dry_run: bool = False):
         save_strategy="steps",
         save_steps=20,
         save_total_limit=3,
+        save_only_model=True,
         weight_decay=WEIGHT_DECAY,
         report_to="tensorboard",
         bf16=bf16_active,
@@ -469,7 +470,7 @@ def train(dry_run: bool = False):
         remove_unused_columns=False,
         gradient_checkpointing=True,
         gradient_checkpointing_kwargs={"use_reentrant": False},
-        optim="paged_adamw_8bit",
+        optim=os.getenv("FINETUNE_OPTIM", "paged_adamw_8bit"),
         lr_scheduler_type="cosine",
         seed=SEED,
         max_grad_norm=0.5,

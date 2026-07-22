@@ -16,9 +16,9 @@ Uruchomienie:
   # Test tylko wybranych modeli (np. pomijamy EuroLLM):
   python model_training/orchestrator.py --domain uokik --test-only --skip-eurollm
 
-  # Retrening EuroLLM, a Bielik/PLLuM bez treningu — dwa kroki:
-  python model_training/orchestrator.py --domain uokik --test --skip-bielik --skip-pllum  # 1) trenuje+testuje EuroLLM
-  python model_training/orchestrator.py --domain uokik --test-only --skip-eurollm          # 2) testuje Bielik+PLLuM
+  # Retrening Bielik, a EuroLLM/PLLuM bez treningu — dwa kroki:
+  python model_training/orchestrator.py --domain uokik --test --skip-eurollm --run-bielik # 1) trenuje+testuje Bielik
+  python model_training/orchestrator.py --domain uokik --test-only --skip-bielik          # 2) testuje EuroLLM+PLLuM
 
   # Szybka walidacja okablowania (1 próbka zamiast 100):
   python model_training/orchestrator.py --domain uokik --test-only --dry-run
@@ -128,9 +128,9 @@ def main():
     parser.add_argument(
         "--domain",
         type=str,
-        choices=["opieka", "rynek", "uokik"],
-        default="uokik",
-        help="Domena treningowa i testowa (opieka | rynek | uokik)"
+        choices=["opieka_v2", "rynek", "uokik"],
+        default="opieka_v2",
+        help="Domena treningowa i testowa (opieka_v2 | rynek | uokik)"
     )
     parser.add_argument(
         "--dry-run",
@@ -148,32 +148,38 @@ def main():
         help="Tylko testy RAG, bez treningu (implikuje --test). Skrót dla pełnego sweepu testów."
     )
     parser.add_argument(
-        "--run-series",
+        "--no-series",
         action="store_true",
-        help="Uruchamia 3 serie eksperymentalne po 3 treningi (dla Bielik, PLLuM i EuroLLM) z różnymi parametrami"
+        help="Wyłącza uruchamianie 3 serii eksperymentalnych (domyślnie uruchamiane)"
     )
-    parser.add_argument("--skip-eurollm", action="store_true", help="Pomiń EuroLLM całkowicie (bez treningu i bez testu)")
-    parser.add_argument("--skip-pllum", action="store_true", help="Pomiń PLLuM całkowicie (bez treningu i bez testu)")
-    parser.add_argument("--skip-bielik", action="store_true", help="Pomiń Bielik całkowicie (bez treningu i bez testu)")
+    parser.add_argument("--skip-eurollm", action="store_true", help="Pomiń EuroLLM (domyślnie uruchamiany)")
+    parser.add_argument("--run-pllum", action="store_true", help="Uruchom PLLuM (domyślnie pomijany)")
+    parser.add_argument("--run-bielik", action="store_true", help="Uruchom Bielik (domyślnie pomijany)")
 
     args = parser.parse_args()
+
+    # Logika domyślnego uruchamiania tylko EuroLLM i 3 serii
+    args.skip_eurollm = args.skip_eurollm
+    args.skip_pllum = not args.run_pllum
+    args.skip_bielik = not args.run_bielik
+    args.run_series = not args.no_series
 
     if args.test_only:
         args.test = True
 
     # Definicje 3 serii eksperymentalnych (parametry wstrzykiwane przez środowisko)
     SERIES_CONFIGS = {
-        # 1: {
-        #     "nazwa": "Seria 1: R=32, Alpha=32, LR=2e-5 (EuroLLM 3e-5), Dropout=0.10, MaxLen=800",
-        #     "suffix": "_v7_s1",
-        #     "env": {
-        #         "FINETUNE_LORA_R": "32",
-        #         "FINETUNE_LORA_ALPHA": "32",
-        #         "FINETUNE_LORA_DROPOUT": "0.10",
-        #         "FINETUNE_LEARNING_RATE": "2e-5",
-        #         "FINETUNE_MAX_SEQ_LENGTH": "800"
-        #     }
-        # },
+        1: {
+            "nazwa": "Seria 1: R=32, Alpha=32, LR=2e-5 (EuroLLM 3e-5), Dropout=0.10, MaxLen=800",
+            "suffix": "_v7_s1",
+            "env": {
+                "FINETUNE_LORA_R": "32",
+                "FINETUNE_LORA_ALPHA": "32",
+                "FINETUNE_LORA_DROPOUT": "0.10",
+                "FINETUNE_LEARNING_RATE": "2e-5",
+                "FINETUNE_MAX_SEQ_LENGTH": "800"
+            }
+        },
         2: {
             "nazwa": "Seria 2: R=32, Alpha=32, LR=1.5e-5 (EuroLLM 2.25e-5), Dropout=0.15, MaxLen=800",
             "suffix": "_v7_s2",
@@ -193,7 +199,8 @@ def main():
                 "FINETUNE_LORA_ALPHA": "64",
                 "FINETUNE_LORA_DROPOUT": "0.10",
                 "FINETUNE_LEARNING_RATE": "2e-5",
-                "FINETUNE_MAX_SEQ_LENGTH": "800"
+                "FINETUNE_MAX_SEQ_LENGTH": "800",
+                "FINETUNE_OPTIM": "adamw_8bit"
             }
         }
     }
@@ -255,6 +262,10 @@ def main():
                 adapter_name = f"model_{domena}{series_suffix}"
                 series_output_dir = os.path.join(PROJECT_ROOT, "model_training", cfg["krotka"] + "_new", adapter_name)
                 srodowisko["FINETUNE_OUTPUT_DIR"] = series_output_dir
+
+            # Wymuszenie stabilnego optymalizatora adamw_torch dla modelu Bielik na Windows/RTX 5070 Ti
+            if cfg["krotka"] == "bielik":
+                srodowisko["FINETUNE_OPTIM"] = "adamw_torch"
 
             # --- Trening ---
             sukces = True  # przy --test-only nie trenujemy, więc nie blokujemy testu

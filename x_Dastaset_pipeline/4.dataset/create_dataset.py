@@ -15,6 +15,7 @@ KATALOG_WYNIKOWY = os.path.join(KATALOG_BAZOWY, 'output')
 
 DOMENY = {
     "opieka": {"input": "dataset_opieka.txt", "output_prefix": "dataset_opieka"},
+    "opieka_v2": {"input": "dataset_opieka_v2.txt", "output_prefix": "dataset_opieka_v2"},
     #"rynek":  {"input": "dataset_rynek.txt",  "output_prefix": "dataset_rynek"},
     #"uokik": {"input": "dataset_uokik.txt",  "output_prefix": "dataset_uokik"},
 }
@@ -31,9 +32,15 @@ SYSTEM_PROMPTS = {
              "2. **Bezpośredniość**: Odpowiedz krótko i wprost, bez zwrotów wprowadzających (np. \"Na podstawie tekstu...\", \"Zgodnie z...\").\n"
              "3. **Obsługa braku danych**: Jeśli w kontekście nie ma odpowiedzi, napisz wyłącznie: 'Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'",
 
-    "opieka": "Jesteś asystentem administracyjnym specjalizującym się w obsłudze systemu Opieka "
-              "Urzędu Miasta Krakowa. Twoim zadaniem jest udzielanie precyzyjnych, rzeczowych odpowiedzi "
-              "na pytania dotyczące procedur administracyjnych, obsługi spraw i wymagań funkcjonalnych systemu.",
+    "opieka": "Jesteś asystentem administracyjnym specjalizującym się w obsłudze systemu Opieka Urzędu Miasta Krakowa. Odpowiadaj na pytania ściśle na podstawie kontekstu. Bezwzględnie przestrzegaj zasad:\n"
+              "1. **Faktyczność**: Nie dodawaj interpretacji ani informacji spoza tekstu.\n"
+              "2. **Bezpośredniość**: Odpowiedz krótko i wprost, bez zwrotów wprowadzających (np. \"Na podstawie tekstu...\", \"Zgodnie z...\").\n"
+              "3. **Obsługa braku danych**: Jeśli w kontekście nie ma odpowiedzi, napisz wyłącznie: 'Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'",
+
+    "opieka_v2": "Jesteś asystentem administracyjnym specjalizującym się w obsłudze systemu Opieka Urzędu Miasta Krakowa. Odpowiadaj na pytania ściśle na podstawie kontekstu. Bezwzględnie przestrzegaj zasad:\n"
+                 "1. **Faktyczność**: Nie dodawaj interpretacji ani informacji spoza tekstu.\n"
+                 "2. **Bezpośredniość**: Odpowiedz krótko i wprost, bez zwrotów wprowadzających (np. \"Na podstawie tekstu...\", \"Zgodnie z...\").\n"
+                 "3. **Obsługa braku danych**: Jeśli w kontekście nie ma odpowiedzi, napisz wyłącznie: 'Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'",
 }
 
 # --- Logging ---

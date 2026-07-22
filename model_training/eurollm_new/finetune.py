@@ -449,6 +449,7 @@ def train(config: dict, dry_run: bool = False):
         save_strategy="steps",
         save_steps=EVAL_STEPS,
         save_total_limit=3,
+        save_only_model=True,
         weight_decay=WEIGHT_DECAY,
         report_to="tensorboard",
         fp16=not USE_BF16,
@@ -457,7 +458,7 @@ def train(config: dict, dry_run: bool = False):
         remove_unused_columns=False,
         gradient_checkpointing=True,
         gradient_checkpointing_kwargs={"use_reentrant": False},
-        optim="paged_adamw_8bit",
+        optim=os.getenv("FINETUNE_OPTIM", "paged_adamw_8bit"),
         lr_scheduler_type="cosine",
         seed=SEED,
         max_grad_norm=MAX_GRAD_NORM,
@@ -537,7 +538,7 @@ def train(config: dict, dry_run: bool = False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Fine-tuning EuroLLM QLoRA - Uniwersalny skrypt dla nowych datasetów")
-    parser.add_argument("--domain", type=str, choices=["opieka", "rynek", "uokik"], required=True, help="Domena dla której trenujemy model: [opieka|rynek|uokik]")
+    parser.add_argument("--domain", type=str, choices=["opieka", "opieka_v2", "rynek", "uokik"], required=True, help="Domena dla której trenujemy model: [opieka|opieka_v2|rynek|uokik]")
     parser.add_argument("--dry-run", action="store_true", help="Weryfikacja formatu danych bez uruchamiania treningu")
     args = parser.parse_args()
 
@@ -550,7 +551,7 @@ if __name__ == "__main__":
     config = {
         "domain": args.domain,
         "dataset_path": os.path.join(PROJECT_ROOT, "x_Dastaset_pipeline", "4.dataset", "output", "jsonl_with_context", f"dataset_{args.domain}_with_ctx.jsonl"),
-        "output_dir": os.getenv("FINETUNE_OUTPUT_DIR", os.path.join(SCRIPT_DIR, f"model_{args.domain}_v6")),
+        "output_dir": os.getenv("FINETUNE_OUTPUT_DIR", os.path.join(SCRIPT_DIR, f"model_{args.domain}_v5")),
         "results_dir": os.getenv("FINETUNE_RESULTS_DIR", os.path.join(SCRIPT_DIR, "training_results"))
     }
 

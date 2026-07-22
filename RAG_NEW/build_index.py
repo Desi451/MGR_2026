@@ -31,7 +31,6 @@ import numpy as np
 # -----------------------------------------------------------------------
 # Konfiguracja domen
 # -----------------------------------------------------------------------
-BASE_OLD   = Path("d:/MGR_2026/RAG")
 BASE_NEW   = Path("d:/MGR_2026/RAG_NEW")
 
 EMBED_MODEL = "intfloat/multilingual-e5-large"
@@ -50,6 +49,14 @@ DOMAINS = {
         "chunks_dst":  BASE_NEW  / "opieka" / "preprocessing_doc_chunks.json",
         "index_dst":   BASE_NEW  / "opieka" / "preprocessing_faiss_index.bin",
         "dataset":     Path("d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_opieka_with_ctx.jsonl"),
+        "verify_k":    5,
+        "verify_n":    50,
+    },
+    "opieka_v2": {
+        "req_src":     Path("d:/MGR_2026/x_Dastaset_pipeline/2.requirements/output/req_req_opieka_v2.json" if not Path("d:/MGR_2026/x_Dastaset_pipeline/2.requirements/output/req_opieka_v2.json").exists() else "d:/MGR_2026/x_Dastaset_pipeline/2.requirements/output/req_opieka_v2.json"),
+        "chunks_dst":  BASE_NEW  / "opieka_v2" / "preprocessing_doc_chunks.json",
+        "index_dst":   BASE_NEW  / "opieka_v2" / "preprocessing_faiss_index.bin",
+        "dataset":     Path("d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_opieka_v2_with_ctx.jsonl"),
         "verify_k":    5,
         "verify_n":    50,
     },

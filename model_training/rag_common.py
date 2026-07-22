@@ -374,7 +374,7 @@ def calculate_similarity(text1: str, text2: str, sim_model) -> float:
 
 
 def _detect_domain(adapter_path: str) -> str:
-    match = re.search(r"model_(uokik|rynek|opieka)", adapter_path)
+    match = re.search(r"model_(uokik|rynek|opieka_v2|opieka)", adapter_path)
     return match.group(1) if match else "uokik"
 
 

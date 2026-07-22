@@ -1,0 +1,49 @@
+Wyniki treningu dla EuroLLM-9B-Instruct (Domena: opieka_v2)
+Data i czas: 2026-07-19 22:49:54
+
+Metryki treningu:
+----------------
+Końcowa strata treningowa: 0.4861
+Czas trwania treningu: 8226.97 sekund
+Próbki na sekundę: 2.40
+
+Straty w interwałach:
+--------------------
+10% (Krok 70): Strata treningowa = 0.4853, Strata walidacyjna = 0.4896
+20% (Krok 130): Strata treningowa = 0.4322, Strata walidacyjna = 0.4483
+30% (Krok 190): Strata treningowa = 0.4447, Strata walidacyjna = 0.4341
+40% (Krok 250): Strata treningowa = 0.3978, Strata walidacyjna = 0.4285
+
+Parametry modelu LoRA:
+--------------------------
+Trainowalnych parametrów: 203,685,888 (3.84% wszystkich)
+Wszystkich parametrów: 5,304,307,712
+
+Konfiguracja modelu:
+--------------------
+Model: utter-project/EuroLLM-9B-Instruct
+Ranga LoRA (r): 64
+Alpha LoRA: 64
+Dropout LoRA: 0.1
+Moduły docelowe: q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj
+Zbiór danych: D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_opieka_v2_with_ctx.jsonl
+
+System prompt z datasetu:
+-------------------------
+Jesteś asystentem administracyjnym specjalizującym się w obsłudze systemu Opieka Urzędu Miasta Krakowa. Odpowiadaj na pytania ściśle na podstawie kontekstu. Bezwzględnie przestrzegaj zasad:
+1. **Faktyczność**: Nie dodawaj interpretacji ani informacji spoza tekstu.
+2. **Bezpośredniość**: Odpowiedz krótko i wprost, bez zwrotów wprowadzających (np. "Na podstawie tekstu...", "Zgodnie z...").
+3. **Obsługa braku danych**: Jeśli w kontekście nie ma odpowiedzi, napisz wyłącznie: 'Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'
+
+Konfiguracja treningu:
+---------------------
+Rozmiar batcha (trening): 2
+Rozmiar batcha (ewaluacja): 2
+Współczynnik uczenia: 3e-05
+Liczba epok: 3
+Kroki akumulacji gradientu: 16
+Stosunek rozgrzewki (warmup ratio): 0.1
+Zanikanie wagi (weight decay): 0.08
+Maksymalna długość sekwencji: 800
+
+Katalog wyjściowy: D:\MGR_2026\model_training\eurollm_new\model_opieka_v2_v7_s3

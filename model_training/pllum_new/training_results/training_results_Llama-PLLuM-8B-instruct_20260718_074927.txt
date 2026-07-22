@@ -1,0 +1,53 @@
+Wyniki treningu dla Llama-PLLuM-8B-instruct (OPIEKA_V2)
+Data i czas: 2026-07-18 07:49:27
+
+Metryki treningu:
+----------------
+Końcowa strata treningowa: 0.2827
+Czas trwania treningu: 18839.72 sekund
+Próbki na sekundę: 1.05
+
+Straty w interwałach:
+--------------------
+10% (Krok 70): Strata treningowa = 0.3251, Strata walidacyjna = 0.3456
+20% (Krok 130): Strata treningowa = 0.2918, Strata walidacyjna = 0.3031
+30% (Krok 190): Strata treningowa = 0.2909, Strata walidacyjna = 0.2940
+40% (Krok 250): Strata treningowa = 0.2616, Strata walidacyjna = 0.2819
+50% (Krok 310): Strata treningowa = 0.2606, Strata walidacyjna = 0.2797
+60% (Krok 380): Strata treningowa = 0.2531, Strata walidacyjna = 0.2769
+70% (Krok 440): Strata treningowa = 0.2299, Strata walidacyjna = 0.2751
+80% (Krok 500): Strata treningowa = 0.2126, Strata walidacyjna = 0.2759
+
+Parametry modelu LoRA:
+--------------------------
+Trainowalnych parametrów: 167,772,160 (3.56% wszystkich)
+Wszystkich parametrów: 4,708,388,864
+
+Konfiguracja modelu:
+--------------------
+Model: CYFRAGOVPL/Llama-PLLuM-8B-instruct
+Ranga LoRA (r): 64
+Alpha LoRA: 64
+Dropout LoRA: 0.1
+Moduły docelowe: q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj
+Zbiór danych: d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_opieka_v2_with_ctx.jsonl
+
+System prompt z datasetu:
+-------------------------
+Jesteś asystentem administracyjnym specjalizującym się w obsłudze systemu Opieka Urzędu Miasta Krakowa. Odpowiadaj na pytania ściśle na podstawie kontekstu. Bezwzględnie przestrzegaj zasad:
+1. **Faktyczność**: Nie dodawaj interpretacji ani informacji spoza tekstu.
+2. **Bezpośredniość**: Odpowiedz krótko i wprost, bez zwrotów wprowadzających (np. "Na podstawie tekstu...", "Zgodnie z...").
+3. **Obsługa braku danych**: Jeśli w kontekście nie ma odpowiedzi, napisz wyłącznie: 'Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'
+
+Konfiguracja treningu:
+---------------------
+Rozmiar batcha (trening): 2
+Rozmiar batcha (ewaluacja): 2
+Współczynnik uczenia: 2e-05
+Liczba epok: 3
+Kroki akumulacji gradientu: 16
+Stosunek rozgrzewki (warmup ratio): 0.1
+Zanikanie wagi (weight decay): 0.05
+Maksymalna długość sekwencji: 800
+
+Katalog wyjściowy: D:\MGR_2026\model_training\pllum_new\model_opieka_v2_v7_s3

@@ -3,22 +3,8 @@
   "index_type": "IndexFlatIP",
   "domains": [
     {
-      "domain": "uokik",
-      "chunks": 253,
-      "dim": 1024,
-      "precision_at_k": 0.88,
-      "top_k": 5
-    },
-    {
-      "domain": "opieka",
-      "chunks": 1071,
-      "dim": 1024,
-      "precision_at_k": 0.8,
-      "top_k": 5
-    },
-    {
-      "domain": "rynek",
-      "chunks": 620,
+      "domain": "opieka_v2",
+      "chunks": 1382,
       "dim": 1024,
       "precision_at_k": 0.78,
       "top_k": 5
