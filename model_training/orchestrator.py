@@ -152,16 +152,18 @@ def main():
         action="store_true",
         help="Wyłącza uruchamianie 3 serii eksperymentalnych (domyślnie uruchamiane)"
     )
-    parser.add_argument("--skip-eurollm", action="store_true", help="Pomiń EuroLLM (domyślnie uruchamiany)")
-    parser.add_argument("--run-pllum", action="store_true", help="Uruchom PLLuM (domyślnie pomijany)")
-    parser.add_argument("--run-bielik", action="store_true", help="Uruchom Bielik (domyślnie pomijany)")
+    parser.add_argument("--skip-eurollm", action="store_true", help="Pomiń EuroLLM")
+    parser.add_argument("--skip-pllum", action="store_true", help="Pomiń PLLuM")
+    parser.add_argument("--skip-bielik", action="store_true", help="Pomiń Bielik")
+    parser.add_argument("--run-pllum", action="store_true", help="Wsparcie wstecznej kompatybilności (uruchom PLLuM)")
+    parser.add_argument("--run-bielik", action="store_true", help="Wsparcie wstecznej kompatybilności (uruchom Bielik)")
 
     args = parser.parse_args()
 
-    # Logika domyślnego uruchamiania tylko EuroLLM i 3 serii
+    # Domyślnie uruchamiamy wszystkie 3 modele (EuroLLM, PLLuM, Bielik) dla podanej domeny
     args.skip_eurollm = args.skip_eurollm
-    args.skip_pllum = not args.run_pllum
-    args.skip_bielik = not args.run_bielik
+    args.skip_pllum = args.skip_pllum and not args.run_pllum
+    args.skip_bielik = args.skip_bielik and not args.run_bielik
     args.run_series = not args.no_series
 
     if args.test_only:

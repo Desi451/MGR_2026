@@ -17,7 +17,7 @@ EUROLLM_TEST_RESULTS_DIR = "D:/MGR_2026/model_training/eurollm_new/test_results"
 DEFAULT_OUTPUT_DIR = "D:/MGR_2026/analytics/evaluation_results"
 DEFAULT_MODEL = "gpt-5.4-mini"  # zostawiamy ten model. Samodzielnie bede zmienial w razie potrzeby
 DEFAULT_LIMIT = 100
-VALID_DOMAINS = ["opieka", "rynek", "uokik"]
+VALID_DOMAINS = ["opieka", "opieka_v2", "rynek", "uokik"]
 
 # Ścieżka do skali ocen (single source of truth)
 EVALUATION_SCALE_PATH = "D:/MGR_2026/analytics/evalutaion_scale.md"
@@ -264,7 +264,7 @@ def main():
         choices=VALID_DOMAINS,
         default="rynek",
         help=(
-            "Domena modelu do ewaluacji: opieka | rynek | uokik\n"
+            "Domena modelu do ewaluacji: opieka | opieka_v2 | rynek | uokik\n"
             "Auto-wykrywa najnowszy plik test_{domain}_rag_*.json z katalogu test_results wybranego modelu.\n"
             "Jeśli podasz --input, ta opcja jest ignorowana."
         )
