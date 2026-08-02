@@ -165,7 +165,7 @@ def main():
         wynik = "\n\n---\n".join(unikalne) + "\n"
         with open(sciezka, 'w', encoding='utf-8') as f:
             f.write(wynik)
-        logger.info(f"\n✅ Nadpisano plik: {sciezka}")
+        logger.info(f"\nNadpisano plik: {sciezka}")
 
 
 if __name__ == "__main__":

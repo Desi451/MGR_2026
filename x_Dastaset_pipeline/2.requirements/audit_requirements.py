@@ -47,12 +47,12 @@ ZABRONIONE = [
 def audit_file(filepath):
     filename = os.path.basename(filepath)
     print("=" * 60)
-    print(f"🔍 AUDYT CZYSTOŚCI: {filename}")
+    print(f"AUDYT CZYSTOŚCI: {filename}")
     print(f"   Ścieżka: {filepath}")
     print("=" * 60)
     
     if not os.path.exists(filepath):
-        print(f"⚠️  Plik nie istnieje: {filepath}")
+        print(f"Plik nie istnieje: {filepath}")
         print("\n")
         return
         
@@ -60,7 +60,7 @@ def audit_file(filepath):
         try:
             data = json.load(f)
         except json.JSONDecodeError as e:
-            print(f"❌ Błąd wczytywania JSON: {e}")
+            print(f"Błąd wczytywania JSON: {e}")
             print("\n")
             return
             
@@ -92,21 +92,21 @@ def audit_file(filepath):
     # Obliczenia statystyk
     avg_criteria = total_criteria / total_stories if total_stories > 0 else 0
     
-    print(f"📊 OGÓLNE STATYSTYKI:")
+    print(f"OGÓLNE STATYSTYKI:")
     print(f"   Liczba historyjek użytkownika   : {total_stories}")
     print(f"   Liczba kryteriów akceptacji     : {total_criteria}")
     print(f"   Średnia liczba kryteriów / story: {avg_criteria:.2f} (zalecane: ≥ 3.0)")
     print("-" * 60)
     
     if leaks:
-        print(f"❌ WYKRYTO WYCIEKI TECHNOLOGICZNE ({len(leaks)} wymagań zawiera błędy):")
+        print(f"WYKRYTO WYCIEKI TECHNOLOGICZNE ({len(leaks)} wymagań zawiera błędy):")
         for leak in leaks:
             print(f"   [Wymaganie #{leak['index']}]")
             print(f"   Story: {leak['story']}")
             print(f"   Wykryte technologie: {', '.join(leak['technologies']).upper()}")
             print("-" * 40)
     else:
-        print("✅ SUKCES: Wymagania są w 100% agnostyczne technologicznie!")
+        print("SUKCES: Wymagania są w 100% agnostyczne technologicznie!")
         
     print("\n")
 

@@ -207,17 +207,17 @@ Odpowiedź: [bogata odpowiedź]
 
 ### PRZYKŁADY ZAKAZANYCH PAR QA (anty-wzorce):
 
-❌ ZAKAZANE (za proste, powtarza ogólniki, tautologiczne):
+ZAKAZANE (za proste, powtarza ogólniki, tautologiczne):
 Pytanie: Jak system reaguje na zastosowanie filtrów przez redaktora?
 Odpowiedź: System wyświetli artykuły spełniające wybrane kryteria.
 POWÓD: Odpowiedź jest zbyt lakoniczna i tautologiczna. Powinna precyzować na podstawie kontekstu, że redaktor filtruje artykuły według wskazanej kategorii oraz tagów i system wyświetla przefiltrowaną listę w panelu.
 
-❌ ZAKAZANE (slogany biznesowe / niefunkcjonalne):
+ZAKAZANE (slogany biznesowe / niefunkcjonalne):
 Pytanie: Jakie elementy dokumentacji decydują o jej jakości?
 Odpowiedź: Dokumentacja musi być klarowna, kompletna i zgodna ze standardami.
 POWÓD: Slogany niefunkcjonalne, brak mierzalnego zachowania systemu. Pytania o estetykę czy intuicyjność są zabronione.
 
-❌ ZAKAZANE (fałszywa rejekcja):
+ZAKAZANE (fałszywa rejekcja):
 Pytanie: Jakie języki naturalne mają być obsługiwane na stronie?
 Odpowiedź: Dostarczone wymagania funkcjonalne nie precyzują tych informacji.
 POWÓD: Jeśli kontekst mówi o "języku polskim i angielskim", takie pytanie nie może być rejekcyjne. Pytanie rejekcyjne musi pytać o kwestie techniczne (np. bazę danych), a nie funkcjonalne.

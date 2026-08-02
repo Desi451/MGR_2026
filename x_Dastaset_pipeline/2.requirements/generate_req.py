@@ -218,36 +218,36 @@ Twoje zadanie: Na podstawie poniższego fragmentu dokumentacji stwórz listę pr
 
 ### Przykład poprawnej odpowiedzi:
 [
-  {{
+  {
     "historia_uzytkownika": "Jako administrator portalu, chcę mieć możliwość zarządzania kontami użytkowników, aby kontrolować ich dostęp do modułów redakcyjnych.",
     "kryteria_akceptacji": [
       "Mając otwarty panel administracyjny, Gdy przejdę do listy kont, Wtedy system wyświetli pełną listę zarejestrowanych osób zawierającą nazwę użytkownika, przypisane role oraz status konta.",
       "Mając formularz tworzenia użytkownika, Gdy wprowadzę poprawne dane, przypiszę rolę redaktora i zatwierdzę formularz, Wtedy system utworzy nowe konto w stanie nieaktywnym i wyśle automatyczną wiadomość z odnośnikiem aktywacyjnym.",
       "Mając aktywne konto redaktora, Gdy zmienię jego status na zablokowany, Wtedy system natychmiast uniemożliwi temu użytkownikowi uwierzytelnienie i zakończy wszystkie jego aktywne sesje robocze."
     ]
-  }}
+  }
 ]
 
 ### PRZYKŁADY ZAKAZANYCH WYMAGAŃ (anty-wzorce — NIGDY nie generuj takich wymagań):
-❌ ZAKAZANE — zapis kontraktowy, nie wymaganie systemu:
-  {{
+ZAKAZANE — zapis kontraktowy, nie wymaganie systemu:
+  {
     "historia_uzytkownika": "Jako Zamawiający, chcę określić czas realizacji etapu I i II umowy, aby zapewnić terminowość.",
     "kryteria_akceptacji": ["Mając podpisaną umowę, Gdy rozpocznie się etap I, Wtedy czas realizacji wynosi 90 dni."]
-  }}
+  }
   POWÓD ODRZUCENIA: To jest warunek kontraktowy/harmonogramowy, nie przepływ funkcjonalny systemu. Nie opisuje żadnej akcji użytkownika w interfejsie.
 
-❌ ZAKAZANE — subiektywna ocena estetyczna:
-  {{
+ZAKAZANE — subiektywna ocena estetyczna:
+  {
     "historia_uzytkownika": "Jako użytkownik portalu, chcę aby strona miała estetyczny układ elementów, aby korzystanie było przyjemne.",
     "kryteria_akceptacji": ["Mając stronę główną, Gdy ją otworze, Wtedy układ elementów jest estetyczny i przejrzysty."]
-  }}
+  }
   POWÓD ODRZUCENIA: "Estetyczny" to ocena subiektywna. Kryterium nie opisuje żadnego mierzalnego zachowania systemu, walidacji ani zmiany stanu.
 
-❌ ZAKAZANE — deklaratywny slogan o jakości:
-  {{
+ZAKAZANE — deklaratywny slogan o jakości:
+  {
     "historia_uzytkownika": "Jako kierownik projektu, chcę aby dokumentacja była klarowna i kompletna, aby zapewnić wysoką jakość.",
     "kryteria_akceptacji": ["Mając dokumentację, Gdy ją sprawdzę, Wtedy jest zgodna ze standardami i kompletna."]
-  }}
+  }
   POWÓD ODRZUCENIA: "Klarowna", "kompletna", "zgodna ze standardami" to hasła marketingowe (wishful thinking). Brak konkretnego przepływu: co użytkownik klika, co system waliduje, jaki komunikat wyświetla.
 
 ### Fragment do analizy:
@@ -408,11 +408,11 @@ def main():
     args = parsuj_argumenty()
 
     if not API_KEY:
-        logger.error("❌ Brak klucza API — ustaw OPENAI_API_KEY w pliku .env")
+        logger.error("Brak klucza API — ustaw OPENAI_API_KEY w pliku .env")
         sys.exit(1)
 
     if not NAZWA_MODELU:
-        logger.error("❌ Brak nazwy modelu — ustaw OPENAI_MODEL_NAME w pliku .env")
+        logger.error("Brak nazwy modelu — ustaw OPENAI_MODEL_NAME w pliku .env")
         sys.exit(1)
 
     # Ścieżki na podstawie wybranej domeny
@@ -432,7 +432,7 @@ def main():
         logger.error("Nie znaleziono żadnych fragmentów tekstu do przetworzenia.")
         sys.exit(1)
 
-    logger.info(f"\n📄 Znaleziono {len(fragmenty)} fragmentów do przetworzenia.\n")
+    logger.info(f"\nZnaleziono {len(fragmenty)} fragmentów do przetworzenia.\n")
 
     # --- Statystyki ---
     stat_wygenerowano = 0
@@ -497,7 +497,7 @@ def main():
             json.dump(wszystkie_wymagania, f_out, ensure_ascii=False, indent=2)
             
         if (i + 1) % 5 == 0:
-            logger.info(f"  💾 Zapisano progres: {len(wszystkie_wymagania)} wymagań ({i + 1}/{len(fragmenty)} fragmentów)")
+            logger.info(f"  Zapisano progres: {len(wszystkie_wymagania)} wymagań ({i + 1}/{len(fragmenty)} fragmentów)")
 
         time.sleep(2)  # Opóźnienie między zapytaniami (rate limit)
 
@@ -508,14 +508,14 @@ def main():
     # --- Raport końcowy ---
     logger.info("")
     logger.info("=" * 60)
-    logger.info("📊 RAPORT KOŃCOWY")
+    logger.info("RAPORT KOŃCOWY")
     logger.info("=" * 60)
     logger.info(f"  Fragmentów przetworzonych:        {len(fragmenty)}")
-    logger.info(f"  ✅ Wymagań wygenerowanych:         {stat_wygenerowano}")
-    logger.info(f"  ❌ Odrzuconych (filtr technologiczny/schemat): {stat_odrzucono_filtr}")
-    logger.info(f"  ⚠️  Błędów parsowania JSON:        {stat_bledy_json}")
-    logger.info(f"  🔴 Błędów API:                     {stat_bledy_api}")
-    logger.info(f"  📁 Dane zapisano do: {plik_wynikowy}")
+    logger.info(f"  Wymagań wygenerowanych:         {stat_wygenerowano}")
+    logger.info(f"  Odrzuconych (filtr technologiczny/schemat): {stat_odrzucono_filtr}")
+    logger.info(f"  Błędów parsowania JSON:        {stat_bledy_json}")
+    logger.info(f"  Błędów API:                     {stat_bledy_api}")
+    logger.info(f"  Dane zapisano do: {plik_wynikowy}")
     logger.info("=" * 60)
 
 
