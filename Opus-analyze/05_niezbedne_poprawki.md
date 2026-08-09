@@ -9,16 +9,16 @@
 
 ## 🔴 1. Martwe, hardkodowane ścieżki w `1.pdf/PDF_to_txt.py`
 
-**Lokalizacja:** `x_Dastaset_pipeline/1.pdf/PDF_to_txt.py:9-22` (`PDF_CONFIGS`).
+**Lokalizacja:** `Dastaset_pipeline/1.pdf/PDF_to_txt.py:9-22` (`PDF_CONFIGS`).
 
 **Objaw:** ścieżki wskazują nieistniejące katalogi:
 ```
 input : D:/MGR_2026/pdf_pipeline/data/rynek.pdf
 output: D:/MGR_2026/xxx_Dataset_analysis/pdf/output/rynek.txt
 ```
-Faktyczne dane są w `x_Dastaset_pipeline/1.pdf/data/{uokik,opieka,rynek}.pdf`, a wyjście
-powinno trafiać do `x_Dastaset_pipeline/1.pdf/output/`. Skrypt **nie uruchomi się** — `process_pdf()`
-zwróci "Plik nie został znaleziony" dla każdego PDF (folder został przemianowany na `x_Dastaset_pipeline`).
+Faktyczne dane są w `Dastaset_pipeline/1.pdf/data/{uokik,opieka,rynek}.pdf`, a wyjście
+powinno trafiać do `Dastaset_pipeline/1.pdf/output/`. Skrypt **nie uruchomi się** — `process_pdf()`
+zwróci "Plik nie został znaleziony" dla każdego PDF (folder został przemianowany na `Dastaset_pipeline`).
 
 **Proponowana poprawka:** wyznaczyć ścieżki względnie od pliku, np.
 `KATALOG = os.path.dirname(__file__)`, `input = os.path.join(KATALOG, 'data', 'rynek.pdf')`,
@@ -28,7 +28,7 @@ zwróci "Plik nie został znaleziony" dla każdego PDF (folder został przemiano
 
 ## 🔴 2. Zakomentowane domeny w `4.dataset/create_dataset.py`
 
-**Lokalizacja:** `x_Dastaset_pipeline/4.dataset/create_dataset.py:16-20` (`DOMENY`).
+**Lokalizacja:** `Dastaset_pipeline/4.dataset/create_dataset.py:16-20` (`DOMENY`).
 
 **Objaw:** aktywna jest tylko domena `opieka`; `rynek` i `uokik` są **zakomentowane**:
 ```python
@@ -48,7 +48,7 @@ jest niemożliwa bez ręcznej zmiany.
 
 ## 🟠 3. Błąd trybu zapisu w `3.Qa/gen_qa.py`
 
-**Lokalizacja:** `x_Dastaset_pipeline/3.Qa/gen_qa.py:478`.
+**Lokalizacja:** `Dastaset_pipeline/3.Qa/gen_qa.py:478`.
 
 **Objaw:**
 ```python

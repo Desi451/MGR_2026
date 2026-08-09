@@ -30,7 +30,7 @@ Ranga LoRA (r): 64
 Alpha LoRA: 64
 Dropout LoRA: 0.1
 Moduły docelowe: q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj
-Zbiór danych: D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_rynek_with_ctx.jsonl
+Zbiór danych: D:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_rynek_with_ctx.jsonl
 
 System prompt z datasetu:
 -------------------------

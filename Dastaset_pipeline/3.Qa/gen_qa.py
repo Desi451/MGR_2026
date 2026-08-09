@@ -9,7 +9,7 @@ from tqdm import tqdm  # type: ignore
 from openai import OpenAI, APIConnectionError, RateLimitError, APIStatusError, AuthenticationError  # type: ignore
 from dotenv import load_dotenv  # type: ignore
 
-# run: python D:\MGR_2026\x_Dastaset_pipeline\3.Qa\gen_qa.py opieka
+# run: python D:\MGR_2026\Dastaset_pipeline\3.Qa\gen_qa.py opieka
 
 # --- Konfiguracja ---
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', '..', '.env'))

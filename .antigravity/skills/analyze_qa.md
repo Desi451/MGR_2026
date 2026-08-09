@@ -6,7 +6,7 @@ Niniejszy dokument definiuje standardy jakościowe, procedurę weryfikacji i twa
 
 ## 1. Cel i Kontekst Uczenia RAG
 
-**Kluczowe założenie architektury:** W produkcyjnym systemie RAG bazą wiedzy wstrzykiwaną do kontekstu w czasie rzeczywistym będzie plik wymagań funkcjonalnych (np. [req_uokik.json](file:///d:/MGR_2026/x_Dastaset_pipeline/2.requirements/output/req_uokik.json)), a nie pary QA. 
+**Kluczowe założenie architektury:** W produkcyjnym systemie RAG bazą wiedzy wstrzykiwaną do kontekstu w czasie rzeczywistym będzie plik wymagań funkcjonalnych (np. [req_uokik.json](file:///d:/MGR_2026/Dastaset_pipeline/2.requirements/output/req_uokik.json)), a nie pary QA. 
 
 Generowany zbiór pytań i odpowiedzi (QA Dataset) służy **wyłącznie do procesu fine-tuningu (dostrajania) małego modelu (7-11B)**. Uczy go on poprawnej i zwięzłej interpretacji wymagań funkcjonalnych, logicznego wnioskowania oraz precyzyjnego odpowiadania w oparciu o wstrzyknięty kontekst wymagań.
 
@@ -19,9 +19,9 @@ Zbiór ten kalibruje model w trzech kluczowych aspektach:
 
 ## 2. Lokalizacja Danych w Nowym Potoku
 
-W nowym potoku `x_Dastaset_pipeline` dane znajdują się w:
-- **Wymagania wejściowe (JSON):** `d:\MGR_2026\x_Dastaset_pipeline\2.requirements\output\req_*.json`
-- **Generowany zbiór QA (TXT / JSONL):** `d:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_*.txt`
+W nowym potoku `Dastaset_pipeline` dane znajdują się w:
+- **Wymagania wejściowe (JSON):** `d:\MGR_2026\Dastaset_pipeline\2.requirements\output\req_*.json`
+- **Generowany zbiór QA (TXT / JSONL):** `d:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_*.txt`
 
 ---
 
@@ -31,7 +31,7 @@ Każdy wygenerowany plik zbiory QA musi spełniać poniższe **5 twardych kryter
 
 ### K-01: Bezwzględna Agnostyczność Technologiczna (Grounding)
 * **Zasada:** W pytaniach i odpowiedziach merytorycznych kategorycznie zabrania się używania pojęć technologicznych (np. *React, Angular, PostgreSQL, MySQL, JWT, LDAP, REST API, HTML, CSS*). 
-* **Weryfikacja i Spójność:** Słownictwo użyte w parach QA (pytaniach i odpowiedziach) musi być **lustrzanym odbiciem oraz precyzyjnym logicznym rozwinięciem terminologii zastosowanej w plikach wymagań funkcjonalnych** (np. [req_uokik.json](file:///d:/MGR_2026/x_Dastaset_pipeline/2.requirements/output/req_uokik.json)). 
+* **Weryfikacja i Spójność:** Słownictwo użyte w parach QA (pytaniach i odpowiedziach) musi być **lustrzanym odbiciem oraz precyzyjnym logicznym rozwinięciem terminologii zastosowanej w plikach wymagań funkcjonalnych** (np. [req_uokik.json](file:///d:/MGR_2026/Dastaset_pipeline/2.requirements/output/req_uokik.json)). 
   * Jeśli w pliku JSON pojęcie techniczne zostało zmapowane na opisowe (np. *WYSIWYG* $\rightarrow$ *wizualny edytor treści*, *Google Analytics* $\rightarrow$ *zewnętrzne narzędzia do analizy ruchu*), to wygenerowane pary QA muszą bezwzględnie i konsekwentnie stosować te same zmapowane, czyste pojęcia funkcjonalne. Zabrania się wprowadzania innych pojęć technologicznych lub ponownego używania skrótów technicznych z dokumentu źródłowego.
 
 ### K-02: Brak Zwrotów Wprowadzających (Anti-Slop)

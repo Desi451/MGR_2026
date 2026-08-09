@@ -1,12 +1,12 @@
 # Wymagania Funkcjonalne w Projekcie
 
-Dokument opiera się na kodzie i logice zaimplementowanej w etapie [2.requirements](file:///d:/MGR_2026/x_Dastaset_pipeline/2.requirements). Opisuje on rolę, strukturę oraz szczegółowe, sztywne zasady generowania, walidacji i audytowania wymagań funkcjonalnych systemu.
+Dokument opiera się na kodzie i logice zaimplementowanej w etapie [2.requirements](file:///d:/MGR_2026/Dastaset_pipeline/2.requirements). Opisuje on rolę, strukturę oraz szczegółowe, sztywne zasady generowania, walidacji i audytowania wymagań funkcjonalnych systemu.
 
 ---
 
 ## 1. Czym jest Wymaganie Funkcjonalne w Projekcie?
 
-Wymaganie funkcjonalne (WF) w naszym pipeline stanowi podstawową jednostkę specyfikacji operacyjnej oprogramowania. Zamiast surowych fragmentów specyfikacji, wymagania są automatycznie przekształcane w ustrukturyzowaną formę inżynierii wymagań, która służy jako baza wejściowa do generowania par QA w etapie [3.Qa](file:///d:/MGR_2026/x_Dastaset_pipeline/3.Qa).
+Wymaganie funkcjonalne (WF) w naszym pipeline stanowi podstawową jednostkę specyfikacji operacyjnej oprogramowania. Zamiast surowych fragmentów specyfikacji, wymagania są automatycznie przekształcane w ustrukturyzowaną formę inżynierii wymagań, która służy jako baza wejściowa do generowania par QA w etapie [3.Qa](file:///d:/MGR_2026/Dastaset_pipeline/3.Qa).
 
 ### Podstawy Teoretyczne i Definicje
 W inżynierii oprogramowania proces formułowania wymagań to metodyczna i uporządkowana praktyka obejmująca pozyskiwanie, analizę, specyfikację, walidację oraz zarządzanie wymaganiami. Stanowi ona kluczowy kanał komunikacji pozwalający przełożyć koncepcje biznesowe na formalne i weryfikowalne wytyczne dla zespołu deweloperskiego.
@@ -30,7 +30,7 @@ Każde indywidualne wymaganie (w projekcie mapowane na historię użytkownika or
 - **Weryfikowalne** – wyposażone w obiektywne kryteria akceptacji (np. scenariusze lub warunki testowe), które pozwalają jednoznacznie potwierdzić spełnienie wymagania w trakcie weryfikacji bądź testów.
 
 ### Struktura i Format Pliku
-Wymagania funkcjonalne są generowane i składowane w ustrukturyzowanych plikach JSON w katalogu [2.requirements/output](file:///d:/MGR_2026/x_Dastaset_pipeline/2.requirements/output) (np. [req_uokik.json](file:///d:/MGR_2026/x_Dastaset_pipeline/2.requirements/output/req_uokik.json)). Każdy rekord zawiera następujące klucze:
+Wymagania funkcjonalne są generowane i składowane w ustrukturyzowanych plikach JSON w katalogu [2.requirements/output](file:///d:/MGR_2026/Dastaset_pipeline/2.requirements/output) (np. [req_uokik.json](file:///d:/MGR_2026/Dastaset_pipeline/2.requirements/output/req_uokik.json)). Każdy rekord zawiera następujące klucze:
 
 - **`historia_uzytkownika`**: Formalny opis roli, potrzeby i wartości biznesowej.
 - **`kryteria_akceptacji`**: Lista precyzyjnych i testowalnych scenariuszy zachowań systemu (gwarantujących *weryfikowalność* i *kompletność* wymagania).
@@ -40,7 +40,7 @@ Wymagania funkcjonalne są generowane i składowane w ustrukturyzowanych plikach
 
 ## 2. Jak Powinny Powstawać Wymagania? (Sztywne Definicje i Standardy)
 
-Proces generowania wymagań realizowany przez skrypt [generate_req.py](file:///d:/MGR_2026/x_Dastaset_pipeline/2.requirements/generate_req.py) opiera się na definicjach w funkcji [stworz_prompt_generujacy](file:///d:/MGR_2026/x_Dastaset_pipeline/2.requirements/generate_req.py#L157). Wyznacza ona następujące sztywne kryteria jakościowe:
+Proces generowania wymagań realizowany przez skrypt [generate_req.py](file:///d:/MGR_2026/Dastaset_pipeline/2.requirements/generate_req.py) opiera się na definicjach w funkcji [stworz_prompt_generujacy](file:///d:/MGR_2026/Dastaset_pipeline/2.requirements/generate_req.py#L157). Wyznacza ona następujące sztywne kryteria jakościowe:
 
 ### A. Format Historii Użytkownika (User Story)
 Każda historia użytkownika musi być sformułowana w języku polskim i ściśle odpowiadać szablonowi:
@@ -94,10 +94,10 @@ Wymagania funkcjonalne nie mogą zawierać żadnych nazw technologii, języków 
 Jakość wymagań funkcjonalnych jest kontrolowana na dwóch niezależnych poziomach:
 
 ### Poziom 1: Walidacja w locie (`generate_req.py`)
-Podczas generowania, funkcja [waliduj_wymaganie](file:///d:/MGR_2026/x_Dastaset_pipeline/2.requirements/generate_req.py#L300) automatycznie sprawdza strukturę JSON oraz filtruje wymagania pod kątem obecności zakazanych słów (zbiór `ZAKAZANE_TERMINY`, np. *react, django, postgres, docker, rest api, jwt, html, css, wysiwyg*). Wykrycie zakazanego słowa powoduje odrzucenie całego wymagania.
+Podczas generowania, funkcja [waliduj_wymaganie](file:///d:/MGR_2026/Dastaset_pipeline/2.requirements/generate_req.py#L300) automatycznie sprawdza strukturę JSON oraz filtruje wymagania pod kątem obecności zakazanych słów (zbiór `ZAKAZANE_TERMINY`, np. *react, django, postgres, docker, rest api, jwt, html, css, wysiwyg*). Wykrycie zakazanego słowa powoduje odrzucenie całego wymagania.
 
 ### Poziom 2: Audyt Czystości i Spójności (`audit_requirements.py`)
-Skrypt [audit_requirements.py](file:///d:/MGR_2026/x_Dastaset_pipeline/2.requirements/audit_requirements.py) wczytuje gotowe pliki JSON i wykonuje audyt w funkcji [audit_file](file:///d:/MGR_2026/x_Dastaset_pipeline/2.requirements/audit_requirements.py#L47):
+Skrypt [audit_requirements.py](file:///d:/MGR_2026/Dastaset_pipeline/2.requirements/audit_requirements.py) wczytuje gotowe pliki JSON i wykonuje audyt w funkcji [audit_file](file:///d:/MGR_2026/Dastaset_pipeline/2.requirements/audit_requirements.py#L47):
 1. **Wykrywanie wycieków technologicznych:** Skanuje połączony tekst historii użytkownika i kryteriów akceptacji pod kątem występowania wyrażeń regularnych zdefiniowanych w tablicy `ZABRONIONE` (np. `jwt`, `oauth`, `react`, `html\d?`, `css\d?`, `postgres`, `mysql`, `rest api`, `webhook` itp.).
 2. **Analiza statystyczna:**
    - Oblicza całkowitą liczbę historyjek użytkownika.

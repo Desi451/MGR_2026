@@ -3,7 +3,7 @@
         "test_type": "RAG_EVALUATION",
         "model_tested": "D:/MGR_2026/model_training/eurollm_new/model_rynek_v7_s1",
         "base_model": "utter-project/EuroLLM-9B-Instruct",
-        "dataset_questions": "D:\\MGR_2026\\x_Dastaset_pipeline\\4.dataset\\output\\jsonl_with_context\\dataset_rynek_with_ctx.jsonl",
+        "dataset_questions": "D:\\MGR_2026\\Dastaset_pipeline\\4.dataset\\output\\jsonl_with_context\\dataset_rynek_with_ctx.jsonl",
         "faiss_index": "D:\\MGR_2026\\RAG_NEW\\rynek\\preprocessing_faiss_index.bin",
         "doc_chunks_path": "D:\\MGR_2026\\RAG_NEW\\rynek\\preprocessing_doc_chunks.json",
         "top_k_retriever": 1,

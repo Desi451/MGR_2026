@@ -399,7 +399,7 @@ def run_evaluation(
         domain = _detect_domain(adapter_path)
 
     dataset_path = os.path.join(
-        PROJECT_ROOT, "x_Dastaset_pipeline", "4.dataset", "output",
+        PROJECT_ROOT, "Dastaset_pipeline", "4.dataset", "output",
         "jsonl_with_context", f"dataset_{domain}_with_ctx.jsonl",
     )
     faiss_index_path = os.path.join(PROJECT_ROOT, "RAG_NEW", domain, "preprocessing_faiss_index.bin")

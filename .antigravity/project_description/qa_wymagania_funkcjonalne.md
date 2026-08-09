@@ -1,6 +1,6 @@
 # Generowanie Par QA z Wymagań Funkcjonalnych
 
-Dokument opiera się na kodzie i logice zaimplementowanej w etapie [3.Qa](file:///d:/MGR_2026/x_Dastaset_pipeline/3.Qa). Opisuje on rolę, strukturę oraz szczegółowe, sztywne zasady generowania i walidacji par Pytanie-Odpowiedź (QA) na podstawie wymagań funkcjonalnych systemu.
+Dokument opiera się na kodzie i logice zaimplementowanej w etapie [3.Qa](file:///d:/MGR_2026/Dastaset_pipeline/3.Qa). Opisuje on rolę, strukturę oraz szczegółowe, sztywne zasady generowania i walidacji par Pytanie-Odpowiedź (QA) na podstawie wymagań funkcjonalnych systemu.
 
 ---
 
@@ -16,9 +16,9 @@ Aby model nauczył się poprawnie wykonywać to zadanie, zbiór treningowy musi 
 2. **Rezygnacji z odpowiedzi (rejekcji)** przy braku odpowiednich informacji w kontekście (dla pytań o szczegóły implementacyjne).
 
 ### Struktura Bloku Danych wejściowych i Wyjściowych
-Każda próbka generowana jest na podstawie atomowego fragmentu wymagań przygotowanych w kroku [2.requirements](file:///d:/MGR_2026/x_Dastaset_pipeline/2.requirements). Fragment ten powstaje poprzez połączenie **jednej historyjki użytkownika (User Story)** z **jednym, konkretnym kryterium akceptacji (Acceptance Criterion)** w formacie `Given-When-Then`.
+Każda próbka generowana jest na podstawie atomowego fragmentu wymagań przygotowanych w kroku [2.requirements](file:///d:/MGR_2026/Dastaset_pipeline/2.requirements). Fragment ten powstaje poprzez połączenie **jednej historyjki użytkownika (User Story)** z **jednym, konkretnym kryterium akceptacji (Acceptance Criterion)** w formacie `Given-When-Then`.
 
-Pary QA są składowane w plikach tekstowych (np. [dataset_uokik.txt](file:///d:/MGR_2026/x_Dastaset_pipeline/3.Qa/output/dataset_uokik.txt)) o następującym formacie:
+Pary QA są składowane w plikach tekstowych (np. [dataset_uokik.txt](file:///d:/MGR_2026/Dastaset_pipeline/3.Qa/output/dataset_uokik.txt)) o następującym formacie:
 
 ```text
 Na podstawie poniższego kontekstu, odpowiedz na pytanie.
@@ -38,7 +38,7 @@ Odpowiedź: [Bezpośrednia, zwięzła odpowiedź]
 
 ## 2. Jak Powinny Powstawać Pary QA? (Sztywne Definicje i Reguły)
 
-Proces generowania, realizowany przez skrypt [gen_qa.py](file:///d:/MGR_2026/x_Dastaset_pipeline/3.Qa/gen_qa.py), podlega rygorystycznym ograniczeniom. Standard jakości jest definiowany przez funkcję [stworz_prompt_generujacy](file:///d:/MGR_2026/x_Dastaset_pipeline/3.Qa/gen_qa.py#L140).
+Proces generowania, realizowany przez skrypt [gen_qa.py](file:///d:/MGR_2026/Dastaset_pipeline/3.Qa/gen_qa.py), podlega rygorystycznym ograniczeniom. Standard jakości jest definiowany przez funkcję [stworz_prompt_generujacy](file:///d:/MGR_2026/Dastaset_pipeline/3.Qa/gen_qa.py#L140).
 
 ### A. Pary Merytoryczne (Precyzja Inżynieryjna)
 Pary te testują wiedzę zawartą bezpośrednio w kryteriach akceptacji i badają: reguły biznesowe, walidację danych, autoryzację ról i obsługę wyjątków.
@@ -91,13 +91,13 @@ Odpowiedzi w zbiorze danych muszą być wolne od tzw. "slopu" – lania wody i z
 
 - **Limit długości:** Odpowiedź merytoryczna musi być. Docelowo odpowiedź nie powinna przekraczać 50 słów, ale najważniejsze jest to aby nie było w niej żadnego slopu oraz zbędnych informacji. Odpowiedź powinna być maksymalnie zwięzła i konkretna, unikaj kwiecistych sformułowań.  
 - **Brak wstępów:** Odpowiedź musi zaczynać się bezpośrednio od merytorycznego faktu. Niedozwolone są wstępy takie jak: *„Na podstawie dostarczonego fragmentu...”*, *„Zgodnie z wymaganiem...”*, *„Jak wskazuje kontekst...”*.
-- **Programowa eliminacja slopu:** W funkcji [oczysc_i_waliduj_odpowiedz](file:///d:/MGR_2026/x_Dastaset_pipeline/3.Qa/gen_qa.py#L314) zdefiniowano wyrażenia regularne usuwające automatycznie takie zwroty wprowadzające, dbając jednocześnie o zachowanie poprawnej wielkości pierwszej litery po modyfikacji.
+- **Programowa eliminacja slopu:** W funkcji [oczysc_i_waliduj_odpowiedz](file:///d:/MGR_2026/Dastaset_pipeline/3.Qa/gen_qa.py#L314) zdefiniowano wyrażenia regularne usuwające automatycznie takie zwroty wprowadzające, dbając jednocześnie o zachowanie poprawnej wielkości pierwszej litery po modyfikacji.
 
 ---
 
 ## 5. Automatyczna Kontrola Jakości (Filtry Programowe)
 
-W skrypcie [gen_qa.py](file:///d:/MGR_2026/x_Dastaset_pipeline/3.Qa/gen_qa.py) zaimplementowano filtry walidujące w funkcji [oczysc_i_waliduj_odpowiedz](file:///d:/MGR_2026/x_Dastaset_pipeline/3.Qa/gen_qa.py#L314). Powodują one odrzucenie pary QA, jeśli:
+W skrypcie [gen_qa.py](file:///d:/MGR_2026/Dastaset_pipeline/3.Qa/gen_qa.py) zaimplementowano filtry walidujące w funkcji [oczysc_i_waliduj_odpowiedz](file:///d:/MGR_2026/Dastaset_pipeline/3.Qa/gen_qa.py#L314). Powodują one odrzucenie pary QA, jeśli:
 
 | Nazwa Filtru | Reguła Walidacji | Powód Odrzucenia |
 | :--- | :--- | :--- |
@@ -110,12 +110,12 @@ W skrypcie [gen_qa.py](file:///d:/MGR_2026/x_Dastaset_pipeline/3.Qa/gen_qa.py) z
 
 ## 6. Proces Deduplikacji (Indeks Jaccarda)
 
-Aby zapobiec zjawisku wycieku danych (data leakage) oraz powtarzaniu tych samych pytań w zbiorze treningowym, po generacji uruchamiany jest skrypt [delete_duplitactes.py](file:///d:/MGR_2026/x_Dastaset_pipeline/3.Qa/delete_duplitactes.py).
+Aby zapobiec zjawisku wycieku danych (data leakage) oraz powtarzaniu tych samych pytań w zbiorze treningowym, po generacji uruchamiany jest skrypt [delete_duplitactes.py](file:///d:/MGR_2026/Dastaset_pipeline/3.Qa/delete_duplitactes.py).
 
-### Algorytm Deduplikacji ([deduplikuj_bloki](file:///d:/MGR_2026/x_Dastaset_pipeline/3.Qa/delete_duplitactes.py#L87)):
-1. Każda para QA jest dzielona na blok. Wyodrębniany jest z niego sam tekst pytania za pomocą funkcji [wyodrebnij_pytanie](file:///d:/MGR_2026/x_Dastaset_pipeline/3.Qa/delete_duplitactes.py#L65).
-2. Tekst pytania jest normalizowany w funkcji [normalizuj](file:///d:/MGR_2026/x_Dastaset_pipeline/3.Qa/delete_duplitactes.py#L73) (zamiana na małe litery, usunięcie znaków interpunkcyjnych, podział na słowa i zamiana w unikalny zbiór słów/tokenów).
-3. Dla każdego nowego pytania wyliczane jest podobieństwo do pytań już zaakceptowanych za pomocą miary **Jaccarda** w funkcji [jaccard](file:///d:/MGR_2026/x_Dastaset_pipeline/3.Qa/delete_duplitactes.py#L80):
+### Algorytm Deduplikacji ([deduplikuj_bloki](file:///d:/MGR_2026/Dastaset_pipeline/3.Qa/delete_duplitactes.py#L87)):
+1. Każda para QA jest dzielona na blok. Wyodrębniany jest z niego sam tekst pytania za pomocą funkcji [wyodrebnij_pytanie](file:///d:/MGR_2026/Dastaset_pipeline/3.Qa/delete_duplitactes.py#L65).
+2. Tekst pytania jest normalizowany w funkcji [normalizuj](file:///d:/MGR_2026/Dastaset_pipeline/3.Qa/delete_duplitactes.py#L73) (zamiana na małe litery, usunięcie znaków interpunkcyjnych, podział na słowa i zamiana w unikalny zbiór słów/tokenów).
+3. Dla każdego nowego pytania wyliczane jest podobieństwo do pytań już zaakceptowanych za pomocą miary **Jaccarda** w funkcji [jaccard](file:///d:/MGR_2026/Dastaset_pipeline/3.Qa/delete_duplitactes.py#L80):
    $$J(A, B) = \frac{|A \cap B|}{|A \cup B|}$$
 4. **Próg podziału (Threshold):** Przyjęto próg podobieństwa **`PROG_JACCARD = 0.75`**.
 5. Jeśli podobieństwo $J(A, B) \ge 0.75$, pytanie uznawane jest za duplikat semantyczny, a cała para QA zostaje bezpowrotnie usunięta ze zbioru danych.

@@ -1,8 +1,8 @@
 # Raport Porównawczy: `opieka.pdf` (v1) vs `opieka_v2.pdf` (v2)
 
 Niniejszy raport zawiera szczegółową analizę różnic semantycznych, funkcjonalnych i technicznych pomiędzy surowymi dokumentami Opisu Przedmiotu Zamówienia (OPZ):
-1. **[opieka.pdf](file:///d:/MGR_2026/x_Dastaset_pipeline/1.pdf/data/opieka.pdf)** – wersja podstawowa (HIS + EOD)
-2. **[opieka_v2.pdf](file:///d:/MGR_2026/x_Dastaset_pipeline/1.pdf/data/opieka_v2.pdf)** – wersja rozszerzona (HIS + ERP + EOD)
+1. **[opieka.pdf](file:///d:/MGR_2026/Dastaset_pipeline/1.pdf/data/opieka.pdf)** – wersja podstawowa (HIS + EOD)
+2. **[opieka_v2.pdf](file:///d:/MGR_2026/Dastaset_pipeline/1.pdf/data/opieka_v2.pdf)** – wersja rozszerzona (HIS + ERP + EOD)
 
 ---
 
@@ -56,7 +56,7 @@ Ze względu na specyfikę pracy działów administracyjnych, warunki serwisu dla
 
 ## 3. Dlaczego Skrypt `generate_req.py` Wygeneruje Inne Pliki?
 
-Uruchomienie skryptu [generate_req.py](file:///d:/MGR_2026/x_Dastaset_pipeline/2.requirements/generate_req.py) na obu plikach da diametralnie inne wyniki z powodów architektonicznych:
+Uruchomienie skryptu [generate_req.py](file:///d:/MGR_2026/Dastaset_pipeline/2.requirements/generate_req.py) na obu plikach da diametralnie inne wyniki z powodów architektonicznych:
 
 1. **Efekt Przesunięcia Chunków (Chunking Shift)**:
    Tekst jest dzielony na segmenty przybliżonej długości na podstawie całkowitej liczby stron ($Strony \times 3$). Ponieważ wersja v1 ma 77 stron (231 chunków), a wersja v2 ma 99 stron (296 chunków), granice podziału zdań wypadną w zupełnie innych miejscach. LLM otrzyma inne fragmenty w promptach wejściowych, co zmieni formę i podział historyjek użytkownika, nawet dla w 100% identycznych rozdziałów (np. Izba Przyjęć).

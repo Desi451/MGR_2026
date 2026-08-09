@@ -1,8 +1,8 @@
 2026-05-23 18:36:31,980 [INFO] === Pipeline QA: domena 'uokik' ===
 2026-05-23 18:36:31,980 [INFO] Model: gpt-3.5-turbo | Temperatura: 1.0
-2026-05-23 18:36:31,980 [INFO] Wejście:  d:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
-2026-05-23 18:36:31,980 [INFO] Wyjście:  d:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
-2026-05-23 18:36:32,221 [INFO] Przetwarzam plik JSON: d:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-05-23 18:36:31,980 [INFO] Wejście:  d:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-05-23 18:36:31,980 [INFO] Wyjście:  d:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
+2026-05-23 18:36:32,221 [INFO] Przetwarzam plik JSON: d:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
 2026-05-23 18:36:32,226 [INFO] 
 Znaleziono 5 fragmentów do przetworzenia.
 
@@ -20,13 +20,13 @@ Znaleziono 5 fragmentów do przetworzenia.
 2026-05-23 18:37:05,148 [INFO]   Par QA wygenerowanych:          13
 2026-05-23 18:37:05,149 [INFO]   Błędów parsowania par:          0
 2026-05-23 18:37:05,149 [INFO]   Błędów API:                     0
-2026-05-23 18:37:05,149 [INFO]   Dane zapisano do: d:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
+2026-05-23 18:37:05,149 [INFO]   Dane zapisano do: d:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
 2026-05-23 18:37:05,149 [INFO] ============================================================
 2026-05-23 18:41:28,010 [INFO] === Pipeline QA: domena 'uokik' ===
 2026-05-23 18:41:28,011 [INFO] Model: gpt-3.5-turbo | Temperatura: 1.0
-2026-05-23 18:41:28,011 [INFO] Wejście:  d:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
-2026-05-23 18:41:28,011 [INFO] Wyjście:  d:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
-2026-05-23 18:41:28,253 [INFO] Przetwarzam plik JSON: d:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-05-23 18:41:28,011 [INFO] Wejście:  d:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-05-23 18:41:28,011 [INFO] Wyjście:  d:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
+2026-05-23 18:41:28,253 [INFO] Przetwarzam plik JSON: d:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
 2026-05-23 18:41:28,261 [INFO] 
 Znaleziono 5 fragmentów do przetworzenia.
 
@@ -44,13 +44,13 @@ Znaleziono 5 fragmentów do przetworzenia.
 2026-05-23 18:41:55,595 [INFO]   Par QA wygenerowanych:          15
 2026-05-23 18:41:55,595 [INFO]   Błędów parsowania par:          0
 2026-05-23 18:41:55,595 [INFO]   Błędów API:                     0
-2026-05-23 18:41:55,595 [INFO]   Dane zapisano do: d:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
+2026-05-23 18:41:55,595 [INFO]   Dane zapisano do: d:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
 2026-05-23 18:41:55,595 [INFO] ============================================================
 2026-05-23 18:50:21,208 [INFO] === Pipeline QA: domena 'uokik' ===
 2026-05-23 18:50:21,208 [INFO] Model: gpt-3.5-turbo | Temperatura: 1.0
-2026-05-23 18:50:21,209 [INFO] Wejście:  d:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
-2026-05-23 18:50:21,209 [INFO] Wyjście:  d:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
-2026-05-23 18:50:21,447 [INFO] Przetwarzam plik JSON: d:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-05-23 18:50:21,209 [INFO] Wejście:  d:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-05-23 18:50:21,209 [INFO] Wyjście:  d:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
+2026-05-23 18:50:21,447 [INFO] Przetwarzam plik JSON: d:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
 2026-05-23 18:50:21,456 [INFO] 
 Znaleziono 5 fragmentów do przetworzenia.
 
@@ -68,13 +68,13 @@ Znaleziono 5 fragmentów do przetworzenia.
 2026-05-23 18:50:46,084 [INFO]   Par QA wygenerowanych:          13
 2026-05-23 18:50:46,085 [INFO]   Błędów parsowania par:          0
 2026-05-23 18:50:46,085 [INFO]   Błędów API:                     0
-2026-05-23 18:50:46,085 [INFO]   Dane zapisano do: d:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
+2026-05-23 18:50:46,085 [INFO]   Dane zapisano do: d:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
 2026-05-23 18:50:46,085 [INFO] ============================================================
 2026-05-23 18:53:30,959 [INFO] === Pipeline QA: domena 'uokik' ===
 2026-05-23 18:53:30,959 [INFO] Model: gpt-3.5-turbo | Temperatura: 1.0
-2026-05-23 18:53:30,959 [INFO] Wejście:  d:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
-2026-05-23 18:53:30,960 [INFO] Wyjście:  d:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
-2026-05-23 18:53:31,199 [INFO] Przetwarzam plik JSON: d:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-05-23 18:53:30,959 [INFO] Wejście:  d:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-05-23 18:53:30,960 [INFO] Wyjście:  d:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
+2026-05-23 18:53:31,199 [INFO] Przetwarzam plik JSON: d:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
 2026-05-23 18:53:31,208 [INFO] 
 Znaleziono 488 fragmentów do przetworzenia.
 
@@ -623,13 +623,13 @@ Znaleziono 488 fragmentów do przetworzenia.
 2026-05-23 19:32:24,452 [INFO]   Par QA wygenerowanych:          1401
 2026-05-23 19:32:24,452 [INFO]   Błędów parsowania par:          1
 2026-05-23 19:32:24,452 [INFO]   Błędów API:                     0
-2026-05-23 19:32:24,452 [INFO]   Dane zapisano do: d:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
+2026-05-23 19:32:24,452 [INFO]   Dane zapisano do: d:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
 2026-05-23 19:32:24,452 [INFO] ============================================================
 2026-05-23 23:02:12,789 [INFO] === Pipeline QA: domena 'uokik' ===
 2026-05-23 23:02:12,789 [INFO] Model: gpt-3.5-turbo | Temperatura: 1.0
-2026-05-23 23:02:12,789 [INFO] Wejście:  d:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
-2026-05-23 23:02:12,789 [INFO] Wyjście:  d:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
-2026-05-23 23:02:13,043 [INFO] Przetwarzam plik JSON: d:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-05-23 23:02:12,789 [INFO] Wejście:  d:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-05-23 23:02:12,789 [INFO] Wyjście:  d:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
+2026-05-23 23:02:13,043 [INFO] Przetwarzam plik JSON: d:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
 2026-05-23 23:02:13,079 [INFO] 
 Znaleziono 488 fragmentów do przetworzenia.
 
@@ -644,9 +644,9 @@ Znaleziono 488 fragmentów do przetworzenia.
 2026-05-23 23:03:03,309 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
 2026-05-23 23:03:17,548 [INFO] === Pipeline QA: domena 'uokik' ===
 2026-05-23 23:03:17,548 [INFO] Model: gpt-3.5-turbo | Temperatura: 1.0
-2026-05-23 23:03:17,548 [INFO] Wejście:  d:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
-2026-05-23 23:03:17,548 [INFO] Wyjście:  d:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
-2026-05-23 23:03:17,802 [INFO] Przetwarzam plik JSON: d:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-05-23 23:03:17,548 [INFO] Wejście:  d:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-05-23 23:03:17,548 [INFO] Wyjście:  d:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
+2026-05-23 23:03:17,802 [INFO] Przetwarzam plik JSON: d:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
 2026-05-23 23:03:17,810 [INFO] 
 Znaleziono 488 fragmentów do przetworzenia.
 
@@ -1202,13 +1202,13 @@ Znaleziono 488 fragmentów do przetworzenia.
 2026-05-23 23:46:35,785 [INFO]   Par QA wygenerowanych:          1944
 2026-05-23 23:46:35,785 [INFO]   Błędów parsowania par:          0
 2026-05-23 23:46:35,785 [INFO]   Błędów API:                     0
-2026-05-23 23:46:35,785 [INFO]   Dane zapisano do: d:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
+2026-05-23 23:46:35,785 [INFO]   Dane zapisano do: d:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
 2026-05-23 23:46:35,785 [INFO] ============================================================
 2026-05-26 22:57:57,392 [INFO] === Pipeline QA: domena 'uokik' ===
 2026-05-26 22:57:57,401 [INFO] Model generacji: gpt-4o-mini | Temperatura: 1.0
-2026-05-26 22:57:57,401 [INFO] Wejście:  d:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
-2026-05-26 22:57:57,401 [INFO] Wyjście:  d:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
-2026-05-26 22:57:57,659 [INFO] Przetwarzam plik JSON: d:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-05-26 22:57:57,401 [INFO] Wejście:  d:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-05-26 22:57:57,401 [INFO] Wyjście:  d:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
+2026-05-26 22:57:57,659 [INFO] Przetwarzam plik JSON: d:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
 2026-05-26 22:57:57,669 [INFO] 
 Znaleziono 488 fragmentów do przetworzenia.
 
@@ -1216,9 +1216,9 @@ Znaleziono 488 fragmentów do przetworzenia.
 2026-05-26 22:58:10,079 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
 2026-05-26 22:58:38,053 [INFO] === Pipeline QA: domena 'uokik' ===
 2026-05-26 22:58:38,053 [INFO] Model generacji: gpt-4o-mini | Temperatura: 1.0
-2026-05-26 22:58:38,054 [INFO] Wejście:  d:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
-2026-05-26 22:58:38,054 [INFO] Wyjście:  d:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
-2026-05-26 22:58:38,312 [INFO] Przetwarzam plik JSON: d:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-05-26 22:58:38,054 [INFO] Wejście:  d:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-05-26 22:58:38,054 [INFO] Wyjście:  d:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
+2026-05-26 22:58:38,312 [INFO] Przetwarzam plik JSON: d:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
 2026-05-26 22:58:38,321 [INFO] 
 Znaleziono 758 fragmentów do przetworzenia.
 
@@ -2094,13 +2094,13 @@ Znaleziono 758 fragmentów do przetworzenia.
 2026-05-27 00:27:35,447 [INFO]   Par QA wygenerowanych:          3925
 2026-05-27 00:27:35,447 [INFO]   Błędów parsowania par:          0
 2026-05-27 00:27:35,447 [INFO]   Błędów API:                     0
-2026-05-27 00:27:35,448 [INFO]   Dane zapisano do: d:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
+2026-05-27 00:27:35,448 [INFO]   Dane zapisano do: d:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
 2026-05-27 00:27:35,448 [INFO] ============================================================
 2026-06-06 17:28:09,983 [INFO] === Pipeline QA: domena 'uokik' ===
 2026-06-06 17:28:09,983 [INFO] Model generacji: gpt-4o-mini | Temperatura: 1.0
-2026-06-06 17:28:09,983 [INFO] Wejście:  D:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
-2026-06-06 17:28:09,983 [INFO] Wyjście:  D:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
-2026-06-06 17:28:10,200 [INFO] Przetwarzam plik JSON: D:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-06-06 17:28:09,983 [INFO] Wejście:  D:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-06-06 17:28:09,983 [INFO] Wyjście:  D:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
+2026-06-06 17:28:10,200 [INFO] Przetwarzam plik JSON: D:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
 2026-06-06 17:28:10,211 [INFO] 
 Znaleziono 253 fragmentów do przetworzenia.
 
@@ -2112,9 +2112,9 @@ Pytanie rejekcyjne: Jakie technologie są używane do implementacji panelu admin
 Odpowiedź: Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'
 2026-06-06 17:28:52,143 [INFO] === Pipeline QA: domena 'uokik' ===
 2026-06-06 17:28:52,143 [INFO] Model generacji: gpt-4o-mini | Temperatura: 1.0
-2026-06-06 17:28:52,143 [INFO] Wejście:  D:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
-2026-06-06 17:28:52,143 [INFO] Wyjście:  D:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
-2026-06-06 17:28:52,377 [INFO] Przetwarzam plik JSON: D:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-06-06 17:28:52,143 [INFO] Wejście:  D:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
+2026-06-06 17:28:52,143 [INFO] Wyjście:  D:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
+2026-06-06 17:28:52,377 [INFO] Przetwarzam plik JSON: D:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_uokik.json
 2026-06-06 17:28:52,387 [INFO] 
 Znaleziono 253 fragmentów do przetworzenia.
 
@@ -2585,13 +2585,13 @@ Odpowiedź: Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'
 2026-06-06 18:02:07,138 [INFO]   Par QA wygenerowanych:          1439
 2026-06-06 18:02:07,138 [INFO]   Błędów parsowania par:          0
 2026-06-06 18:02:07,139 [INFO]   Błędów API:                     0
-2026-06-06 18:02:07,139 [INFO]   Dane zapisano do: D:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
+2026-06-06 18:02:07,139 [INFO]   Dane zapisano do: D:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
 2026-06-06 18:02:07,139 [INFO] ============================================================
 2026-06-06 22:13:35,894 [INFO] === Pipeline QA: domena 'rynek' ===
 2026-06-06 22:13:35,895 [INFO] Model generacji: gpt-4o-mini | Temperatura: 1.0
-2026-06-06 22:13:35,895 [INFO] Wejście:  d:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_rynek.json
-2026-06-06 22:13:35,895 [INFO] Wyjście:  d:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_rynek.txt
-2026-06-06 22:13:36,131 [INFO] Przetwarzam plik JSON: d:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_rynek.json
+2026-06-06 22:13:35,895 [INFO] Wejście:  d:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_rynek.json
+2026-06-06 22:13:35,895 [INFO] Wyjście:  d:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_rynek.txt
+2026-06-06 22:13:36,131 [INFO] Przetwarzam plik JSON: d:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_rynek.json
 2026-06-06 22:13:36,145 [INFO] 
 Znaleziono 620 fragmentów do przetworzenia.
 
@@ -3767,13 +3767,13 @@ Odpowiedź: Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'
 2026-06-06 23:29:53,822 [INFO]   Par QA wygenerowanych:          3551
 2026-06-06 23:29:53,822 [INFO]   Błędów parsowania par:          0
 2026-06-06 23:29:53,822 [INFO]   Błędów API:                     0
-2026-06-06 23:29:53,822 [INFO]   Dane zapisano do: d:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_rynek.txt
+2026-06-06 23:29:53,822 [INFO]   Dane zapisano do: d:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_rynek.txt
 2026-06-06 23:29:53,822 [INFO] ============================================================
 2026-06-11 19:52:17,139 [INFO] === Pipeline QA: domena 'opieka' ===
 2026-06-11 19:52:17,140 [INFO] Model generacji: gpt-4o-mini | Temperatura: 1.0
-2026-06-11 19:52:17,140 [INFO] Wejście:  D:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_opieka.json
-2026-06-11 19:52:17,140 [INFO] Wyjście:  D:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_opieka.txt
-2026-06-11 19:52:17,378 [INFO] Przetwarzam plik JSON: D:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_opieka.json
+2026-06-11 19:52:17,140 [INFO] Wejście:  D:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_opieka.json
+2026-06-11 19:52:17,140 [INFO] Wyjście:  D:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_opieka.txt
+2026-06-11 19:52:17,378 [INFO] Przetwarzam plik JSON: D:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_opieka.json
 2026-06-11 19:52:17,398 [INFO] 
 Znaleziono 1071 fragmentów do przetworzenia.
 
@@ -5689,13 +5689,13 @@ Odpowiedź: Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'
 2026-06-11 22:23:12,883 [INFO]   Par QA wygenerowanych:          6208
 2026-06-11 22:23:12,883 [INFO]   Błędów parsowania par:          0
 2026-06-11 22:23:12,883 [INFO]   Błędów API:                     0
-2026-06-11 22:23:12,883 [INFO]   Dane zapisano do: D:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_opieka.txt
+2026-06-11 22:23:12,883 [INFO]   Dane zapisano do: D:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_opieka.txt
 2026-06-11 22:23:12,883 [INFO] ============================================================
 2026-07-16 15:42:02,004 [INFO] === Pipeline QA: domena 'opieka_v2' ===
 2026-07-16 15:42:02,015 [INFO] Model generacji: gpt-4o-mini | Temperatura: 1.0
-2026-07-16 15:42:02,015 [INFO] Wejście:  D:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_opieka_v2.json
-2026-07-16 15:42:02,015 [INFO] Wyjście:  D:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_opieka_v2.txt
-2026-07-16 15:42:02,325 [INFO] Przetwarzam plik JSON: D:\MGR_2026\x_Dastaset_pipeline\3.Qa\..\2.requirements\output\req_opieka_v2.json
+2026-07-16 15:42:02,015 [INFO] Wejście:  D:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_opieka_v2.json
+2026-07-16 15:42:02,015 [INFO] Wyjście:  D:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_opieka_v2.txt
+2026-07-16 15:42:02,325 [INFO] Przetwarzam plik JSON: D:\MGR_2026\Dastaset_pipeline\3.Qa\..\2.requirements\output\req_opieka_v2.json
 2026-07-16 15:42:02,386 [INFO] 
 Znaleziono 1382 fragmentów do przetworzenia.
 
@@ -8261,5 +8261,5 @@ Odpowiedź: Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'
 2026-07-16 18:58:45,575 [INFO]   Par QA wygenerowanych:          7976
 2026-07-16 18:58:45,575 [INFO]   Błędów parsowania par:          0
 2026-07-16 18:58:45,575 [INFO]   Błędów API:                     0
-2026-07-16 18:58:45,575 [INFO]   Dane zapisano do: D:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_opieka_v2.txt
+2026-07-16 18:58:45,575 [INFO]   Dane zapisano do: D:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_opieka_v2.txt
 2026-07-16 18:58:45,576 [INFO] ============================================================

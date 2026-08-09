@@ -1,4 +1,4 @@
-# Pipeline Tworzenia Datasetu Treningowo-Testowego (x_Dastaset_pipeline)
+# Pipeline Tworzenia Datasetu Treningowo-Testowego (Dastaset_pipeline)
 
 Niniejszy dokument opisuje architekturę oraz poszczególne etapy 5-fazowego, zautomatyzowanego potoku (pipeline) służącego do konwersji surowych dokumentów przetargowych (PDF) w ustrukturyzowany dataset treningowy i testowy (format JSONL). Surowe dokumenty PDF (np. OPZ — Opis Przedmiotu Zamówienia) stanowią jedynie **bazę wejściową (seed)** — pipeline celowo rozbudowuje i augmentuje materiał źródłowy za pomocą generacji LLM, tworząc bogaty zbiór wymagań funkcjonalnych i par QA o jakości znacznie wykraczającej poza oryginalny tekst.
 

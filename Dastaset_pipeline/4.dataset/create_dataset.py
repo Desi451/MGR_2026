@@ -6,7 +6,7 @@ import logging
 import argparse
 from tqdm import tqdm  # type: ignore
 
-# run: python D:\MGR_2026\x_Dastaset_pipeline\4.dataset\create_dataset.py uokik
+# run: python D:\MGR_2026\Dastaset_pipeline\4.dataset\create_dataset.py uokik
 
 # --- Konfiguracja ---
 KATALOG_BAZOWY = os.path.dirname(__file__)

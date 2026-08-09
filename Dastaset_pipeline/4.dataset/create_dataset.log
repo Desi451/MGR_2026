@@ -41,13 +41,13 @@ Gotowe!
 2026-05-17 00:05:51,263 [INFO]   Min/Max odpowiedź:                 8/51 słów
 2026-05-17 00:05:51,264 [INFO] ============================================================
 2026-05-23 19:57:33,186 [INFO] === Create Dataset: domena 'uokik' ===
-2026-05-23 19:57:33,186 [INFO] Wejscie:  d:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt
-2026-05-23 19:57:33,189 [INFO] Wyjscie:  d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output/
-2026-05-23 19:57:33,192 [INFO] Wczytano plik: d:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt (934577 bajtów)
+2026-05-23 19:57:33,186 [INFO] Wejscie:  d:\MGR_2026\Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt
+2026-05-23 19:57:33,189 [INFO] Wyjscie:  d:\MGR_2026\Dastaset_pipeline\4.dataset\output/
+2026-05-23 19:57:33,192 [INFO] Wczytano plik: d:\MGR_2026\Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt (934577 bajtów)
 2026-05-23 19:57:33,229 [INFO] Wyekstrahowano 1403 par QA
-2026-05-23 19:57:33,237 [INFO]   JSONL (bez kontekstu): 1403 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl\dataset_uokik.jsonl
-2026-05-23 19:57:33,250 [INFO]   JSONL (z kontekstem): 1403 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_uokik_with_ctx.jsonl
-2026-05-23 19:57:33,252 [INFO]   TXT: 1403 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\txt\dataset_uokik_cleaned.txt
+2026-05-23 19:57:33,237 [INFO]   JSONL (bez kontekstu): 1403 par -> d:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl\dataset_uokik.jsonl
+2026-05-23 19:57:33,250 [INFO]   JSONL (z kontekstem): 1403 par -> d:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_uokik_with_ctx.jsonl
+2026-05-23 19:57:33,252 [INFO]   TXT: 1403 par -> d:\MGR_2026\Dastaset_pipeline\4.dataset\output\txt\dataset_uokik_cleaned.txt
 2026-05-23 19:57:33,254 [INFO] 
 2026-05-23 19:57:33,254 [INFO] ============================================================
 2026-05-23 19:57:33,254 [INFO] RAPORT JAKOSCIOWY DATASETU
@@ -62,13 +62,13 @@ Gotowe!
 2026-05-23 19:57:33,254 [INFO] 
 Gotowe!
 2026-05-23 23:48:11,414 [INFO] === Create Dataset: domena 'uokik' ===
-2026-05-23 23:48:11,421 [INFO] Wejscie:  d:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt
-2026-05-23 23:48:11,421 [INFO] Wyjscie:  d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output/
-2026-05-23 23:48:11,421 [INFO] Wczytano plik: d:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt (1310326 bajtów)
+2026-05-23 23:48:11,421 [INFO] Wejscie:  d:\MGR_2026\Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt
+2026-05-23 23:48:11,421 [INFO] Wyjscie:  d:\MGR_2026\Dastaset_pipeline\4.dataset\output/
+2026-05-23 23:48:11,421 [INFO] Wczytano plik: d:\MGR_2026\Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt (1310326 bajtów)
 2026-05-23 23:48:11,479 [INFO] Wyekstrahowano 1944 par QA
-2026-05-23 23:48:11,492 [INFO]   JSONL (bez kontekstu): 1944 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl\dataset_uokik.jsonl
-2026-05-23 23:48:11,512 [INFO]   JSONL (z kontekstem): 1944 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_uokik_with_ctx.jsonl
-2026-05-23 23:48:11,512 [INFO]   TXT: 1944 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\txt\dataset_uokik_cleaned.txt
+2026-05-23 23:48:11,492 [INFO]   JSONL (bez kontekstu): 1944 par -> d:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl\dataset_uokik.jsonl
+2026-05-23 23:48:11,512 [INFO]   JSONL (z kontekstem): 1944 par -> d:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_uokik_with_ctx.jsonl
+2026-05-23 23:48:11,512 [INFO]   TXT: 1944 par -> d:\MGR_2026\Dastaset_pipeline\4.dataset\output\txt\dataset_uokik_cleaned.txt
 2026-05-23 23:48:11,512 [INFO] 
 2026-05-23 23:48:11,512 [INFO] ============================================================
 2026-05-23 23:48:11,512 [INFO] RAPORT JAKOSCIOWY DATASETU
@@ -83,13 +83,13 @@ Gotowe!
 2026-05-23 23:48:11,512 [INFO] 
 Gotowe!
 2026-05-27 18:44:25,367 [INFO] === Create Dataset: domena 'uokik' ===
-2026-05-27 18:44:25,375 [INFO] Wejscie:  d:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt
-2026-05-27 18:44:25,376 [INFO] Wyjscie:  d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output/
-2026-05-27 18:44:25,389 [INFO] Wczytano plik: d:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt (2316971 bajtów)
+2026-05-27 18:44:25,375 [INFO] Wejscie:  d:\MGR_2026\Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt
+2026-05-27 18:44:25,376 [INFO] Wyjscie:  d:\MGR_2026\Dastaset_pipeline\4.dataset\output/
+2026-05-27 18:44:25,389 [INFO] Wczytano plik: d:\MGR_2026\Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt (2316971 bajtów)
 2026-05-27 18:44:25,478 [INFO] Wyekstrahowano 3925 par QA
-2026-05-27 18:44:25,501 [INFO]   JSONL (bez kontekstu): 3925 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl\dataset_uokik.jsonl
-2026-05-27 18:44:25,535 [INFO]   JSONL (z kontekstem): 3925 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_uokik_with_ctx.jsonl
-2026-05-27 18:44:25,540 [INFO]   TXT: 3925 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\txt\dataset_uokik_cleaned.txt
+2026-05-27 18:44:25,501 [INFO]   JSONL (bez kontekstu): 3925 par -> d:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl\dataset_uokik.jsonl
+2026-05-27 18:44:25,535 [INFO]   JSONL (z kontekstem): 3925 par -> d:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_uokik_with_ctx.jsonl
+2026-05-27 18:44:25,540 [INFO]   TXT: 3925 par -> d:\MGR_2026\Dastaset_pipeline\4.dataset\output\txt\dataset_uokik_cleaned.txt
 2026-05-27 18:44:25,544 [INFO] 
 2026-05-27 18:44:25,544 [INFO] ============================================================
 2026-05-27 18:44:25,544 [INFO] RAPORT JAKOSCIOWY DATASETU
@@ -104,13 +104,13 @@ Gotowe!
 2026-05-27 18:44:25,545 [INFO] 
 Gotowe!
 2026-06-06 18:31:26,579 [INFO] === Create Dataset: domena 'uokik' ===
-2026-06-06 18:31:26,579 [INFO] Wejscie:  d:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt
-2026-06-06 18:31:26,579 [INFO] Wyjscie:  d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output/
-2026-06-06 18:31:26,583 [INFO] Wczytano plik: d:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt (1355338 bajtów)
+2026-06-06 18:31:26,579 [INFO] Wejscie:  d:\MGR_2026\Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt
+2026-06-06 18:31:26,579 [INFO] Wyjscie:  d:\MGR_2026\Dastaset_pipeline\4.dataset\output/
+2026-06-06 18:31:26,583 [INFO] Wczytano plik: d:\MGR_2026\Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_uokik.txt (1355338 bajtów)
 2026-06-06 18:31:26,631 [INFO] Wyekstrahowano 1380 par QA
-2026-06-06 18:31:26,640 [INFO]   JSONL (bez kontekstu): 1380 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl\dataset_uokik.jsonl
-2026-06-06 18:31:26,656 [INFO]   JSONL (z kontekstem): 1380 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_uokik_with_ctx.jsonl
-2026-06-06 18:31:26,658 [INFO]   TXT: 1380 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\txt\dataset_uokik_cleaned.txt
+2026-06-06 18:31:26,640 [INFO]   JSONL (bez kontekstu): 1380 par -> d:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl\dataset_uokik.jsonl
+2026-06-06 18:31:26,656 [INFO]   JSONL (z kontekstem): 1380 par -> d:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_uokik_with_ctx.jsonl
+2026-06-06 18:31:26,658 [INFO]   TXT: 1380 par -> d:\MGR_2026\Dastaset_pipeline\4.dataset\output\txt\dataset_uokik_cleaned.txt
 2026-06-06 18:31:26,661 [INFO] 
 2026-06-06 18:31:26,661 [INFO] ============================================================
 2026-06-06 18:31:26,661 [INFO] RAPORT JAKOSCIOWY DATASETU
@@ -125,13 +125,13 @@ Gotowe!
 2026-06-06 18:31:26,662 [INFO] 
 Gotowe!
 2026-06-06 23:32:02,367 [INFO] === Create Dataset: domena 'rynek' ===
-2026-06-06 23:32:02,377 [INFO] Wejscie:  d:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_rynek.txt
-2026-06-06 23:32:02,377 [INFO] Wyjscie:  d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output/
-2026-06-06 23:32:02,386 [INFO] Wczytano plik: d:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_rynek.txt (3449565 bajtów)
+2026-06-06 23:32:02,377 [INFO] Wejscie:  d:\MGR_2026\Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_rynek.txt
+2026-06-06 23:32:02,377 [INFO] Wyjscie:  d:\MGR_2026\Dastaset_pipeline\4.dataset\output/
+2026-06-06 23:32:02,386 [INFO] Wczytano plik: d:\MGR_2026\Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_rynek.txt (3449565 bajtów)
 2026-06-06 23:32:02,476 [INFO] Wyekstrahowano 3551 par QA
-2026-06-06 23:32:02,499 [INFO]   JSONL (bez kontekstu): 3551 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl\dataset_rynek.jsonl
-2026-06-06 23:32:02,537 [INFO]   JSONL (z kontekstem): 3551 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_rynek_with_ctx.jsonl
-2026-06-06 23:32:02,543 [INFO]   TXT: 3551 par -> d:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\txt\dataset_rynek_cleaned.txt
+2026-06-06 23:32:02,499 [INFO]   JSONL (bez kontekstu): 3551 par -> d:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl\dataset_rynek.jsonl
+2026-06-06 23:32:02,537 [INFO]   JSONL (z kontekstem): 3551 par -> d:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_rynek_with_ctx.jsonl
+2026-06-06 23:32:02,543 [INFO]   TXT: 3551 par -> d:\MGR_2026\Dastaset_pipeline\4.dataset\output\txt\dataset_rynek_cleaned.txt
 2026-06-06 23:32:02,548 [INFO] 
 2026-06-06 23:32:02,548 [INFO] ============================================================
 2026-06-06 23:32:02,548 [INFO] RAPORT JAKOSCIOWY DATASETU
@@ -146,13 +146,13 @@ Gotowe!
 2026-06-06 23:32:02,549 [INFO] 
 Gotowe!
 2026-06-12 15:43:25,109 [INFO] === Create Dataset: domena 'opieka' ===
-2026-06-12 15:43:25,109 [INFO] Wejscie:  D:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_opieka.txt
-2026-06-12 15:43:25,109 [INFO] Wyjscie:  D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output/
-2026-06-12 15:43:25,139 [INFO] Wczytano plik: D:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_opieka.txt (6025391 bajtów)
+2026-06-12 15:43:25,109 [INFO] Wejscie:  D:\MGR_2026\Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_opieka.txt
+2026-06-12 15:43:25,109 [INFO] Wyjscie:  D:\MGR_2026\Dastaset_pipeline\4.dataset\output/
+2026-06-12 15:43:25,139 [INFO] Wczytano plik: D:\MGR_2026\Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_opieka.txt (6025391 bajtów)
 2026-06-12 15:43:25,593 [INFO] Wyekstrahowano 6208 par QA
-2026-06-12 15:43:25,686 [INFO]   JSONL (bez kontekstu): 6208 par -> D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl\dataset_opieka.jsonl
-2026-06-12 15:43:25,823 [INFO]   JSONL (z kontekstem): 6208 par -> D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_opieka_with_ctx.jsonl
-2026-06-12 15:43:25,846 [INFO]   TXT: 6208 par -> D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\txt\dataset_opieka_cleaned.txt
+2026-06-12 15:43:25,686 [INFO]   JSONL (bez kontekstu): 6208 par -> D:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl\dataset_opieka.jsonl
+2026-06-12 15:43:25,823 [INFO]   JSONL (z kontekstem): 6208 par -> D:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_opieka_with_ctx.jsonl
+2026-06-12 15:43:25,846 [INFO]   TXT: 6208 par -> D:\MGR_2026\Dastaset_pipeline\4.dataset\output\txt\dataset_opieka_cleaned.txt
 2026-06-12 15:43:25,861 [INFO] 
 2026-06-12 15:43:25,862 [INFO] ============================================================
 2026-06-12 15:43:25,862 [INFO] RAPORT JAKOSCIOWY DATASETU
@@ -167,13 +167,13 @@ Gotowe!
 2026-06-12 15:43:25,864 [INFO] 
 Gotowe!
 2026-07-16 19:30:02,522 [INFO] === Create Dataset: domena 'opieka_v2' ===
-2026-07-16 19:30:02,522 [INFO] Wejscie:  D:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_opieka_v2.txt
-2026-07-16 19:30:02,523 [INFO] Wyjscie:  D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output/
-2026-07-16 19:30:02,542 [INFO] Wczytano plik: D:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_opieka_v2.txt (7110535 bajtów)
+2026-07-16 19:30:02,522 [INFO] Wejscie:  D:\MGR_2026\Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_opieka_v2.txt
+2026-07-16 19:30:02,523 [INFO] Wyjscie:  D:\MGR_2026\Dastaset_pipeline\4.dataset\output/
+2026-07-16 19:30:02,542 [INFO] Wczytano plik: D:\MGR_2026\Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_opieka_v2.txt (7110535 bajtów)
 2026-07-16 19:30:02,744 [INFO] Wyekstrahowano 7308 par QA
-2026-07-16 19:30:02,790 [INFO]   JSONL (bez kontekstu): 7308 par -> D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl\dataset_opieka_v2.jsonl
-2026-07-16 19:30:02,866 [INFO]   JSONL (z kontekstem): 7308 par -> D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_opieka_v2_with_ctx.jsonl
-2026-07-16 19:30:02,877 [INFO]   TXT: 7308 par -> D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\txt\dataset_opieka_v2_cleaned.txt
+2026-07-16 19:30:02,790 [INFO]   JSONL (bez kontekstu): 7308 par -> D:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl\dataset_opieka_v2.jsonl
+2026-07-16 19:30:02,866 [INFO]   JSONL (z kontekstem): 7308 par -> D:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_opieka_v2_with_ctx.jsonl
+2026-07-16 19:30:02,877 [INFO]   TXT: 7308 par -> D:\MGR_2026\Dastaset_pipeline\4.dataset\output\txt\dataset_opieka_v2_cleaned.txt
 2026-07-16 19:30:02,887 [INFO] 
 2026-07-16 19:30:02,887 [INFO] ============================================================
 2026-07-16 19:30:02,887 [INFO] RAPORT JAKOSCIOWY DATASETU
@@ -188,13 +188,13 @@ Gotowe!
 2026-07-16 19:30:02,888 [INFO] 
 Gotowe!
 2026-07-16 19:37:00,386 [INFO] === Create Dataset: domena 'opieka_v2' ===
-2026-07-16 19:37:00,386 [INFO] Wejscie:  D:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_opieka_v2.txt
-2026-07-16 19:37:00,386 [INFO] Wyjscie:  D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output/
-2026-07-16 19:37:00,402 [INFO] Wczytano plik: D:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_opieka_v2.txt (7110535 bajtów)
+2026-07-16 19:37:00,386 [INFO] Wejscie:  D:\MGR_2026\Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_opieka_v2.txt
+2026-07-16 19:37:00,386 [INFO] Wyjscie:  D:\MGR_2026\Dastaset_pipeline\4.dataset\output/
+2026-07-16 19:37:00,402 [INFO] Wczytano plik: D:\MGR_2026\Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_opieka_v2.txt (7110535 bajtów)
 2026-07-16 19:37:00,570 [INFO] Wyekstrahowano 7308 par QA
-2026-07-16 19:37:00,625 [INFO]   JSONL (bez kontekstu): 7308 par -> D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl\dataset_opieka_v2.jsonl
-2026-07-16 19:37:00,718 [INFO]   JSONL (z kontekstem): 7308 par -> D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_opieka_v2_with_ctx.jsonl
-2026-07-16 19:37:00,731 [INFO]   TXT: 7308 par -> D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\txt\dataset_opieka_v2_cleaned.txt
+2026-07-16 19:37:00,625 [INFO]   JSONL (bez kontekstu): 7308 par -> D:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl\dataset_opieka_v2.jsonl
+2026-07-16 19:37:00,718 [INFO]   JSONL (z kontekstem): 7308 par -> D:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_opieka_v2_with_ctx.jsonl
+2026-07-16 19:37:00,731 [INFO]   TXT: 7308 par -> D:\MGR_2026\Dastaset_pipeline\4.dataset\output\txt\dataset_opieka_v2_cleaned.txt
 2026-07-16 19:37:00,741 [INFO] 
 2026-07-16 19:37:00,741 [INFO] ============================================================
 2026-07-16 19:37:00,741 [INFO] RAPORT JAKOSCIOWY DATASETU
@@ -209,13 +209,13 @@ Gotowe!
 2026-07-16 19:37:00,742 [INFO] 
 Gotowe!
 2026-07-16 19:37:18,644 [INFO] === Create Dataset: domena 'opieka' ===
-2026-07-16 19:37:18,644 [INFO] Wejscie:  D:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_opieka.txt
-2026-07-16 19:37:18,645 [INFO] Wyjscie:  D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output/
-2026-07-16 19:37:18,676 [INFO] Wczytano plik: D:\MGR_2026\x_Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_opieka.txt (6025391 bajtów)
+2026-07-16 19:37:18,644 [INFO] Wejscie:  D:\MGR_2026\Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_opieka.txt
+2026-07-16 19:37:18,645 [INFO] Wyjscie:  D:\MGR_2026\Dastaset_pipeline\4.dataset\output/
+2026-07-16 19:37:18,676 [INFO] Wczytano plik: D:\MGR_2026\Dastaset_pipeline\4.dataset\..\3.Qa\output\dataset_opieka.txt (6025391 bajtów)
 2026-07-16 19:37:18,821 [INFO] Wyekstrahowano 6208 par QA
-2026-07-16 19:37:18,865 [INFO]   JSONL (bez kontekstu): 6208 par -> D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl\dataset_opieka.jsonl
-2026-07-16 19:37:18,947 [INFO]   JSONL (z kontekstem): 6208 par -> D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_opieka_with_ctx.jsonl
-2026-07-16 19:37:18,957 [INFO]   TXT: 6208 par -> D:\MGR_2026\x_Dastaset_pipeline\4.dataset\output\txt\dataset_opieka_cleaned.txt
+2026-07-16 19:37:18,865 [INFO]   JSONL (bez kontekstu): 6208 par -> D:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl\dataset_opieka.jsonl
+2026-07-16 19:37:18,947 [INFO]   JSONL (z kontekstem): 6208 par -> D:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_opieka_with_ctx.jsonl
+2026-07-16 19:37:18,957 [INFO]   TXT: 6208 par -> D:\MGR_2026\Dastaset_pipeline\4.dataset\output\txt\dataset_opieka_cleaned.txt
 2026-07-16 19:37:18,965 [INFO] 
 2026-07-16 19:37:18,965 [INFO] ============================================================
 2026-07-16 19:37:18,965 [INFO] RAPORT JAKOSCIOWY DATASETU

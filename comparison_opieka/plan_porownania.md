@@ -1,10 +1,10 @@
 # Plan i Analiza Porównawcza: `opieka.pdf` vs `opieka_v2.pdf`
 
 Niniejszy dokument przedstawia plan i szczegółową analizę porównawczą zawartości tekstowej dwóch dokumentów specyfikacji przetargowej (OPZ):
-1. **[opieka.pdf](file:///d:/MGR_2026/x_Dastaset_pipeline/1.pdf/data/opieka.pdf)** (Wersja 1)
-2. **[opieka_v2.pdf](file:///d:/MGR_2026/x_Dastaset_pipeline/1.pdf/data/opieka_v2.pdf)** (Wersja 2)
+1. **[opieka.pdf](file:///d:/MGR_2026/Dastaset_pipeline/1.pdf/data/opieka.pdf)** (Wersja 1)
+2. **[opieka_v2.pdf](file:///d:/MGR_2026/Dastaset_pipeline/1.pdf/data/opieka_v2.pdf)** (Wersja 2)
 
-Oraz odpowiedź na pytanie, czy generowanie wymagań za pomocą skryptu **[generate_req.py](file:///d:/MGR_2026/x_Dastaset_pipeline/2.requirements/generate_req.py)** może dać dwa zupełnie inne pliki wynikowe.
+Oraz odpowiedź na pytanie, czy generowanie wymagań za pomocą skryptu **[generate_req.py](file:///d:/MGR_2026/Dastaset_pipeline/2.requirements/generate_req.py)** może dać dwa zupełnie inne pliki wynikowe.
 
 ---
 
@@ -56,7 +56,7 @@ Dodanie systemu ERP wymusiło podział i modyfikację warunków serwisu (strona 
 Wersja `opieka_v2.pdf` zawiera opis zupełnie nowych funkcjonalności ERP, które wygenerują setki dodatkowych wymagań (User Stories i Acceptance Criteria), których całkowicie brakuje w pliku `req_opieka.json`.
 
 ### B. Przesunięcie Granic Podziału Tekstu (Chunking Shift)
-Skrypt [PDF_to_txt.py](file:///d:/MGR_2026/x_Dastaset_pipeline/1.pdf/PDF_to_txt.py) dzieli tekst na części w zależności od liczby stron:
+Skrypt [PDF_to_txt.py](file:///d:/MGR_2026/Dastaset_pipeline/1.pdf/PDF_to_txt.py) dzieli tekst na części w zależności od liczby stron:
 $$\text{Liczba chunków} = \text{Strony} \times 3$$
 * Dla `opieka.pdf` (77 stron) daje to **231 chunków**.
 * Dla `opieka_v2.pdf` (99 stron) daje to **296 chunków**.
@@ -64,7 +64,7 @@ $$\text{Liczba chunków} = \text{Strony} \times 3$$
 Z powodu różnej liczby części, ten sam fragment tekstu (np. dotyczący Izby Przyjęć) trafi do zupełnie inaczej odciętych chunków. W rezultacie LLM otrzyma inne konteksty wejściowe, co zmusi go do wygenerowania innych historyjek i kryteriów akceptacji, nawet dla identycznych fragmentów HIS.
 
 ### C. Losowość Modelu (Stochastyczność)
-Skrypt [generate_req.py](file:///d:/MGR_2026/x_Dastaset_pipeline/2.requirements/generate_req.py) ma domyślnie ustawioną temperaturę **`1.0`** (`--temperatura 1.0`) oraz nie definiuje parametru `seed` dla API OpenAI. Oznacza to, że każde kolejne uruchomienie skryptu (nawet na tym samym pliku) da odmienne sformułowania i zestawy kryteriów akceptacji.
+Skrypt [generate_req.py](file:///d:/MGR_2026/Dastaset_pipeline/2.requirements/generate_req.py) ma domyślnie ustawioną temperaturę **`1.0`** (`--temperatura 1.0`) oraz nie definiuje parametru `seed` dla API OpenAI. Oznacza to, że każde kolejne uruchomienie skryptu (nawet na tym samym pliku) da odmienne sformułowania i zestawy kryteriów akceptacji.
 
 ### D. Filtr Anty-halucynacyjny
 Stochastyczne generowanie sprawia, że LLM może w niektórych próbach użyć zakazanych słów (np. "baza danych SQL", "Active Directory", "REST API"), co spowoduje odrzucenie całego wymagania przez funkcję `waliduj_wymaganie()`. W innym przebiegu LLM może opisać to bez zakazanych słów (np. "trwały magazyn danych"), i wymaganie przejdzie walidację. Zmienia to ostateczną liczbę i postać wymagań w pliku JSON.
@@ -74,11 +74,11 @@ Stochastyczne generowanie sprawia, że LLM może w niektórych próbach użyć z
 ## 4. Plan Przeprowadzenia i Weryfikacji Porównania (Comparison Workflow)
 
 1. **Przygotowanie środowiska i plików wejściowych**:
-   * Wygenerowano plik [opieka_v2.txt](file:///d:/MGR_2026/x_Dastaset_pipeline/1.pdf/output/opieka_v2.txt) (296 chunków) przy użyciu funkcji `process_pdf` z [PDF_to_txt.py](file:///d:/MGR_2026/x_Dastaset_pipeline/1.pdf/PDF_to_txt.py).
+   * Wygenerowano plik [opieka_v2.txt](file:///d:/MGR_2026/Dastaset_pipeline/1.pdf/output/opieka_v2.txt) (296 chunków) przy użyciu funkcji `process_pdf` z [PDF_to_txt.py](file:///d:/MGR_2026/Dastaset_pipeline/1.pdf/PDF_to_txt.py).
    * Utworzono katalog roboczy [comparison_opieka](file:///d:/MGR_2026/comparison_opieka/) do przechowywania danych analitycznych.
    
 2. **Generowanie Wymagań (opcjonalnie, z kontrolą kosztów)**:
-   * Aby porównać wygenerowane wymagania, należy uruchomić generator dla domeny `opieka_v2`. Ze względu na brak wpisu `opieka_v2` w słowniku `DOMENY` w [generate_req.py](file:///d:/MGR_2026/x_Dastaset_pipeline/2.requirements/generate_req.py), zaleca się tymczasową zmianę konfiguracji wejściowej lub uruchomienie z parametrami przekierowania wejścia/wyjścia.
+   * Aby porównać wygenerowane wymagania, należy uruchomić generator dla domeny `opieka_v2`. Ze względu na brak wpisu `opieka_v2` w słowniku `DOMENY` w [generate_req.py](file:///d:/MGR_2026/Dastaset_pipeline/2.requirements/generate_req.py), zaleca się tymczasową zmianę konfiguracji wejściowej lub uruchomienie z parametrami przekierowania wejścia/wyjścia.
    * *Rekomendacja:* Ustawienie temperatury na `0.0` celem zminimalizowania losowości LLM podczas testów porównawczych.
 
 3. **Weryfikacja różnic w plikach JSON**:

@@ -3,7 +3,7 @@
         "test_type": "RAG_EVALUATION",
         "model_tested": "d:/MGR_2026/model_training/bielik_new/model_uokik_v5",
         "base_model": "speakleash/Bielik-11B-v3.0-Instruct",
-        "dataset_questions": "d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_opieka_with_ctx.jsonl",
+        "dataset_questions": "d:/MGR_2026/Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_opieka_with_ctx.jsonl",
         "faiss_index": "d:/MGR_2026/RAG_NEW/opieka/preprocessing_faiss_index.bin",
         "doc_chunks_path": "d:/MGR_2026/RAG_NEW/opieka/preprocessing_doc_chunks.json",
         "top_k_retriever": 5,

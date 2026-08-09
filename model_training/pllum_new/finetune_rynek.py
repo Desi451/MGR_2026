@@ -25,7 +25,7 @@ PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 
 DATASET_PATH = os.getenv(
     "FINETUNE_DATASET_PATH",
-    os.path.join(PROJECT_ROOT, "x_Dastaset_pipeline", "4.dataset", "output", "jsonl_with_context", "dataset_rynek_with_ctx.jsonl")
+    os.path.join(PROJECT_ROOT, "Dastaset_pipeline", "4.dataset", "output", "jsonl_with_context", "dataset_rynek_with_ctx.jsonl")
 )
 OUTPUT_DIR = os.getenv(
     "FINETUNE_OUTPUT_DIR",

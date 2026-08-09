@@ -186,7 +186,7 @@ def main():
     import sys
     sys.path.append("d:/MGR_2026/model_training/eurollm_new")
     DOMAIN = "uokik"
-    DATASET_PATH = f"d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_{DOMAIN}_with_ctx.jsonl"
+    DATASET_PATH = f"d:/MGR_2026/Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_{DOMAIN}_with_ctx.jsonl"
     FAISS_INDEX_PATH = f"d:/MGR_2026/RAG_NEW/{DOMAIN}/preprocessing_faiss_index.bin"
     DOC_CHUNKS_PATH  = f"d:/MGR_2026/RAG_NEW/{DOMAIN}/preprocessing_doc_chunks.json"
     

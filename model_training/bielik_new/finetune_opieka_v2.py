@@ -25,7 +25,7 @@ BASE_MODEL = os.getenv(
 # Ścieżki projektu OPIEKA_V2
 DATASET_PATH = os.getenv(
     "FINETUNE_DATASET_PATH",
-    "d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_opieka_v2_with_ctx.jsonl"
+    "d:/MGR_2026/Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_opieka_v2_with_ctx.jsonl"
 )
 OUTPUT_DIR = os.getenv(
     "FINETUNE_OUTPUT_DIR",

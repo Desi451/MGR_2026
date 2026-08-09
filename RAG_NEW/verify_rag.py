@@ -27,17 +27,17 @@ DOMAIN_CONFIGS = {
     "uokik": {
         "chunks":   BASE_NEW / "uokik" / "preprocessing_doc_chunks.json",
         "index":    BASE_NEW / "uokik" / "preprocessing_faiss_index.bin",
-        "dataset":  Path("d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_uokik_with_ctx.jsonl"),
+        "dataset":  Path("d:/MGR_2026/Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_uokik_with_ctx.jsonl"),
     },
     "opieka": {
         "chunks":   BASE_NEW / "opieka" / "preprocessing_doc_chunks.json",
         "index":    BASE_NEW / "opieka" / "preprocessing_faiss_index.bin",
-        "dataset":  Path("d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_opieka_with_ctx.jsonl"),
+        "dataset":  Path("d:/MGR_2026/Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_opieka_with_ctx.jsonl"),
     },
     "rynek": {
         "chunks":   BASE_NEW / "rynek" / "preprocessing_doc_chunks.json",
         "index":    BASE_NEW / "rynek" / "preprocessing_faiss_index.bin",
-        "dataset":  Path("d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_rynek_with_ctx.jsonl"),
+        "dataset":  Path("d:/MGR_2026/Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_rynek_with_ctx.jsonl"),
     },
 }
 

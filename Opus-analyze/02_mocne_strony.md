@@ -4,7 +4,7 @@
 
 ## 1. Metodologicznie spójny, powtarzalny potok 5-fazowy
 
-Potok `x_Dastaset_pipeline/` ma jasno rozdzielone, numerowane etapy (1→5) z czytelnym
+Potok `Dastaset_pipeline/` ma jasno rozdzielone, numerowane etapy (1→5) z czytelnym
 kontraktem wejście/wyjście (zob. `01_flow_aplikacji.md`). Reprodukowalność wzmocniona
 stałym `seed=42` przy próbkowaniu i podziale train/val.
 

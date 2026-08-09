@@ -20,7 +20,7 @@ Przykłady usuniętych duplikatów (max 10):
 2026-06-06 18:30:42,268 [INFO]   9. Co się stanie, jeśli w formularzu nie wypełnię wszystkich wymaganych informacji?...
 2026-06-06 18:30:42,268 [INFO]   10. Kto jest uprawniony do otrzymywania notyfikacji o niskim stanie magazynowym?...
 2026-06-06 18:30:42,272 [INFO] 
-✅ Nadpisano plik: d:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
+✅ Nadpisano plik: d:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_uokik.txt
 2026-07-16 19:22:00,321 [INFO] === Deduplikacja: dataset_opieka_v2.txt ===
 2026-07-16 19:22:00,321 [INFO] Próg Jaccard: 0.75
 2026-07-16 19:22:00,340 [INFO] Bloków przed deduplikacją: 7976
@@ -43,4 +43,4 @@ Przykłady usuniętych duplikatów (max 10):
 2026-07-16 19:22:19,236 [INFO]   9. Jaki język programowania jest używany do implementacji systemu?...
 2026-07-16 19:22:19,236 [INFO]   10. Kto jest uprawniony do wprowadzania zmian w rodzajach dyżurów?...
 2026-07-16 19:22:19,269 [INFO] 
-✅ Nadpisano plik: D:\MGR_2026\x_Dastaset_pipeline\3.Qa\output\dataset_opieka_v2.txt
+✅ Nadpisano plik: D:\MGR_2026\Dastaset_pipeline\3.Qa\output\dataset_opieka_v2.txt

@@ -212,9 +212,9 @@
 2026-05-16 19:52:57,715 [INFO] ============================================================
 2026-05-23 14:25:23,759 [INFO] === Pipeline wymagań: domena 'uokik' ===
 2026-05-23 14:25:23,759 [INFO] Model: gpt-3.5-turbo | Temperatura: 1.0
-2026-05-23 14:25:23,759 [INFO] Wejście:  d:\MGR_2026\x_Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
-2026-05-23 14:25:23,759 [INFO] Wyjście:  d:\MGR_2026\x_Dastaset_pipeline\2.requirements\output\req_uokik.json
-2026-05-23 14:25:24,033 [INFO] Przetwarzam plik tekstowy: d:\MGR_2026\x_Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
+2026-05-23 14:25:23,759 [INFO] Wejście:  d:\MGR_2026\Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
+2026-05-23 14:25:23,759 [INFO] Wyjście:  d:\MGR_2026\Dastaset_pipeline\2.requirements\output\req_uokik.json
+2026-05-23 14:25:24,033 [INFO] Przetwarzam plik tekstowy: d:\MGR_2026\Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
 2026-05-23 14:25:24,058 [INFO] 
 📄 Znaleziono 117 fragmentów do przetworzenia.
 
@@ -234,17 +234,17 @@
 2026-05-23 14:26:44,062 [WARNING] [FILTR] Odrzucono wymaganie — wykryto termin techniczny: 'html' w: "Jako redaktor, chcę móc dodawać treści do modułów jak „Galeria zdjęć”, „FAQ” lub..."
 2026-05-23 14:28:27,283 [INFO] === Pipeline wymagań: domena 'uokik' ===
 2026-05-23 14:28:27,283 [INFO] Model: gpt-3.5-turbo | Temperatura: 1.0
-2026-05-23 14:28:27,283 [INFO] Wejście:  d:\MGR_2026\x_Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
-2026-05-23 14:28:27,283 [INFO] Wyjście:  d:\MGR_2026\x_Dastaset_pipeline\2.requirements\output\req_uokik.json
-2026-05-23 14:28:27,524 [INFO] Przetwarzam plik tekstowy: d:\MGR_2026\x_Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
+2026-05-23 14:28:27,283 [INFO] Wejście:  d:\MGR_2026\Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
+2026-05-23 14:28:27,283 [INFO] Wyjście:  d:\MGR_2026\Dastaset_pipeline\2.requirements\output\req_uokik.json
+2026-05-23 14:28:27,524 [INFO] Przetwarzam plik tekstowy: d:\MGR_2026\Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
 2026-05-23 14:28:27,533 [INFO] 
 📄 Znaleziono 117 fragmentów do przetworzenia.
 
 2026-05-23 14:28:41,956 [INFO] === Pipeline wymagań: domena 'uokik' ===
 2026-05-23 14:28:41,956 [INFO] Model: gpt-3.5-turbo | Temperatura: 1.0
-2026-05-23 14:28:41,956 [INFO] Wejście:  d:\MGR_2026\x_Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
-2026-05-23 14:28:41,956 [INFO] Wyjście:  d:\MGR_2026\x_Dastaset_pipeline\2.requirements\output\req_uokik.json
-2026-05-23 14:28:42,195 [INFO] Przetwarzam plik tekstowy: d:\MGR_2026\x_Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
+2026-05-23 14:28:41,956 [INFO] Wejście:  d:\MGR_2026\Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
+2026-05-23 14:28:41,956 [INFO] Wyjście:  d:\MGR_2026\Dastaset_pipeline\2.requirements\output\req_uokik.json
+2026-05-23 14:28:42,195 [INFO] Przetwarzam plik tekstowy: d:\MGR_2026\Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
 2026-05-23 14:28:42,205 [INFO] 
 📄 Znaleziono 117 fragmentów do przetworzenia.
 
@@ -404,13 +404,13 @@
 2026-05-23 14:42:11,519 [INFO]   ❌ Odrzuconych (filtr technologiczny/schemat): 7
 2026-05-23 14:42:11,521 [INFO]   ⚠️  Błędów parsowania JSON:        0
 2026-05-23 14:42:11,521 [INFO]   🔴 Błędów API:                     0
-2026-05-23 14:42:11,521 [INFO]   📁 Dane zapisano do: d:\MGR_2026\x_Dastaset_pipeline\2.requirements\output\req_uokik.json
+2026-05-23 14:42:11,521 [INFO]   📁 Dane zapisano do: d:\MGR_2026\Dastaset_pipeline\2.requirements\output\req_uokik.json
 2026-05-23 14:42:11,521 [INFO] ============================================================
 2026-05-23 17:18:53,359 [INFO] === Pipeline wymagań: domena 'uokik' ===
 2026-05-23 17:18:53,360 [INFO] Model: gpt-3.5-turbo | Temperatura: 1.0
-2026-05-23 17:18:53,360 [INFO] Wejście:  d:\MGR_2026\x_Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
-2026-05-23 17:18:53,360 [INFO] Wyjście:  d:\MGR_2026\x_Dastaset_pipeline\2.requirements\output\req_uokik.json
-2026-05-23 17:18:53,618 [INFO] Przetwarzam plik tekstowy: d:\MGR_2026\x_Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
+2026-05-23 17:18:53,360 [INFO] Wejście:  d:\MGR_2026\Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
+2026-05-23 17:18:53,360 [INFO] Wyjście:  d:\MGR_2026\Dastaset_pipeline\2.requirements\output\req_uokik.json
+2026-05-23 17:18:53,618 [INFO] Przetwarzam plik tekstowy: d:\MGR_2026\Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
 2026-05-23 17:18:53,633 [INFO] 
 📄 Znaleziono 117 fragmentów do przetworzenia.
 
@@ -575,13 +575,13 @@
 2026-05-23 17:32:08,471 [INFO]   ❌ Odrzuconych (filtr technologiczny/schemat): 12
 2026-05-23 17:32:08,471 [INFO]   ⚠️  Błędów parsowania JSON:        0
 2026-05-23 17:32:08,471 [INFO]   🔴 Błędów API:                     0
-2026-05-23 17:32:08,471 [INFO]   📁 Dane zapisano do: d:\MGR_2026\x_Dastaset_pipeline\2.requirements\output\req_uokik.json
+2026-05-23 17:32:08,471 [INFO]   📁 Dane zapisano do: d:\MGR_2026\Dastaset_pipeline\2.requirements\output\req_uokik.json
 2026-05-23 17:32:08,471 [INFO] ============================================================
 2026-05-26 22:26:31,087 [INFO] === Pipeline wymagań: domena 'uokik' ===
 2026-05-26 22:26:31,088 [INFO] Model generacji: gpt-4o-mini | Temperatura: 1.0
-2026-05-26 22:26:31,088 [INFO] Wejście:  d:\MGR_2026\x_Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
-2026-05-26 22:26:31,088 [INFO] Wyjście:  d:\MGR_2026\x_Dastaset_pipeline\2.requirements\output\req_uokik.json
-2026-05-26 22:26:31,392 [INFO] Przetwarzam plik tekstowy: d:\MGR_2026\x_Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
+2026-05-26 22:26:31,088 [INFO] Wejście:  d:\MGR_2026\Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
+2026-05-26 22:26:31,088 [INFO] Wyjście:  d:\MGR_2026\Dastaset_pipeline\2.requirements\output\req_uokik.json
+2026-05-26 22:26:31,392 [INFO] Przetwarzam plik tekstowy: d:\MGR_2026\Dastaset_pipeline\2.requirements\..\1.pdf\output\uokik.txt
 2026-05-26 22:26:31,428 [INFO] 
 📄 Znaleziono 117 fragmentów do przetworzenia.
 
@@ -741,13 +741,13 @@
 2026-05-26 22:44:56,903 [INFO]   ❌ Odrzuconych (filtr technologiczny/schemat): 7
 2026-05-26 22:44:56,903 [INFO]   ⚠️  Błędów parsowania JSON:        0
 2026-05-26 22:44:56,903 [INFO]   🔴 Błędów API:                     0
-2026-05-26 22:44:56,903 [INFO]   📁 Dane zapisano do: d:\MGR_2026\x_Dastaset_pipeline\2.requirements\output\req_uokik.json
+2026-05-26 22:44:56,903 [INFO]   📁 Dane zapisano do: d:\MGR_2026\Dastaset_pipeline\2.requirements\output\req_uokik.json
 2026-05-26 22:44:56,903 [INFO] ============================================================
 2026-06-06 21:22:33,904 [INFO] === Pipeline wymagań: domena 'rynek' ===
 2026-06-06 21:22:33,914 [INFO] Model generacji: gpt-4o-mini | Temperatura: 1.0
-2026-06-06 21:22:33,914 [INFO] Wejście:  d:\MGR_2026\x_Dastaset_pipeline\2.requirements\..\1.pdf\output\rynek.txt
-2026-06-06 21:22:33,914 [INFO] Wyjście:  d:\MGR_2026\x_Dastaset_pipeline\2.requirements\output\req_rynek.json
-2026-06-06 21:22:34,158 [INFO] Przetwarzam plik tekstowy: d:\MGR_2026\x_Dastaset_pipeline\2.requirements\..\1.pdf\output\rynek.txt
+2026-06-06 21:22:33,914 [INFO] Wejście:  d:\MGR_2026\Dastaset_pipeline\2.requirements\..\1.pdf\output\rynek.txt
+2026-06-06 21:22:33,914 [INFO] Wyjście:  d:\MGR_2026\Dastaset_pipeline\2.requirements\output\req_rynek.json
+2026-06-06 21:22:34,158 [INFO] Przetwarzam plik tekstowy: d:\MGR_2026\Dastaset_pipeline\2.requirements\..\1.pdf\output\rynek.txt
 2026-06-06 21:22:34,176 [INFO] 
 📄 Znaleziono 244 fragmentów do przetworzenia.
 
@@ -1057,13 +1057,13 @@
 2026-06-06 21:55:24,671 [INFO]   ❌ Odrzuconych (filtr technologiczny/schemat): 5
 2026-06-06 21:55:24,671 [INFO]   ⚠️  Błędów parsowania JSON:        0
 2026-06-06 21:55:24,671 [INFO]   🔴 Błędów API:                     0
-2026-06-06 21:55:24,671 [INFO]   📁 Dane zapisano do: d:\MGR_2026\x_Dastaset_pipeline\2.requirements\output\req_rynek.json
+2026-06-06 21:55:24,671 [INFO]   📁 Dane zapisano do: d:\MGR_2026\Dastaset_pipeline\2.requirements\output\req_rynek.json
 2026-06-06 21:55:24,671 [INFO] ============================================================
 2026-06-11 18:41:22,900 [INFO] === Pipeline wymagań: domena 'opieka' ===
 2026-06-11 18:41:22,900 [INFO] Model generacji: gpt-4o-mini | Temperatura: 1.0
-2026-06-11 18:41:22,900 [INFO] Wejście:  D:\MGR_2026\x_Dastaset_pipeline\2.requirements\..\1.pdf\output\opieka.txt
-2026-06-11 18:41:22,900 [INFO] Wyjście:  D:\MGR_2026\x_Dastaset_pipeline\2.requirements\output\req_opieka.json
-2026-06-11 18:41:23,180 [INFO] Przetwarzam plik tekstowy: D:\MGR_2026\x_Dastaset_pipeline\2.requirements\..\1.pdf\output\opieka.txt
+2026-06-11 18:41:22,900 [INFO] Wejście:  D:\MGR_2026\Dastaset_pipeline\2.requirements\..\1.pdf\output\opieka.txt
+2026-06-11 18:41:22,900 [INFO] Wyjście:  D:\MGR_2026\Dastaset_pipeline\2.requirements\output\req_opieka.json
+2026-06-11 18:41:23,180 [INFO] Przetwarzam plik tekstowy: D:\MGR_2026\Dastaset_pipeline\2.requirements\..\1.pdf\output\opieka.txt
 2026-06-11 18:41:23,220 [INFO] 
 📄 Znaleziono 231 fragmentów do przetworzenia.
 
@@ -1361,13 +1361,13 @@
 2026-06-11 19:36:04,522 [INFO]   ❌ Odrzuconych (filtr technologiczny/schemat): 2
 2026-06-11 19:36:04,522 [INFO]   ⚠️  Błędów parsowania JSON:        1
 2026-06-11 19:36:04,522 [INFO]   🔴 Błędów API:                     0
-2026-06-11 19:36:04,522 [INFO]   📁 Dane zapisano do: D:\MGR_2026\x_Dastaset_pipeline\2.requirements\output\req_opieka.json
+2026-06-11 19:36:04,522 [INFO]   📁 Dane zapisano do: D:\MGR_2026\Dastaset_pipeline\2.requirements\output\req_opieka.json
 2026-06-11 19:36:04,522 [INFO] ============================================================
 2026-07-15 23:45:21,677 [INFO] === Pipeline wymagań: domena 'opieka_v2' ===
 2026-07-15 23:45:21,686 [INFO] Model generacji: gpt-4o-mini | Temperatura: 1.0
-2026-07-15 23:45:21,686 [INFO] Wejście:  d:\MGR_2026\x_Dastaset_pipeline\2.requirements\..\1.pdf\output\opieka_v2.txt
-2026-07-15 23:45:21,687 [INFO] Wyjście:  d:\MGR_2026\x_Dastaset_pipeline\2.requirements\output\req_opieka_v2.json
-2026-07-15 23:45:21,989 [INFO] Przetwarzam plik tekstowy: d:\MGR_2026\x_Dastaset_pipeline\2.requirements\..\1.pdf\output\opieka_v2.txt
+2026-07-15 23:45:21,686 [INFO] Wejście:  d:\MGR_2026\Dastaset_pipeline\2.requirements\..\1.pdf\output\opieka_v2.txt
+2026-07-15 23:45:21,687 [INFO] Wyjście:  d:\MGR_2026\Dastaset_pipeline\2.requirements\output\req_opieka_v2.json
+2026-07-15 23:45:21,989 [INFO] Przetwarzam plik tekstowy: d:\MGR_2026\Dastaset_pipeline\2.requirements\..\1.pdf\output\opieka_v2.txt
 2026-07-15 23:45:22,017 [INFO] 
 📄 Znaleziono 296 fragmentów do przetworzenia.
 
@@ -1739,5 +1739,5 @@
 2026-07-16 00:41:27,515 [INFO]   ❌ Odrzuconych (filtr technologiczny/schemat): 4
 2026-07-16 00:41:27,515 [INFO]   ⚠️  Błędów parsowania JSON:        0
 2026-07-16 00:41:27,515 [INFO]   🔴 Błędów API:                     0
-2026-07-16 00:41:27,515 [INFO]   📁 Dane zapisano do: d:\MGR_2026\x_Dastaset_pipeline\2.requirements\output\req_opieka_v2.json
+2026-07-16 00:41:27,515 [INFO]   📁 Dane zapisano do: d:\MGR_2026\Dastaset_pipeline\2.requirements\output\req_opieka_v2.json
 2026-07-16 00:41:27,516 [INFO] ============================================================

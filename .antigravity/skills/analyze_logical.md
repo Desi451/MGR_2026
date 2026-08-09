@@ -6,7 +6,7 @@ Niniejszy dokument opisuje umiejętność przeprowadzania logicznej, strukturaln
 
 ## 1. Cel i Uzasadnienie Eliminacji Kontekstu Źródłowego
 
-**Bezwzględna zasada potoku:** Do generowania par QA oraz jako bazę wiedzy dla produkcyjnego RAG dostarcza się **wyłącznie oczyszczone, zmapowane wymagania funkcjonalne (historyjka użytkownika + kryteria akceptacji)** z pliku [req_uokik.json](file:///d:/MGR_2026/x_Dastaset_pipeline/2.requirements/output/req_uokik.json). 
+**Bezwzględna zasada potoku:** Do generowania par QA oraz jako bazę wiedzy dla produkcyjnego RAG dostarcza się **wyłącznie oczyszczone, zmapowane wymagania funkcjonalne (historyjka użytkownika + kryteria akceptacji)** z pliku [req_uokik.json](file:///d:/MGR_2026/Dastaset_pipeline/2.requirements/output/req_uokik.json). 
 
 **Dlaczego KATEGORYCZNIE eliminuje się surowy `kontekst_zrodlowy` (wycinki z PDF)?**
 1. **Unikanie przecieków technologicznych:** Surowy kontekst źródłowy z OPZ PDF zawiera zabronione pojęcia (np. *Google Analytics, OpenGraph, WYSIWYG*). Wstrzyknięcie go do promptu generującego QA drastycznie zwiększa ryzyko wycieku tych pojęć do pytań i odpowiedzi.

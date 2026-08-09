@@ -31,7 +31,7 @@ def format_chatml(messages, tokenizer):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--dataset", type=str, default=r"d:/MGR_2026/x_Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_rynek_with_ctx.jsonl")
+    parser.add_argument("--dataset", type=str, default=r"d:/MGR_2026/Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_rynek_with_ctx.jsonl")
     parser.add_argument("--model", type=str, default="speakleash/Bielik-11B-v3.0-Instruct")
     args = parser.parse_args()
 
