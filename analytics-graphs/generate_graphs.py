@@ -1,51 +1,53 @@
 # -*- coding: utf-8 -*-
 """
 Skrypt analityczny do wizualizacji wyników treningów i testów RAG.
-Generuje wykresy porównawcze dla modeli: Bielik-11B, PLLuM-8B, EuroLLM-9B.
+Komplet: 3 modele (Bielik-11B, PLLuM-8B, EuroLLM-9B) × 3 domeny (uokik, rynek, opieka_v2).
+
+Pliki nie są wpisane na sztywno — skrypt sam wykrywa:
+  * najnowszy test  test_{domena}_rag_*.json w katalogu test_results danego modelu,
+  * przebieg treningu odpowiadający TESTOWANEMU wariantowi (metadata.model_tested
+    z testu ↔ "Katalog wyjściowy:" z pliku treningowego), bo każda kombinacja
+    model × domena ma po kilka seedów (s1/s2/s3).
 
 Wykresy:
-  1. Krzywe strat (train vs eval) per model × domena
-  2. Porównanie końcowego eval loss między modelami (domena uokik)
-  3. Porównanie końcowego eval loss między domenami (model PLLuM)
-  4. RAG Precision@5 per model × domena
+  1. Krzywe strat (train vs eval) — siatka model × domena
+  2. Końcowy eval loss — porównanie modeli w obrębie domen
+  3. Końcowy eval loss — porównanie domen w obrębie modeli
+  4. RAG Precision@k per model × domena
   5. Avg Similarity Score per model × domena
-  6. Rozkład similarity_score (histogram + box plot)
-  7. Scatter: similarity_score vs rag_best_match_rank
+  6. Rozkład similarity_score — siatka model × domena
+  7. Scatter: similarity_score vs rag_best_match_rank (zakomentowany)
 """
 
 import json
 import os
 import re
+import glob
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.ticker import PercentFormatter
 
 # ─── KONFIGURACJA ŚCIEŻEK ───────────────────────────────────────────────────
 
 BASE_DIR = "d:/MGR_2026/model_training"
 OUTPUT_DIR = "d:/MGR_2026/analytics-graphs/output"
 
-# Pliki treningowe (tylko v5 + Bielik v4 jako jedyny z testem)
-TRAINING_FILES = {
-    # (model_label, domena, wersja): ścieżka
-    ("Bielik-11B", "uokik", "v4"): os.path.join(BASE_DIR, "bielik_new/training_results/training_results_uokik_Bielik-11B-v3.0-Instruct_20260530_182443.txt"),
-    ("Bielik-11B", "uokik", "v5"): os.path.join(BASE_DIR, "bielik_new/training_results/training_results_uokik_Bielik-11B-v3.0-Instruct_20260608_012138.txt"),
-    ("PLLuM-8B", "uokik", "v4"): os.path.join(BASE_DIR, "pllum_new/training_results/training_results_Llama-PLLuM-8B-instruct_20260530_134914.txt"),
-    ("PLLuM-8B", "uokik", "v5"): os.path.join(BASE_DIR, "pllum_new/training_results/training_results_Llama-PLLuM-8B-instruct_20260606_195845.txt"),
-    ("PLLuM-8B", "rynek", "v5"): os.path.join(BASE_DIR, "pllum_new/training_results/training_results_Llama-PLLuM-8B-instruct_20260607_030705.txt"),
-    ("PLLuM-8B", "opieka", "v5"): os.path.join(BASE_DIR, "pllum_new/training_results/training_results_Llama-PLLuM-8B-instruct_20260612_213000.txt"),
-    ("EuroLLM-9B", "uokik", "v5"): os.path.join(BASE_DIR, "eurollm_new/training_results/training_results_uokik_EuroLLM-9B-Instruct_20260609_003514.txt"),
-    ("EuroLLM-9B", "rynek", "v5"): os.path.join(BASE_DIR, "eurollm_new/training_results/training_results_rynek_EuroLLM-9B-Instruct_20260610_035453.txt"),
+# Etykieta modelu → katalog roboczy w model_training
+MODELS = {
+    "Bielik-11B": "bielik_new",
+    "PLLuM-8B": "pllum_new",
+    "EuroLLM-9B": "eurollm_new",
 }
 
-# Pliki testowe
-TEST_FILES = {
-    ("Bielik-11B", "uokik", "v4"): os.path.join(BASE_DIR, "bielik_new/test_results/test_uokik_rag_20260531_155547.json"),
-    ("PLLuM-8B", "uokik", "v5"): os.path.join(BASE_DIR, "pllum_new/test_results/test_uokik_rag_20260606_204429.json"),
-    ("PLLuM-8B", "rynek", "v5"): os.path.join(BASE_DIR, "pllum_new/test_results/test_rynek_rag_20260607_123523.json"),
-    ("PLLuM-8B", "opieka", "v5"): os.path.join(BASE_DIR, "pllum_new/test_results/test_opieka_rag_20260612_222049.json"),
+# Komplet domen bez opieki v1 (zastąpiona przez opieka_v2)
+DOMAINS = ["uokik", "rynek", "opieka_v2"]
+
+DOMAIN_LABELS = {
+    "uokik": "UOKiK",
+    "rynek": "RYNEK",
+    "opieka": "OPIEKA",
+    "opieka_v2": "OPIEKA v2",
 }
 
 # ─── KOLORY I STYL ──────────────────────────────────────────────────────────
@@ -60,6 +62,7 @@ DOMAIN_COLORS = {
     "uokik": "#9B59B6",
     "rynek": "#E67E22",
     "opieka": "#1ABC9C",
+    "opieka_v2": "#1ABC9C",
 }
 
 plt.rcParams.update({
@@ -83,6 +86,7 @@ def parse_training_file(filepath):
         content = f.read()
 
     result = {
+        "path": filepath,
         "final_train_loss": None,
         "training_duration_s": None,
         "intervals": [],  # lista {pct, step, train_loss, eval_loss}
@@ -91,6 +95,10 @@ def parse_training_file(filepath):
         "lr": None,
         "max_seq_len": None,
         "epochs": None,
+        "dataset_path": None,
+        "domain": None,
+        "output_dir": None,
+        "run_tag": None,
     }
 
     # Końcowa strata treningowa
@@ -142,6 +150,20 @@ def parse_training_file(filepath):
     if m:
         result["epochs"] = int(m.group(1))
 
+    # Domena — nazwy plików PLLuM nie zawierają domeny, ale ścieżka datasetu zawsze
+    m = re.search(r"Zbiór danych:\s*(.+)", content)
+    if m:
+        result["dataset_path"] = m.group(1).strip()
+        d = re.search(r"dataset_(.+?)_with_ctx\.jsonl", result["dataset_path"])
+        if d:
+            result["domain"] = d.group(1)
+
+    # Katalog wyjściowy = jednoznaczny identyfikator wariantu (np. model_uokik_v7_s3)
+    m = re.search(r"Katalog wyjściowy:\s*(.+)", content)
+    if m:
+        result["output_dir"] = m.group(1).strip()
+        result["run_tag"] = os.path.basename(result["output_dir"].replace("\\", "/").rstrip("/"))
+
     return result
 
 
@@ -161,155 +183,267 @@ def parse_test_file(filepath):
         if rank is not None and sim is not None:
             rag_ranks.append((rank, sim))
 
+    tested_dir = str(metadata.get("model_tested", ""))
     return {
+        "path": filepath,
         "metadata": metadata,
         "results": results,
         "similarity_scores": similarity_scores,
         "rag_rank_sim_pairs": rag_ranks,
+        "run_tag": os.path.basename(tested_dir.replace("\\", "/").rstrip("/")),
     }
+
+
+# ─── AUTO-WYKRYWANIE PLIKÓW ─────────────────────────────────────────────────
+
+def normalize_path(path):
+    return path.replace("\\", "/").rstrip("/").lower()
+
+
+def version_label(run_tag, domain):
+    """model_uokik_v7_s3 → v7_s3 (sam znacznik wersji i seeda)."""
+    if not run_tag:
+        return "?"
+    label = re.sub(rf"^model_{re.escape(domain)}_", "", run_tag)
+    return label if label != run_tag else run_tag
+
+
+def discover_datasets():
+    """
+    Buduje komplet par (model, domena) → {test, training}.
+    Test: najnowszy plik test_{domena}_rag_*.json.
+    Trening: przebieg, który wyprodukował dokładnie ten wariant modelu, który testowano.
+    """
+    discovered = {}
+    warnings = []
+
+    for model_label, model_dir in MODELS.items():
+        test_dir = os.path.join(BASE_DIR, model_dir, "test_results")
+        train_dir = os.path.join(BASE_DIR, model_dir, "training_results")
+
+        # Indeks treningów: katalog wyjściowy → najnowszy plik treningowy
+        trainings_by_output = {}
+        trainings_by_domain = {}
+        for path in sorted(glob.glob(os.path.join(train_dir, "*.txt"))):
+            parsed = parse_training_file(path)
+            if parsed["output_dir"]:
+                trainings_by_output[normalize_path(parsed["output_dir"])] = parsed
+            if parsed["domain"]:
+                trainings_by_domain[parsed["domain"]] = parsed
+
+        for domain in DOMAINS:
+            matches = sorted(glob.glob(os.path.join(test_dir, f"test_{domain}_rag_*.json")))
+            if not matches:
+                warnings.append(f"{model_label} / {domain}: brak pliku testowego")
+                continue
+
+            test = parse_test_file(matches[-1])
+            tested_dir = normalize_path(str(test["metadata"].get("model_tested", "")))
+            training = trainings_by_output.get(tested_dir)
+
+            if training is None:
+                training = trainings_by_domain.get(domain)
+                if training is not None:
+                    warnings.append(
+                        f"{model_label} / {domain}: brak treningu dla [{test['run_tag']}], "
+                        f"użyto najnowszego [{training['run_tag']}]"
+                    )
+                else:
+                    warnings.append(f"{model_label} / {domain}: brak pliku treningowego")
+
+            discovered[(model_label, domain)] = {
+                "test": test,
+                "training": training,
+                "version": version_label(test["run_tag"], domain),
+            }
+
+    return discovered, warnings
+
+
+# ─── POMOCNIKI WYKRESÓW ─────────────────────────────────────────────────────
+
+def final_eval_loss(training):
+    """Ostatnia niepusta strata walidacyjna z przebiegu treningu."""
+    if not training:
+        return None
+    losses = [iv["eval_loss"] for iv in training["intervals"] if iv["eval_loss"] is not None]
+    return losses[-1] if losses else None
+
+
+def draw_grouped_bars(ax, group_labels, series, value_fmt, label_offset):
+    """
+    Rysuje pogrupowane słupki.
+    series: lista (nazwa_serii, kolor, wartości[len(group_labels)] z None dla braków).
+    """
+    n_series = len(series)
+    x = np.arange(len(group_labels))
+    width = 0.8 / n_series
+
+    for i, (name, color, values) in enumerate(series):
+        offset = (i - (n_series - 1) / 2) * width
+        plotted_x = [x[j] + offset for j, v in enumerate(values) if v is not None]
+        plotted_v = [v for v in values if v is not None]
+        if not plotted_v:
+            continue
+        bars = ax.bar(plotted_x, plotted_v, width=width * 0.9, color=color,
+                      edgecolor="white", linewidth=1.2, label=name)
+        for bar, val in zip(bars, plotted_v):
+            ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + label_offset,
+                    value_fmt.format(val), ha="center", va="bottom",
+                    fontweight="bold", fontsize=9)
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(group_labels)
+    ax.legend(fontsize=9)
+    ax.grid(axis="y", alpha=0.3)
+
+
+def make_grid(n_rows, n_cols, width, height):
+    fig, axes = plt.subplots(n_rows, n_cols, figsize=(width * n_cols, height * n_rows), squeeze=False)
+    return fig, axes
 
 
 # ─── GENERATORY WYKRESÓW ────────────────────────────────────────────────────
 
-def plot_1_loss_curves(training_data):
-    """Wykres 1: Krzywe train/eval loss per model × domena (subploty)."""
-    # Filtruj tylko v5 (+ Bielik v4 z testem)
-    keys_v5 = [(k, v) for k, v in training_data.items() if k[2] == "v5"]
+def plot_1_loss_curves(discovered):
+    """Wykres 1: Krzywe train/eval loss — siatka model × domena."""
+    models = list(MODELS.keys())
+    fig, axes = make_grid(len(models), len(DOMAINS), 5.8, 4.2)
+    fig.suptitle("Przebieg funkcji strat w procesie dostrajania QLoRA",
+                 fontsize=16, fontweight="bold", y=1.005)
 
-    n = len(keys_v5)
-    cols = min(3, n)
-    rows = (n + cols - 1) // cols
-    fig, axes = plt.subplots(rows, cols, figsize=(6 * cols, 4.5 * rows), squeeze=False)
-    fig.suptitle("Przebieg funkcji strat w procesie dostrajania QLoRA", fontsize=15, fontweight="bold", y=1.02)
+    for r, model in enumerate(models):
+        for c, domain in enumerate(DOMAINS):
+            ax = axes[r][c]
+            entry = discovered.get((model, domain))
+            training = entry["training"] if entry else None
 
-    for idx, (key, data) in enumerate(keys_v5):
-        model, domain, version = key
-        ax = axes[idx // cols][idx % cols]
-        intervals = data["intervals"]
-        pcts = [iv["pct"] for iv in intervals]
-        train_losses = [iv["train_loss"] for iv in intervals]
-        eval_losses = [iv["eval_loss"] for iv in intervals]
+            if not training or not training["intervals"]:
+                ax.text(0.5, 0.5, "brak danych", ha="center", va="center",
+                        transform=ax.transAxes, color="#999", fontsize=12)
+                ax.set_title(f"{model} — {DOMAIN_LABELS.get(domain, domain)}", fontsize=11)
+                ax.set_xticks([])
+                ax.set_yticks([])
+                continue
 
-        color = MODEL_COLORS.get(model, "#333")
-        ax.plot(pcts, train_losses, "o-", color=color, label="Train Loss", linewidth=2, markersize=5)
+            intervals = training["intervals"]
+            pcts = [iv["pct"] for iv in intervals]
+            train_losses = [iv["train_loss"] for iv in intervals]
+            eval_losses = [iv["eval_loss"] for iv in intervals]
 
-        eval_pcts = [p for p, e in zip(pcts, eval_losses) if e is not None]
-        eval_vals = [e for e in eval_losses if e is not None]
-        if eval_vals:
-            ax.plot(eval_pcts, eval_vals, "s--", color=color, alpha=0.7, label="Eval Loss", linewidth=2, markersize=5)
+            color = MODEL_COLORS.get(model, "#333")
+            ax.plot(pcts, train_losses, "o-", color=color, label="Train Loss", linewidth=2, markersize=5)
 
-        ax.set_title(f"{model} — domena {domain.upper()}", fontsize=11)
-        ax.set_xlabel("Postęp treningu (%)")
-        ax.set_ylabel("Loss")
-        ax.legend(fontsize=9)
-        ax.grid(True, alpha=0.3)
-        ax.set_xlim(0, 105)
+            eval_pcts = [p for p, e in zip(pcts, eval_losses) if e is not None]
+            eval_vals = [e for e in eval_losses if e is not None]
+            if eval_vals:
+                ax.plot(eval_pcts, eval_vals, "s--", color=color, alpha=0.7,
+                        label="Eval Loss", linewidth=2, markersize=5)
 
-    # Ukryj puste subploty
-    for idx in range(n, rows * cols):
-        axes[idx // cols][idx % cols].set_visible(False)
+            ax.set_title(f"{model} — {DOMAIN_LABELS.get(domain, domain)} ({entry['version']})", fontsize=11)
+            ax.set_xlabel("Postęp treningu (%)")
+            ax.set_ylabel("Loss")
+            ax.legend(fontsize=9)
+            ax.grid(True, alpha=0.3)
+            ax.set_xlim(0, 105)
 
     plt.tight_layout()
-    plt.savefig(os.path.join(OUTPUT_DIR, "01_loss_curves_v5.png"))
+    plt.savefig(os.path.join(OUTPUT_DIR, "01_loss_curves.png"))
     plt.close()
-    print("  ✓ 01_loss_curves_v5.png")
+    print("  ✓ 01_loss_curves.png")
 
 
-def plot_2_cross_model_eval_loss(training_data):
-    """Wykres 2: Porównanie końcowego eval loss między modelami (domena uokik, v5)."""
-    models_uokik_v5 = {}
-    for (model, domain, version), data in training_data.items():
-        if domain == "uokik" and version == "v5":
-            # Znajdź ostatni eval loss (nie-None)
-            eval_losses = [iv["eval_loss"] for iv in data["intervals"] if iv["eval_loss"] is not None]
-            if eval_losses:
-                models_uokik_v5[model] = eval_losses[-1]
+def plot_2_cross_model_eval_loss(discovered):
+    """Wykres 2: Końcowy eval loss — porównanie modeli w obrębie każdej domeny."""
+    series = []
+    all_values = []
+    for model in MODELS:
+        values = [final_eval_loss(discovered.get((model, d), {}).get("training")) for d in DOMAINS]
+        all_values += [v for v in values if v is not None]
+        series.append((model, MODEL_COLORS.get(model, "#999"), values))
 
-    if not models_uokik_v5:
+    if not all_values:
         print("  ⚠ Brak danych do wykresu 2 (cross-model eval loss)")
         return
 
-    fig, ax = plt.subplots(figsize=(8, 5))
-    names = list(models_uokik_v5.keys())
-    values = list(models_uokik_v5.values())
-    colors = [MODEL_COLORS.get(n, "#999") for n in names]
-
-    bars = ax.bar(names, values, color=colors, width=0.5, edgecolor="white", linewidth=1.5)
-    for bar, val in zip(bars, values):
-        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.005,
-                f"{val:.4f}", ha="center", va="bottom", fontweight="bold", fontsize=11)
-
-    ax.set_title("Końcowa wartość funkcji straty walidacyjnej\nporównanie modeli — domena UOKIK")
+    fig, ax = plt.subplots(figsize=(10, 5.5))
+    draw_grouped_bars(ax, [DOMAIN_LABELS.get(d, d) for d in DOMAINS], series, "{:.4f}", 0.004)
+    ax.set_title("Końcowa wartość funkcji straty walidacyjnej\nporównanie modeli w obrębie domen")
     ax.set_ylabel("Validation Loss")
-    ax.set_ylim(0, max(values) * 1.25)
-    ax.grid(axis="y", alpha=0.3)
+    ax.set_ylim(0, max(all_values) * 1.25)
 
     plt.tight_layout()
-    plt.savefig(os.path.join(OUTPUT_DIR, "02_cross_model_eval_loss_uokik.png"))
+    plt.savefig(os.path.join(OUTPUT_DIR, "02_cross_model_eval_loss.png"))
     plt.close()
-    print("  ✓ 02_cross_model_eval_loss_uokik.png")
+    print("  ✓ 02_cross_model_eval_loss.png")
 
 
-def plot_3_cross_domain_eval_loss(training_data):
-    """Wykres 3: Porównanie końcowego eval loss między domenami (model PLLuM v5)."""
-    domains_pllum_v5 = {}
-    for (model, domain, version), data in training_data.items():
-        if model == "PLLuM-8B" and version == "v5":
-            eval_losses = [iv["eval_loss"] for iv in data["intervals"] if iv["eval_loss"] is not None]
-            if eval_losses:
-                domains_pllum_v5[domain] = eval_losses[-1]
+def plot_3_cross_domain_eval_loss(discovered):
+    """Wykres 3: Końcowy eval loss — porównanie domen w obrębie każdego modelu."""
+    models = list(MODELS.keys())
+    series = []
+    all_values = []
+    for domain in DOMAINS:
+        values = [final_eval_loss(discovered.get((m, domain), {}).get("training")) for m in models]
+        all_values += [v for v in values if v is not None]
+        series.append((DOMAIN_LABELS.get(domain, domain), DOMAIN_COLORS.get(domain, "#999"), values))
 
-    if not domains_pllum_v5:
+    if not all_values:
         print("  ⚠ Brak danych do wykresu 3 (cross-domain eval loss)")
         return
 
-    fig, ax = plt.subplots(figsize=(8, 5))
-    names = list(domains_pllum_v5.keys())
-    values = list(domains_pllum_v5.values())
-    colors = [DOMAIN_COLORS.get(n, "#999") for n in names]
-
-    bars = ax.bar([n.upper() for n in names], values, color=colors, width=0.5, edgecolor="white", linewidth=1.5)
-    for bar, val in zip(bars, values):
-        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.005,
-                f"{val:.4f}", ha="center", va="bottom", fontweight="bold", fontsize=11)
-
-    ax.set_title("Końcowa wartość funkcji straty walidacyjnej\nPLLuM-8B — porównanie domen")
+    fig, ax = plt.subplots(figsize=(10, 5.5))
+    draw_grouped_bars(ax, models, series, "{:.4f}", 0.004)
+    ax.set_title("Końcowa wartość funkcji straty walidacyjnej\nporównanie domen w obrębie modeli")
     ax.set_ylabel("Validation Loss")
-    ax.set_ylim(0, max(values) * 1.25)
-    ax.grid(axis="y", alpha=0.3)
+    ax.set_ylim(0, max(all_values) * 1.25)
 
     plt.tight_layout()
-    plt.savefig(os.path.join(OUTPUT_DIR, "03_cross_domain_eval_loss_pllum.png"))
+    plt.savefig(os.path.join(OUTPUT_DIR, "03_cross_domain_eval_loss.png"))
     plt.close()
-    print("  ✓ 03_cross_domain_eval_loss_pllum.png")
+    print("  ✓ 03_cross_domain_eval_loss.png")
 
 
-def plot_4_rag_precision(test_data):
+def retrieval_setup_label(discovered):
+    """Buduje opis konfiguracji retrievera na podstawie metadanych testów."""
+    top_ks = set()
+    faiss_ks = set()
+    rerankers = set()
+    for entry in discovered.values():
+        meta = entry["test"]["metadata"]
+        top_ks.add(meta.get("top_k_retriever"))
+        faiss_ks.add(meta.get("faiss_top_k"))
+        rerankers.add(bool(meta.get("use_reranker")))
+
+    top_k = top_ks.pop() if len(top_ks) == 1 else "k"
+    metric = f"Precision@{top_k}"
+    if len(rerankers) == 1 and True in rerankers and len(faiss_ks) == 1:
+        return metric, f"reranking do {top_k} chunka z FAISS top-{faiss_ks.pop()}"
+    return metric, "bez rerankingu"
+
+
+def plot_4_rag_precision(discovered):
     """Wykres 4: RAG Precision@k per model × domena."""
-    fig, ax = plt.subplots(figsize=(9, 5))
+    if not discovered:
+        print("  ⚠ Brak danych do wykresu 4 (RAG precision)")
+        return
 
-    labels = []
-    values = []
-    colors = []
-    for (model, domain, version), data in test_data.items():
-        prec = data["metadata"].get("rag_precision_at_k", 0)
-        top_k = data["metadata"].get("top_k_retriever", "?")
-        label = f"{model}\n{domain.upper()} ({version})"
-        labels.append(label)
-        values.append(prec)
-        colors.append(MODEL_COLORS.get(model, "#999"))
+    metric, setup = retrieval_setup_label(discovered)
+    series = []
+    for model in MODELS:
+        values = []
+        for domain in DOMAINS:
+            entry = discovered.get((model, domain))
+            values.append(entry["test"]["metadata"].get("rag_precision_at_k") if entry else None)
+        series.append((model, MODEL_COLORS.get(model, "#999"), values))
 
-    bars = ax.bar(labels, values, color=colors, width=0.5, edgecolor="white", linewidth=1.5)
-    for bar, val in zip(bars, values):
-        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.01,
-                f"{val:.2f}", ha="center", va="bottom", fontweight="bold", fontsize=12)
-
-    ax.set_title("Trafność wyszukiwania kontekstu RAG (Precision@5)\nna zbiorze 100 pytań testowych")
-    ax.set_ylabel("Precision@5")
+    fig, ax = plt.subplots(figsize=(10, 5.5))
+    draw_grouped_bars(ax, [DOMAIN_LABELS.get(d, d) for d in DOMAINS], series, "{:.2f}", 0.012)
+    ax.set_title(f"Trafność wyszukiwania kontekstu RAG ({metric})\n{setup} — 100 pytań testowych na zbiór")
+    ax.set_ylabel(metric)
     ax.set_ylim(0, 1.15)
-    ax.axhline(y=0.9, color="#E74C3C", linestyle="--", alpha=0.4, label="Próg 0.90")
-    ax.legend(fontsize=9)
-    ax.grid(axis="y", alpha=0.3)
+    ax.axhline(y=0.9, color="#2C3E50", linestyle="--", alpha=0.4, linewidth=1.2)
+    ax.text(ax.get_xlim()[1], 0.9, " próg 0.90", va="center", fontsize=9, color="#2C3E50")
 
     plt.tight_layout()
     plt.savefig(os.path.join(OUTPUT_DIR, "04_rag_precision.png"))
@@ -317,29 +451,35 @@ def plot_4_rag_precision(test_data):
     print("  ✓ 04_rag_precision.png")
 
 
-def plot_5_avg_similarity(test_data):
+def plot_5_avg_similarity(discovered):
     """Wykres 5: Avg Similarity Score per model × domena."""
-    fig, ax = plt.subplots(figsize=(9, 5))
+    if not discovered:
+        print("  ⚠ Brak danych do wykresu 5 (avg similarity)")
+        return
 
-    labels = []
-    values = []
-    colors = []
-    for (model, domain, version), data in test_data.items():
-        sim = data["metadata"].get("avg_similarity_score", 0)
-        label = f"{model}\n{domain.upper()} ({version})"
-        labels.append(label)
-        values.append(sim)
-        colors.append(MODEL_COLORS.get(model, "#999"))
+    series = []
+    all_values = []
+    for model in MODELS:
+        values = []
+        for domain in DOMAINS:
+            entry = discovered.get((model, domain))
+            values.append(entry["test"]["metadata"].get("avg_similarity_score") if entry else None)
+        all_values += [v for v in values if v is not None]
+        series.append((model, MODEL_COLORS.get(model, "#999"), values))
 
-    bars = ax.bar(labels, values, color=colors, width=0.5, edgecolor="white", linewidth=1.5)
-    for bar, val in zip(bars, values):
-        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.002,
-                f"{val:.4f}", ha="center", va="bottom", fontweight="bold", fontsize=11)
+    if not all_values:
+        print("  ⚠ Brak danych do wykresu 5 (avg similarity)")
+        return
 
+    # Oś przycięta do zakresu danych (różnice są rzędu 0.01, pełne 0–1 byłoby nieczytelne)
+    lower = max(0.0, np.floor((min(all_values) - 0.01) * 100) / 100)
+    upper = min(1.0, np.ceil((max(all_values) + 0.005) * 100) / 100)
+
+    fig, ax = plt.subplots(figsize=(10, 5.5))
+    draw_grouped_bars(ax, [DOMAIN_LABELS.get(d, d) for d in DOMAINS], series, "{:.4f}", (upper - lower) * 0.02)
     ax.set_title("Średnie podobieństwo semantyczne odpowiedzi\n(Cosine Similarity — multilingual-e5-large)")
     ax.set_ylabel("Cosine Similarity")
-    ax.set_ylim(0.90, 1.0)
-    ax.grid(axis="y", alpha=0.3)
+    ax.set_ylim(lower, upper)
 
     plt.tight_layout()
     plt.savefig(os.path.join(OUTPUT_DIR, "05_avg_similarity.png"))
@@ -347,34 +487,37 @@ def plot_5_avg_similarity(test_data):
     print("  ✓ 05_avg_similarity.png")
 
 
-def plot_6_similarity_distribution(test_data):
-    """Wykres 6: Rozkład similarity_score — osobny histogram per dataset."""
-    n = len(test_data)
-    cols = min(2, n)
-    rows = (n + cols - 1) // cols
-    fig, axes = plt.subplots(rows, cols, figsize=(7 * cols, 4.5 * rows), squeeze=False)
-    fig.suptitle("Rozkład podobieństwa semantycznego odpowiedzi\n(n=100 pytań testowych per zbiór)",
-                 fontsize=14, fontweight="bold", y=1.02)
+def plot_6_similarity_distribution(discovered):
+    """Wykres 6: Rozkład similarity_score — siatka model × domena."""
+    models = list(MODELS.keys())
+    fig, axes = make_grid(len(models), len(DOMAINS), 6.0, 4.2)
+    fig.suptitle("Rozkład podobieństwa semantycznego odpowiedzi\n(n=100 pytań testowych na zbiór)",
+                 fontsize=16, fontweight="bold", y=1.005)
 
-    for idx, ((model, domain, version), data) in enumerate(test_data.items()):
-        ax = axes[idx // cols][idx % cols]
-        scores = data["similarity_scores"]
-        color = MODEL_COLORS.get(model, "#999")
-        label = f"{model} — {domain.upper()} ({version})"
+    for r, model in enumerate(models):
+        for c, domain in enumerate(DOMAINS):
+            ax = axes[r][c]
+            entry = discovered.get((model, domain))
+            scores = entry["test"]["similarity_scores"] if entry else []
 
-        ax.hist(scores, bins=20, color=color, edgecolor="white", alpha=0.85)
-        ax.axvline(x=np.mean(scores), color="#2C3E50", linestyle="--", linewidth=1.5,
-                   label=f"Średnia: {np.mean(scores):.4f}")
-        ax.set_title(label, fontsize=11)
-        ax.set_xlabel("Cosine Similarity")
-        ax.set_ylabel("Liczba pytań")
-        ax.legend(fontsize=9)
-        ax.grid(axis="y", alpha=0.3)
-        ax.set_xlim(0.7, 1.02)
+            if not scores:
+                ax.text(0.5, 0.5, "brak danych", ha="center", va="center",
+                        transform=ax.transAxes, color="#999", fontsize=12)
+                ax.set_title(f"{model} — {DOMAIN_LABELS.get(domain, domain)}", fontsize=11)
+                ax.set_xticks([])
+                ax.set_yticks([])
+                continue
 
-    # Ukryj puste subploty
-    for idx in range(n, rows * cols):
-        axes[idx // cols][idx % cols].set_visible(False)
+            color = MODEL_COLORS.get(model, "#999")
+            ax.hist(scores, bins=20, color=color, edgecolor="white", alpha=0.85)
+            ax.axvline(x=np.mean(scores), color="#2C3E50", linestyle="--", linewidth=1.5,
+                       label=f"Średnia: {np.mean(scores):.4f}")
+            ax.set_title(f"{model} — {DOMAIN_LABELS.get(domain, domain)} ({entry['version']})", fontsize=11)
+            ax.set_xlabel("Cosine Similarity")
+            ax.set_ylabel("Liczba pytań")
+            ax.legend(fontsize=9)
+            ax.grid(axis="y", alpha=0.3)
+            ax.set_xlim(0.7, 1.02)
 
     plt.tight_layout()
     plt.savefig(os.path.join(OUTPUT_DIR, "06_similarity_distribution.png"))
@@ -382,13 +525,13 @@ def plot_6_similarity_distribution(test_data):
     print("  ✓ 06_similarity_distribution.png")
 
     # --- Box Plot (zakomentowany na życzenie użytkownika) ---
-    # fig_bp, ax_bp = plt.subplots(figsize=(9, 5))
-    # all_scores = [data["similarity_scores"] for data in test_data.values()]
-    # all_labels = [f"{k[0]}\n{k[1].upper()}" for k in test_data.keys()]
+    # fig_bp, ax_bp = plt.subplots(figsize=(12, 5.5))
+    # keys = [k for k in discovered if discovered[k]["test"]["similarity_scores"]]
+    # all_scores = [discovered[k]["test"]["similarity_scores"] for k in keys]
+    # all_labels = [f"{k[0]}\n{DOMAIN_LABELS.get(k[1], k[1])}" for k in keys]
     # bp = ax_bp.boxplot(all_scores, labels=all_labels, patch_artist=True, widths=0.4)
-    # colors_list = [MODEL_COLORS.get(k[0], "#999") for k in test_data.keys()]
-    # for patch, color in zip(bp["boxes"], colors_list):
-    #     patch.set_facecolor(color)
+    # for patch, k in zip(bp["boxes"], keys):
+    #     patch.set_facecolor(MODEL_COLORS.get(k[0], "#999"))
     #     patch.set_alpha(0.6)
     # ax_bp.set_ylabel("Cosine Similarity")
     # ax_bp.set_title("Rozkład podobieństwa semantycznego — Box Plot")
@@ -405,19 +548,18 @@ def plot_6_similarity_distribution(test_data):
 # co model "widzi". Korelacja rank↔similarity byłaby artefaktem, nie
 # miarą jakości. Wykres ma sens tylko gdy model dostaje wszystkie top-k.
 #
-# def plot_7_similarity_vs_rank(test_data):
+# def plot_7_similarity_vs_rank(discovered):
 #     fig, ax = plt.subplots(figsize=(10, 6))
 #     fig.suptitle("Korelacja pozycji trafienia RAG z podobieństwem odpowiedzi",
 #                  fontsize=14, fontweight="bold")
-#     for (model, domain, version), data in test_data.items():
-#         pairs = data["rag_rank_sim_pairs"]
+#     for (model, domain), entry in discovered.items():
+#         pairs = entry["test"]["rag_rank_sim_pairs"]
 #         if not pairs:
 #             continue
 #         ranks = [p[0] for p in pairs]
 #         sims = [p[1] for p in pairs]
-#         color = MODEL_COLORS.get(model, "#999")
-#         label = f"{model} — {domain.upper()}"
-#         ax.scatter(ranks, sims, alpha=0.4, color=color, label=label,
+#         ax.scatter(ranks, sims, alpha=0.4, color=MODEL_COLORS.get(model, "#999"),
+#                    label=f"{model} — {DOMAIN_LABELS.get(domain, domain)}",
 #                    s=40, edgecolors="white", linewidth=0.5)
 #     ax.set_xlabel("Pozycja trafienia w rankingu (1 = najwyżej)")
 #     ax.set_ylabel("Cosine Similarity")
@@ -430,48 +572,61 @@ def plot_6_similarity_distribution(test_data):
 #     print("  ✓ 07_similarity_vs_rank.png")
 
 
-def print_hyperparams_table(training_data):
-    """Wypisuje tabelę porównawczą hiperparametrów (v5)."""
-    print("\n" + "=" * 90)
-    print("TABELA PORÓWNAWCZA HIPERPARAMETRÓW (v5)")
-    print("=" * 90)
-    header = f"{'Model':<15} {'Domena':<8} {'LR':<12} {'LoRA r/α':<10} {'seq_len':<8} {'Epoki':<6} {'Końc. Eval Loss':<16}"
+def print_hyperparams_table(discovered):
+    """Wypisuje tabelę porównawczą hiperparametrów testowanych wariantów."""
+    print("\n" + "=" * 104)
+    print("TABELA PORÓWNAWCZA HIPERPARAMETRÓW (warianty poddane testom)")
+    print("=" * 104)
+    header = (f"{'Model':<13} {'Domena':<11} {'Wariant':<9} {'LR':<10} {'LoRA r/α':<10} "
+              f"{'seq_len':<8} {'Epoki':<6} {'Train Loss':<12} {'Eval Loss':<10}")
     print(header)
-    print("-" * 90)
+    print("-" * 104)
 
-    for (model, domain, version), data in training_data.items():
-        if version != "v5":
-            continue
-        lr = data.get("lr", "?")
-        lora = f"{data.get('lora_r', '?')}/{data.get('lora_alpha', '?')}"
-        seq = str(data.get("max_seq_len", "?"))
-        epochs = str(data.get("epochs", "?"))
-        eval_losses = [iv["eval_loss"] for iv in data["intervals"] if iv["eval_loss"] is not None]
-        final_eval = f"{eval_losses[-1]:.4f}" if eval_losses else "N/A"
-        print(f"{model:<15} {domain:<8} {lr:<12} {lora:<10} {seq:<8} {epochs:<6} {final_eval:<16}")
+    for model in MODELS:
+        for domain in DOMAINS:
+            entry = discovered.get((model, domain))
+            if not entry:
+                continue
+            training = entry["training"]
+            if not training:
+                print(f"{model:<13} {domain:<11} {entry['version']:<9} {'—':<10} {'—':<10} "
+                      f"{'—':<8} {'—':<6} {'—':<12} {'brak treningu':<10}")
+                continue
+            lora = f"{training.get('lora_r', '?')}/{training.get('lora_alpha', '?')}"
+            train_loss = training.get("final_train_loss")
+            eval_loss = final_eval_loss(training)
+            print(f"{model:<13} {domain:<11} {entry['version']:<9} "
+                  f"{str(training.get('lr', '?')):<10} {lora:<10} "
+                  f"{str(training.get('max_seq_len', '?')):<8} {str(training.get('epochs', '?')):<6} "
+                  f"{(f'{train_loss:.4f}' if train_loss is not None else 'N/A'):<12} "
+                  f"{(f'{eval_loss:.4f}' if eval_loss is not None else 'N/A'):<10}")
 
-    print("=" * 90)
+    print("=" * 104)
 
 
-def print_test_summary(test_data):
+def print_test_summary(discovered):
     """Wypisuje podsumowanie wyników testowych."""
-    print("\n" + "=" * 95)
+    print("\n" + "=" * 104)
     print("PODSUMOWANIE WYNIKÓW TESTÓW RAG")
-    print("=" * 95)
-    header = f"{'Model':<15} {'Domena':<8} {'Ver':<5} {'RAG Prec@k':<12} {'Avg Sim':<10} {'Hits':<6} {'n':<5} {'top_k':<6}"
+    print("=" * 104)
+    header = (f"{'Model':<13} {'Domena':<11} {'Wariant':<9} {'Prec@k':<9} {'Avg Sim':<10} "
+              f"{'Hits':<6} {'n':<5} {'top_k':<6} {'Reranker':<9}")
     print(header)
-    print("-" * 95)
+    print("-" * 104)
 
-    for (model, domain, version), data in test_data.items():
-        meta = data["metadata"]
-        prec = f"{meta.get('rag_precision_at_k', 0):.2f}"
-        sim = f"{meta.get('avg_similarity_score', 0):.4f}"
-        hits = str(meta.get("rag_hits_count", "?"))
-        n = str(meta.get("num_questions", "?"))
-        top_k = str(meta.get("top_k_retriever", "?"))
-        print(f"{model:<15} {domain:<8} {version:<5} {prec:<12} {sim:<10} {hits:<6} {n:<5} {top_k:<6}")
+    for model in MODELS:
+        for domain in DOMAINS:
+            entry = discovered.get((model, domain))
+            if not entry:
+                continue
+            meta = entry["test"]["metadata"]
+            print(f"{model:<13} {domain:<11} {entry['version']:<9} "
+                  f"{meta.get('rag_precision_at_k', 0):<9.2f} {meta.get('avg_similarity_score', 0):<10.4f} "
+                  f"{str(meta.get('rag_hits_count', '?')):<6} {str(meta.get('num_questions', '?')):<5} "
+                  f"{str(meta.get('top_k_retriever', '?')):<6} "
+                  f"{('tak' if meta.get('use_reranker') else 'nie'):<9}")
 
-    print("=" * 95)
+    print("=" * 104)
 
 
 # ─── MAIN ───────────────────────────────────────────────────────────────────
@@ -479,47 +634,43 @@ def print_test_summary(test_data):
 def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-    print("=" * 60)
+    print("=" * 70)
     print("  ANALYTICS-GRAPHS: Generowanie wykresów analitycznych")
-    print("=" * 60)
+    print(f"  Modele: {', '.join(MODELS)}")
+    print(f"  Domeny: {', '.join(DOMAINS)}")
+    print("=" * 70)
 
-    # 1. Parsowanie plików treningowych
-    print("\n[1/3] Parsowanie plików treningowych...")
-    training_data = {}
-    for key, filepath in TRAINING_FILES.items():
-        if not os.path.exists(filepath):
-            print(f"  ⚠ Brak pliku: {filepath}")
-            continue
-        training_data[key] = parse_training_file(filepath)
-        model, domain, ver = key
-        n_intervals = len(training_data[key]["intervals"])
-        print(f"  ✓ {model} / {domain} ({ver}): {n_intervals} interwałów")
+    print("\n[1/3] Wykrywanie plików treningowych i testowych...")
+    discovered, warnings = discover_datasets()
 
-    # 2. Parsowanie plików testowych
-    print("\n[2/3] Parsowanie plików testowych...")
-    test_data = {}
-    for key, filepath in TEST_FILES.items():
-        if not os.path.exists(filepath):
-            print(f"  ⚠ Brak pliku: {filepath}")
-            continue
-        test_data[key] = parse_test_file(filepath)
-        model, domain, ver = key
-        n_results = len(test_data[key]["results"])
-        print(f"  ✓ {model} / {domain} ({ver}): {n_results} pytań")
+    for (model, domain), entry in discovered.items():
+        training = entry["training"]
+        n_intervals = len(training["intervals"]) if training else 0
+        print(f"  ✓ {model:<12} / {domain:<10} [{entry['version']}] "
+              f"test: {os.path.basename(entry['test']['path'])} | "
+              f"trening: {os.path.basename(training['path']) if training else 'BRAK'} ({n_intervals} interwałów)")
 
-    # 3. Generowanie wykresów
+    for w in warnings:
+        print(f"  ⚠ {w}")
+
+    expected = len(MODELS) * len(DOMAINS)
+    print(f"\n[2/3] Kompletność zestawu: {len(discovered)}/{expected} kombinacji model × domena")
+
+    if not discovered:
+        print("❗️ Brak jakichkolwiek danych — przerywam.")
+        return
+
     print(f"\n[3/3] Generowanie wykresów do: {OUTPUT_DIR}")
-    plot_1_loss_curves(training_data)
-    plot_2_cross_model_eval_loss(training_data)
-    plot_3_cross_domain_eval_loss(training_data)
-    plot_4_rag_precision(test_data)
-    plot_5_avg_similarity(test_data)
-    plot_6_similarity_distribution(test_data)
-    # plot_7_similarity_vs_rank(test_data)  # zakomentowany — patrz komentarz przy definicji
+    plot_1_loss_curves(discovered)
+    plot_2_cross_model_eval_loss(discovered)
+    plot_3_cross_domain_eval_loss(discovered)
+    plot_4_rag_precision(discovered)
+    plot_5_avg_similarity(discovered)
+    plot_6_similarity_distribution(discovered)
+    # plot_7_similarity_vs_rank(discovered)  # zakomentowany — patrz komentarz przy definicji
 
-    # 4. Tabele podsumowujące
-    print_hyperparams_table(training_data)
-    print_test_summary(test_data)
+    print_hyperparams_table(discovered)
+    print_test_summary(discovered)
 
     print(f"\n✅ Wszystkie wykresy zapisane w: {OUTPUT_DIR}")
 

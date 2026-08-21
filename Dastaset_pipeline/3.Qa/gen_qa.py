@@ -5,18 +5,16 @@ import sys
 import time
 import logging
 import argparse
-from tqdm import tqdm  # type: ignore
-from openai import OpenAI, APIConnectionError, RateLimitError, APIStatusError, AuthenticationError  # type: ignore
-from dotenv import load_dotenv  # type: ignore
+from tqdm import tqdm
+from openai import OpenAI, APIConnectionError, RateLimitError, APIStatusError, AuthenticationError
+from dotenv import load_dotenv
 
 # run: python D:\MGR_2026\Dastaset_pipeline\3.Qa\gen_qa.py opieka
 
-# --- Konfiguracja ---
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', '..', '.env'))
 
 API_KEY = os.getenv("OPENAI_API_KEY", "")
 NAZWA_MODELU = os.getenv("OPENAI_MODEL_NAME", "")
-# Model do generacji QA — domyślnie gpt-4o-mini (lepsze przestrzeganie złożonych instrukcji niż gpt-3.5)
 NAZWA_MODELU_GENERACJI = os.getenv("OPENAI_MODEL_NAME_GENERATION", "gpt-4o-mini")
 
 KATALOG_BAZOWY = os.path.dirname(__file__)
@@ -30,10 +28,8 @@ DOMENY = {
     "uokik": {"input": "req_uokik.json",  "output": "dataset_uokik.txt"},
 }
 
-# Błędy API, przy których warto ponowić próbę
 BLEDY_DO_PONOWIENIA = (APIConnectionError, RateLimitError, APIStatusError)
 
-# --- Logging ---
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -47,8 +43,6 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-
-# --- Prompt systemowy ---
 PROMPT_SYSTEMOWY = (
     "Jesteś czołowym ekspertem od inżynierii wymagań oraz tworzenia wysokiej jakości "
     "danych treningowych (Instruction Tuning) dla modeli językowych 7-11B w architekturze RAG. "
@@ -59,9 +53,6 @@ PROMPT_SYSTEMOWY = (
     "Generujesz tyle par QA, ile jest wartościowych pytań do zadania na podstawie danego fragmentu — "
     "nie ograniczasz się sztucznie, ale też nie generujesz pytań niskiej jakości tylko dla ilości."
 )
-
-
-# === PARSOWANIE ARGUMENTÓW ===
 
 def parsuj_argumenty():
     """Parsowanie argumentow wiersza polecen - wybor domeny."""
@@ -87,8 +78,6 @@ def parsuj_argumenty():
     )
     return parser.parse_args()
 
-
-# === EKSTRAKCJA FRAGMENTÓW ===
 
 def pobierz_fragmenty_z_json(sciezka_pliku):
     """
@@ -118,7 +107,6 @@ def pobierz_fragmenty_z_json(sciezka_pliku):
 
     wszystkie_fragmenty = []
 
-    # Przetwarzanie każdego obiektu (historyjki) w pliku JSON
     for item in tqdm(dane, desc="Przetwarzanie historyjek użytkownika"):
         user_story = item.get("historia_uzytkownika", "")
         acceptance_criteria = item.get("kryteria_akceptacji", [])
@@ -126,16 +114,12 @@ def pobierz_fragmenty_z_json(sciezka_pliku):
         if not user_story or not acceptance_criteria:
             continue
 
-        # Łączymy całą historyjkę wraz ze wszystkimi jej kryteriami akceptacji.
-        # Daje to modelowi pełny kontekst danej funkcji i pozwala na bogatszą syntezę odpowiedzi.
         kryteria_str = "\n".join([f"- {c}" for c in acceptance_criteria])
         fragment = f"Historyjka użytkownika: {user_story}\nKryteria akceptacji:\n{kryteria_str}"
         wszystkie_fragmenty.append(fragment)
 
     return wszystkie_fragmenty
 
-
-# === PROMPT GENERUJĄCY ===
 
 def stworz_prompt_generujacy(fragment_tekstu: str) -> str:
     """
@@ -230,8 +214,6 @@ POWÓD: Jeśli kontekst mówi o "języku polskim i angielskim", takie pytanie ni
 """
 
 
-# === WYWOŁANIE API ===
-
 def generuj_qa_z_fragmentu(klient, fragment_tekstu, temperatura=1.0, max_prob=3):
     """
     Wysyła zapytanie do API OpenAI i zwraca wygenerowane pary Pytanie-Odpowiedź.
@@ -247,8 +229,6 @@ def generuj_qa_z_fragmentu(klient, fragment_tekstu, temperatura=1.0, max_prob=3)
                 ]
             }
 
-            # Modele o1-preview i o1-mini nie obsługują parametru temperature.
-            # Przekazujemy go tylko dla innych modeli, gdy temperatura jest różna od 1.0.
             if "o1" not in NAZWA_MODELU.lower() and temperatura != 1.0:
                 kwargs["temperature"] = temperatura
 
@@ -270,7 +250,7 @@ def generuj_qa_z_fragmentu(klient, fragment_tekstu, temperatura=1.0, max_prob=3)
             return None
 
         except BLEDY_DO_PONOWIENIA as e:
-            czas_oczekiwania = 20 * (2 ** proba)  # 20s, 40s, 80s
+            czas_oczekiwania = 20 * (2 ** proba)
             logger.warning(f"Błąd API: {e}")
             if proba < max_prob - 1:
                 logger.info(f"Ponawiam próbę {proba + 2}/{max_prob} za {czas_oczekiwania}s...")
@@ -294,68 +274,50 @@ def oczysc_i_waliduj_odpowiedz(pytanie: str, odpowiedz: str) -> str:
     """
     odpowiedz_clean = odpowiedz.strip()
     
-    # Wyczyszczenie podwójnego separatora / myślników z odpowiedzi
     odpowiedz_clean = re.sub(r'\n?\s*-+\s*$', '', odpowiedz_clean).strip()
     
-    # 1. Sprawdzenie, czy odpowiedź nie jest pusta lub za krótka
     if not odpowiedz_clean or len(odpowiedz_clean.split()) < 2:
         logger.warning(f"[FILTR QA] Odrzucono zbyt krótką odpowiedź: '{odpowiedz_clean}'")
         return ""
 
-    # 2. Sprawdzenie, czy w odpowiedzi nie przedostało się słowo kluczowe "Pytanie:"
-    # co świadczy o błędzie parsera (połknięciu kolejnego bloku)
     caly_tekst_odp_l = odpowiedz_clean.lower()
+
     if "pytanie:" in caly_tekst_odp_l or "pytanie " in caly_tekst_odp_l or "pytania" in caly_tekst_odp_l:
         logger.warning(f"[FILTR QA] Odrzucono odpowiedź zawierającą słowo 'pytanie' (prawdopodobny wyciek parsera): '{odpowiedz_clean}'")
         return ""
 
-    # 3. Sprawdzenie, czy odpowiedź sama w sobie nie jest pytaniem (brak pytań w odpowiedziach!)
     jest_odmowa = any(ref_pat in caly_tekst_odp_l for ref_pat in ["nie precyzują", "nie precyzuje", "nie zawiera", "brak informacji", "nie zostało opisane"])
     
     if not jest_odmowa:
-        # Jeśli odpowiedź nie jest odmową, a zawiera znak zapytania, odrzucamy ją
         if "?" in odpowiedz_clean:
             logger.warning(f"[FILTR QA] Odrzucono odpowiedź merytoryczną zawierającą znak zapytania: '{odpowiedz_clean}'")
             return ""
         
-        # Jeśli odpowiedź merytoryczna zaczyna się od typowych zaimków pytających i kończy na strukturę pytajną
         zaimki_pytajne = ["czy ", "jak ", "dlaczego ", "kiedy ", "kto ", "co ", "który ", "które ", "jaki ", "jakie "]
         if any(caly_tekst_odp_l.startswith(zaimek) for zaimek in zaimki_pytajne):
             logger.warning(f"[FILTR QA] Odrzucono odpowiedź merytoryczną sformułowaną jako pytanie: '{odpowiedz_clean}'")
             return ""
 
-    # Wyrażenie regularne usuwające najczęstsze zwroty wprowadzające LLM (anti-slop)
     wzorce_slopu = [
-        # na podstawie...
         r"^(?:tak,\s*|nie,\s*)?(?:na\s+podstawie\s+(?:dostarczone[goj]|dostarczonych)\s+(?:fragmentu|dokumentacji|kontekstu|wymagań|wymagań\s+funkcjonalnych|wymogu|kryteriów)(?:,\s*|\s+))",
         r"^(?:tak,\s*|nie,\s*)?(?:na\s+podstawie\s+(?:fragmentu|dokumentacji|kontekstu|wymagań|wymagań\s+funkcjonalnych|wymogu|kryteriów)(?:,\s*|\s+))",
-        
-        # zgodnie z...
         r"^(?:tak,\s*|nie,\s*)?(?:zgodnie\s+z\s+(?:dostarczonymi|dostarczonym|dostarczoną)\s+(?:kryteriami|kryterium|wymaganiem|wymaganiami|wymogami|wymogiem|kontekstem|specyfikacją)(?:,\s*|\s+))",
         r"^(?:tak,\s*|nie,\s*)?(?:zgodnie\s+z\s+(?:kryteriami|kryterium|wymaganiem|wymaganiami|wymogami|wymogiem|kontekstem|specyfikacją)(?:,\s*|\s+))",
-        
-        # w oparciu o...
         r"^(?:tak,\s*|nie,\s*)?(?:w\s+oparciu\s+o\s+(?:dostarczone\s+)?(?:kontekst|kryteria|wymagania|specyfikację)(?:,\s*|\s+))",
-        
-        # jak wynika z...
         r"^(?:tak,\s*|nie,\s*)?(?:jak\s+wynika\s+z\s+(?:dostarczone[goj]|dostarczonych\s+)?(?:kontekstu|fragmentu|dokumentacji|wymagań|wymogów)(?:,\s*|\s+))",
-        
-        # kontekst/dokumentacja/wymaganie wskazuje/określa, że...
         r"^(?:dostarczony\s+)?(?:kontekst|dokumentacja|wymaganie|kryterium|wymóg)\s+(?:wskazuje|określa|mówi|zakłada|informuje|precyzuje),\s+że\s+",
     ]
     
     for wzorzec in wzorce_slopu:
         match = re.match(wzorzec, odpowiedz_clean, re.IGNORECASE)
+        
         if match:
-            # Usuwamy slop
             odpowiedz_clean = odpowiedz_clean[match.end():].strip()
-            # Upewniamy się, że pierwsza litera jest wielka
+            
             if odpowiedz_clean:
                 odpowiedz_clean = odpowiedz_clean[0].upper() + odpowiedz_clean[1:]
             break
 
-    # 4. Sprawdzenie, czy nie przedostały się niefunkcjonalne slogany marketingowo-biznesowe (np. estetyczny, intuicyjny, czytelny)
-    # Wykonujemy to tylko dla odpowiedzi merytorycznych (nie-rejekcyjnych)
     if not jest_odmowa:
         slogany = ["estetycz", "intuicyjn", "czytelny", "klarown", "spójność", "kompletność", "wysokiej jakośc", "atrakcyjn"]
         caly_tekst_l = (pytanie + " " + odpowiedz_clean).lower()
@@ -364,7 +326,6 @@ def oczysc_i_waliduj_odpowiedz(pytanie: str, odpowiedz: str) -> str:
                 logger.warning(f"[FILTR QA] Odrzucono parę QA z powodu niefunkcjonalnego sloganu: '{slogan}'")
                 return ""
             
-    # Lista zakazanych słów technicznych (analogicznie do generate_req.py)
     ZAKAZANE = {
         "react", "angular", "vue", "html", "css", "postgres", "mysql", "redis",
         "mongodb", "jwt", "ldap", "rest api", "webhook", "active directory"
@@ -373,7 +334,6 @@ def oczysc_i_waliduj_odpowiedz(pytanie: str, odpowiedz: str) -> str:
     caly_tekst = (pytanie + " " + odpowiedz_clean).lower()
     for termin in ZAKAZANE:
         if termin in caly_tekst:
-            # Ignorujemy, jeśli to jest nasza negatywna odpowiedź treningowa o braku technologii
             if "nie precyzują" in odpowiedz_clean or "nie zawiera" in odpowiedz_clean:
                 continue
             logger.warning(f"[FILTR QA] Odrzucono parę QA z powodu słowa technicznego: '{termin}'")
@@ -382,21 +342,17 @@ def oczysc_i_waliduj_odpowiedz(pytanie: str, odpowiedz: str) -> str:
     return odpowiedz_clean
 
 
-# === GŁÓWNY SKRYPT ===
-
 def main():
-    """Główna funkcja pipeline — generowanie par QA z wymagań funkcjonalnych."""
     args = parsuj_argumenty()
 
     if not API_KEY:
-        logger.error("Brak klucza API - ustaw OPENAI_API_KEY w pliku .env")
+        logger.error("Brak klucza API")
         sys.exit(1)
 
     if not NAZWA_MODELU:
-        logger.error("Brak nazwy modelu - ustaw OPENAI_MODEL_NAME w pliku .env")
+        logger.error("Brak nazwy modelu")
         sys.exit(1)
 
-    # Ścieżki na podstawie wybranej domeny
     konfiguracja = DOMENY[args.domena]
     plik_wejsciowy = os.path.join(KATALOG_WEJSCIOWY, konfiguracja["input"])
     plik_wynikowy = os.path.join(KATALOG_WYNIKOWY, konfiguracja["output"])
@@ -409,19 +365,14 @@ def main():
     klient = OpenAI(api_key=API_KEY)
     fragmenty = pobierz_fragmenty_z_json(plik_wejsciowy)
     
-    # Usunięto tymczasowe ograniczenie próbki testowej, aby generować pełny zbiór danych
-    # fragmenty = fragmenty[:5]
-
     if not fragmenty:
         logger.error("Nie znaleziono żadnych fragmentów do przetworzenia.")
         sys.exit(1)
 
     logger.info(f"\nZnaleziono {len(fragmenty)} fragmentów do przetworzenia.\n")
 
-    # Upewnij się, że katalog wynikowy istnieje
     os.makedirs(KATALOG_WYNIKOWY, exist_ok=True)
 
-    # --- Statystyki ---
     stat_par_qa = 0
     stat_fragmentow = 0
     stat_bledy_api = 0
@@ -441,8 +392,6 @@ def main():
 
         oczyszczony_wynik = wynik_generacji.strip()
 
-        # Wyszukujemy wszystkie pary Pytanie/Odpowiedź w tekście za pomocą elastycznego wyrażenia regularnego,
-        # które uwzględnia potencjalne pogrubienia markdown (**Pytanie:**, *Pytanie*:, itp.)
         wzorzec_qa = re.compile(
             r"\*?\*?\s*pytanie\s*\*?\*?\s*:\s*(.*?)\s*\n\s*\*?\*?\s*odpowied[zź]\s*\*?\*?\s*:\s*(.*?)(?=\n\s*\*?\*?\s*pytanie\s*:|\n\s*-+|$)", 
             re.IGNORECASE | re.DOTALL
@@ -455,10 +404,9 @@ def main():
             tekst_pytania = tekst_pytania.strip()
             tekst_odpowiedzi = tekst_odpowiedzi.strip()
 
-            # Oczyszczanie z lania wody (anti-slop) i filtracja technologii
             oczyszczona_odp = oczysc_i_waliduj_odpowiedz(tekst_pytania, tekst_odpowiedzi)
             if not oczyszczona_odp:
-                continue  # Pomijamy tę parę (odrzucona przez filtr)
+                continue 
 
             sformatowany_tekst = (
                 f"Na podstawie poniższego kontekstu, odpowiedz na pytanie.\n\n"
@@ -473,9 +421,7 @@ def main():
         if not dopasowania:
             stat_bledy_parsowania += 1
 
-        # Progresywny zapis — dopisujemy do pliku po każdym fragmencie
         if pary_do_zapisu:
-            # Użyj trybu 'w' przy pierwszym zapisie, 'a' przy kolejnych
             tryb = 'w' if i == 0 and stat_fragmentow == 0 else 'a'
             with open(plik_wynikowy, tryb, encoding='utf-8') as f_out:
                 for tekst in pary_do_zapisu:
@@ -485,10 +431,8 @@ def main():
         if (i + 1) % 10 == 0:
             logger.info(f"  Zapisano progres: {stat_par_qa} par QA ({i + 1}/{len(fragmenty)} fragmentów)")
 
-        # Opóźnienie między zapytaniami (rate limit)
         time.sleep(2)
 
-    # --- Raport końcowy ---
     logger.info("")
     logger.info("=" * 60)
     logger.info("RAPORT KOŃCOWY")

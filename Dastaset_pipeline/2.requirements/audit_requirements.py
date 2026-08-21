@@ -3,20 +3,17 @@ import os
 import re
 import sys
 
-# Konfiguracja kodowania wyjścia dla Windows, aby uniknąć UnicodeEncodeError z emotikonami
 if sys.platform.startswith('win'):
     try:
         sys.stdout.reconfigure(encoding='utf-8')
     except AttributeError:
         pass
 
-# --- Konfiguracja ścieżek ---
 KATALOG_BAZOWY = os.path.dirname(__file__)
 REQUIREMENTS_DIR = os.path.join(KATALOG_BAZOWY, 'output')
 
 PLIKI = ['req_opieka.json', 'req_rynek.json', 'req_uokik.json']
 
-# Lista zabronionych pojęć technologicznych (wyrażenia regularne)
 ZABRONIONE = [
     r"jwt", 
     r"oauth", 
@@ -73,7 +70,6 @@ def audit_file(filepath):
         criteria = item.get("kryteria_akceptacji", [])
         total_criteria += len(criteria)
         
-        # Łączymy całą treść wymagania do sprawdzenia wycieków
         full_text = (story + " " + " ".join(criteria)).lower()
         
         item_leaks = []
@@ -89,7 +85,6 @@ def audit_file(filepath):
                 "technologies": list(set(item_leaks))
             })
             
-    # Obliczenia statystyk
     avg_criteria = total_criteria / total_stories if total_stories > 0 else 0
     
     print(f"OGÓLNE STATYSTYKI:")
@@ -112,8 +107,6 @@ def audit_file(filepath):
 
 
 def main():
-    print("Rozpoczynam audyt wymagań w nowym potoku...\n")
-    
     pliki_do_audytu = PLIKI
     if len(sys.argv) > 1:
         pliki_do_audytu = [f"req_{sys.argv[1]}.json"]

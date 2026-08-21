@@ -302,19 +302,19 @@ def main():
         elif "eurollm" in normalized_path:
             tested_model_type = "eurollm"
     else:
-        # Próba automatycznego znalezienia bezwzględnie najnowszego pliku testów we wszystkich modelach dla danej domeny
-        res = find_absolute_latest_test_file(args.domain, model_dirs)
-        if res:
-            input_file, tested_model_type = res
-            print(f"🔍 Auto-wykryto najnowszy plik testów dla domeny [{args.domain}] ({tested_model_type}):\n   {input_file}")
+        # Priorytet ma katalog modelu wskazanego przez -t, inaczej można podmienić wyniki jednego modelu wynikami drugiego
+        test_results_dir = model_dirs[tested_model_type]
+        input_file = find_latest_test_file(args.domain, test_results_dir)
+        if input_file:
+            print(f"🔍 Używam najnowszego pliku dla domeny [{args.domain}] ({tested_model_type}):\n   {input_file}")
         else:
-            # Fallback do tradycyjnego wykrywania dla wskazanego modelu
-            test_results_dir = model_dirs[tested_model_type]
-            input_file = find_latest_test_file(args.domain, test_results_dir)
-            if not input_file:
+            # Fallback: dopiero gdy wybrany model nie ma testów dla tej domeny, szukamy w pozostałych katalogach
+            res = find_absolute_latest_test_file(args.domain, model_dirs)
+            if not res:
                 print(f"❗️ BŁĄD: Nie znaleziono żadnego pliku test_{args.domain}_rag_*.json w katalogu {test_results_dir}")
                 return
-            print(f"🔍 Używam najnowszego pliku dla domeny [{args.domain}] ({tested_model_type}):\n   {input_file}")
+            input_file, tested_model_type = res
+            print(f"⚠️ Brak testów [{args.domain}] dla modelu [{args.tested_model}] – auto-wykryto plik innego modelu ({tested_model_type}):\n   {input_file}")
 
     if not args.api_key:
         print("❗️ BŁĄD: Brak klucza API OpenAI. Ustaw zmienną OPENAI_API_KEY w pliku .env lub podaj jako --api-key.")

@@ -5,7 +5,6 @@ import os
 def update_system_prompt(input_file, output_file, new_prompt):
     updated_lines = []
     
-    print(f"Czytanie pliku wejściowego: {input_file}...")
     try:
         with open(input_file, 'r', encoding='utf-8') as f:
             for line in f:
@@ -15,7 +14,6 @@ def update_system_prompt(input_file, output_file, new_prompt):
                 
                 data = json.loads(line)
                 
-                # Zmiana system promptu
                 for msg in data.get("messages", []):
                     if msg.get("role") == "system":
                         msg["content"] = new_prompt
@@ -26,7 +24,6 @@ def update_system_prompt(input_file, output_file, new_prompt):
         print(f"Wystąpił błąd podczas odczytu pliku: {e}")
         return
 
-    print(f"Zapisywanie zaktualizowanych danych do: {output_file}...")
     try:
         with open(output_file, 'w', encoding='utf-8') as f:
             for updated_line in updated_lines:
@@ -47,7 +44,7 @@ def main():
     out_file = args.output if args.output else args.input
     
     if not os.path.exists(args.input):
-        print(f"Błąd: Plik wejściowy '{args.input}' nie istnieje.")
+        print(f"plik '{args.input}' nie istnieje.")
         return
         
     update_system_prompt(args.input, out_file, args.prompt)

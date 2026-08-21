@@ -16,13 +16,10 @@ import argparse
 from typing import Dict
 from datetime import datetime
 
-# --- KONFIGURACJA ---
 BASE_MODEL = os.getenv(
     "FINETUNE_BASE_MODEL",
     "speakleash/Bielik-11B-v3.0-Instruct",
 )
-
-# Ścieżki projektu UOKiK
 DATASET_PATH = os.getenv(
     "FINETUNE_DATASET_PATH",
     "d:/MGR_2026/Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_uokik_with_ctx.jsonl"
@@ -36,14 +33,10 @@ RESULTS_DIR = os.getenv(
     "d:/MGR_2026/model_training/bielik_new/training_results"
 )
 
-
-
-# Parametry LoRA
 LORA_R = int(os.getenv("FINETUNE_LORA_R", "16"))
 LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "32"))
 LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.05"))
 
-# Parametry treningu — Bielik-11B: (VRAM dostosowany pod większy model)
 BATCH_SIZE = int(os.getenv("FINETUNE_BATCH_SIZE", "2"))
 EVAL_BATCH_SIZE = int(os.getenv("FINETUNE_EVAL_BATCH_SIZE", "2"))
 GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))
@@ -51,15 +44,11 @@ LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "2e-5"))
 NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "3"))
 WARMUP_RATIO = float(os.getenv("FINETUNE_WARMUP_RATIO", "0.1"))
 
-
-
-# Konfiguracja LoRA — Bielik-11B-v3.0-Instruct
 LORA_TARGET_MODULES = [
     "q_proj", "k_proj", "v_proj", "o_proj",
     "gate_proj", "up_proj", "down_proj",
 ]
 
-# Konfiguracja treningu
 MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "1024"))
 WEIGHT_DECAY = 0.05
 SEED = 42
@@ -75,7 +64,6 @@ if torch.cuda.is_available():
         pass
 
 def format_instruction(example: dict) -> dict:
-    """ChatML — odczytuje ROLE SYSTEM z nowego datasetu (format zgodny z Bielik-4.5B-v3)."""
     messages = example["messages"]
     system_content = ""
     user_content = ""
@@ -102,7 +90,6 @@ def format_instruction(example: dict) -> dict:
     return {"prompt": prompt, "response": response}
 
 def load_model_and_tokenizer():
-    """Wczytuje model i tokenizer z konfiguracją QLoRA"""
     quant_config = BitsAndBytesConfig(
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
@@ -139,7 +126,6 @@ def load_model_and_tokenizer():
     return model, tokenizer
 
 class LossMonitorCallback(TrainerCallback):
-    """Callback do monitorowania i logowania straty podczas treningu."""
     def __init__(self):
         self.best_valid_loss = float("inf")
         self.logged_metrics = []
@@ -161,8 +147,7 @@ class LossMonitorCallback(TrainerCallback):
                 self.best_valid_loss = val_loss
                 print(f"Nowa najlepsza strata walidacyjna: {val_loss:.4f}")
 
-def save_training_results(metrics, output_dir, model_name, loss_monitor: LossMonitorCallback, trainer_state, trainable_params, all_params):
-    """Zapisuje podsumowanie i wyniki treningu do pliku tekstowego."""
+def save_training_results(metrics, model_name, trainer_state, trainable_params, all_params):
     system_prompt_used = ""
     try:
         with open(DATASET_PATH, "r", encoding="utf-8") as f:
@@ -191,7 +176,6 @@ def save_training_results(metrics, output_dir, model_name, loss_monitor: LossMon
     percentage_targets = [i * 10 for i in range(1, 11)]
     current_percentage_index = 0
 
-    # Rekonstrukcja logged_metrics z trainer_state.log_history (obsługa wznawiania treningu)
     history_by_step = {}
     for entry in trainer_state.log_history:
         step = entry.get('step')
@@ -288,32 +272,8 @@ Katalog wyjściowy: {OUTPUT_DIR}
     print(f"\nWyniki treningu zapisano w: {results_file}")
     return results_file
 
-# Unikanie uśpienia systemu Windows podczas treningu
-import ctypes
-
-def prevent_windows_sleep():
-    """Zapobiega przejściu systemu Windows w tryb uśpienia podczas działania skryptu."""
-    try:
-        ES_CONTINUOUS = 0x80000000
-        ES_SYSTEM_REQUIRED = 0x00000001
-        ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
-        print("\n[Windows API] Zapobieganie uśpieniu systemu zostało włączone.")
-    except Exception as e:
-        print(f"\n[Windows API] Nie udało się zablokować uśpienia systemu: {e}")
-
-def restore_windows_sleep():
-    """Przywraca standardowe ustawienia uśpienia systemu Windows."""
-    try:
-        ES_CONTINUOUS = 0x80000000
-        ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS)
-        print("\n[Windows API] Przywrócono standardowe ustawienia uśpienia systemu.")
-    except Exception as e:
-        print(f"\n[Windows API] Nie udało się przywrócić uśpienia systemu: {e}")
-
 def train(dry_run: bool = False):
-    """Główna funkcja uruchamiająca proces treningu."""
-    if not dry_run:
-        prevent_windows_sleep()
+
 
     torch.manual_seed(SEED)
     if torch.cuda.is_available():
@@ -327,7 +287,6 @@ def train(dry_run: bool = False):
     print(f"Wszystkich parametrów:     {all_params:,}")
 
     def preprocess_function(examples):
-        """Buduje input_ids/attention_mask/labels z maską na prefiksie (system+user)."""
         input_ids_list = []
         attention_mask_list = []
         labels_list = []
@@ -449,7 +408,7 @@ def train(dry_run: bool = False):
         warmup_ratio=WARMUP_RATIO,
         logging_steps=10,
         eval_strategy="steps",
-        eval_steps=15,             # co 15 kroków (~2x/epokę przy ~116 krokach)
+        eval_steps=15,
         save_strategy="steps",
         save_steps=15,
         save_total_limit=3,
@@ -486,7 +445,6 @@ def train(dry_run: bool = False):
 
     print("\n--- Rozpoczęcie treningu ---\n")
     
-    # Automatyczne wznawianie z checkpointu, jeśli istnieje w OUTPUT_DIR i jest kompletny
     resume_from_checkpoint = None
     if os.path.exists(OUTPUT_DIR):
         checkpoints = [
@@ -510,20 +468,16 @@ def train(dry_run: bool = False):
         else:
             print("[Trainer] Brak kompletnych punktów kontrolnych (lub są niekompletne). Rozpoczynanie treningu od zera (krok 0).\n")
             
-    try:
-        train_result = trainer.train(resume_from_checkpoint=resume_from_checkpoint)
-        print("\n--- Trening zakończony ---\n")
-        print(f"Najlepsza strata walidacyjna: {loss_monitor.best_valid_loss:.4f}")
+    train_result = trainer.train(resume_from_checkpoint=resume_from_checkpoint)
+    print("\n--- Trening zakończony ---\n")
+    print(f"Najlepsza strata walidacyjna: {loss_monitor.best_valid_loss:.4f}")
 
-        trainer.save_model(OUTPUT_DIR)
-        tokenizer.save_pretrained(OUTPUT_DIR)
-        print(f"Model i tokenizer zapisane w katalogu: {OUTPUT_DIR}")
+    trainer.save_model(OUTPUT_DIR)
+    tokenizer.save_pretrained(OUTPUT_DIR)
+    print(f"Model i tokenizer zapisane w katalogu: {OUTPUT_DIR}")
 
-        model_name = BASE_MODEL.split('/')[-1]
-        save_training_results(train_result.metrics, OUTPUT_DIR, model_name, loss_monitor, trainer.state, trainable_params, all_params)
-    finally:
-        if not dry_run:
-            restore_windows_sleep()
+    model_name = BASE_MODEL.split('/')[-1]
+    save_training_results(train_result.metrics, OUTPUT_DIR, model_name, loss_monitor, trainer.state, trainable_params, all_params)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Fine-tuning Bielik QLoRA - UOKiK")

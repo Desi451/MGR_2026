@@ -16,13 +16,11 @@ import argparse
 from typing import Dict
 from datetime import datetime
 
-# --- KONFIGURACJA ---
 BASE_MODEL = os.getenv(
     "FINETUNE_BASE_MODEL",
     "speakleash/Bielik-11B-v3.0-Instruct",
 )
 
-# Dynamiczne ścieżki względne dla zachowania reprodukowalności (D1)
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 
@@ -39,14 +37,9 @@ RESULTS_DIR = os.getenv(
     os.path.join(SCRIPT_DIR, "training_results")
 )
 
-
-
-# Parametry LoRA - zoptymalizowane pod kątem zapobiegania overfittingowi (r=32, alpha=32)
 LORA_R = int(os.getenv("FINETUNE_LORA_R", "32"))
 LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "32"))
 LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.1"))
-
-# Parametry treningu — Bielik-11B: (VRAM dostosowany pod większy model, stabilne tempo uczenia)
 BATCH_SIZE = int(os.getenv("FINETUNE_BATCH_SIZE", "2"))
 EVAL_BATCH_SIZE = int(os.getenv("FINETUNE_EVAL_BATCH_SIZE", "2"))
 GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))
@@ -54,15 +47,11 @@ LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "2e-5"))
 NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "3"))
 WARMUP_RATIO = float(os.getenv("FINETUNE_WARMUP_RATIO", "0.1"))
 
-
-
-# Konfiguracja LoRA — Bielik-11B-v3.0-Instruct
 LORA_TARGET_MODULES = [
     "q_proj", "k_proj", "v_proj", "o_proj",
     "gate_proj", "up_proj", "down_proj",
 ]
 
-# Konfiguracja treningu - optymalna długość sekwencji (1024) chroniąca przed ucinaniem kontekstu wymagań
 MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "1024"))
 WEIGHT_DECAY = 0.1
 SEED = 42
@@ -78,7 +67,6 @@ if torch.cuda.is_available():
         pass
 
 def format_instruction(example: dict) -> dict:
-    """ChatML — odczytuje ROLE SYSTEM z nowego datasetu (format zgodny z Bielik-4.5B-v3)."""
     messages = example["messages"]
     system_content = ""
     user_content = ""
@@ -105,7 +93,6 @@ def format_instruction(example: dict) -> dict:
     return {"prompt": prompt, "response": response}
 
 def load_model_and_tokenizer():
-    """Wczytuje model i tokenizer z konfiguracją QLoRA"""
     quant_config = BitsAndBytesConfig(
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
@@ -143,7 +130,6 @@ def load_model_and_tokenizer():
     return model, tokenizer
 
 class LossMonitorCallback(TrainerCallback):
-    """Callback do monitorowania i logowania straty podczas treningu."""
     def __init__(self):
         self.best_valid_loss = float("inf")
         self.logged_metrics = []
@@ -165,8 +151,7 @@ class LossMonitorCallback(TrainerCallback):
                 self.best_valid_loss = val_loss
                 print(f"Nowa najlepsza strata walidacyjna: {val_loss:.4f}")
 
-def save_training_results(metrics, output_dir, model_name, loss_monitor: LossMonitorCallback, trainer_state, trainable_params, all_params):
-    """Zapisuje podsumowanie i wyniki treningu do pliku tekstowego."""
+def save_training_results(metrics, model_name, loss_monitor: LossMonitorCallback, trainer_state, trainable_params, all_params):
     system_prompt_used = ""
     try:
         with open(DATASET_PATH, "r", encoding="utf-8") as f:
@@ -195,7 +180,6 @@ def save_training_results(metrics, output_dir, model_name, loss_monitor: LossMon
     percentage_targets = [i * 10 for i in range(1, 11)]
     current_percentage_index = 0
 
-    # Rekonstrukcja logged_metrics z trainer_state.log_history (obsługa wznawiania treningu)
     history_by_step = {}
     log_history = trainer_state.log_history if trainer_state and getattr(trainer_state, "log_history", None) else loss_monitor.logged_metrics
     for entry in log_history:
@@ -428,19 +412,6 @@ def train(dry_run: bool = False):
     train_count = len(split_dataset['train'])
     val_count = len(split_dataset['test'])
     print(f"\nZbiór treningowy: {train_count} próbek | Walidacyjny: {val_count} próbek")
-
-    # --- TRYB DRY-RUN ---
-    if dry_run:
-        print("\n=== TRYB DRY-RUN: podgląd 3 sformatowanych próbek ===")
-        raw_sample = dataset['train'].select(range(min(3, len(dataset['train']))))
-        for i, item in enumerate(raw_sample):
-            print(f"\n--- PRÓBKA {i+1} ---")
-            print("PROMPT:")
-            print(item['prompt'])
-            print("\nRESPONSE:")
-            print(item['response'][:300] + "..." if len(item['response']) > 300 else item['response'])
-        print("\n=== KONIEC DRY-RUN. Po weryfikacji uruchom bez flagi --dry-run ===")
-        return
 
     loss_monitor = LossMonitorCallback()
 

@@ -4,7 +4,6 @@ from pathlib import Path
 
 HUB_DIR = Path(os.path.expanduser("~/.cache/huggingface/hub"))
 
-# Models we want to KEEP based on project files and user request:
 # 1. CYFRAGOVPL/Llama-PLLuM-8B-instruct
 # 2. speakleash/Bielik-4.5B-v3
 # 3. intfloat/multilingual-e5-large (used in test scripts for similarities)

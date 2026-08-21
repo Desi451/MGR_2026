@@ -1,21 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Wspólny moduł RAG/eval dla testów modeli (Bielik, EuroLLM, PLLuM).
-
-Cel: warstwa RAG (hybrydowy retriever FAISS+BM25+RRF + reranker), próbkowanie,
-metryki i pętla ewaluacji są IDENTYCZNE dla wszystkich modeli — jedyną zmienną
-pozostaje sam model. Skrypty test_model_*_rag.py to cienkie wrappery wołające
-run_evaluation() z tego modułu.
-
-Per-model pozostaje wyłącznie:
-  - base_model_name, adapter_path,
-  - polityka pad_token (Bielik/PLLuM: pad=eos jeśli brak; EuroLLM: bez nadpisania),
-  - dodatkowe kwargs ładowania modelu (EuroLLM: pretraining_tp=1),
-  - styl budowy promptu (Bielik/EuroLLM: chat_template; PLLuM: ręczny Llama-3,
-    zgodny z formatem treningowym PLLuM — apply_chat_template dałby inny układ
-    znaków nowej linii i rozjazd trening/test).
-"""
-
 from datetime import datetime
 import json
 import math
@@ -43,7 +25,6 @@ EMBEDDING_MODEL = "intfloat/multilingual-e5-large"
 DEFAULT_RERANKER = "sdadas/polish-reranker-roberta-v3"
 SEED = 42
 
-# Wzorce odmów — model wytrenowany na tych frazach (pomijane w teście end-to-end).
 _REFUSAL_PATTERNS = [
     "brak takich informacji",
     "nie mog",
@@ -156,7 +137,6 @@ class RAGRetriever:
         """Pobiera i łączy dokumenty z FAISS i BM25 za pomocą RRF."""
         import numpy as np
 
-        # 1. FAISS Search (Dense Semantic)
         q_text = f"query: {query}"
         query_embedding = self.embedding_model.encode([q_text], normalize_embeddings=True).astype(np.float32)
         faiss_distances, faiss_indices = self.index.search(query_embedding, faiss_retrieve_k)
@@ -166,11 +146,9 @@ class RAGRetriever:
             if idx != -1 and idx < len(self.doc_chunks):
                 faiss_ranking.append(int(idx))
 
-        # 2. BM25 Search (Sparse Lexical)
         bm25_results = self.bm25.search(query, top_k=bm25_retrieve_k)
         bm25_ranking = [idx for idx, _ in bm25_results]
 
-        # 3. Reciprocal Rank Fusion (RRF)
         rrf_scores = {}
         for rank_idx, doc_idx in enumerate(faiss_ranking):
             rank = rank_idx + 1
@@ -179,7 +157,6 @@ class RAGRetriever:
             rank = rank_idx + 1
             rrf_scores[doc_idx] = rrf_scores.get(doc_idx, 0.0) + (1.0 / (rrf_k + rank))
 
-        # 4. Sortowanie po RRF Score
         sorted_rrf = sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)
 
         hits = []
@@ -189,7 +166,7 @@ class RAGRetriever:
             hits.append({
                 "rank": rank_idx + 1,
                 "chunk_idx": int(doc_idx),
-                "distance": round(float(score), 6),  # rrf_score jako distance (kompatybilność wsteczna)
+                "distance": round(float(score), 6),
                 "chunk_text": chunk_text,
             })
             context_parts.append(chunk_text)
@@ -335,7 +312,6 @@ def generate_response(model, tokenizer, prompt: str, max_new_tokens: int = 512,
     inputs = {k: v.to(model.device) for k, v in inputs.items()}
     input_length = inputs["input_ids"].shape[1]
 
-    # Dynamiczne stop_token_ids — pokrywa ChatML (<|im_end|>), Llama-3 (<|eot_id|>) i </s>.
     stop_tokens = ["<|im_end|>", "<|eot_id|>", "</s>"]
     stop_token_ids = {tokenizer.eos_token_id}
     for token in stop_tokens:
@@ -394,7 +370,6 @@ def run_evaluation(
     repetition_penalty: float = 1.05,
     no_repeat_ngram_size: int = None,
 ) -> str:
-    """Pełna ewaluacja RAG dla jednego modelu. Zwraca ścieżkę pliku z wynikami."""
     if domain is None:
         domain = _detect_domain(adapter_path)
 
@@ -459,9 +434,9 @@ def run_evaluation(
     print("Ładowanie modelu podobieństwa semantycznego...")
     similarity_model = SentenceTransformer(EMBEDDING_MODEL, device=device)
 
-    print(f"\nWczytywanie datasetu: {dataset_path}")
+    print(f"\nwczytywanie datasetu: {dataset_path}")
     dataset = load_jsonl(dataset_path)
-    print(f"Łącznie próbek w datasecie: {len(dataset)}")
+    print(f"laczenie probek w datasecie: {len(dataset)}")
 
     test_samples = sample_questions(dataset, num_questions)
     print(f"Wylosowano do testu: {len(test_samples)} pytań (seed={SEED})\n")
@@ -559,5 +534,5 @@ def run_evaluation(
     with open(output_file, "w", encoding="utf-8") as f:
         json.dump(final_result, f, ensure_ascii=False, indent=4)
 
-    print(f"\n[OK] Wyniki RAG zapisano w: {output_file}")
+    print(f"\nWyniki rag zapisano w: {output_file}")
     return output_file

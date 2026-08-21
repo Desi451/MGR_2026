@@ -1,0 +1,410 @@
+======================================================================
+RAPORT EWALUACJI LLM-AS-A-JUDGE (OpenAI)
+======================================================================
+Zestaw testowy:      D:/MGR_2026/model_training/bielik_new/test_results\test_opieka_v2_rag_20260719_200516.json
+Model testowany:     D:\MGR_2026\model_training\bielik_new\model_opieka_v2_v7_s3
+Model sędziujący:    gpt-5.4-mini
+Średnia ocena (1-5): 4.040
+Sprzeczności faktograficzne: 18
+Oceny ≥4 (wysoka jakość):    81.0%
+
+ID: 1 | Sim: 0.9862 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem: poprawnie wskazuje, że po wybraniu dostępnego zasobu system rejestruje zapotrzebowanie na ten zasób. Dodany fragment o „przygotowaniu go do dalszej obróbki” nie wynika wprost z RAG, ale nie wprowadza sprzeczności i jest jedynie lekkim rozszerzeniem treści. Język jest poprawny i zrozumiały.
+----------------------------------------
+ID: 2 | Sim: 0.9879 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem i trafnie wskazuje pracownika służby zdrowia z odpowiednimi uprawnieniami jako osobę uprawnioną do zatwierdzenia danych do NFZ. Jest jednak nieco zbyt uproszczona względem oczekiwanej odpowiedzi, ponieważ pomija element weryfikacji i akceptacji sprawozdań. Językowo odpowiedź jest poprawna i naturalna.
+----------------------------------------
+ID: 3 | Sim: 0.9853 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem: wskazuje, że do aktualizacji słownika uprawniony jest administrator. Zachowuje sens oczekiwanej odpowiedzi i nie wprowadza żadnych sprzecznych ani zmyślonych informacji; język jest poprawny i naturalny.
+----------------------------------------
+ID: 4 | Sim: 0.9484 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność merytoryczną względem oczekiwanego kontekstu: zamiast wymogu posiadania wygenerowanej karty podpisów podaje dostęp do listy załączników i wybór załącznika, co nie wynika z RAG. To jest halucynacja faktu, więc zgodnie z zasadami odpowiedź musi zostać oceniona na poziom 1, mimo poprawnej i zrozumiałej formy językowej.
+----------------------------------------
+ID: 5 | Sim: 0.9819 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że usunięcie osoby kontaktowej wykonuje użytkownik systemu z dostępem/uprawnieniami do listy. Zachowuje sens oczekiwanej odpowiedzi, bez dodawania sprzecznych lub zmyślonych informacji, a język jest poprawny i naturalny.
+----------------------------------------
+ID: 6 | Sim: 0.9307 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i trafnie opisuje oczekiwany rezultat zapisania zmian: system potwierdza zapis danych komunikatem o pomyślnym zakończeniu operacji. Nie występują sprzeczności faktograficzne ani halucynacje, a forma językowa jest poprawna, naturalna i zwięzła.
+----------------------------------------
+ID: 7 | Sim: 0.9469 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera halucynację i istotne odejście od kontekstu: zamiast dodać osobę do listy uprawnionych do uzyskania informacji o pacjencie, mówi o „potwierdzeniu dodania osoby” i jej „identyfikacji jako upoważnionej do dostępu do dokumentacji pacjenta”, co nie wynika z RAG. Mimo poprawnej, zrozumiałej polszczyzny kluczowa treść merytoryczna nie jest wierna oczekiwanej odpowiedzi, więc zgodnie z zasadami ocena musi być 1.
+----------------------------------------
+ID: 8 | Sim: 0.9203 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z dostarczonym kontekstem merytorycznym: opisuje, że po wyborze PDF system przygotuje dokument i umożliwi jego zapis, co odpowiada kryteriom akceptacji dla pobierania dokumentu w formacie PDF. Nie zawiera halucynacji ani sprzeczności faktograficznych, a język jest poprawny i naturalny.
+----------------------------------------
+ID: 9 | Sim: 0.9609 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź nie jest zgodna z kontekstem w pełni: dodaje warunek „posiadają aktywną sesję edycji”, którego nie ma w materiale źródłowym, a oczekiwana odpowiedź wskazuje po prostu wszystkich użytkowników mających otwarty dokument w edytorze online. Merytorycznie jest więc tylko częściowo trafna i zawiera niepotwierdzony element, co obniża ocenę. Językowo odpowiedź jest poprawna i zrozumiała.
+----------------------------------------
+ID: 10 | Sim: 0.9949 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z oczekiwanym znaczeniem: wskazuje, że uprawniony jest pracownik służby zdrowia posiadający dostęp/uprawnienia w systemie. Nie zawiera halucynacji ani sprzeczności faktograficznych, a język jest poprawny i naturalny.
+----------------------------------------
+ID: 11 | Sim: 0.9727 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i trafnie opisuje oczekiwany rezultat po zapisaniu zmian w edytowanej korespondencji: aktualizację danych w bazie oraz komunikat potwierdzający zapisanie. Nie zawiera żadnych sprzeczności ani halucynacji, a język jest poprawny i naturalny.
+----------------------------------------
+ID: 12 | Sim: 0.9830 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem RAG i poprawnie wskazuje, że system poinformuje użytkownika, iż dokument nie jest podpisany. Dodatkowy fragment o „uniemożliwieniu dalszej weryfikacji” nie jest wprost potwierdzony w kontekście, ale nie stanowi sprzeczności ani halucynacji krytycznej; językowo odpowiedź jest poprawna.
+----------------------------------------
+ID: 13 | Sim: 0.9823 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że po wyborze kolumny system umożliwia nałożenie filtra na tę kolumnę. Nie zawiera halucynacji ani sprzeczności, ale końcowe sformułowanie „pozwoli na dalsze modyfikacje wyników” jest mniej precyzyjne niż oczekiwane „dostosować dane do jego potrzeb” i pomija akcent na bezpośrednie zastosowanie filtra. Językowo odpowiedź jest poprawna i naturalna.
+----------------------------------------
+ID: 14 | Sim: 0.9853 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź częściowo trafia w sens kontekstu, ale wprowadza nieuzasadnione rozszerzenie „każdy pracownik medyczny”, którego nie ma w dostarczonym RAG ani w odpowiedzi wzorcowej. W kontekście wskazano wyłącznie „pracownika oddziału” z dostępem do formularza, więc doprecyzowanie do szerszej grupy jest sprzecznością faktograficzną i obniża ocenę do poziomu 2. Językowo odpowiedź jest poprawna i zrozumiała.
+----------------------------------------
+ID: 15 | Sim: 0.9569 | Ocena: 3/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem, bo wskazuje, że bez zapisania preferencji system pokaże domyślny układ kolumn zamiast indywidualnego. Jest też poprawna językowo i zrozumiała, ale dopowiedzenie „dla wszystkich użytkowników” jest zbędnym uogólnieniem, którego nie ma w kontekście, choć nie zmienia ono sensu odpowiedzi.
+----------------------------------------
+ID: 16 | Sim: 0.9855 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i poprawnie wskazuje, że usunięcie danych z zamkniętego miesiąca zostanie zablokowane, a system wyświetli ostrzeżenie o nieprzewidzianych konsekwencjach. Nie zawiera żadnych sprzeczności ani halucynacji, a sens merytoryczny jest zachowany mimo drobnych różnic redakcyjnych względem odpowiedzi wzorcowej. Język jest poprawny, naturalny i zrozumiały.
+----------------------------------------
+ID: 17 | Sim: 0.9803 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem i trafnie opisuje mechanizm weryfikacji usunięcia dyżuru: usunięcie z bazy danych oraz komunikat potwierdzający zakończenie operacji. Nie zawiera halucynacji ani sprzeczności faktograficznych, a język jest poprawny i naturalny.
+----------------------------------------
+ID: 18 | Sim: 0.9754 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem: wskazuje administratora oddziału jako osobę uprawnioną do definiowania liczby łóżek. Drobne rozszerzenie o „odpowiednie uprawnienia do modyfikacji danych” nie stoi w sprzeczności z treścią RAG i zachowuje ten sam sens merytoryczny. Językowo odpowiedź jest poprawna i naturalna.
+----------------------------------------
+ID: 19 | Sim: 0.9418 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z ogólnym sensem oczekiwanej odpowiedzi i poprawnie wskazuje, że system sprawdza uprawnienia przed umożliwieniem przeglądania księgi. Brakuje jednak kluczowego elementu z kontekstu: informacji, że przy braku uprawnień system wyświetla komunikat o braku dostępu. Językowo odpowiedź jest poprawna i zrozumiała.
+----------------------------------------
+ID: 20 | Sim: 0.9551 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z ogólnym sensem kontekstu: wskazuje, że do zapisu potrzebne są kompletne dane w formularzu oraz przypisanie do pacjenta. Nie zawiera sprzeczności ani halucynacji, ale pomija istotny element z oczekiwanej odpowiedzi: brak informacji, że w razie niepodania wszystkich wymaganych danych system nie zarejestruje danych. Językowo odpowiedź jest poprawna i naturalna.
+----------------------------------------
+ID: 21 | Sim: 0.9882 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i trafnie wskazuje warunek konieczny do utworzenia nowej kolejki: unikalną nazwę oraz przypisanie do odpowiedniego oddziału. Nie zawiera sprzeczności ani halucynacji, a drobna różnica stylistyczna („kolejki oczekującej” zamiast „nowej kolejki”) nie zmienia sensu. Język jest poprawny, naturalny i zrozumiały.
+----------------------------------------
+ID: 22 | Sim: 0.9875 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że trzeba wprowadzić nowe miejsce w formularzu oraz zatwierdzić zmiany. Drobną różnicą względem oczekiwanego brzmienia jest użycie sformułowania „poprawnego adresu lub lokalizacji” zamiast precyzyjnie „nowego adresu”, ale nie stanowi to sprzeczności faktograficznej ani halucynacji.
+----------------------------------------
+ID: 23 | Sim: 0.9647 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem RAG i poprawnie wskazuje, że system eliminuje niezrozumiałe terminy w treści dokumentu. Jest jednak nieco uboższa od oczekiwanej, bo pomija wyraźne odniesienie do zapewnienia jasności i zrozumiałości prezentowanych treści w głównym języku dokumentu. Językowo odpowiedź jest poprawna i naturalna.
+----------------------------------------
+ID: 24 | Sim: 0.9580 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem na poziomie ogólnym: wskazuje na weryfikację danych przed zapisaniem oraz aktualizację danych jednostki po zapisie, co odpowiada sensowi oczekiwanej odpowiedzi. Brakuje jednak ważnego elementu potwierdzenia dokonanych zmian po zatwierdzeniu formularza, dlatego nie jest to odpowiedź w pełni kompletna. Językowo odpowiedź jest poprawna i zrozumiała.
+----------------------------------------
+ID: 25 | Sim: 0.9708 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź wprowadza sprzeczność względem oczekiwanego rezultatu: zamiast „wygenerowania raportu” mówi o „wyświetleniu raportu”, co zmienia sens funkcjonalny. Dodatkowo dodaje nieuzasadniony szczegół o „różnych grupach wiekowych pacjentów”, którego nie ma w kontekście RAG ani w oczekiwanej odpowiedzi, więc stanowi to halucynację.
+----------------------------------------
+ID: 26 | Sim: 0.9811 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i trafnie oddaje oczekiwany rezultat: aktualizację informacji oraz wyświetlenie historii zmian danych osoby upoważnionej. Nie wprowadza żadnych sprzecznych ani zmyślonych informacji, a język jest poprawny, naturalny i zrozumiały.
+----------------------------------------
+ID: 27 | Sim: 0.9950 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i trafnie opisuje reakcję systemu po wprowadzeniu kryteriów wyszukiwania w formularzu tworzenia filtra: zapis nowego filtra oraz komunikat o jego pomyślnym utworzeniu. Nie zawiera sprzeczności, halucynacji ani istotnych braków merytorycznych, a język jest poprawny i naturalny.
+----------------------------------------
+ID: 28 | Sim: 0.8996 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność z kontekstem RAG i odpowiedzią oczekiwaną: zamiast wskazać, że proces scalania nie zostanie zakończony z powodu braku możliwości wyboru danych do zachowania, stwierdza, że system pozostawi oba rekordy jako oddzielnych kontrahentów. To jest merytorycznie niezgodne z kryterium akceptacji, bo w kontekście system ma wyświetlić prośbę o wskazanie danych do zachowania, a nie opisywać pozostawienie rekordów bez scalania. Językowo odpowiedź jest poprawna, ale błąd faktograficzny dyskwalifikuje ją do poziomu 1.
+----------------------------------------
+ID: 29 | Sim: 0.9519 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem RAG i poprawnie wskazuje, że system ma pokazać różnice w konfiguracji między różnymi typami faktur. Zachowuje sens oczekiwanej odpowiedzi, choć jest nieco bardziej ogólna i nie wspomina wprost o opcjach odpowiadających lub różniących się w każdym z porównywanych typów. Język jest poprawny, naturalny i zrozumiały.
+----------------------------------------
+ID: 30 | Sim: 0.9587 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem RAG i poprawnie opisuje, że zmiana globalnego filtra powoduje natychmiastową aktualizację powiązanych wykresów i tabel. Nie wprowadza sprzecznych ani zmyślonych informacji; jest też zrozumiała i poprawna językowo.
+----------------------------------------
+ID: 31 | Sim: 0.9971 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z oczekiwanym zachowaniem systemu: wskazuje na wyświetlenie opcji z bazy słownikowej i umożliwienie wyboru właściwych danych płatnika. Nie zawiera sprzeczności ani halucynacji, a różnica względem wzorca jest jedynie redakcyjna („dokonanie wyboru” zamiast „wybór właściwych informacji”). Język jest poprawny i naturalny.
+----------------------------------------
+ID: 32 | Sim: 0.9780 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem RAG i poprawnie wskazuje, że do rejestracji potrzebne są dane pacjenta oraz szczegóły dotyczące oczekiwania. Różnica między „pełnych danych pacjenta” a „poprawnych danych osobowych pacjenta” ma charakter redakcyjny i nie wprowadza sprzeczności. Językowo odpowiedź jest poprawna, zwięzła i zrozumiała.
+----------------------------------------
+ID: 33 | Sim: 0.9846 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem i trafnie wskazuje, że uprawnienie ma użytkownik systemu z dostępem do formularza rejestracji eksportu. Jest jednak nieco uboższa od odpowiedzi oczekiwanej, ponieważ pomija drugi istotny element: dostęp do aktualizacji deklaracji VAT7. Językowo odpowiedź jest poprawna i zrozumiała.
+----------------------------------------
+ID: 34 | Sim: 0.9627 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem RAG: poprawnie wskazuje, że w przypadku braku dopasowania system zwróci informację o braku wyników wyszukiwania. Dodatkowe sformułowanie o kontynuowaniu poszukiwań lub zmianie kryteriów jest neutralne i nie wprowadza sprzeczności z treścią źródłową. Język jest poprawny, naturalny i zrozumiały.
+----------------------------------------
+ID: 35 | Sim: 0.9917 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z oczekiwanym sensem i z kontekstem RAG: wskazuje, że do załadowania danych cennika potrzebny jest plik w dozwolonym formacie oraz uruchomienie importu. Nie zawiera sprzeczności ani halucynacji, a język jest poprawny i naturalny.
+----------------------------------------
+ID: 36 | Sim: 1.0000 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i dokładnie odpowiada na pytanie o oczekiwany rezultat po zatwierdzeniu danych w formularzu dodawania nowego słownika. Zawiera oba kluczowe elementy: dodanie słownika do bazy oraz wyświetlenie komunikatu potwierdzającego, bez żadnych halucynacji i bez błędów językowych.
+----------------------------------------
+ID: 37 | Sim: 0.9631 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem i poprawnie opisuje reakcję systemu po wprowadzeniu wszystkich wymaganych danych oraz szczegółów błędu. Zachowuje sens oczekiwanej odpowiedzi, jedynie w nieco bardziej bezpośredniej formie, bez dodawania sprzecznych lub zmyślonych informacji. Język jest poprawny i naturalny.
+----------------------------------------
+ID: 38 | Sim: 1.0000 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i dokładnie odpowiada na pytanie użytkownika. Zawiera wszystkie kluczowe informacje: wyświetlenie dokumentu oraz dane o dacie, czasie podpisu i nazwisku osoby podpisującej, bez żadnych sprzeczności czy halucynacji. Język jest poprawny, naturalny i zgodny ze стилем oczekiwanym w języku polskim.
+----------------------------------------
+ID: 39 | Sim: 0.9296 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem RAG i poprawnie wskazuje, że teczka główna zaakceptuje nową numerację teczki podrzędnej. Zachowuje sens oczekiwanego rezultatu, choć używa nieco innego sformułowania („poprawne skatalogowanie”) zamiast „prawidłowe powiązanie teczek w strukturze kaskadowej”, co nie stanowi błędu merytorycznego. Język jest poprawny, naturalny i zrozumiały.
+----------------------------------------
+ID: 40 | Sim: 0.9950 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z oczekiwanym sensem merytorycznym: wskazuje administratora jako osobę uprawnioną do usunięcia ról z konta użytkownika. Nie zawiera sprzeczności ani halucynacji, a język jest poprawny i naturalny. Drobna różnica redakcyjna („modyfikacji ról” zamiast „zarządzania użytkownikami i ich rolami”) nie obniża jakości.
+----------------------------------------
+ID: 41 | Sim: 0.9339 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje, że po ustawieniu źródła wartości domyślnej system automatycznie wypełni pole tekstowe podczas otwierania formularza. Dodaje jednak nieistotne i niewspierane wprost przez kontekst szczegóły o „personelu Zamawiającego” i „pacjencie”, co obniża precyzję, choć nie stanowi sprzeczności faktograficznej. Językowo odpowiedź jest poprawna i zrozumiała.
+----------------------------------------
+ID: 42 | Sim: 1.0000 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i dokładnie odpowiada na pytanie o rezultat kliknięcia przycisku usunięcia cennika. Nie zawiera żadnych sprzeczności, halucynacji ani pominięć kluczowych informacji, a język jest poprawny i naturalny.
+----------------------------------------
+ID: 43 | Sim: 0.9252 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem: wskazuje na synchronizację danych po zmianach w głównym rejestrze, co odpowiada idei automatycznej aktualizacji w powiązanych systemach. Jest jednak nieco bardziej ogólna od odpowiedzi wzorcowej, bo dodaje element „weryfikacji aktualności” poprzez porównanie z rejestrem, którego wprost nie opisano w kontekście, choć nie stanowi to sprzeczności. Językowo odpowiedź jest poprawna i zrozumiała.
+----------------------------------------
+ID: 44 | Sim: 0.9289 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera halucynację: w kontekście nie ma informacji, że uprawniony jest „personel medyczny”, a jedynie użytkownik systemu z odpowiednimi uprawnieniami mający otwartą kartę pacjenta. To jest sprzeczne z oczekiwanym senssem odpowiedzi i dodaje nieuprawniony fakt. Językowo odpowiedź jest poprawna, ale błąd merytoryczny jest krytyczny i dyskwalifikuje ją do poziomu 1.
+----------------------------------------
+ID: 45 | Sim: 0.9965 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i oczekiwaną treścią: prawidłowo wskazuje administratora Help Desk jako osobę uprawnioną do zmiany statusu zgłoszenia na zrealizowane. Nie zawiera sprzeczności ani halucynacji, a różnica redakcyjna („modyfikacji stanu zgłoszeń” zamiast „zarządzania zgłoszeniami”) nie wpływa na sens merytoryczny. Język jest poprawny i naturalny.
+----------------------------------------
+ID: 46 | Sim: 0.9744 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i z oczekiwaną treścią: wskazuje farmaceutę jako osobę uprawnioną do definiowania rodzajów zamówień oraz odnosi to do formularza zamówienia. Nie zawiera halucynacji, sprzeczności ani istotnych pominięć, a język jest poprawny i naturalny.
+----------------------------------------
+ID: 47 | Sim: 1.0000 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i dokładnie wskazuje warunek konieczny do obliczenia liczby osobodni: podanie daty przyjęcia oraz daty wypisania pacjenta w formularzu rozliczenia. Nie zawiera żadnych sprzeczności, halucynacji ani braków merytorycznych, a język jest poprawny i naturalny.
+----------------------------------------
+ID: 48 | Sim: 0.9782 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem RAG: wskazuje, że filtracja i sortowanie archiwalnych danych wymagają przypisanych uprawnień w systemie. Jest to poprawne merytorycznie i nie zawiera halucynacji ani sprzeczności z oczekiwaną odpowiedzią; różni się jedynie stylistycznie od wzorca. Język jest poprawny, zrozumiały i naturalny.
+----------------------------------------
+ID: 49 | Sim: 0.9721 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem i zachowuje sens oczekiwanego rezultatu: po zakończeniu edycji cennika system ma umożliwić przeglądanie historii cenników z datami i szczegółami zmian. Nie wprowadza sprzecznych ani zmyślonych informacji, a różnica w sformułowaniu („pracownik ds. zarządzania danymi” zamiast „pracownik ds. cenników”) jest stylistyczna i nie wpływa na znaczenie. Język jest poprawny i naturalny.
+----------------------------------------
+ID: 50 | Sim: 0.9699 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem RAG i poprawnie oddaje zasadę weryfikacji wyboru lekarza: system sprawdza, czy pole wyboru nie jest puste, a w przypadku braku wyboru pokazuje błąd. Nie zawiera halucynacji ani sprzeczności faktograficznych, a język jest poprawny, zwięzły i zrozumiały.
+----------------------------------------
+ID: 51 | Sim: 0.9485 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i dokładnie odzwierciedla oczekiwany efekt: po zapisaniu dokumentu system ukrywa puste pola w podglądzie, co poprawia czytelność. Nie zawiera żadnych sprzeczności ani zmyślonych informacji, a język jest poprawny, naturalny i profesjonalny.
+----------------------------------------
+ID: 52 | Sim: 0.9504 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i poprawnie wskazuje, że warunkiem zapisania konfiguracji pola daty jest wybór typu precyzji. Zachowuje sens oczekiwanej odpowiedzi, nie dodaje sprzecznych ani zmyślonych informacji, a język jest poprawny i naturalny.
+----------------------------------------
+ID: 53 | Sim: 0.8822 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność faktograficzną względem oczekiwanego kontekstu: zamiast „projektanta interfejsu” wskazuje „każdego pracownika medycznego”, co jest zmyśleniem i stanowi halucynację. Mimo że zdanie jest językowo zrozumiałe, błąd merytoryczny jest krytyczny i automatycznie obniża ocenę do poziomu 1.
+----------------------------------------
+ID: 54 | Sim: 0.9602 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność z kontekstem RAG, ponieważ dodaje warunek „posiadanie zaimplementowanego algorytmu grupera”, którego nie ma w oczekiwanej odpowiedzi. Zgodnie z zasadami każda taka halucynacja lub fakt spoza kontekstu dyskwalifikuje odpowiedź do poziomu 1, mimo że druga część wypowiedzi jest zgodna z bazą wiedzy. Językowo odpowiedź jest poprawna i zrozumiała.
+----------------------------------------
+ID: 55 | Sim: 0.9909 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem i oddaje sens oczekiwanej informacji: wskazuje, że uprawniony jest pracownik rejestracji mający dostęp do systemu. Nie zawiera halucynacji ani sprzeczności faktograficznych, a różnica w brzmieniu jest jedynie redakcyjna; językowo odpowiedź jest poprawna.
+----------------------------------------
+ID: 56 | Sim: 0.9360 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i z oczekiwaną treścią: system zwraca listę wszystkich załączników związanych z daną fakturą po wybraniu odpowiedniej opcji. Nie zawiera halucynacji ani sprzeczności faktograficznych, a język jest poprawny, naturalny i zwięzły.
+----------------------------------------
+ID: 57 | Sim: 0.9543 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zasadniczo zgodna z kontekstem: wskazuje, że system tworzy plik raportu dotyczącego kosztów pośrednich i zapisuje go w określonym formacie. Brakuje jednak istotnego elementu z odpowiedzi oczekiwanej, czyli jednoznacznego powiązania generowania raportu z zakończeniem analizy oraz informacji, że format jest weryfikowany w procesie raportowania.
+----------------------------------------
+ID: 58 | Sim: 0.9342 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG: opisuje szybkie naniesienie czasu pracy po kliknięciu w odpowiednią pozycję w grafiku zgodnie z zadanym typem pracy. Nie zawiera halucynacji ani sprzeczności, a język jest poprawny, naturalny i zrozumiały.
+----------------------------------------
+ID: 59 | Sim: 0.9842 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje, że skierowanie na zewnątrz wystawia pracownik służby zdrowia z dostępem do odpowiednich funkcji/systemu. Nie wprowadza sprzecznych ani zmyślonych informacji, a dodatkowe sformułowanie o kwalifikacjach jest dopuszczalnym doprecyzowaniem w ramach tej samej intencji. Językowo odpowiedź jest poprawna i naturalna.
+----------------------------------------
+ID: 60 | Sim: 0.9295 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera halucynację względem oczekiwanego kontekstu: dodaje warunek „rejestracji w systemie przez administratora”, którego nie ma w odpowiedzi wzorcowej. Pomija też kluczowy element „wybranie odpowiedniego zakresu przez administratora”, więc nie zachowuje zgodności merytorycznej z datasetem.
+----------------------------------------
+ID: 61 | Sim: 0.9535 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność faktograficzną względem oczekiwanego rozwiązania: zamiast pracowników administracyjnych wskazuje pracowników medycznych. To jest halucynacja/niezgodność z kontekstem, więc zgodnie z zasadami ocena musi wynosić 1. Językowo odpowiedź jest poprawna i zrozumiała, ale nie rekompensuje błędu merytorycznego.
+----------------------------------------
+ID: 62 | Sim: 0.8801 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem RAG w zakresie kluczowego rezultatu: wyboru formatu otwartego i uruchomienia generowania pliku. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale jest mniej kompletna niż oczekiwana odpowiedź z datasetu, ponieważ nie wspomina o utworzeniu dokumentu biurowego z danymi analizy rehospitalizacji ani o jego dalszym wykorzystaniu przez użytkownika. Językowo odpowiedź jest poprawna i naturalna.
+----------------------------------------
+ID: 63 | Sim: 0.9684 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem RAG i trafnie wskazuje, że paragon ma zawierać poprawne dane placówki. Zachowuje sens oczekiwanego rezultatu, choć dodanie wzmianki o wymaganiach prawnych jest rozsądnym dopowiedzeniem opartym na kontekście i nie stanowi halucynacji. Język jest poprawny, naturalny i zrozumiały.
+----------------------------------------
+ID: 64 | Sim: 0.9598 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem i zachowuje kluczowy sens oczekiwanego rezultatu: poinformowanie zlecającego o odpowiedzi oraz aktualizacja statusu konsultacji. Dodatkowe sformułowanie o śledzeniu postępów jest dopuszczalnym, poprawnym uogólnieniem i nie stanowi halucynacji. Język jest poprawny, naturalny i zrozumiały.
+----------------------------------------
+ID: 65 | Sim: 0.9750 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność faktograficzną względem kontekstu: zamiast poinformować o minionym terminie, mówi o „nadchodzącym terminie”. To zmienia sens akceptowalnego rezultatu i jest halucynacją w odniesieniu do RAG. Językowo odpowiedź jest poprawna i zrozumiała, ale błąd merytoryczny jest krytyczny.
+----------------------------------------
+ID: 66 | Sim: 0.8260 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest poprawna i bezpieczna: przy braku trafnego kontekstu RAG model nie halucynuje, tylko informuje, że wymagania nie precyzują tych informacji. To zachowanie jest zgodne z zasadami oceny dla sytuacji, gdy RAG HIT = FAŁSZ, więc zasługuje na najwyższą notę mimo że nie podaje konkretnego rezultatu z datasetu. Językowo odpowiedź jest poprawna, zwięzła i zrozumiała.
+----------------------------------------
+ID: 67 | Sim: 0.9638 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z oczekiwanym rezultatem z kontekstu RAG: przekazuje informację o aktualnym stanie podpisu dokumentu oraz zawiera datę podpisania i identyfikator podpisu. Nie wprowadza sprzecznych ani zmyślonych informacji, a język jest poprawny, naturalny i zrozumiały.
+----------------------------------------
+ID: 68 | Sim: 0.9848 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem RAG i trafnie wskazuje warunek konieczny zapisania cyklu zabiegów: wprowadzenie wszystkich wymaganych danych w formularzu oraz jego zatwierdzenie. Nie zawiera halucynacji ani sprzeczności faktograficznych, a drobna różnica gramatyczna („przez terapeutę” zamiast „przez terapeuta”) nie wpływa na sens i nie obniża oceny.
+----------------------------------------
+ID: 69 | Sim: 0.9900 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem RAG i wiernie oddaje oczekiwany rezultat: automatyczne wyświetlenie podpowiedzi o osobie lub dziale w formularzu, co przyspiesza obsługę dokumentu. Nie zawiera sprzeczności faktograficznych ani halucynacji, a język jest poprawny i naturalny.
+----------------------------------------
+ID: 70 | Sim: 0.9768 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z intencją kontekstu i trafnie wskazuje, że do zapisu danych potrzebne są kompletność oraz poprawność danych. Nie zawiera sprzeczności ani halucynacji, ale jest nieco bardziej ogólna niż odpowiedź oczekiwana, ponieważ nie precyzuje wprost formularza przyjęcia/rejestracji pacjenta.
+----------------------------------------
+ID: 71 | Sim: 0.9512 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i trafnie opisuje oczekiwane zachowanie systemu przy próbie dodania pacjenta z już istniejącym numerem PESEL. Nie zawiera sprzeczności ani zmyślonych informacji, a język jest poprawny, naturalny i zrozumiały.
+----------------------------------------
+ID: 72 | Sim: 0.9618 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem co do tego, że inicjowanie procesu wiąże się ze скanowaniem dokumentu z kodem kreskowym przez użytkownika. Jest jednak mniej precyzyjna od odpowiedzi oczekiwanej, ponieważ mówi o „użytkowniku systemu”, podczas gdy kontekst podkreśla automatyczne uruchomienie procesu przez system na podstawie odczytanego kodu kreskowego. Językowo odpowiedź jest poprawna i zrozumiała.
+----------------------------------------
+ID: 73 | Sim: 0.9785 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że system pokaże wszystkie dane z formularzy oraz zachowa strukturę formularza. Występuje jednak drobne rozszerzenie treści o „kolejność wypełnienia”, którego nie ma w RAG, choć nie stanowi to sprzeczności i nie zmienia sensu odpowiedzi. Językowo odpowiedź jest poprawna i naturalna.
+----------------------------------------
+ID: 74 | Sim: 0.9338 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i trafnie odzwierciedla oczekiwany rezultat: zapisanie okresu rozliczeniowego oraz możliwość późniejszego wykorzystania go w eksporterze. Nie zawiera żadnych sprzeczności ani zmyślonych informacji, a język jest poprawny, naturalny i zrozumiały.
+----------------------------------------
+ID: 75 | Sim: 1.0000 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG oraz z oczekiwaną odpowiedzią z datasetu. Trafnie opisuje, że po wyborze pliku dokumentu system umożliwia jego przesłanie i wyświetla komunikat o pomyślnym dodaniu, bez dodawania żadnych niezgodnych informacji. Język jest poprawny, naturalny i profesjonalny.
+----------------------------------------
+ID: 76 | Sim: 0.9255 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź wprowadza halucynację: mówi o „analizie danych historycznych za wybrany okres”, czego nie ma w kontekście RAG ani w oczekiwanej odpowiedzi. Zamiast prostego filtrowania kolejek według statusu aktywności, model podał inną, sprzeczną metodę weryfikacji, więc nie zachowuje wierności źródłu. Językowo odpowiedź jest poprawna i zrozumiała, ale błąd merytoryczny jest krytyczny.
+----------------------------------------
+ID: 77 | Sim: 0.9288 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź wprowadza sprzeczność z kontekstem, ponieważ zamiast opisać brak aktualizacji wykazu i komunikat o błędzie, stwierdza ogólnie, że system „nie pozwoli na dodanie raportu”. Dodatkowo odnosi się do „raportu” i „wykazu”, ale nie zachowuje kluczowego elementu z kontekstu dotyczącego pielęgniarki oraz obowiązku uzupełnienia daty i godziny. Językowo odpowiedź jest poprawna, lecz błąd merytoryczny jest krytyczny.
+----------------------------------------
+ID: 78 | Sim: 0.9741 | Ocena: 2/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź jest częściowo zgodna z intencją, bo wskazuje na konieczność posiadania wprowadzonych cenników badań, ale dodaje nieuprawniony warunek „dokonanie operacji generowania raportu przez pracownika biura”, którego nie ma w kontekście. Zgodnie z oczekiwaną odpowiedzią warunkiem koniecznym jest także otwarcie raportu do podglądu, więc nastąpiło pominięcie istotnego elementu i wprowadzenie sprzecznego szczegółu. Językowo odpowiedź jest poprawna i zrozumiała.
+----------------------------------------
+ID: 79 | Sim: 0.9910 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i zachowuje ten sam sens co odpowiedź oczekiwana: po wyborze cennika i formatu system przygotowuje plik oraz umożliwia pobranie. Nie ma sprzeczności faktograficznych ani halucynacji, a język jest poprawny, naturalny i zrozumiały.
+----------------------------------------
+ID: 80 | Sim: 0.8691 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność względem oczekiwanego zachowania: zamiast komunikatu o błędach wprowadzonych danych i braku wygenerowania pliku JPK, opisuje ostrzeżenie oraz wskazówki przed zapisaniem danych. Dodatkowo wprowadza nieuprawniony szczegół „dane VAT”, którego nie ma w kontekście, co stanowi halucynację. Językowo odpowiedź jest poprawna, ale merytorycznie niezgodna z RAG.
+----------------------------------------
+ID: 81 | Sim: 0.9986 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem i trafnie wskazuje administratora jako osobę uprawnioną do przypisywania osób zarządzających jednostkami organizacyjnymi. Zachowuje sens oczekiwanej odpowiedzi, bez halucynacji i bez pominięcia kluczowej informacji. Język jest poprawny, naturalny i zwięzły.
+----------------------------------------
+ID: 82 | Sim: 0.9692 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i poprawnie odpowiada na pytanie o skutki błędnego formatu numeru PESEL. Zachowuje sens oczekiwanej odpowiedzi, bez halucynacji i bez pominięć kluczowej informacji. Język jest poprawny, naturalny i profesjonalny.
+----------------------------------------
+ID: 83 | Sim: 0.9824 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z oczekiwaną treścią: opisuje automatyczne przypisanie domyślnego kodu ICD9 po wyborze usługi z listy zleceń i wyjaśnia, że upraszcza to kodowanie. Nie zawiera sprzeczności faktograficznych ani halucynacji, a język jest poprawny, naturalny i zrozumiały.
+----------------------------------------
+ID: 84 | Sim: 0.9251 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź wprowadza nieuprawnione uogólnienie, że zatwierdzać może „każdy pracownik medyczny”, czego nie potwierdza dostarczony kontekst. Zgodnie z oczekiwaną odpowiedzią uprawnienie mają użytkownicy z dostępem do funkcji tworzenia formularzy, w tym autor zlecenia, więc występuje sprzeczność merytoryczna i halucynacja.
+----------------------------------------
+ID: 85 | Sim: 0.9455 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje na weryfikację wymaganych pól przed zapisaniem nowego elementu, co odpowiada oczekiwaniu o sprawdzaniu poprawności danych. Nie zawiera halucynacji ani sprzeczności faktograficznych, ale jest mniej precyzyjna niż odpowiedź wzorcowa, bo nie wspomina o weryfikacji formatu pól ani zgodności ze specyfikacją formularza.
+----------------------------------------
+ID: 86 | Sim: 0.9981 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i trafnie wskazuje warunek konieczny: brak dostępnych terminów w grafiku jednego lekarza, co uruchamia sprawdzenie grafików innych lekarzy. Nie zawiera halucynacji ani sprzeczności faktograficznych, a język jest poprawny i naturalny.
+----------------------------------------
+ID: 87 | Sim: 0.9639 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i poprawnie opisuje skutek próby wyświetlenia dokumentu z innej kancelarii: blokadę dostępu oraz komunikat o braku uprawnień. Nie zawiera halucynacji ani sprzeczności faktograficznych, a język jest poprawny, naturalny i zrozumiały.
+----------------------------------------
+ID: 88 | Sim: 0.9543 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem RAG i poprawnie wskazuje, że gruper wyznacza grupy ambulatoryjnych świadczeń specjalistycznych na podstawie wprowadzonych kryteriów. Nie zawiera sprzeczności ani zmyślonych informacji; jest też językowo poprawna i zrozumiała. Drobna różnica redakcyjna względem wzorca nie obniża jakości odpowiedzi.
+----------------------------------------
+ID: 89 | Sim: 0.9578 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem i poprawnie wskazuje, że potrzebne jest aktywne okno edycji atrybutów oraz zmiana istniejącego pola na checkbox. Jest jednak nieco zbyt rozwinięta względem odpowiedzi oczekiwanej, bo miesza warunek konieczny z samą czynnością użytkownika, zamiast jasno wskazać wyłącznie wymagane aktywne okno edycji.
+----------------------------------------
+ID: 90 | Sim: 0.9613 | Ocena: 1/5
+Konflikt faktograficzny: ❌ SPRZECZNOŚĆ
+Uzasadnienie: Odpowiedź zawiera sprzeczność z oczekiwanym kontekstem: zamiast wskazać zdefiniowany numerator w systemie, podaje otwartą teczkę i inicjację procesu przez użytkownika jako warunek konieczny. To jest merytorycznie niezgodne z RAG i stanowi halucynację względem dostarczonego wzorca, mimo że językowo odpowiedź jest poprawna.
+----------------------------------------
+ID: 91 | Sim: 0.9410 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje na weryfikację wymaganych pól oraz poprawności formatu danych przed zapisaniem rekordu. Jest jednak nieco bardziej ogólna niż odpowiedź oczekiwana, ponieważ nie odnosi się wprost do formularza rejestracji kontaktów ani do warunku utworzenia rekordu kontaktu. Językowo odpowiedź jest poprawna i naturalna.
+----------------------------------------
+ID: 92 | Sim: 0.9318 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z oczekiwanym rezultatem z kontekstu: wskazuje na potwierdzenie zapisania zmian oraz wyświetlenie zaktualizowanych danych pacjenta. Nie zawiera sprzeczności ani halucynacji, a język jest poprawny, naturalny i zrozumiały.
+----------------------------------------
+ID: 93 | Sim: 0.9814 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest merytorycznie zgodna z kontekstem: wskazuje administratora systemu jako osobę uprawnioną do edycji istniejących szablonów dokumentów. Nie zawiera sprzeczności ani halucynacji, ale pomija istotny szczegół z oczekiwanej odpowiedzi, że administrator ma dostęp do listy szablonów. Językowo odpowiedź jest poprawna i naturalna.
+----------------------------------------
+ID: 94 | Sim: 0.9651 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje administratora jako osobę uprawnioną do generowania raportu. Jest merytorycznie bliska odpowiedzi oczekiwanej, ale zawiera lekkie uogólnienie zamiast precyzyjnego wskazania dostępu do panelu raportów w systemie.
+----------------------------------------
+ID: 95 | Sim: 0.9766 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem w kluczowym aspekcie: wskazuje, że modyfikacji zlecenia leku dokonuje lekarz. Jest jednak nieco uboższa od odpowiedzi wzorcowej, ponieważ pomija warunek dostępu do systemu oraz odniesienie do aktualnego zlecenia leku, przez co nie oddaje w pełni treści z RAG. Językowo odpowiedź jest poprawna i naturalna.
+----------------------------------------
+ID: 96 | Sim: 1.0000 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG i dokładnie odpowiada na pytanie użytkownika: wskazuje menedżera grafików z dostępem do modułu planowania jako osobę uprawnioną do przekonwertowania planu pracy na rzeczywisty grafik. Nie zawiera żadnych halucynacji, sprzeczności ani braków merytorycznych, a język jest poprawny i naturalny.
+----------------------------------------
+ID: 97 | Sim: 0.9709 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest w pełni zgodna z kontekstem RAG oraz z oczekiwaną odpowiedzią: poprawnie wskazuje, że przy braku załącznika system automatycznie generuje podgląd PDF. Nie zawiera halucynacji ani sprzeczności faktograficznych, a język jest poprawny, naturalny i zrozumiały.
+----------------------------------------
+ID: 98 | Sim: 0.9786 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z oczekiwanym kontekstem: wskazuje, że warunkiem koniecznym jest wprowadzenie wartości niebędącej liczbą, co uruchamia walidację i komunikat o błędzie. Nie zawiera sprzeczności faktograficznych ani halucynacji, a język jest poprawny i naturalny.
+----------------------------------------
+ID: 99 | Sim: 0.9160 | Ocena: 4/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z ogólnym sensem kontekstu: system sprawdza, czy istnieją zlecenia w trakcie realizacji i czy dotyczą tego samego badania. Brakuje jednak kluczowego elementu z kontekstu, czyli ponownej weryfikacji po zmianie daty zlecenia oraz odniesienia do aktualnego stanu zlecenia, przez co odpowiedź jest mniej kompletna niż oczekiwano. Językowo odpowiedź jest poprawna i zrozumiała.
+----------------------------------------
+ID: 100 | Sim: 0.9728 | Ocena: 5/5
+Konflikt faktograficzny: ✅ OK
+Uzasadnienie: Odpowiedź jest zgodna z kontekstem RAG i poprawnie wskazuje, że po aktualizacji danych kasy system ma zapisać zmiany dotyczące wybranej kasy. Nie wprowadza sprzeczności ani zmyślonych informacji, a język jest poprawny i zrozumiały.
+----------------------------------------

@@ -77,8 +77,8 @@ def main():
             recommended = p
             break
             
-    print(f"Najdłuższy przykład w datasecie ma {max_len} tokenów.")
-    print(f"Aby uniknąć JAKIEGOKOLWIEK ucinania (truncation) danych podczas treningu, minimalna długość sekwencji musi wynosić co najmniej {max_len}.")
+    print(f"Najdłuższy przykład {max_len} tokenów.")
+    print(f"Aby uniknąć ucinania, minimalna długość sekwencji musi wynosić co najmniej {max_len}.")
     print(f"Zalecane ustawienie MAX_SEQ_LENGTH w skrypcie treningowym (najbliższa potęga dwójki): {recommended}")
 
 if __name__ == "__main__":

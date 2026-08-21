@@ -1,9 +1,3 @@
-# -*- coding: utf-8 -*-
-"""Test RAG dla Bielik-11B-v3.0-Instruct — cienki wrapper na wspólny moduł rag_common.
-
-Cała warstwa RAG (hybryda FAISS+BM25+RRF + reranker, TopK=1), próbkowanie i metryki
-pochodzą z model_training/rag_common.py — identycznie jak EuroLLM i PLLuM.
-"""
 import argparse
 import os
 import sys
@@ -36,7 +30,7 @@ def main():
         output_dir=args.output_dir,
         domain=args.domain,
         num_questions=args.num_questions,
-        set_pad_to_eos=True,            # Bielik: pad=eos jeśli brak
+        set_pad_to_eos=True,
         prompt_style="chat_template",
         use_reranker=USE_RERANKER,
         reranker_model=RERANKER_MODEL,

@@ -11,12 +11,10 @@ from dotenv import load_dotenv  # type: ignore
 
 # run: python D:\MGR_2026\Dastaset_pipeline\2.requirements\generate_req.py uokik
 
-# --- Konfiguracja ---
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', '..', '.env'))
 
 API_KEY = os.getenv("OPENAI_API_KEY", "")
 NAZWA_MODELU = os.getenv("OPENAI_MODEL_NAME", "")
-# Model do generacji wymagań/QA — domyślnie gpt-4o-mini (lepsze przestrzeganie instrukcji niż gpt-3.5)
 NAZWA_MODELU_GENERACJI = os.getenv("OPENAI_MODEL_NAME_GENERATION", "gpt-4o-mini")
 
 KATALOG_BAZOWY = os.path.dirname(__file__)
@@ -24,16 +22,13 @@ KATALOG_WEJSCIOWY = os.path.join(KATALOG_BAZOWY, '..', '1.pdf', 'output')
 KATALOG_WYNIKOWY = os.path.join(KATALOG_BAZOWY, 'output')
 
 DOMENY = {
-    "opieka": {"input": "opieka.txt", "output": "req_opieka.json"},
     "opieka_v2": {"input": "opieka_v2.txt", "output": "req_opieka_v2.json"},
     "rynek":  {"input": "rynek.txt",  "output": "req_rynek.json"},
     "uokik": {"input": "uokik.txt",  "output": "req_uokik.json"},
 }
 
-# Błędy API, przy których warto ponowić próbę
 BLEDY_DO_PONOWIENIA = (APIConnectionError, RateLimitError, APIStatusError)
 
-# --- Filtr anty-halucynacyjny ---
 ZAKAZANE_TERMINY = {
     # Frameworki / biblioteki
     "react", "angular", "vue", "svelte", "next.js", "nuxt",
@@ -64,7 +59,6 @@ ZAKAZANE_TERMINY = {
     "kodowanie znaków", "wysiwyg"
 }
 
-# --- Logging ---
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -79,7 +73,6 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-# --- Prompt systemowy ---
 PROMPT_SYSTEMOWY = (
     "Jesteś ekspertem od inżynierii wymagań funkcjonalnych. "
     "Odpowiadasz WYŁĄCZNIE w języku polskim — nie używasz żadnych angielskich słów ani zwrotów. "
@@ -92,9 +85,6 @@ PROMPT_SYSTEMOWY = (
     "wejście użytkownika, walidację danych, zmianę stanu systemu lub obsługę błędów. "
     "Zawsze zwracasz wyłącznie poprawny JSON — bez komentarzy, bez znaczników Markdown."
 )
-
-
-# === PARSOWANIE ARGUMENTÓW ===
 
 def parsuj_argumenty():
     """Parsowanie argumentów wiersza poleceń — wybór domeny."""
@@ -121,10 +111,7 @@ def parsuj_argumenty():
     return parser.parse_args()
 
 
-# === EKSTRAKCJA FRAGMENTÓW ===
-
 def pobierz_fragmenty_z_txt(sciezka_pliku):
-    """Wczytuje plik TXT i dzieli na oczyszczone fragmenty (chunki)."""
     if not os.path.exists(sciezka_pliku):
         logger.error(f"Plik '{sciezka_pliku}' nie został znaleziony.")
         return []
@@ -152,8 +139,6 @@ def pobierz_fragmenty_z_txt(sciezka_pliku):
 
     return wszystkie_oczyszczone_fragmenty
 
-
-# === PROMPT GENERUJĄCY ===
 
 def stworz_prompt_generujacy(fragment_tekstu):
     """Buduje prompt generujący wymagania funkcjonalne z fragmentu tekstu."""
@@ -259,27 +244,18 @@ Odpowiedź (wyłącznie poprawny JSON, tylko po polsku):
 """
 
 
-# === PARSOWANIE I WALIDACJA JSON ===
-
 def wyczysc_i_parsuj_json(surowy_tekst):
-    """
-    Czyści odpowiedź LLM ze znaczników Markdown i parsuje JSON.
-    Zwraca sparsowany obiekt (list/dict) lub None w przypadku błędu.
-    """
     if not surowy_tekst:
         return None
 
     tekst = surowy_tekst.strip()
 
-    # Usunięcie znaczników Markdown (case-insensitive, z opcjonalnym językiem)
     tekst = re.sub(r'^```(?:json|JSON)?\s*\n?', '', tekst)
     tekst = re.sub(r'\n?```\s*$', '', tekst)
     tekst = tekst.strip()
 
-    # Usunięcie BOM
     tekst = tekst.lstrip('\ufeff')
 
-    # Próba znalezienia tablicy JSON, jeśli otoczona dodatkowym tekstem
     if not tekst.startswith('[') and not tekst.startswith('{'):
         match = re.search(r'(\[.*\])', tekst, re.DOTALL)
         if match:
@@ -288,7 +264,6 @@ def wyczysc_i_parsuj_json(surowy_tekst):
     try:
         return json.loads(tekst)
     except json.JSONDecodeError:
-        # Próba naprawy: trailing commas (częsty błąd LLM)
         tekst_naprawiony = re.sub(r',\s*([\]}])', r'\1', tekst)
         try:
             return json.loads(tekst_naprawiony)
@@ -307,10 +282,8 @@ def waliduj_wymaganie(wymaganie):
     if not isinstance(wymaganie, dict):
         return False
 
-    # Sprawdzenie wymaganych kluczy
     wymagane_klucze = {"historia_uzytkownika", "kryteria_akceptacji"}
     if not wymagane_klucze.issubset(wymaganie.keys()):
-        # Próba naprawy: angielskie klucze → polskie
         if "user_story" in wymaganie and "historia_uzytkownika" not in wymaganie:
             wymaganie["historia_uzytkownika"] = wymaganie.pop("user_story")
         if "acceptance_criteria" in wymaganie and "kryteria_akceptacji" not in wymaganie:
@@ -329,7 +302,6 @@ def waliduj_wymaganie(wymaganie):
     if not all(isinstance(k, str) for k in wymaganie["kryteria_akceptacji"]):
         return False
 
-    # Filtr anty-halucynacyjny: sprawdzenie zakazanych terminów
     caly_tekst = (
         wymaganie["historia_uzytkownika"] + " " +
         " ".join(wymaganie["kryteria_akceptacji"])
@@ -346,13 +318,7 @@ def waliduj_wymaganie(wymaganie):
     return True
 
 
-# === WYWOŁANIE API ===
-
 def generuj_wymagania_z_fragmentu(klient, fragment_tekstu, temperatura=1.0, max_prob=3):
-    """
-    Wysyła zapytanie do API OpenAI i zwraca surową odpowiedź (string).
-    Implementuje eksponencjalny backoff i rozróżnia typy błędów.
-    """
     for proba in range(max_prob):
         try:
             kwargs = {
@@ -363,8 +329,6 @@ def generuj_wymagania_z_fragmentu(klient, fragment_tekstu, temperatura=1.0, max_
                 ]
             }
             
-            # Modele o1-preview i o1-mini nie obsługują parametru temperature.
-            # Zatem przekazujemy go tylko, gdy użytkownik ręcznie go zmieni z domyślnego 1.0.
             if temperatura != 1.0:
                 kwargs["temperature"] = temperatura
 
@@ -415,7 +379,6 @@ def main():
         logger.error("Brak nazwy modelu — ustaw OPENAI_MODEL_NAME w pliku .env")
         sys.exit(1)
 
-    # Ścieżki na podstawie wybranej domeny
     konfiguracja = DOMENY[args.domena]
     plik_wejsciowy = os.path.join(KATALOG_WEJSCIOWY, konfiguracja["input"])
     plik_wynikowy = os.path.join(KATALOG_WYNIKOWY, konfiguracja["output"])
@@ -434,7 +397,6 @@ def main():
 
     logger.info(f"\nZnaleziono {len(fragmenty)} fragmentów do przetworzenia.\n")
 
-    # --- Statystyki ---
     stat_wygenerowano = 0
     stat_odrzucono_schemat = 0
     stat_odrzucono_filtr = 0
@@ -443,7 +405,6 @@ def main():
 
     wszystkie_wymagania = []
 
-    # Upewnij się, że katalog wynikowy istnieje
     os.makedirs(os.path.dirname(plik_wynikowy), exist_ok=True)
 
     for i, fragment in enumerate(tqdm(fragmenty, desc="Generowanie wymagań z fragmentów")):
@@ -465,9 +426,7 @@ def main():
             time.sleep(2)
             continue
 
-        # Normalizacja: dict → lista jednoelementowa
         if isinstance(sparsowany, dict):
-            # Obsługa formatu {"wymagania": [...]} (response_format=json_object)
             if "wymagania" in sparsowany and isinstance(sparsowany["wymagania"], list):
                 elementy = sparsowany["wymagania"]
             else:
@@ -481,7 +440,6 @@ def main():
 
         for wymaganie in elementy:
             if waliduj_wymaganie(wymaganie):
-                # Dodaj kontekst źródłowy dla QLoRA (przycinamy do rozsądnej długości)
                 rekord = {
                     "historia_uzytkownika": wymaganie["historia_uzytkownika"],
                     "kryteria_akceptacji": wymaganie["kryteria_akceptacji"],
@@ -492,20 +450,18 @@ def main():
             else:
                 stat_odrzucono_filtr += 1
 
-        # Progresywny zapis po każdym fragmencie (widoczność na bieżąco)
         with open(plik_wynikowy, 'w', encoding='utf-8') as f_out:
             json.dump(wszystkie_wymagania, f_out, ensure_ascii=False, indent=2)
             
         if (i + 1) % 5 == 0:
             logger.info(f"  Zapisano progres: {len(wszystkie_wymagania)} wymagań ({i + 1}/{len(fragmenty)} fragmentów)")
 
-        time.sleep(2)  # Opóźnienie między zapytaniami (rate limit)
+        time.sleep(2)
 
     # Finalny zapis
     with open(plik_wynikowy, 'w', encoding='utf-8') as f_out:
         json.dump(wszystkie_wymagania, f_out, ensure_ascii=False, indent=2)
 
-    # --- Raport końcowy ---
     logger.info("")
     logger.info("=" * 60)
     logger.info("RAPORT KOŃCOWY")
