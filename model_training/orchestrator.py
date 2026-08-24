@@ -1,32 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Orkiestrator procesów treningowych i testowych modeli (EuroLLM, PLLuM, Bielik).
-Obsługuje wszystkie trzy modele dla każdej z domen: opieka | rynek | uokik.
-
-Uruchomienie:
-  # Pełny trening wszystkich modeli dla domeny:
-  python model_training/orchestrator.py --domain uokik
-
-  # Trening + testy RAG:
-  python model_training/orchestrator.py --domain uokik --test
-
-  # Tylko testy RAG, bez treningu (wszystkie modele):
-  python model_training/orchestrator.py --domain uokik --test-only
-
-  # Test tylko wybranych modeli (np. pomijamy EuroLLM):
-  python model_training/orchestrator.py --domain uokik --test-only --skip-eurollm
-
-  # Retrening Bielik, a EuroLLM/PLLuM bez treningu — dwa kroki:
-  python model_training/orchestrator.py --domain uokik --test --skip-eurollm --run-bielik # 1) trenuje+testuje Bielik
-  python model_training/orchestrator.py --domain uokik --test-only --skip-bielik          # 2) testuje EuroLLM+PLLuM
-
-  # Szybka walidacja okablowania (1 próbka zamiast 100):
-  python model_training/orchestrator.py --domain uokik --test-only --dry-run
-
-Uwaga o --skip-*: POMIJA MODEL CAŁKOWICIE (bez treningu i bez testu).
-Uwaga o --test-only: same testy RAG, bez treningu (dla modeli nie pominiętych).
-"""
-
 import argparse
 import os
 import subprocess
@@ -36,9 +7,6 @@ from datetime import datetime
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# Konfiguracja modeli. Pola {domena} są podstawiane w czasie uruchomienia.
-#   trening_domain_arg — czy skrypt treningowy przyjmuje --domain (tylko EuroLLM).
-#   Bielik i PLLuM mają osobny skrypt na każdą domenę, więc domeny nie przekazujemy argumentem.
 MODELE = [
     {
         "nazwa": "EuroLLM-9B-Instruct",
@@ -74,12 +42,10 @@ MODELE = [
 
 
 def sciezka_skryptu(wzgledna: str) -> str:
-    """Buduje absolutną ścieżkę względem katalogu model_training."""
     return os.path.join(PROJECT_ROOT, "model_training", *wzgledna.split("/"))
 
 
 def drukuj_naglowek(tekst: str, kolor: str = "36"):
-    """Drukuje ozdobny, kolorowy nagłówek w konsoli."""
     szerokosc = 75
     kreska = "=" * szerokosc
     print(f"\n\033[{kolor}m{kreska}")
@@ -88,7 +54,6 @@ def drukuj_naglowek(tekst: str, kolor: str = "36"):
 
 
 def uruchom_skrypt(nazwa: str, sciezka: str, argumenty: list[str], srodowisko: dict = None) -> bool:
-    """Uruchamia podproces z określonym skryptem, argumentami i środowiskiem."""
     if not os.path.exists(sciezka):
         print(f"\033[1;31m[BŁĄD] {nazwa}: nie znaleziono skryptu: {sciezka}\033[0m\n")
         return False

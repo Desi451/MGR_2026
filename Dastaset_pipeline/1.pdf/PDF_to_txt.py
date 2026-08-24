@@ -88,10 +88,10 @@ def process_pdf(pdf_path, output_path, start_page=1):
         total_pages = doc.page_count
         pages_to_process = total_pages - (start_page - 1)
 
-        print(f"  Znaleziono {total_pages} stron. Przetwarzam {pages_to_process} (od strony {start_page})...")
+        print(f" {total_pages} stron. przetwarzam {pages_to_process} (od strony {start_page})...")
 
         all_raw_text = []
-        for page_idx in tqdm(range(start_page - 1, total_pages), desc="  Ekstrakcja tekstu"):
+        for page_idx in tqdm(range(start_page - 1, total_pages), desc="  ekstrakcja tekstu"):
             page = doc[page_idx]
             raw_text = page.get_text()
             if not raw_text.strip():
@@ -117,15 +117,13 @@ def process_pdf(pdf_path, output_path, start_page=1):
                     f"\n\n=============== KONIEC CZĘŚCI ===============\n\n"
                 )
 
-        print(f" Zapisano {len(chunks)} chunków -> {output_path}")
+        print(f" zapisano {len(chunks)} chunków -> {output_path}")
 
     except Exception as e:
-        print(f"\n  Wystąpił nieoczekiwany błąd: {e}")
-        import traceback
-        traceback.print_exc()
+        print(f"\n{e}")
 
 if __name__ == "__main__":
-    print("PDF -> TXT Pipeline")
+    print("pdf => txt")
     print("=" * 60)
 
     for config in PDF_CONFIGS:
@@ -135,5 +133,5 @@ if __name__ == "__main__":
             start_page=config['start_page'],
         )
 
-    print("Wszystkie pliki przetworzone!")
+    print("txt wygenerowany")
     print("=" * 60)
