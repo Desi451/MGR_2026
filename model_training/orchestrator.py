@@ -22,8 +22,8 @@ MODELE = [
         "nazwa": "Llama-PLLuM-8B-instruct",
         "krotka": "pllum",
         "kolor": "35",
-        "trening": "pllum_new/finetune_{domena}.py",
-        "trening_domain_arg": False,
+        "trening": "pllum_new/finetune.py",
+        "trening_domain_arg": True,
         "test": "pllum_new/test_model_{domena}_rag.py",
         "adapter_env": "PLLUM_NEW_ADAPTER_PATH",
         "adapter": "pllum_new/model_{domena}_v5",
@@ -32,11 +32,52 @@ MODELE = [
         "nazwa": "Bielik-11B-v3.0-Instruct",
         "krotka": "bielik",
         "kolor": "34",
-        "trening": "bielik_new/finetune_{domena}.py",
-        "trening_domain_arg": False,
+        "trening": "bielik_new/finetune.py",
+        "trening_domain_arg": True,
         "test": "bielik_new/test_model_rag.py",
         "adapter_env": "BIELIK_NEW_ADAPTER_PATH",
         "adapter": "bielik_new/model_{domena}_v5",
+    },
+]
+
+# --- Czysty sweep LR (ablacja: zmienia się TYLKO learning rate, reszta configu zamrożona na Serii 1) ---
+# Punkt LR=2e-5/3e-5 dla modelu, który już go wytrenował w Serii 1 (identyczny config: r=32/alpha=32/
+# dropout=0.10/max_len=800), jest oznaczony jako "reuse" — nie trenujemy go ponownie, tylko wskazujemy
+# istniejący katalog _v7_s1 przy testowaniu. Zob. plan: sekcja E, "Mapa ponownego wykorzystania".
+LR_SWEEP_FROZEN_ENV = {
+    "FINETUNE_LORA_R": "32",
+    "FINETUNE_LORA_ALPHA": "32",
+    "FINETUNE_LORA_DROPOUT": "0.10",
+    "FINETUNE_MAX_SEQ_LENGTH": "800",
+}
+
+LR_SWEEP_POINTS = [
+    {
+        "lr": "2e-5",
+        "suffix": "_v8_lr2e5",
+        "per_model": {
+            "bielik": {"reuse": "_v7_s1"},
+            "pllum": {"reuse": "_v7_s1"},
+            "eurollm": {"train": True},
+        },
+    },
+    {
+        "lr": "3e-5",
+        "suffix": "_v8_lr3e5",
+        "per_model": {
+            "bielik": {"train": True},
+            "pllum": {"train": True},
+            "eurollm": {"reuse": "_v7_s1"},
+        },
+    },
+    {
+        "lr": "4e-5",
+        "suffix": "_v8_lr4e5",
+        "per_model": {
+            "bielik": {"train": True},
+            "pllum": {"train": True},
+            "eurollm": {"train": True},
+        },
     },
 ]
 
@@ -88,6 +129,100 @@ def uruchom_skrypt(nazwa: str, sciezka: str, argumenty: list[str], srodowisko: d
         sys.exit(1)
 
 
+def uruchom_lr_sweep(args):
+    """Czysty sweep LR: 3 punkty (2e-5/3e-5/4e-5), config zamrożony na Serii 1 poza LEARNING_RATE.
+    Punkty oznaczone jako "reuse" w LR_SWEEP_POINTS wskazują istniejący katalog _v7_s1 zamiast trenować
+    ponownie (identyczny config już tam wytrenowany)."""
+    drukuj_naglowek("ORKIESTRATOR TRENINGU I TESTOWANIA MODELI — CZYSTY SWEEP LR", "1;35")
+
+    domena = args.domain
+    print(f"Parametry uruchomienia:")
+    print(f"  Domena:    \033[1;34m{domena.upper()}\033[0m")
+    print(f"  Testy RAG: \033[1;34m{'TAK' if args.test else 'NIE'}\033[0m")
+    print(f"  Środowisko: {sys.executable}\n")
+
+    statusy = []
+
+    for punkt in LR_SWEEP_POINTS:
+        drukuj_naglowek(f"PUNKT LR={punkt['lr']}", "1;33")
+
+        for cfg in MODELE:
+            skip = getattr(args, f"skip_{cfg['krotka']}")
+            info = punkt["per_model"][cfg["krotka"]]
+
+            if skip:
+                print(f"\033[1;30m[POMINIĘTO MODEL] {cfg['nazwa']} (--skip-{cfg['krotka']})\033[0m\n")
+                statusy.append({"etap": f"LR={punkt['lr']} - {cfg['nazwa']}", "status": "POMINIĘTO", "czas": 0.0})
+                continue
+
+            if "reuse" in info:
+                adapter_name = f"model_{domena}{info['reuse']}"
+                print(f"\033[1;36m[REUSE] {cfg['nazwa']} @ LR={punkt['lr']}: identyczny config z już "
+                      f"wytrenowaną Serią 1 ({adapter_name}) — pomijam trening.\033[0m\n")
+                sukces = True
+                adapter = sciezka_skryptu(f"{cfg['krotka']}_new/{adapter_name}")
+                statusy.append({"etap": f"LR={punkt['lr']} - {cfg['nazwa']} (Trening)", "status": "REUSE", "czas": 0.0})
+            else:
+                srodowisko = LR_SWEEP_FROZEN_ENV.copy()
+                srodowisko["FINETUNE_LEARNING_RATE"] = punkt["lr"]
+                adapter_name = f"model_{domena}{punkt['suffix']}"
+                output_dir = os.path.join(PROJECT_ROOT, "model_training", cfg["krotka"] + "_new", adapter_name)
+                srodowisko["FINETUNE_OUTPUT_DIR"] = output_dir
+
+                if args.test_only:
+                    print(f"\033[1;30m[POMINIĘTO TRENING] {cfg['nazwa']} (--test-only)\033[0m\n")
+                    sukces = True
+                    statusy.append({"etap": f"LR={punkt['lr']} - {cfg['nazwa']} (Trening)", "status": "POMINIĘTO", "czas": 0.0})
+                else:
+                    trening = sciezka_skryptu(cfg["trening"].format(domena=domena))
+                    argumenty = ["--domain", domena] if cfg["trening_domain_arg"] else []
+                    if args.dry_run:
+                        argumenty.append("--dry-run")
+
+                    t0 = time.time()
+                    sukces = uruchom_skrypt(f"{cfg['nazwa']} (Trening, LR={punkt['lr']})", trening, argumenty, srodowisko)
+                    statusy.append({
+                        "etap": f"LR={punkt['lr']} - {cfg['nazwa']} (Trening)",
+                        "status": "SUKCES" if sukces else "BŁĄD",
+                        "czas": time.time() - t0,
+                    })
+                adapter = output_dir
+
+            if not args.test:
+                continue
+
+            if not sukces:
+                print(f"\033[1;31m[POMINIĘTO TEST] {cfg['nazwa']}: trening zakończony błędem.\033[0m\n")
+                statusy.append({"etap": f"LR={punkt['lr']} - {cfg['nazwa']} (Testy RAG)", "status": "POMINIĘTO", "czas": 0.0})
+                continue
+
+            test = sciezka_skryptu(cfg["test"].format(domena=domena))
+            env_vars = {
+                cfg["adapter_env"]: adapter,
+                "TEST_NUM_QUESTIONS": "1" if args.dry_run else "100",
+            }
+
+            t0 = time.time()
+            sukces_t = uruchom_skrypt(f"{cfg['nazwa']} (Testy RAG, LR={punkt['lr']})", test, [], env_vars)
+            statusy.append({
+                "etap": f"LR={punkt['lr']} - {cfg['nazwa']} (Testy RAG)",
+                "status": "SUKCES" if sukces_t else "BŁĄD",
+                "czas": time.time() - t0,
+            })
+
+    drukuj_naglowek("PODSUMOWANIE SWEEPU LR", "1;32")
+    print(f"{'ETAP':55s} | {'STATUS':22s} | {'CZAS WYKONANIA':15s}")
+    print("-" * 100)
+    laczny_czas = 0.0
+    for stat in statusy:
+        kolor = {"SUKCES": "32", "BŁĄD": "31", "REUSE": "36"}.get(stat["status"], "30")
+        status_str = f"\033[{kolor}m{stat['status']:22s}\033[0m"
+        print(f"{stat['etap']:55s} | {status_str} | {stat['czas']:.1f}s")
+        laczny_czas += stat["czas"]
+    print("-" * 100)
+    print(f"Łączny czas procesowania: \033[1;36m{laczny_czas:.1f}s\033[0m\n")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Orkiestrator sekwencyjnego treningu i testowania EuroLLM, PLLuM oraz Bielik")
     parser.add_argument(
@@ -117,6 +252,13 @@ def main():
         action="store_true",
         help="Wyłącza uruchamianie 3 serii eksperymentalnych (domyślnie uruchamiane)"
     )
+    parser.add_argument(
+        "--lr-sweep",
+        action="store_true",
+        help="Czysty sweep LR (2e-5/3e-5/4e-5, reszta configu zamrożona na Serii 1) zamiast domyślnego "
+             "3-osiowego sweepu _v7_s1/s2/s3. Punkty pokrywające się z już wytrenowaną Serią 1 nie są "
+             "trenowane ponownie (zob. LR_SWEEP_POINTS)."
+    )
     parser.add_argument("--skip-eurollm", action="store_true", help="Pomiń EuroLLM")
     parser.add_argument("--skip-pllum", action="store_true", help="Pomiń PLLuM")
     parser.add_argument("--skip-bielik", action="store_true", help="Pomiń Bielik")
@@ -133,6 +275,10 @@ def main():
 
     if args.test_only:
         args.test = True
+
+    if args.lr_sweep:
+        uruchom_lr_sweep(args)
+        return
 
     # Definicje 3 serii eksperymentalnych (parametry wstrzykiwane przez środowisko)
     SERIES_CONFIGS = {
