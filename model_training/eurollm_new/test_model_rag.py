@@ -29,10 +29,16 @@ def main():
     parser = argparse.ArgumentParser(description="Test RAG dla modelu EuroLLM-9B")
     parser.add_argument("--base-model", default=BASE_MODEL, help="Nazwa lub ścieżka modelu bazowego")
     parser.add_argument("--adapter-path", default=DEFAULT_ADAPTER, help="Ścieżka do adaptera LoRA")
-    parser.add_argument("--domain", default=None, help="uokik|rynek|opieka (domyślnie wykrywane z adaptera)")
+    parser.add_argument("--domain", default=None, help="uokik|rynek|opieka_v2 (domyślnie wykrywane z adaptera)")
     parser.add_argument("--num-questions", type=int, default=int(os.getenv("TEST_NUM_QUESTIONS", "100")))
     parser.add_argument("--output-dir", default=OUTPUT_DIR)
     args = parser.parse_args()
+
+    if not os.path.isdir(args.adapter_path):
+        parser.error(
+            f"Adapter LoRA nie istnieje: {args.adapter_path}\n"
+            f"Ustaw EUROLLM_NEW_ADAPTER_PATH albo podaj --adapter-path wskazujący na istniejący katalog adaptera."
+        )
 
     run_evaluation(
         base_model_name=args.base_model,

@@ -16,7 +16,6 @@ import argparse
 from typing import Dict
 from datetime import datetime
 
-# --- KONFIGURACJA ---
 BASE_MODEL = os.getenv(
     "FINETUNE_BASE_MODEL",
     "utter-project/EuroLLM-9B-Instruct",
@@ -45,7 +44,7 @@ LORA_TARGET_MODULES = [
 
 # Konfiguracja treningu - zmniejszona długość sekwencji (800) dla przyspieszenia treningu i oszczędności VRAM
 MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "800"))
-WEIGHT_DECAY = 0.08
+WEIGHT_DECAY = float(os.getenv("FINETUNE_WEIGHT_DECAY", "0.08"))
 SEED = 42
 
 # bf16 natywny na Blackwell (RTX 50xx) — stabilniejszy od fp16, ten sam VRAM
@@ -315,6 +314,23 @@ def train(config: dict, dry_run: bool = False):
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(SEED)
 
+    print(f"\nŁadowanie datasetu: {config['dataset_path']}")
+    dataset = load_dataset('json', data_files={'train': config["dataset_path"]}, download_mode="force_redownload")
+    dataset = dataset.map(format_instruction, remove_columns=["messages"])
+
+    # --- TRYB DRY-RUN --- (przed ładowaniem modelu 4-bit i tokenizacją - dry-run ma być szybki)
+    if dry_run:
+        print("\n=== TRYB DRY-RUN: podgląd 3 sformatowanych próbek ===")
+        raw_sample = dataset['train'].select(range(min(3, len(dataset['train']))))
+        for i, item in enumerate(raw_sample):
+            print(f"\n--- PRÓBKA {i+1} ---")
+            print("PROMPT:")
+            print(item['prompt'])
+            print("\nRESPONSE:")
+            print(item['response'][:300] + "..." if len(item['response']) > 300 else item['response'])
+        print("\n=== KONIEC DRY-RUN. Po weryfikacji uruchom bez flagi --dry-run ===")
+        return
+
     model, tokenizer = load_model_and_tokenizer()
 
     trainable_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
@@ -348,7 +364,7 @@ def train(config: dict, dry_run: bool = False):
             sequence_start = 0
             if offsets:
                 for idx, (start, end) in enumerate(offsets):
-                    if start is not None and end is not None:
+                    if start is not None and end is not None and end > 0:
                         sequence_start = idx
                         break
 
@@ -358,7 +374,7 @@ def train(config: dict, dry_run: bool = False):
             if offsets:
                 for idx in range(sequence_start, len(offsets)):
                     start, end = offsets[idx]
-                    if start is not None and end is not None and start >= prompt_end_pos:
+                    if start is not None and end is not None and end > 0 and start >= prompt_end_pos:
                         prefix_len = idx
                         break
             else:
@@ -406,10 +422,6 @@ def train(config: dict, dry_run: bool = False):
             "labels": labels_list,
         }
 
-    print(f"\nŁadowanie datasetu: {config['dataset_path']}")
-    dataset = load_dataset('json', data_files={'train': config["dataset_path"]}, download_mode="force_redownload")
-    dataset = dataset.map(format_instruction, remove_columns=["messages"])
-
     tokenized_datasets = dataset.map(
         preprocess_function,
         batched=True,
@@ -420,18 +432,6 @@ def train(config: dict, dry_run: bool = False):
     train_count = len(split_dataset['train'])
     val_count = len(split_dataset['test'])
     print(f"\nZbiór treningowy: {train_count} próbek | Walidacyjny: {val_count} próbek")
-
-    if dry_run:
-        print("\n=== TRYB DRY-RUN: podgląd 3 sformatowanych próbek ===")
-        raw_sample = dataset['train'].select(range(min(3, len(dataset['train']))))
-        for i, item in enumerate(raw_sample):
-            print(f"\n--- PRÓBKA {i+1} ---")
-            print("PROMPT:")
-            print(item['prompt'])
-            print("\nRESPONSE:")
-            print(item['response'][:300] + "..." if len(item['response']) > 300 else item['response'])
-        print("\n=== KONIEC DRY-RUN. Po weryfikacji uruchom bez flagi --dry-run ===")
-        return
 
     loss_monitor = LossMonitorCallback()
 
@@ -449,7 +449,7 @@ def train(config: dict, dry_run: bool = False):
         save_strategy="steps",
         save_steps=EVAL_STEPS,
         save_total_limit=3,
-        save_only_model=True,
+        save_only_model=False,
         weight_decay=WEIGHT_DECAY,
         report_to="tensorboard",
         fp16=not USE_BF16,
@@ -495,7 +495,6 @@ def train(config: dict, dry_run: bool = False):
 
     print("\n--- Rozpoczęcie treningu ---\n")
     
-    # Automatyczne wznawianie z checkpointu, jeśli istnieje w output_dir i jest kompletny
     resume_from_checkpoint = None
     output_dir = config["output_dir"]
     if os.path.exists(output_dir):
@@ -538,13 +537,12 @@ def train(config: dict, dry_run: bool = False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Fine-tuning EuroLLM QLoRA - Uniwersalny skrypt dla nowych datasetów")
-    parser.add_argument("--domain", type=str, choices=["opieka", "opieka_v2", "rynek", "uokik"], required=True, help="Domena dla której trenujemy model: [opieka|opieka_v2|rynek|uokik]")
+    parser.add_argument("--domain", type=str, choices=["rynek", "uokik", "opieka_v2"], required=True, help="Domena dla której trenujemy model: [rynek|uokik|opieka_v2]")
     parser.add_argument("--dry-run", action="store_true", help="Weryfikacja formatu danych bez uruchamiania treningu")
     args = parser.parse_args()
 
 
 
-    # Dynamiczne ścieżki względne dla zachowania reprodukowalności (D1)
     SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
     PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
     

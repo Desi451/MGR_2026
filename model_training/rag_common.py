@@ -65,9 +65,10 @@ class BM25:
         self.doc_lengths = []
         self.doc_token_counts = []
         self.doc_freqs = {}
+        self.postings = {}  # term -> zbiór indeksów dokumentów zawierających ten term
 
         total_len = 0
-        for doc in corpus:
+        for doc_idx, doc in enumerate(corpus):
             tokens = clean_and_tokenize(doc)
             doc_len = len(tokens)
             self.doc_lengths.append(doc_len)
@@ -81,6 +82,7 @@ class BM25:
 
             for token in term_freqs.keys():
                 self.doc_freqs[token] = self.doc_freqs.get(token, 0) + 1
+                self.postings.setdefault(token, set()).add(doc_idx)
 
         self.avg_doc_len = total_len / self.corpus_size if self.corpus_size > 0 else 0.0
 
@@ -97,7 +99,7 @@ class BM25:
                 continue
             idf = self.idfs[q_token]
 
-            for doc_idx in range(self.corpus_size):
+            for doc_idx in self.postings.get(q_token, ()):
                 tf = self.doc_token_counts[doc_idx].get(q_token, 0)
                 if tf == 0:
                     continue
@@ -351,7 +353,13 @@ def calculate_similarity(text1: str, text2: str, sim_model) -> float:
 
 def _detect_domain(adapter_path: str) -> str:
     match = re.search(r"model_(uokik|rynek|opieka_v2|opieka)", adapter_path)
-    return match.group(1) if match else "uokik"
+    if not match:
+        raise ValueError(
+            f"Nie można wykryć domeny ze ścieżki adaptera: {adapter_path!r} "
+            f"(oczekiwano wzorca 'model_<uokik|rynek|opieka_v2|opieka>...' w nazwie). "
+            f"Podaj domain jawnie w run_evaluation()."
+        )
+    return match.group(1)
 
 
 def run_evaluation(
@@ -431,8 +439,8 @@ def run_evaluation(
     model.eval()
     print("Model gotowy.\n")
 
-    print("Ładowanie modelu podobieństwa semantycznego...")
-    similarity_model = SentenceTransformer(EMBEDDING_MODEL, device=device)
+    # Reuse embeddera już załadowanego przez RAGRetriever zamiast ładować drugą kopię do pamięci
+    similarity_model = rag_retriever.embedding_model
 
     print(f"\nwczytywanie datasetu: {dataset_path}")
     dataset = load_jsonl(dataset_path)
@@ -515,9 +523,9 @@ def run_evaluation(
             "faiss_index": faiss_index_path,
             "doc_chunks_path": doc_chunks_path,
             "top_k_retriever": top_k_retriever,
-            "use_reranker": use_reranker,
-            "reranker_model": reranker_model if use_reranker else None,
-            "faiss_top_k": faiss_top_k if use_reranker else None,
+            "use_reranker": use_reranker and reranker is not None,
+            "reranker_model": reranker_model if (use_reranker and reranker is not None) else None,
+            "faiss_top_k": faiss_top_k if (use_reranker and reranker is not None) else None,
             "num_questions": len(results_list),
             "avg_similarity_score": round(avg_similarity, 4),
             "rag_precision_at_k": round(rag_precision, 4),

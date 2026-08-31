@@ -40,10 +40,6 @@ MODELE = [
     },
 ]
 
-# --- Czysty sweep LR (ablacja: zmienia się TYLKO learning rate, reszta configu zamrożona na Serii 1) ---
-# Punkt LR=2e-5/3e-5 dla modelu, który już go wytrenował w Serii 1 (identyczny config: r=32/alpha=32/
-# dropout=0.10/max_len=800), jest oznaczony jako "reuse" — nie trenujemy go ponownie, tylko wskazujemy
-# istniejący katalog _v7_s1 przy testowaniu. Zob. plan: sekcja E, "Mapa ponownego wykorzystania".
 LR_SWEEP_FROZEN_ENV = {
     "FINETUNE_LORA_R": "32",
     "FINETUNE_LORA_ALPHA": "32",
@@ -101,7 +97,6 @@ def uruchom_skrypt(nazwa: str, sciezka: str, argumenty: list[str], srodowisko: d
 
     cmd = [sys.executable, sciezka] + argumenty
 
-    # Kopiujemy bieżące środowisko systemowe i nakładamy modyfikacje
     env = os.environ.copy()
     if srodowisko:
         env.update(srodowisko)
@@ -115,7 +110,6 @@ def uruchom_skrypt(nazwa: str, sciezka: str, argumenty: list[str], srodowisko: d
 
     t0 = time.time()
     try:
-        # Przekazujemy stdout i stderr na żywo do konsoli orkiestratora
         subprocess.run(cmd, check=True, env=env)
         czas_trwania = time.time() - t0
         print(f"\n\033[1;32m[SUKCES] {nazwa} zakończony pomyślnie. (Czas: {czas_trwania:.1f}s)\033[0m\n")
@@ -130,9 +124,6 @@ def uruchom_skrypt(nazwa: str, sciezka: str, argumenty: list[str], srodowisko: d
 
 
 def uruchom_lr_sweep(args):
-    """Czysty sweep LR: 3 punkty (2e-5/3e-5/4e-5), config zamrożony na Serii 1 poza LEARNING_RATE.
-    Punkty oznaczone jako "reuse" w LR_SWEEP_POINTS wskazują istniejący katalog _v7_s1 zamiast trenować
-    ponownie (identyczny config już tam wytrenowany)."""
     drukuj_naglowek("ORKIESTRATOR TRENINGU I TESTOWANIA MODELI — CZYSTY SWEEP LR", "1;35")
 
     domena = args.domain
@@ -267,7 +258,6 @@ def main():
 
     args = parser.parse_args()
 
-    # Domyślnie uruchamiamy wszystkie 3 modele (EuroLLM, PLLuM, Bielik) dla podanej domeny
     args.skip_eurollm = args.skip_eurollm
     args.skip_pllum = args.skip_pllum and not args.run_pllum
     args.skip_bielik = args.skip_bielik and not args.run_bielik
@@ -280,7 +270,6 @@ def main():
         uruchom_lr_sweep(args)
         return
 
-    # Definicje 3 serii eksperymentalnych (parametry wstrzykiwane przez środowisko)
     SERIES_CONFIGS = {
         1: {
             "nazwa": "Seria 1: R=32, Alpha=32, LR=2e-5 (EuroLLM 3e-5), Dropout=0.10, MaxLen=800",
@@ -359,7 +348,6 @@ def main():
                 statusy.append({"etap": f"{naglowek_prefix}{cfg['nazwa']}", "status": "POMINIĘTO", "czas": 0.0})
                 continue
 
-            # Przygotowanie zmiennych środowiskowych specyficznych dla serii i modelu
             srodowisko = series_env_base.copy()
             if series_num is not None:
                 # Dostosowanie uczenia dla EuroLLM (wyższy bazowy współczynnik)
@@ -371,7 +359,6 @@ def main():
                     elif series_num == 3:
                         srodowisko["FINETUNE_LEARNING_RATE"] = "3e-5"
                 
-                # Wyznaczenie unikalnego katalogu wyjściowego
                 adapter_name = f"model_{domena}{series_suffix}"
                 series_output_dir = os.path.join(PROJECT_ROOT, "model_training", cfg["krotka"] + "_new", adapter_name)
                 srodowisko["FINETUNE_OUTPUT_DIR"] = series_output_dir
@@ -380,7 +367,6 @@ def main():
             if cfg["krotka"] == "bielik":
                 srodowisko["FINETUNE_OPTIM"] = "adamw_torch"
 
-            # --- Trening ---
             sukces = True  # przy --test-only nie trenujemy, więc nie blokujemy testu
             if args.test_only:
                 print(f"\033[1;30m[POMINIĘTO TRENING] {cfg['nazwa']} (--test-only)\033[0m\n")
@@ -399,7 +385,6 @@ def main():
                     "czas": time.time() - t0,
                 })
 
-            # --- Testy RAG ---
             if not args.test:
                 continue
 
@@ -410,7 +395,6 @@ def main():
 
             test = sciezka_skryptu(cfg["test"].format(domena=domena))
             
-            # Wskazanie właściwego adaptera (własnego dla danej serii lub domyślnego)
             if series_num is not None:
                 adapter = srodowisko["FINETUNE_OUTPUT_DIR"]
             else:
@@ -420,10 +404,7 @@ def main():
                 cfg["adapter_env"]: adapter,
                 "TEST_NUM_QUESTIONS": "1" if args.dry_run else "100",
             }
-            # Przekazanie konfiguracji parametrów serii do fazy testu (jeśli konieczne)
-            if series_num is not None:
-                env_vars.update(series_env_base)
-                
+
             t0 = time.time()
             sukces_t = uruchom_skrypt(f"{cfg['nazwa']} (Testy RAG)", test, [], env_vars)
             statusy.append({
@@ -432,7 +413,6 @@ def main():
                 "czas": time.time() - t0,
             })
 
-    # --- PODSUMOWANIE ORKIESTRACJI ---
     drukuj_naglowek("PODSUMOWANIE URUCHOMIENIA ORKIESTRATORA", "1;32")
 
     print(f"{'ETAP':55s} | {'STATUS':22s} | {'CZAS WYKONANIA':15s}")

@@ -17,7 +17,6 @@ def format_json_results(json_path: Path):
         print(f"  [BŁĄD] Nie można odczytać pliku {json_path}: {e}")
         return
 
-    # Sprawdzenie struktury
     if "metadata" not in data or "results" not in data:
         print("  [POMINIĘTO] Plik nie posiada wymaganej struktury (metadata i results).")
         return
@@ -25,7 +24,6 @@ def format_json_results(json_path: Path):
     metadata = data["metadata"]
     results = data["results"]
 
-    # 1. Tworzenie uproszczonej wersji JSON z dołączonym oczekiwanym kontekstem
     simple_results = []
     for r in results:
         exp_ctx = r.get("expected_context")
@@ -60,28 +58,14 @@ def format_json_results(json_path: Path):
 
 def main():
     base_dir = Path(__file__).parent
-    formatted_dir = base_dir / "formatted_results"
     print(f"Rozpoczęcie formatowania wyników testów w: {base_dir.resolve()}")
-    
-    # Usuwanie starych plików Markdown z katalogu formatted_results
-    if formatted_dir.exists():
-        for md_path in formatted_dir.rglob("*.md"):
-            try:
-                print(f"Usuwanie starego pliku Markdown: {md_path.relative_to(base_dir)}")
-                md_path.unlink()
-            except Exception as e:
-                print(f"  [BŁĄD] Nie można usunąć {md_path}: {e}")
-                
-    # Szukamy katalogów test_results w model_training
+
     count = 0
     for path in base_dir.rglob("*.json"):
-        # Ignorujemy już wygenerowane proste wersje
         if path.name.endswith("_simple.json"):
             continue
-        # Ignorujemy pliki wewnątrz folderu formatted_results
         if "formatted_results" in path.parts:
             continue
-        # Sprawdzamy czy plik znajduje się w podkatalogu test_results
         if "test_results" in path.parts:
             format_json_results(path)
             count += 1

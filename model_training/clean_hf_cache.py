@@ -4,15 +4,13 @@ from pathlib import Path
 
 HUB_DIR = Path(os.path.expanduser("~/.cache/huggingface/hub"))
 
-# 1. CYFRAGOVPL/Llama-PLLuM-8B-instruct
-# 2. speakleash/Bielik-4.5B-v3
-# 3. intfloat/multilingual-e5-large (used in test scripts for similarities)
-# 4. sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (used in test RAG scripts)
-
+# Modele faktycznie uzywane w projekcie (finetune.py, test_model_*_rag.py, rag_common.py)
 KEEP_MODELS = [
     "models--CYFRAGOVPL--Llama-PLLuM-8B-instruct",
-    "models--speakleash--Bielik-4.5B-v3",
+    "models--speakleash--Bielik-11B-v3.0-Instruct",
+    "models--utter-project--EuroLLM-9B-Instruct",
     "models--intfloat--multilingual-e5-large",
+    "models--sdadas--polish-reranker-roberta-v3",
     "models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2"
 ]
 

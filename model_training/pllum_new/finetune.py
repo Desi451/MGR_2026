@@ -16,7 +16,6 @@ import argparse
 from typing import Dict
 from datetime import datetime
 
-# --- KONFIGURACJA ---
 BASE_MODEL = os.getenv(
     "FINETUNE_BASE_MODEL",
     "CYFRAGOVPL/Llama-PLLuM-8B-instruct",
@@ -42,6 +41,9 @@ LORA_TARGET_MODULES = [
 
 MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "800"))
 SEED = 42
+
+MAX_GRAD_NORM = float(os.getenv("FINETUNE_MAX_GRAD_NORM", "0.5"))
+EARLY_STOPPING_THRESHOLD = float(os.getenv("FINETUNE_EARLY_STOPPING_THRESHOLD", "0.0001"))
 
 # Domyślne per-domenowe eval_steps/weight_decay — zachowane z oryginalnych skryptów finetune_{domena}.py
 # (to mechanika treningu/regularyzacja, NIE część zamrożonego configu Serii 1 dla sweepu LR, dlatego
@@ -312,6 +314,23 @@ def train(config: dict, dry_run: bool = False):
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(SEED)
 
+    print(f"\nŁadowanie datasetu: {config['dataset_path']}")
+    dataset = load_dataset('json', data_files={'train': config["dataset_path"]}, download_mode="force_redownload")
+    dataset = dataset.map(format_instruction, remove_columns=["messages"])
+
+    # --- TRYB DRY-RUN --- (przed ładowaniem modelu 4-bit i tokenizacją - dry-run ma być szybki)
+    if dry_run:
+        print("\n=== TRYB DRY-RUN: podgląd 3 sformatowanych próbek ===")
+        raw_sample = dataset['train'].select(range(min(3, len(dataset['train']))))
+        for i, item in enumerate(raw_sample):
+            print(f"\n--- PRÓBKA {i+1} ---")
+            print("PROMPT:")
+            print(item['prompt'])
+            print("\nRESPONSE:")
+            print(item['response'][:300] + "..." if len(item['response']) > 300 else item['response'])
+        print("\n=== KONIEC DRY-RUN. Po weryfikacji uruchom bez flagi --dry-run ===")
+        return
+
     model, tokenizer = load_model_and_tokenizer()
 
     trainable_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
@@ -406,10 +425,6 @@ def train(config: dict, dry_run: bool = False):
             "labels": labels_list,
         }
 
-    print(f"\nŁadowanie datasetu: {config['dataset_path']}")
-    dataset = load_dataset('json', data_files={'train': config["dataset_path"]}, download_mode="force_redownload")
-    dataset = dataset.map(format_instruction, remove_columns=["messages"])
-
     tokenized_datasets = dataset.map(
         preprocess_function,
         batched=True,
@@ -420,19 +435,6 @@ def train(config: dict, dry_run: bool = False):
     train_count = len(split_dataset['train'])
     val_count = len(split_dataset['test'])
     print(f"\nZbiór treningowy: {train_count} próbek | Walidacyjny: {val_count} próbek")
-
-    # --- TRYB DRY-RUN ---
-    if dry_run:
-        print("\n=== TRYB DRY-RUN: podgląd 3 sformatowanych próbek ===")
-        raw_sample = dataset['train'].select(range(min(3, len(dataset['train']))))
-        for i, item in enumerate(raw_sample):
-            print(f"\n--- PRÓBKA {i+1} ---")
-            print("PROMPT:")
-            print(item['prompt'])
-            print("\nRESPONSE:")
-            print(item['response'][:300] + "..." if len(item['response']) > 300 else item['response'])
-        print("\n=== KONIEC DRY-RUN. Po weryfikacji uruchom bez flagi --dry-run ===")
-        return
 
     loss_monitor = LossMonitorCallback()
 
@@ -451,7 +453,7 @@ def train(config: dict, dry_run: bool = False):
         save_strategy="steps",
         save_steps=config["eval_steps"],
         save_total_limit=3,
-        save_only_model=True,
+        save_only_model=False,
         weight_decay=config["weight_decay"],
         report_to="tensorboard",
         bf16=bf16_active,
@@ -462,7 +464,7 @@ def train(config: dict, dry_run: bool = False):
         optim=os.getenv("FINETUNE_OPTIM", "paged_adamw_8bit"),
         lr_scheduler_type="cosine",
         seed=SEED,
-        max_grad_norm=0.5,
+        max_grad_norm=MAX_GRAD_NORM,
         dataloader_num_workers=0,
         load_best_model_at_end=True,
         metric_for_best_model="eval_loss",
@@ -489,14 +491,13 @@ def train(config: dict, dry_run: bool = False):
             loss_monitor,
             EarlyStoppingCallback(
                 early_stopping_patience=3,
-                early_stopping_threshold=0.0001,
+                early_stopping_threshold=EARLY_STOPPING_THRESHOLD,
             ),
         ],
     )
 
     print("\n--- Rozpoczęcie treningu ---\n")
 
-    # Automatyczne wznawianie z checkpointu, jeśli istnieje w output_dir i jest kompletny
     resume_from_checkpoint = None
     output_dir = config["output_dir"]
     if os.path.exists(output_dir):
@@ -543,7 +544,6 @@ if __name__ == "__main__":
     parser.add_argument("--dry-run", action="store_true", help="Weryfikacja formatu danych bez uruchamiania treningu")
     args = parser.parse_args()
 
-    # Dynamiczne ścieżki względne dla zachowania reprodukowalności
     SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
     PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 
@@ -551,7 +551,7 @@ if __name__ == "__main__":
     config = {
         "domain": args.domain,
         "dataset_path": os.path.join(PROJECT_ROOT, "Dastaset_pipeline", "4.dataset", "output", "jsonl_with_context", f"dataset_{args.domain}_with_ctx.jsonl"),
-        "output_dir": os.getenv("FINETUNE_OUTPUT_DIR", os.path.join(SCRIPT_DIR, f"model_{args.domain}_v6")),
+        "output_dir": os.getenv("FINETUNE_OUTPUT_DIR", os.path.join(SCRIPT_DIR, f"model_{args.domain}_v5")),
         "results_dir": os.getenv("FINETUNE_RESULTS_DIR", os.path.join(SCRIPT_DIR, "training_results")),
         "eval_steps": int(os.getenv("FINETUNE_EVAL_STEPS", str(domain_defaults["eval_steps"]))),
         "weight_decay": float(os.getenv("FINETUNE_WEIGHT_DECAY", str(domain_defaults["weight_decay"]))),

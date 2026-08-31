@@ -1,0 +1,52 @@
+Wyniki treningu dla Bielik-11B-v3.0-Instruct (Domena: uokik)
+Data i czas: 2026-09-01 00:07:36
+
+Metryki treningu:
+----------------
+Końcowa strata treningowa: 0.2599
+Czas trwania treningu: 4575.17 sekund
+Próbki na sekundę: 0.81
+
+Straty w interwałach:
+--------------------
+10% (Krok 15): Strata treningowa = 0.5939, Strata walidacyjna = 0.3373
+20% (Krok 30): Strata treningowa = 0.2630, Strata walidacyjna = 0.2353
+30% (Krok 40): Strata treningowa = 0.2513, Strata walidacyjna = 0.2353
+40% (Krok 50): Strata treningowa = 0.2231, Strata walidacyjna = 0.2240
+50% (Krok 60): Strata treningowa = 0.2150, Strata walidacyjna = 0.2179
+60% (Krok 75): Strata treningowa = 0.2183, Strata walidacyjna = 0.2203
+70% (Krok 90): Strata treningowa = 0.1895, Strata walidacyjna = 0.2176
+80% (Krok 100): Strata treningowa = 0.1975, Strata walidacyjna = 0.2176
+90% (Krok 110): Strata treningowa = 0.1877, Strata walidacyjna = 0.2172
+100% (Krok 117): Strata treningowa = 0.1877, Strata walidacyjna = 0.2172
+
+Parametry modelu LoRA:
+--------------------------
+Trainowalnych parametrów: 131,072,000 (2.24% wszystkich)
+Wszystkich parametrów: 5,847,273,472
+
+Konfiguracja modelu:
+--------------------
+Model: speakleash/Bielik-11B-v3.0-Instruct
+Ranga LoRA (r): 32
+Alpha LoRA: 32
+Dropout LoRA: 0.1
+Moduły docelowe: q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj
+Zbiór danych: D:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_uokik_with_ctx.jsonl
+
+System prompt z datasetu:
+-------------------------
+Jesteś asystentem specjalizującym się w obsłudze platformy informacyjnej Urzędu Ochrony Konkurencji i Konsumentów (UOKiK). Twoim zadaniem jest udzielanie precyzyjnych, rzeczowych odpowiedzi na pytania dotyczące wymagań funkcjonalnych systemu, treści serwisu oraz informacji z zakresu ochrony konsumentów i konkurencji.
+
+Konfiguracja treningu:
+---------------------
+Rozmiar batcha (trening): 2
+Rozmiar batcha (ewaluacja): 2
+Współczynnik uczenia: 4e-05
+Liczba epok: 3
+Kroki akumulacji gradientu: 16
+Proporcja rozgrzewki (warmup ratio): 0.1
+Zanikanie wagi (weight decay): 0.05
+Maksymalna długość sekwencji: 800
+
+Katalog wyjściowy: D:\MGR_2026\model_training\bielik_new\model_uokik_v8_lr4e5_ABopt

@@ -24,6 +24,12 @@ def main():
     parser.add_argument("--output-dir", default=OUTPUT_DIR)
     args = parser.parse_args()
 
+    if not os.path.isdir(args.adapter_path):
+        parser.error(
+            f"Adapter LoRA nie istnieje: {args.adapter_path}\n"
+            f"Ustaw BIELIK_NEW_ADAPTER_PATH albo podaj --adapter-path wskazujący na istniejący katalog adaptera."
+        )
+
     run_evaluation(
         base_model_name=args.base_model,
         adapter_path=args.adapter_path,

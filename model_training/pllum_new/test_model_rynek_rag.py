@@ -13,7 +13,7 @@ from rag_common import run_evaluation
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "rynek"
 BASE_MODEL = "CYFRAGOVPL/Llama-PLLuM-8B-instruct"
-ADAPTER = os.getenv("PLLUM_NEW_ADAPTER_PATH", os.path.join(SCRIPT_DIR, f"model_{DOMAIN}_v6"))
+ADAPTER = os.getenv("PLLUM_NEW_ADAPTER_PATH", os.path.join(SCRIPT_DIR, f"model_{DOMAIN}_v5"))
 OUTPUT_DIR = os.path.join(SCRIPT_DIR, "test_results")
 
 USE_RERANKER = os.getenv("USE_RERANKER", "1") == "1"
