@@ -1,7 +1,7 @@
 # Modele wytrenowane i checkpointy (duże pliki binarne)
-model_opieka_v*/
-model_rynek_v*/
-model_uokik_v*/
+model_opieka_*/
+model_rynek_*/
+model_uokik_*/
 checkpoint-*/
 # Environment variables (secrets)
 .env

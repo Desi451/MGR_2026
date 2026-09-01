@@ -41,6 +41,9 @@ LORA_TARGET_MODULES = [
 MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "800"))
 SEED = 42
 
+MAX_GRAD_NORM = float(os.getenv("FINETUNE_MAX_GRAD_NORM", "0.5"))
+EARLY_STOPPING_THRESHOLD = float(os.getenv("FINETUNE_EARLY_STOPPING_THRESHOLD", "0.0001"))
+
 # Domyślne per-domenowe eval_steps/weight_decay — zachowane z oryginalnych skryptów finetune_{domena}.py
 # (to mechanika treningu/regularyzacja, NIE część zamrożonego configu Serii 1 dla sweepu LR, dlatego
 # zostaje domenowo zróżnicowana zamiast ujednolicona jak LORA_R/ALPHA/DROPOUT/MAX_SEQ_LENGTH/LEARNING_RATE).
@@ -458,7 +461,7 @@ def train(config: dict, dry_run: bool = False):
         optim=os.getenv("FINETUNE_OPTIM", "adamw_torch"),
         lr_scheduler_type="cosine",
         seed=SEED,
-        max_grad_norm=0.5,
+        max_grad_norm=MAX_GRAD_NORM,
         dataloader_num_workers=0,
         load_best_model_at_end=True,
         metric_for_best_model="eval_loss",
@@ -485,7 +488,7 @@ def train(config: dict, dry_run: bool = False):
             loss_monitor,
             EarlyStoppingCallback(
                 early_stopping_patience=3,
-                early_stopping_threshold=0.0001,
+                early_stopping_threshold=EARLY_STOPPING_THRESHOLD,
             ),
         ],
     )

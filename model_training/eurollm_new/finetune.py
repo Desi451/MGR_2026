@@ -49,7 +49,9 @@ SEED = 42
 
 # bf16 natywny na Blackwell (RTX 50xx) — stabilniejszy od fp16, ten sam VRAM
 USE_BF16 = os.getenv("FINETUNE_USE_BF16", "True").lower() == "true"
-COMPUTE_DTYPE = torch.bfloat16 if USE_BF16 else torch.float16
+# Precyzja dekwantyzacji bazowego modelu — fp16, zgodnie z bielik_new i pllum_new.
+# Odpięte od USE_BF16, które steruje wyłącznie precyzją samego treningu.
+COMPUTE_DTYPE = torch.bfloat16 if os.getenv("FINETUNE_COMPUTE_BF16", "False").lower() == "true" else torch.float16
 # max_grad_norm 1.0 (luźniej niż 0.5 — bf16 zdejmuje powód ciasnego clipu)
 MAX_GRAD_NORM = float(os.getenv("FINETUNE_MAX_GRAD_NORM", "1.0"))
 # Gęstsza ewaluacja: na małych domenach (np. uokik ~117 kroków) 50 dawało tylko 2 punkty.

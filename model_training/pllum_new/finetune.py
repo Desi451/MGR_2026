@@ -21,7 +21,6 @@ BASE_MODEL = os.getenv(
     "CYFRAGOVPL/Llama-PLLuM-8B-instruct",
 )
 
-# Parametry LoRA — domyślnie config Serii 1 (jedyny bezawaryjny na wszystkich domenach)
 LORA_R = int(os.getenv("FINETUNE_LORA_R", "32"))
 LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "32"))
 LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.10"))
@@ -33,7 +32,6 @@ LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "2e-5"))
 NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "3"))
 WARMUP_RATIO = float(os.getenv("FINETUNE_WARMUP_RATIO", "0.1"))
 
-# Konfiguracja LoRA (Llama 3 — PLLuM-8B-instruct)
 LORA_TARGET_MODULES = [
     "q_proj", "k_proj", "v_proj", "o_proj",
     "gate_proj", "up_proj", "down_proj"
@@ -45,9 +43,6 @@ SEED = 42
 MAX_GRAD_NORM = float(os.getenv("FINETUNE_MAX_GRAD_NORM", "0.5"))
 EARLY_STOPPING_THRESHOLD = float(os.getenv("FINETUNE_EARLY_STOPPING_THRESHOLD", "0.0001"))
 
-# Domyślne per-domenowe eval_steps/weight_decay — zachowane z oryginalnych skryptów finetune_{domena}.py
-# (to mechanika treningu/regularyzacja, NIE część zamrożonego configu Serii 1 dla sweepu LR, dlatego
-# zostaje domenowo zróżnicowana zamiast ujednolicona jak LORA_R/ALPHA/DROPOUT/MAX_SEQ_LENGTH/LEARNING_RATE).
 DOMAIN_TRAINING_DEFAULTS = {
     "rynek": {"eval_steps": 20, "weight_decay": 0.15},
     "uokik": {"eval_steps": 15, "weight_decay": 0.05},
@@ -185,7 +180,6 @@ def save_training_results(metrics, config, model_name, loss_monitor: LossMonitor
     percentage_targets = [i * 10 for i in range(1, 11)]
     current_percentage_index = 0
 
-    # Rekonstrukcja logged_metrics z trainer_state.log_history (obsługa wznawiania treningu)
     history_by_step = {}
     log_history = trainer_state.log_history if trainer_state and getattr(trainer_state, "log_history", None) else loss_monitor.logged_metrics
     for entry in log_history:
