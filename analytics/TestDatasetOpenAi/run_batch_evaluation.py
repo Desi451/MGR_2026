@@ -37,7 +37,6 @@ def expected_output_paths(input_file: str, output_dir: str, judge_model: str) ->
     safe_model_name = judge_model.replace("/", "_").replace(":", "_")
     return {
         "json": os.path.join(output_dir, f"llm_eval_{base_name}_{safe_model_name}.json"),
-        "txt": os.path.join(output_dir, f"llm_eval_{base_name}_{safe_model_name}_report.txt"),
     }
 
 

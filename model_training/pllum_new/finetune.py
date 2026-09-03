@@ -27,7 +27,7 @@ LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.10"))
 
 BATCH_SIZE = int(os.getenv("FINETUNE_BATCH_SIZE", "2"))
 EVAL_BATCH_SIZE = int(os.getenv("FINETUNE_EVAL_BATCH_SIZE", "2"))
-GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))  # efektywny batch = 32
+GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))
 LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "2e-5"))
 NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "3"))
 WARMUP_RATIO = float(os.getenv("FINETUNE_WARMUP_RATIO", "0.1"))
@@ -49,7 +49,7 @@ DOMAIN_TRAINING_DEFAULTS = {
     "opieka_v2": {"eval_steps": 50, "weight_decay": 0.05},
 }
 
-logging.set_verbosity_info()
+logging.set_verbosity_warning()
 
 if torch.cuda.is_available():
     torch.backends.cuda.matmul.allow_tf32 = True
@@ -277,7 +277,6 @@ Katalog wyjściowy: {config["output_dir"]}
     print(f"\nWyniki treningu zapisano w: {results_file}")
     return results_file
 
-# Unikanie uśpienia systemu Windows podczas treningu
 import ctypes
 
 def prevent_windows_sleep():
@@ -286,7 +285,6 @@ def prevent_windows_sleep():
         ES_CONTINUOUS = 0x80000000
         ES_SYSTEM_REQUIRED = 0x00000001
         ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
-        print("\n[Windows API] Zapobieganie uśpieniu systemu zostało włączone.")
     except Exception as e:
         print(f"\n[Windows API] Nie udało się zablokować uśpienia systemu: {e}")
 
@@ -295,7 +293,6 @@ def restore_windows_sleep():
     try:
         ES_CONTINUOUS = 0x80000000
         ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS)
-        print("\n[Windows API] Przywrócono standardowe ustawienia uśpienia systemu.")
     except Exception as e:
         print(f"\n[Windows API] Nie udało się przywrócić uśpienia systemu: {e}")
 
@@ -312,7 +309,6 @@ def train(config: dict, dry_run: bool = False):
     dataset = load_dataset('json', data_files={'train': config["dataset_path"]}, download_mode="force_redownload")
     dataset = dataset.map(format_instruction, remove_columns=["messages"])
 
-    # --- TRYB DRY-RUN --- (przed ładowaniem modelu 4-bit i tokenizacją - dry-run ma być szybki)
     if dry_run:
         print("\n=== TRYB DRY-RUN: podgląd 3 sformatowanych próbek ===")
         raw_sample = dataset['train'].select(range(min(3, len(dataset['train']))))
@@ -358,7 +354,7 @@ def train(config: dict, dry_run: bool = False):
             sequence_start = 0
             if offsets:
                 for idx, (start, end) in enumerate(offsets):
-                    if end is not None and end > 0:
+                    if start is not None and end is not None and end > 0:
                         sequence_start = idx
                         break
 
@@ -399,9 +395,6 @@ def train(config: dict, dry_run: bool = False):
                             break
                     prefix_len = max(sequence_start, sequence_end - response_len - 1)
 
-            # Maskuj etykiety: -100 dla promptu i paddingu, normalne dla response
-            # WAŻNE: używamy attention_mask (nie tok_id == pad_token_id!), bo pad_token = eos_token,
-            # więc sprawdzenie po tok_id maskowałoby też EOS na końcu odpowiedzi.
             labels = []
             for idx, tok_id in enumerate(input_ids):
                 if idx < prefix_len or attention_mask[idx] == 0:

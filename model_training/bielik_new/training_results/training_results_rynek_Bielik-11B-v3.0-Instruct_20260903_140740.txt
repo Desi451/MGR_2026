@@ -1,0 +1,55 @@
+Wyniki treningu dla Bielik-11B-v3.0-Instruct (Domena: rynek)
+Data i czas: 2026-09-03 14:07:40
+
+Metryki treningu:
+----------------
+Końcowa strata treningowa: 0.2348
+Czas trwania treningu: 13446.10 sekund
+Próbki na sekundę: 0.71
+
+Straty w interwałach:
+--------------------
+10% (Krok 30): Strata treningowa = 0.3111, Strata walidacyjna = 0.3307
+20% (Krok 60): Strata treningowa = 0.2324, Strata walidacyjna = 0.2259
+30% (Krok 90): Strata treningowa = 0.2309, Strata walidacyjna = 0.2195
+40% (Krok 120): Strata treningowa = 0.2076, Strata walidacyjna = 0.2105
+50% (Krok 150): Strata treningowa = 0.2138, Strata walidacyjna = 0.2074
+60% (Krok 180): Strata treningowa = 0.2039, Strata walidacyjna = 0.2055
+70% (Krok 210): Strata treningowa = 0.1970, Strata walidacyjna = 0.2053
+80% (Krok 240): Strata treningowa = 0.1948, Strata walidacyjna = 0.2050
+90% (Krok 270): Strata treningowa = 0.1918, Strata walidacyjna = 0.2042
+100% (Krok 300): Strata treningowa = 0.1859, Strata walidacyjna = 0.2044
+
+Parametry modelu LoRA:
+--------------------------
+Trainowalnych parametrów: 131,072,000 (2.24% wszystkich)
+Wszystkich parametrów: 5,847,273,472
+
+Konfiguracja modelu:
+--------------------
+Model: speakleash/Bielik-11B-v3.0-Instruct
+Ranga LoRA (r): 32
+Alpha LoRA: 32
+Dropout LoRA: 0.1
+Moduły docelowe: q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj
+Zbiór danych: D:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_rynek_with_ctx.jsonl
+
+System prompt z datasetu:
+-------------------------
+Jesteś ekspertem inżynierii wymagań i analizy systemowej. Odpowiadaj na pytania ściśle na podstawie kontekstu. Bezwzględnie przestrzegaj zasad:
+1. **Faktyczność**: Nie dodawaj interpretacji ani informacji spoza tekstu.
+2. **Bezpośredniość**: Odpowiedz krótko i wprost, bez zwrotów wprowadzających (np. "Na podstawie tekstu...", "Zgodnie z...").
+3. **Obsługa braku danych**: Jeśli w kontekście nie ma odpowiedzi, napisz wyłącznie: 'Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'
+
+Konfiguracja treningu:
+---------------------
+Rozmiar batcha (trening): 2
+Rozmiar batcha (ewaluacja): 2
+Współczynnik uczenia: 2e-05
+Liczba epok: 3
+Kroki akumulacji gradientu: 16
+Proporcja rozgrzewki (warmup ratio): 0.1
+Zanikanie wagi (weight decay): 0.05
+Maksymalna długość sekwencji: 800
+
+Katalog wyjściowy: D:\MGR_2026\model_training\bielik_new\model_rynek_lr2e5

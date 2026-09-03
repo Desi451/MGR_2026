@@ -22,13 +22,10 @@ BASE_MODEL = os.getenv(
 )
 
 
-
-# Parametry LoRA - zoptymalizowane pod kątem optymalnej zbieżności i redukcji niedouczenia (underfitting)
 LORA_R = int(os.getenv("FINETUNE_LORA_R", "32"))
 LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "64"))
 LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.08"))
 
-# Parametry treningu — zoptymalizowane pod stabilność GPU (unika freeze, optymalny krok uczenia)
 BATCH_SIZE = int(os.getenv("FINETUNE_BATCH_SIZE", "2"))
 EVAL_BATCH_SIZE = int(os.getenv("FINETUNE_EVAL_BATCH_SIZE", "2"))
 GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))
@@ -36,30 +33,22 @@ LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "4.5e-5"))
 NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "3"))
 WARMUP_RATIO = float(os.getenv("FINETUNE_WARMUP_RATIO", "0.1"))
 
-# Konfiguracja LoRA — EuroLLM-9B
 LORA_TARGET_MODULES = [
     "q_proj", "k_proj", "v_proj", "o_proj",
     "gate_proj", "up_proj", "down_proj",
 ]
 
-# Konfiguracja treningu - zmniejszona długość sekwencji (800) dla przyspieszenia treningu i oszczędności VRAM
 MAX_SEQ_LENGTH = int(os.getenv("FINETUNE_MAX_SEQ_LENGTH", "800"))
 WEIGHT_DECAY = float(os.getenv("FINETUNE_WEIGHT_DECAY", "0.08"))
 SEED = 42
 
-# bf16 natywny na Blackwell (RTX 50xx) — stabilniejszy od fp16, ten sam VRAM
 USE_BF16 = os.getenv("FINETUNE_USE_BF16", "True").lower() == "true"
-# Precyzja dekwantyzacji bazowego modelu — fp16, zgodnie z bielik_new i pllum_new.
-# Odpięte od USE_BF16, które steruje wyłącznie precyzją samego treningu.
 COMPUTE_DTYPE = torch.bfloat16 if os.getenv("FINETUNE_COMPUTE_BF16", "False").lower() == "true" else torch.float16
-# max_grad_norm 1.0 (luźniej niż 0.5 — bf16 zdejmuje powód ciasnego clipu)
 MAX_GRAD_NORM = float(os.getenv("FINETUNE_MAX_GRAD_NORM", "1.0"))
-# Gęstsza ewaluacja: na małych domenach (np. uokik ~117 kroków) 50 dawało tylko 2 punkty.
-# Dla dużych domen (opieka) można podnieść: FINETUNE_EVAL_STEPS=50
 EVAL_STEPS = int(os.getenv("FINETUNE_EVAL_STEPS", "15"))
 EARLY_STOPPING_THRESHOLD = float(os.getenv("FINETUNE_EARLY_STOPPING_THRESHOLD", "0.001"))
 
-logging.set_verbosity_info()
+logging.set_verbosity_warning()
 
 if torch.cuda.is_available():
     torch.backends.cuda.matmul.allow_tf32 = True
@@ -187,7 +176,6 @@ def save_training_results(metrics, config, model_name, loss_monitor: LossMonitor
     percentage_targets = [i * 10 for i in range(1, 11)]
     current_percentage_index = 0
 
-    # Rekonstrukcja logged_metrics z trainer_state.log_history (obsługa wznawiania treningu)
     history_by_step = {}
     log_history = trainer_state.log_history if trainer_state and getattr(trainer_state, "log_history", None) else loss_monitor.logged_metrics
     for entry in log_history:
@@ -285,7 +273,6 @@ Katalog wyjściowy: {config["output_dir"]}
     print(f"\nWyniki treningu zapisano w: {results_file}")
     return results_file
 
-# Unikanie uśpienia systemu Windows podczas treningu
 import ctypes
 
 def prevent_windows_sleep():
@@ -294,7 +281,6 @@ def prevent_windows_sleep():
         ES_CONTINUOUS = 0x80000000
         ES_SYSTEM_REQUIRED = 0x00000001
         ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
-        print("\n[Windows API] Zapobieganie uśpieniu systemu zostało włączone.")
     except Exception as e:
         print(f"\n[Windows API] Nie udało się zablokować uśpienia systemu: {e}")
 
@@ -303,7 +289,6 @@ def restore_windows_sleep():
     try:
         ES_CONTINUOUS = 0x80000000
         ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS)
-        print("\n[Windows API] Przywrócono standardowe ustawienia uśpienia systemu.")
     except Exception as e:
         print(f"\n[Windows API] Nie udało się przywrócić uśpienia systemu: {e}")
 
@@ -320,7 +305,6 @@ def train(config: dict, dry_run: bool = False):
     dataset = load_dataset('json', data_files={'train': config["dataset_path"]}, download_mode="force_redownload")
     dataset = dataset.map(format_instruction, remove_columns=["messages"])
 
-    # --- TRYB DRY-RUN --- (przed ładowaniem modelu 4-bit i tokenizacją - dry-run ma być szybki)
     if dry_run:
         print("\n=== TRYB DRY-RUN: podgląd 3 sformatowanych próbek ===")
         raw_sample = dataset['train'].select(range(min(3, len(dataset['train']))))
@@ -542,7 +526,6 @@ if __name__ == "__main__":
     parser.add_argument("--domain", type=str, choices=["rynek", "uokik", "opieka_v2"], required=True, help="Domena dla której trenujemy model: [rynek|uokik|opieka_v2]")
     parser.add_argument("--dry-run", action="store_true", help="Weryfikacja formatu danych bez uruchamiania treningu")
     args = parser.parse_args()
-
 
 
     SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))

@@ -1,4 +1,5 @@
 from datetime import datetime
+import argparse
 import json
 import math
 import os
@@ -41,9 +42,9 @@ _REFUSAL_PATTERNS = [
 
 POLISH_STOP_WORDS = {
     "i", "w", "na", "z", "do", "o", "że", "się", "jest", "a", "po", "za", "jak", "to", "dla",
-    "wraz", "oraz", "lub", "czy", "ale", "bo", "gdy", "tu", "tam", "tylko", "te", "ta", "to",
+    "wraz", "oraz", "lub", "czy", "ale", "bo", "gdy", "tu", "tam", "tylko", "te", "ta",
     "ten", "tych", "tym", "tej", "taki", "takie", "takich", "przez", "przy", "pod", "nad",
-    "przed", "czyli", "jego", "jej", "ich", "go", "ci", "mu", "im", "we", "ze", "od", "do",
+    "przed", "czyli", "jego", "jej", "ich", "go", "ci", "mu", "im", "we", "ze", "od",
 }
 
 
@@ -135,21 +136,22 @@ class RAGRetriever:
         print("BM25 załadowany pomyślnie.")
 
     def retrieve(self, query: str, top_k: int = 1, faiss_retrieve_k: int = 20,
-                 bm25_retrieve_k: int = 20, rrf_k: int = 60) -> dict:
-        """Pobiera i łączy dokumenty z FAISS i BM25 za pomocą RRF."""
-        import numpy as np
-
+                 bm25_retrieve_k: int = 20, rrf_k: int = 60, use_bm25: bool = True) -> dict:
+        """Pobiera i łączy dokumenty z FAISS i BM25 za pomocą RRF.
+        use_bm25=False pomija warstwę leksykalną — czysty ranking FAISS (do ablacji)."""
         q_text = f"query: {query}"
         query_embedding = self.embedding_model.encode([q_text], normalize_embeddings=True).astype(np.float32)
-        faiss_distances, faiss_indices = self.index.search(query_embedding, faiss_retrieve_k)
+        _, faiss_indices = self.index.search(query_embedding, faiss_retrieve_k)
 
         faiss_ranking = []
         for idx in faiss_indices[0]:
             if idx != -1 and idx < len(self.doc_chunks):
                 faiss_ranking.append(int(idx))
 
-        bm25_results = self.bm25.search(query, top_k=bm25_retrieve_k)
-        bm25_ranking = [idx for idx, _ in bm25_results]
+        bm25_ranking = []
+        if use_bm25:
+            bm25_results = self.bm25.search(query, top_k=bm25_retrieve_k)
+            bm25_ranking = [idx for idx, _ in bm25_results]
 
         rrf_scores = {}
         for rank_idx, doc_idx in enumerate(faiss_ranking):
@@ -168,7 +170,7 @@ class RAGRetriever:
             hits.append({
                 "rank": rank_idx + 1,
                 "chunk_idx": int(doc_idx),
-                "distance": round(float(score), 6),
+                "rrf_score": round(float(score), 6),
                 "chunk_text": chunk_text,
             })
             context_parts.append(chunk_text)
@@ -228,35 +230,76 @@ def is_refusal(text: str) -> bool:
     return any(p in t for p in _REFUSAL_PATTERNS)
 
 
-def sample_questions(dataset: list, num_questions: int, seed: int = SEED) -> list:
-    """Losuje wyłącznie pytania merytoryczne (bez syntetycznych odmów). Patrz: oryginalne skrypty."""
+def get_split_indices(n_rows: int, seed: int = SEED, test_size: float = 0.1) -> dict:
+    """Odtwarza podział train/val użyty w treningu.
+
+    finetune.py robi `load_dataset('json', ...)` (kolejność z pliku), potem `.map()`
+    (kolejność zachowana), a na końcu `train_test_split(test_size=0.1, seed=SEED)`.
+    Ta sama liczba wierszy i to samo ziarno dają tę samą permutację, więc podział da się
+    odtworzyć bez ładowania modelu.
+    """
+    from datasets import Dataset
+
+    probe = Dataset.from_dict({"idx": list(range(n_rows))})
+    parts = probe.train_test_split(test_size=test_size, seed=seed)
+    return {"train": set(parts["train"]["idx"]), "val": set(parts["test"]["idx"])}
+
+
+def sample_questions(dataset: list, num_questions: int, seed: int = SEED,
+                     split: str = "all", question_type: str = "answerable") -> list:
+    """Losuje pytania do testu.
+
+    split: 'all' | 'train' | 'val' — z której puli losować (odtworzony podział z treningu).
+    question_type: 'answerable' | 'refusal' | 'all' — odmowy są osobną klasą zachowania
+    i mierzy się je metryką binarną, nie podobieństwem.
+    """
+    if split not in {"all", "train", "val"}:
+        raise ValueError(f"split musi być 'all' | 'train' | 'val', otrzymano {split!r}")
+    if question_type not in {"answerable", "refusal", "all"}:
+        raise ValueError(
+            f"question_type musi być 'answerable' | 'refusal' | 'all', otrzymano {question_type!r}"
+        )
+
     random.seed(seed)
 
-    answerable = [
-        item for item in dataset
-        if not any(
+    indexed = list(enumerate(dataset))
+    if split != "all":
+        wanted = get_split_indices(len(dataset), seed=seed)[split]
+        indexed = [(i, item) for i, item in indexed if i in wanted]
+
+    answerable = []
+    refusals = []
+    for i, item in indexed:
+        item = dict(item)
+        item["dataset_index"] = i
+        is_ref = any(
             is_refusal(m["content"])
             for m in item["messages"]
             if m["role"] == "assistant"
         )
-    ]
-    refusals = [
-        item for item in dataset
-        if any(
-            is_refusal(m["content"])
-            for m in item["messages"]
-            if m["role"] == "assistant"
-        )
-    ]
+        if is_ref:
+            refusals.append(item)
+        else:
+            answerable.append(item)
 
-    n_answerable = min(num_questions, len(answerable))
-    sampled_answerable = random.sample(answerable, n_answerable)
+    if question_type == "answerable":
+        pool = answerable
+    elif question_type == "refusal":
+        pool = refusals
+    else:
+        pool = sorted(answerable + refusals, key=lambda x: x["dataset_index"])
 
-    print(f"Próbek z odpowiedzią (non-refusal): {len(answerable)} / {len(dataset)}")
-    print(f"Próbek odmów (pominięte w teście end-to-end): {len(refusals)} / {len(dataset)}")
-    print(f"Wylosowano do testu RAG: {len(sampled_answerable)} pytań merytorycznych")
+    n = min(num_questions, len(pool))
+    sampled = random.sample(pool, n)
+    sampled.sort(key=lambda x: x["dataset_index"])
 
-    return sampled_answerable
+    print(f"Pula '{split}': {len(indexed)} / {len(dataset)} próbek datasetu")
+    print(f"  merytorycznych: {len(answerable)}, odmów: {len(refusals)}")
+    print(f"Wylosowano ({question_type}): {n} pytań (seed={seed})")
+    if n < num_questions:
+        print(f"  UWAGA: pula ma tylko {len(pool)} pozycji, poproszono o {num_questions}")
+
+    return sampled
 
 
 def get_system_message_from_dataset(dataset_path: str) -> str:
@@ -269,10 +312,29 @@ def get_system_message_from_dataset(dataset_path: str) -> str:
     return ""
 
 
-def build_prompt(question: str, context: str, system_message: str, tokenizer, style: str = "chat_template") -> str:
-    """Buduje prompt. style='llama3' → ręczny format Llama-3 (PLLuM, zgodny z treningiem);
-    'chat_template' → tokenizer.apply_chat_template z fallbackiem ChatML (Bielik/EuroLLM)."""
-    user_content = f"Kontekst:\n{context}\n\nPytanie: {question}"
+def get_user_prefix_from_dataset(dataset_path: str) -> str:
+    """Stała część bloku 'user' poprzedzająca 'Kontekst:' (np. 'Na podstawie poniższego
+    kontekstu, odpowiedz na pytanie.'). W treningu jest identyczna w każdej próbce, więc
+    prompt testowy musi ją odtworzyć — bez niej model dostaje inny format niż ten,
+    na którym był dostrajany."""
+    with open(dataset_path, "r", encoding="utf-8") as f:
+        first = json.loads(f.readline())
+    for msg in first["messages"]:
+        if msg["role"] == "user":
+            i = msg["content"].find("Kontekst:")
+            return msg["content"][:i] if i >= 0 else ""
+    return ""
+
+
+def build_prompt(question: str, context: str, system_message: str, tokenizer,
+                 style: str = "chat_template", user_prefix: str = "") -> str:
+    """Odtwarza prompt dokładnie tak, jak buduje go format_instruction w skryptach treningowych.
+
+    style='llama3' → ręczny format Llama-3 (PLLuM); 'chat_template' → ręczny ChatML
+    (Bielik/EuroLLM). Świadomie NIE używamy tokenizer.apply_chat_template — szablon Bielika
+    dokleja na początku <s>, którego prompt treningowy nie zawiera, a tokenizer nie dodaje
+    BOS samodzielnie. Dla EuroLLM wyjście szablonu jest identyczne z ręcznym ChatML."""
+    user_content = f"{user_prefix}Kontekst:\n{context}\n\nPytanie: {question}"
 
     if style == "llama3":
         sys_part = (
@@ -285,19 +347,12 @@ def build_prompt(question: str, context: str, system_message: str, tokenizer, st
             f"<|start_header_id|>assistant<|end_header_id|>\n\n"
         )
 
-    messages = []
-    if system_message:
-        messages.append({"role": "system", "content": system_message})
-    messages.append({"role": "user", "content": user_content})
-    try:
-        return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-    except Exception:
-        sys_part = f"<|im_start|>system\n{system_message}<|im_end|>\n" if system_message else ""
-        return (
-            f"{sys_part}"
-            f"<|im_start|>user\n{user_content}<|im_end|>\n"
-            f"<|im_start|>assistant\n"
-        )
+    sys_part = f"<|im_start|>system\n{system_message}<|im_end|>\n" if system_message else ""
+    return (
+        f"{sys_part}"
+        f"<|im_start|>user\n{user_content}<|im_end|>\n"
+        f"<|im_start|>assistant\n"
+    )
 
 
 class StopOnTokens(StoppingCriteria):
@@ -309,30 +364,34 @@ class StopOnTokens(StoppingCriteria):
 
 
 def generate_response(model, tokenizer, prompt: str, max_new_tokens: int = 512,
-                      repetition_penalty: float = 1.05, no_repeat_ngram_size: int = None) -> str:
+                      repetition_penalty: float = 1.05, no_repeat_ngram_size: int = None,
+                      do_sample: bool = False) -> str:
     inputs = tokenizer(prompt, return_tensors="pt")
     inputs = {k: v.to(model.device) for k, v in inputs.items()}
     input_length = inputs["input_ids"].shape[1]
 
     stop_tokens = ["<|im_end|>", "<|eot_id|>", "</s>"]
     stop_token_ids = {tokenizer.eos_token_id}
+    # convert_tokens_to_ids zwraca id tokenu <unk> dla tokenow spoza slownika, wiec sam
+    # warunek tid >= 0 wpuszczal <unk> na liste stopu (Bielik i EuroLLM nie maja <|eot_id|>).
+    vocab = tokenizer.get_vocab()
     for token in stop_tokens:
-        tid = tokenizer.convert_tokens_to_ids(token)
-        if tid is not None and tid >= 0:
-            stop_token_ids.add(tid)
+        if token in vocab:
+            stop_token_ids.add(vocab[token])
     stop_token_ids = list(stop_token_ids - {None})
     stopping_criteria = StoppingCriteriaList([StopOnTokens(stop_token_ids)])
 
     gen_kwargs = dict(
         max_new_tokens=max_new_tokens,
-        temperature=0.1,
-        top_p=1.0,
-        do_sample=True,
+        do_sample=do_sample,
         pad_token_id=tokenizer.pad_token_id,
         eos_token_id=stop_token_ids,
         stopping_criteria=stopping_criteria,
         repetition_penalty=repetition_penalty,
     )
+    if do_sample:
+        gen_kwargs["temperature"] = 0.1
+        gen_kwargs["top_p"] = 1.0
     if no_repeat_ngram_size:
         gen_kwargs["no_repeat_ngram_size"] = no_repeat_ngram_size
 
@@ -343,9 +402,15 @@ def generate_response(model, tokenizer, prompt: str, max_new_tokens: int = 512,
     return tokenizer.decode(response_tokens, skip_special_tokens=True).strip()
 
 
-def calculate_similarity(text1: str, text2: str, sim_model) -> float:
+def calculate_similarity(text1: str, text2: str, sim_model, e5_prefix: bool = True) -> float:
+    """Podobieństwo kosinusowe. e5_prefix dodaje wymagany przez multilingual-e5 przedrostek
+    'query: ' po obu stronach (porównanie symetryczne) — bez niego embedder pracuje poza
+    formatem wejścia, na którym był trenowany."""
     if not text1 or not text2:
         return 0.0
+    if e5_prefix:
+        text1 = f"query: {text1}"
+        text2 = f"query: {text2}"
     emb1 = sim_model.encode([text1], convert_to_tensor=True)
     emb2 = sim_model.encode([text2], convert_to_tensor=True)
     return torch.nn.functional.cosine_similarity(emb1, emb2).item()
@@ -362,10 +427,48 @@ def _detect_domain(adapter_path: str) -> str:
     return match.group(1)
 
 
+def build_eval_cli(description: str, base_model: str, default_adapter: str,
+                   output_dir: str) -> argparse.ArgumentParser:
+    """Wspólny zestaw argumentów testowych dla wrapperów o ustalonej domenie (PLLuM).
+
+    Domyślne wartości odtwarzają dotychczasowe zachowanie sterowane zmiennymi środowiskowymi,
+    więc uruchomienie bez argumentów daje ten sam wynik co przed dodaniem CLI.
+    """
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("--base-model", default=base_model, help="Nazwa lub ścieżka modelu bazowego")
+    parser.add_argument("--adapter-path", default=default_adapter, help="Ścieżka do adaptera LoRA")
+    parser.add_argument("--num-questions", type=int, default=int(os.getenv("TEST_NUM_QUESTIONS", "100")))
+    parser.add_argument("--output-dir", default=output_dir)
+    parser.add_argument("--base-only", action="store_true",
+                        help="Model bazowy bez adaptera LoRA — punkt odniesienia")
+    parser.add_argument("--split", choices=["all", "train", "val"], default="val",
+                        help="Pula pytań: odtworzony podział train/val z treningu")
+    parser.add_argument("--question-type", choices=["answerable", "refusal", "all"],
+                        default="all", help="Domyślnie cały zbiór walidacyjny, bez filtrowania")
+    parser.add_argument("--no-rag", action="store_true",
+                        help="Bez retrievalu — kształt promptu zachowany, kontekst zastąpiony placeholderem")
+    parser.add_argument("--sample", action="store_true",
+                        help="Generacja losowa; domyślnie zachłanna i deterministyczna")
+    parser.add_argument("--run-tag", default=None, help="Etykieta doklejana do nazwy pliku wyników")
+    return parser
+
+
+def resolve_adapter(parser: argparse.ArgumentParser, args: argparse.Namespace) -> str:
+    """Zwraca ścieżkę adaptera albo None dla --base-only; przerywa, gdy katalog nie istnieje."""
+    if args.base_only:
+        return None
+    if not os.path.isdir(args.adapter_path):
+        parser.error(
+            f"Adapter LoRA nie istnieje: {args.adapter_path}\n"
+            f"Ustaw PLLUM_NEW_ADAPTER_PATH albo podaj --adapter-path wskazujący na istniejący katalog adaptera."
+        )
+    return args.adapter_path
+
+
 def run_evaluation(
     base_model_name: str,
-    adapter_path: str,
-    output_dir: str,
+    adapter_path: str = None,
+    output_dir: str = None,
     domain: str = None,
     num_questions: int = 100,
     set_pad_to_eos: bool = True,
@@ -377,8 +480,24 @@ def run_evaluation(
     faiss_top_k: int = 5,
     repetition_penalty: float = 1.05,
     no_repeat_ngram_size: int = None,
+    split: str = "val",
+    question_type: str = "all",
+    use_rag: bool = True,
+    do_sample: bool = False,
+    e5_prefix: bool = True,
+    no_context_placeholder: str = "brak",
+    max_new_tokens: int = 512,
+    run_tag: str = None,
 ) -> str:
+    """adapter_path=None uruchamia model bazowy bez LoRA (punkt odniesienia).
+    use_rag=False wstawia w miejsce kontekstu placeholder, zachowując kształt promptu."""
+    if output_dir is None:
+        raise ValueError("output_dir jest wymagany.")
     if domain is None:
+        if adapter_path is None:
+            raise ValueError(
+                "Bez adaptera nie da się wykryć domeny — podaj domain='uokik'|'rynek'|'opieka_v2'."
+            )
         domain = _detect_domain(adapter_path)
 
     dataset_path = os.path.join(
@@ -394,12 +513,14 @@ def run_evaluation(
         print(f"GPU: {torch.cuda.get_device_name(0)}")
 
     system_message = get_system_message_from_dataset(dataset_path)
+    user_prefix = get_user_prefix_from_dataset(dataset_path)
     print(f"\nSystem message (pierwsze 100 znaków): {system_message[:100]}...")
+    print(f"Prefiks bloku user: {user_prefix!r}")
 
     rag_retriever = RAGRetriever(index_path=faiss_index_path, chunks_path=doc_chunks_path, device=device)
 
     reranker = None
-    if use_reranker:
+    if use_reranker and use_rag:
         if PROJECT_ROOT not in sys.path:
             sys.path.append(PROJECT_ROOT)
         try:
@@ -434,8 +555,12 @@ def run_evaluation(
 
     base_model = AutoModelForCausalLM.from_pretrained(base_model_name, **model_kwargs)
 
-    print(f"Ładowanie adaptera LoRA z: {adapter_path}...")
-    model = PeftModel.from_pretrained(base_model, adapter_path)
+    if adapter_path:
+        print(f"Ładowanie adaptera LoRA z: {adapter_path}...")
+        model = PeftModel.from_pretrained(base_model, adapter_path)
+    else:
+        print("Tryb bazowy: bez adaptera LoRA — punkt odniesienia dla fine-tuningu.")
+        model = base_model
     model.eval()
     print("Model gotowy.\n")
 
@@ -446,8 +571,10 @@ def run_evaluation(
     dataset = load_jsonl(dataset_path)
     print(f"laczenie probek w datasecie: {len(dataset)}")
 
-    test_samples = sample_questions(dataset, num_questions)
-    print(f"Wylosowano do testu: {len(test_samples)} pytań (seed={SEED})\n")
+    test_samples = sample_questions(
+        dataset, num_questions, split=split, question_type=question_type
+    )
+    print()
 
     results_list = []
     similarities = []
@@ -464,60 +591,100 @@ def run_evaluation(
         raw_question = extract_raw_question(user_content)
         expected_context = extract_expected_context(user_content)
 
-        retrieval_k = faiss_top_k if (use_reranker and reranker) else top_k_retriever
-        rag_result = rag_retriever.retrieve(raw_question, top_k=retrieval_k)
-        hits = rag_result["hits"]
+        if use_rag:
+            retrieval_k = faiss_top_k if (use_reranker and reranker) else top_k_retriever
+            rag_result = rag_retriever.retrieve(raw_question, top_k=retrieval_k)
+            hits = rag_result["hits"]
 
-        if use_reranker and reranker:
-            reranked_hits = reranker.rerank(raw_question, hits, top_k=top_k_retriever)
-            if reranked_hits:
-                retrieved_context_str = "\n---\n".join([h["chunk_text"] for h in reranked_hits])
-                final_hits = reranked_hits
+            if use_reranker and reranker:
+                reranked_hits = reranker.rerank(raw_question, hits, top_k=top_k_retriever)
+                if reranked_hits:
+                    retrieved_context_str = "\n---\n".join([h["chunk_text"] for h in reranked_hits])
+                    final_hits = reranked_hits
+                else:
+                    retrieved_context_str = ""
+                    final_hits = []
             else:
-                retrieved_context_str = ""
-                final_hits = []
+                retrieved_context_str = rag_result["context_str"]
+                final_hits = hits
+
+            hit_info = compute_context_hit(expected_context, final_hits)
+            context_hits.append(hit_info["context_hit"])
         else:
-            retrieved_context_str = rag_result["context_str"]
-            final_hits = hits
+            # Kształt promptu zostaje taki jak w treningu — model nigdy nie widział wejścia
+            # bez bloku 'Kontekst:'. Mierzymy brak wiedzy, a nie szok formatu.
+            hits = []
+            final_hits = []
+            retrieved_context_str = no_context_placeholder
+            hit_info = {"context_hit": None, "best_match_rank": None, "match_type": "no_rag"}
 
-        hit_info = compute_context_hit(expected_context, final_hits)
-        context_hits.append(hit_info["context_hit"])
-
-        prompt = build_prompt(raw_question, retrieved_context_str, system_message, tokenizer, style=prompt_style)
+        prompt = build_prompt(raw_question, retrieved_context_str, system_message, tokenizer,
+                              style=prompt_style, user_prefix=user_prefix)
         generated = generate_response(
             model, tokenizer, prompt,
+            max_new_tokens=max_new_tokens,
             repetition_penalty=repetition_penalty,
             no_repeat_ngram_size=no_repeat_ngram_size,
+            do_sample=do_sample,
         )
-        similarity = calculate_similarity(generated, expected_answer, similarity_model)
+        similarity = calculate_similarity(
+            generated, expected_answer, similarity_model, e5_prefix=e5_prefix
+        )
         similarities.append(similarity)
 
         results_list.append({
             "question_id": i,
+            "dataset_index": sample.get("dataset_index"),
             "raw_question": raw_question,
             "expected_context": expected_context,
             "rag_hits": hits,
+            "rag_final_hits": final_hits,
+            "retrieved_context": retrieved_context_str,
             "rag_context_hit": hit_info["context_hit"],
             "rag_best_match_rank": hit_info["best_match_rank"],
             "rag_match_type": hit_info["match_type"],
             "expected_answer": expected_answer,
             "generated_answer": generated,
+            "generated_is_refusal": is_refusal(generated),
+            "expected_is_refusal": is_refusal(expected_answer),
             "similarity_score": round(similarity, 4),
         })
 
     avg_similarity = float(np.mean(similarities)) if similarities else 0.0
-    rag_precision = float(np.mean(context_hits)) if context_hits else 0.0
-    n_hits = sum(context_hits)
+    rag_precision = float(np.mean(context_hits)) if context_hits else None
+    n_hits = sum(context_hits) if context_hits else 0
+    refusal_rate = (
+        float(np.mean([r["generated_is_refusal"] for r in results_list])) if results_list else 0.0
+    )
 
-    print(f"\n--- Podsumowanie Testu RAG ({domain}) ---")
+    warunek = (
+        f"{'dostrojony' if adapter_path else 'bazowy'} / "
+        f"{'RAG' if use_rag else 'bez RAG'} / pula '{split}'"
+    )
+    print(f"\n--- Podsumowanie ({domain} | {warunek}) ---")
     print(f"Przetestowano pytań:                {len(results_list)}")
     print(f"Średnie podobieństwo semantyczne:   {avg_similarity:.4f}")
-    print(f"RAG Precision@{top_k_retriever}:             {rag_precision:.4f}  ({n_hits}/{len(context_hits)} trafień)")
+    print(f"Odsetek odmów w wygenerowanych:     {refusal_rate:.4f}")
+    if rag_precision is not None:
+        print(f"RAG Precision@{top_k_retriever}:             {rag_precision:.4f}  ({n_hits}/{len(context_hits)} trafień)")
+    else:
+        print("RAG Precision:                      n/d (tryb bez RAG)")
 
     final_result = {
         "metadata": {
             "test_type": "RAG_EVALUATION",
+            "run_tag": run_tag,
             "model_tested": adapter_path,
+            "is_base_model": adapter_path is None,
+            "split": split,
+            "question_type": question_type,
+            "use_rag": use_rag,
+            "do_sample": do_sample,
+            "max_new_tokens": max_new_tokens,
+            "repetition_penalty": repetition_penalty,
+            "no_repeat_ngram_size": no_repeat_ngram_size,
+            "e5_prefix": e5_prefix,
+            "user_prefix": user_prefix,
             "base_model": base_model_name,
             "dataset_questions": dataset_path,
             "faiss_index": faiss_index_path,
@@ -528,8 +695,9 @@ def run_evaluation(
             "faiss_top_k": faiss_top_k if (use_reranker and reranker is not None) else None,
             "num_questions": len(results_list),
             "avg_similarity_score": round(avg_similarity, 4),
-            "rag_precision_at_k": round(rag_precision, 4),
+            "rag_precision_at_k": round(rag_precision, 4) if rag_precision is not None else None,
             "rag_hits_count": n_hits,
+            "refusal_rate": round(refusal_rate, 4),
             "seed": SEED,
             "timestamp": datetime.now().isoformat(),
         },
@@ -538,7 +706,8 @@ def run_evaluation(
 
     os.makedirs(output_dir, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    output_file = os.path.join(output_dir, f"test_{domain}_rag_{timestamp}.json")
+    tag = f"_{run_tag}" if run_tag else ""
+    output_file = os.path.join(output_dir, f"test_{domain}_rag{tag}_{timestamp}.json")
     with open(output_file, "w", encoding="utf-8") as f:
         json.dump(final_result, f, ensure_ascii=False, indent=4)
 

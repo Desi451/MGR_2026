@@ -21,7 +21,6 @@ BASE_MODEL = os.getenv(
     "speakleash/Bielik-11B-v3.0-Instruct",
 )
 
-# Parametry LoRA — domyślnie config Serii 1 (jedyny bezawaryjny na wszystkich domenach)
 LORA_R = int(os.getenv("FINETUNE_LORA_R", "32"))
 LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "32"))
 LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.10"))
@@ -44,16 +43,13 @@ SEED = 42
 MAX_GRAD_NORM = float(os.getenv("FINETUNE_MAX_GRAD_NORM", "0.5"))
 EARLY_STOPPING_THRESHOLD = float(os.getenv("FINETUNE_EARLY_STOPPING_THRESHOLD", "0.0001"))
 
-# Domyślne per-domenowe eval_steps/weight_decay — zachowane z oryginalnych skryptów finetune_{domena}.py
-# (to mechanika treningu/regularyzacja, NIE część zamrożonego configu Serii 1 dla sweepu LR, dlatego
-# zostaje domenowo zróżnicowana zamiast ujednolicona jak LORA_R/ALPHA/DROPOUT/MAX_SEQ_LENGTH/LEARNING_RATE).
 DOMAIN_TRAINING_DEFAULTS = {
     "rynek": {"eval_steps": 30, "weight_decay": 0.1},
     "uokik": {"eval_steps": 15, "weight_decay": 0.05},
     "opieka_v2": {"eval_steps": 30, "weight_decay": 0.05},
 }
 
-logging.set_verbosity_info()
+logging.set_verbosity_warning()
 
 if torch.cuda.is_available():
     torch.backends.cuda.matmul.allow_tf32 = True
@@ -182,7 +178,6 @@ def save_training_results(metrics, config, model_name, loss_monitor: LossMonitor
     percentage_targets = [i * 10 for i in range(1, 11)]
     current_percentage_index = 0
 
-    # Rekonstrukcja logged_metrics z trainer_state.log_history (obsługa wznawiania treningu)
     history_by_step = {}
     log_history = trainer_state.log_history if trainer_state and getattr(trainer_state, "log_history", None) else loss_monitor.logged_metrics
     for entry in log_history:
@@ -280,7 +275,6 @@ Katalog wyjściowy: {config["output_dir"]}
     print(f"\nWyniki treningu zapisano w: {results_file}")
     return results_file
 
-# Unikanie uśpienia systemu Windows podczas treningu
 import ctypes
 
 def prevent_windows_sleep():
@@ -289,7 +283,6 @@ def prevent_windows_sleep():
         ES_CONTINUOUS = 0x80000000
         ES_SYSTEM_REQUIRED = 0x00000001
         ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
-        print("\n[Windows API] Zapobieganie uśpieniu systemu zostało włączone.")
     except Exception as e:
         print(f"\n[Windows API] Nie udało się zablokować uśpienia systemu: {e}")
 
@@ -298,7 +291,6 @@ def restore_windows_sleep():
     try:
         ES_CONTINUOUS = 0x80000000
         ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS)
-        print("\n[Windows API] Przywrócono standardowe ustawienia uśpienia systemu.")
     except Exception as e:
         print(f"\n[Windows API] Nie udało się przywrócić uśpienia systemu: {e}")
 
@@ -315,7 +307,6 @@ def train(config: dict, dry_run: bool = False):
     dataset = load_dataset('json', data_files={'train': config["dataset_path"]}, download_mode="force_redownload")
     dataset = dataset.map(format_instruction, remove_columns=["messages"])
 
-    # --- TRYB DRY-RUN --- (przed ładowaniem modelu 4-bit i tokenizacją - dry-run ma być szybki)
     if dry_run:
         print("\n=== TRYB DRY-RUN: podgląd 3 sformatowanych próbek ===")
         raw_sample = dataset['train'].select(range(min(3, len(dataset['train']))))
@@ -361,7 +352,7 @@ def train(config: dict, dry_run: bool = False):
             sequence_start = 0
             if offsets:
                 for idx, (start, end) in enumerate(offsets):
-                    if end is not None and end > 0:
+                    if start is not None and end is not None and end > 0:
                         sequence_start = idx
                         break
 
@@ -402,9 +393,6 @@ def train(config: dict, dry_run: bool = False):
                             break
                     prefix_len = max(sequence_start, sequence_end - response_len - 1)
 
-            # Maskuj etykiety: -100 dla promptu i paddingu, normalne dla response
-            # WAŻNE: używamy attention_mask (nie tok_id == pad_token_id!), bo pad_token = eos_token,
-            # więc sprawdzenie po tok_id maskowałoby też EOS na końcu odpowiedzi.
             labels = []
             for idx, tok_id in enumerate(input_ids):
                 if idx < prefix_len or attention_mask[idx] == 0:

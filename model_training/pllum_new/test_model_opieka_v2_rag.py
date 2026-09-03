@@ -8,7 +8,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from rag_common import run_evaluation
+from rag_common import build_eval_cli, resolve_adapter, run_evaluation
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "opieka_v2"
@@ -22,16 +22,29 @@ RERANKER_MODEL = os.getenv("RAG_RERANKER_MODEL", "sdadas/polish-reranker-roberta
 
 
 if __name__ == "__main__":
-    run_evaluation(
-        base_model_name=BASE_MODEL,
-        adapter_path=ADAPTER,
+    parser = build_eval_cli(
+        description=f"Test RAG dla Llama-PLLuM-8B-instruct ({DOMAIN})",
+        base_model=BASE_MODEL,
+        default_adapter=ADAPTER,
         output_dir=OUTPUT_DIR,
+    )
+    args = parser.parse_args()
+
+    run_evaluation(
+        base_model_name=args.base_model,
+        adapter_path=resolve_adapter(parser, args),
+        output_dir=args.output_dir,
         domain=DOMAIN,
-        num_questions=int(os.getenv("TEST_NUM_QUESTIONS", "100")),
+        num_questions=args.num_questions,
         set_pad_to_eos=True,
         prompt_style="llama3",
         use_reranker=USE_RERANKER,
         reranker_model=RERANKER_MODEL,
         top_k_retriever=1,
         faiss_top_k=FAISS_TOP_K,
+        split=args.split,
+        question_type=args.question_type,
+        use_rag=not args.no_rag,
+        do_sample=args.sample,
+        run_tag=args.run_tag,
     )

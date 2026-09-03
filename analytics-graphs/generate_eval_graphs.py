@@ -7,11 +7,12 @@ Komplet: 3 modele (Bielik-11B, PLLuM-8B, EuroLLM-9B) × 3 domeny (uokik, rynek, 
 analytics/TestDatasetOpenAi/evaluate_with_scale_openai.py.
 
 Wykresy:
-   7. Średnia ocena jakościowa (skala 1-5) per model × domena
-   8. Rozkład poziomów ocen 1-5 (udziały procentowe)
-   9. Odsetek odpowiedzi ze sprzecznością faktograficzną
-  10. Zależność Cosine Similarity od oceny sędziego (czy tania metryka zastępuje LLM-judge)
-  11. Wpływ trafienia kontekstu RAG na ocenę jakościową
+  7. Średnia ocena jakościowa (skala 1-5) per model × domena
+  9. Odsetek odpowiedzi ze sprzecznością faktograficzną
+
+Ocen jeszcze nie ma — raporty z evaluation_results dotyczą zestawu v7, a nie siatki ablacji
+learning rate (§3 model_training/STATUS_SIATKA_LR.md), więc EVAL_BASE_DIR jest pusty i oba
+wykresy są pomijane z komunikatem. Uzupełnienie ścieżki wystarcza, żeby zaczęły się generować.
 
 Style, paleta i pomocniki wykresów są współdzielone z generate_graphs.py.
 """
@@ -27,38 +28,20 @@ from generate_graphs import (
     OUTPUT_DIR,
     DOMAINS,
     DOMAIN_LABELS,
-    MODEL_COLORS,
     draw_grouped_bars,
-    make_grid,
+    model_series,
 )
 
 # ─── KONFIGURACJA ───────────────────────────────────────────────────────────
 
-EVAL_BASE_DIR = "d:/MGR_2026/analytics/evaluation_results"
+# Katalog raportów sędziego. Puste = brak ocen, wykresy 7 i 9 pomijane.
+EVAL_BASE_DIR = ""
 
 # Etykieta modelu → podkatalog w evaluation_results
 EVAL_DIRS = {
     "Bielik-11B": "bielik",
     "PLLuM-8B": "pllum",
     "EuroLLM-9B": "eurollm",
-}
-
-LEVELS = [5, 4, 3, 2, 1]
-
-LEVEL_COLORS = {
-    5: "#27AE60",
-    4: "#A3CB38",
-    3: "#F1C40F",
-    2: "#E67E22",
-    1: "#C0392B",
-}
-
-LEVEL_LABELS = {
-    5: "5 — doskonała",
-    4: "4 — bardzo dobra",
-    3: "3 — dobra",
-    2: "2 — dostateczna",
-    1: "1 — słaba",
 }
 
 
@@ -93,6 +76,9 @@ def load_evaluation_file(filepath):
 
 def discover_evaluations():
     """Zbiera najnowszy raport ewaluacji dla każdej pary (model, domena)."""
+    if not EVAL_BASE_DIR:
+        return {}, ["EVAL_BASE_DIR jest pusty — brak ocen sędziego"]
+
     discovered = {}
     warnings = []
 
@@ -148,42 +134,6 @@ def conflict_rate(report):
     return 100.0 * sum(1 for e in entries if e["conflict"]) / len(entries)
 
 
-def rank_with_ties(values):
-    """Rangi z uśrednianiem remisów — podstawa korelacji Spearmana bez scipy."""
-    order = np.argsort(values, kind="mergesort")
-    ranks = np.empty(len(values), dtype=float)
-    ranks[order] = np.arange(1, len(values) + 1)
-
-    sorted_values = np.asarray(values)[order]
-    start = 0
-    for i in range(1, len(sorted_values) + 1):
-        if i == len(sorted_values) or sorted_values[i] != sorted_values[start]:
-            if i - start > 1:
-                ranks[order[start:i]] = ranks[order[start:i]].mean()
-            start = i
-    return ranks
-
-
-def spearman(x, y):
-    if len(x) < 3:
-        return float("nan")
-    return float(np.corrcoef(rank_with_ties(np.asarray(x)), rank_with_ties(np.asarray(y)))[0, 1])
-
-
-def model_series(discovered, value_fn):
-    """Buduje serie (model, kolor, wartości per domena) dla wykresów pogrupowanych."""
-    series = []
-    all_values = []
-    for model in EVAL_DIRS:
-        values = []
-        for domain in DOMAINS:
-            report = discovered.get((model, domain))
-            values.append(value_fn(report) if report else None)
-        all_values += [v for v in values if v is not None]
-        series.append((model, MODEL_COLORS.get(model, "#999"), values))
-    return series, all_values
-
-
 # ─── GENERATORY WYKRESÓW ────────────────────────────────────────────────────
 
 def plot_7_avg_level(discovered):
@@ -207,51 +157,6 @@ def plot_7_avg_level(discovered):
     print("  ✓ 07_llm_judge_avg_level.png")
 
 
-def plot_8_level_distribution(discovered):
-    """Wykres 8: Rozkład poziomów ocen 1-5 jako udziały procentowe."""
-    keys = [(m, d) for m in EVAL_DIRS for d in DOMAINS if (m, d) in discovered]
-    if not keys:
-        print("  ⚠ Brak danych do wykresu 8 (rozkład ocen)")
-        return
-
-    labels = [f"{m}\n{DOMAIN_LABELS.get(d, d)}" for m, d in keys]
-    y = np.arange(len(keys))
-
-    shares = {level: [] for level in LEVELS}
-    for key in keys:
-        entries = discovered[key]["entries"]
-        total = len(entries)
-        for level in LEVELS:
-            count = sum(1 for e in entries if e["level"] == level)
-            shares[level].append(100.0 * count / total if total else 0.0)
-
-    fig, ax = plt.subplots(figsize=(12, 0.75 * len(keys) + 3))
-    left = np.zeros(len(keys))
-    for level in LEVELS:
-        values = np.array(shares[level])
-        ax.barh(y, values, left=left, color=LEVEL_COLORS[level], edgecolor="white",
-                linewidth=1.0, label=LEVEL_LABELS[level], height=0.65)
-        for yi, (val, base) in enumerate(zip(values, left)):
-            if val >= 4:
-                ax.text(base + val / 2, yi, f"{val:.0f}%", ha="center", va="center",
-                        fontsize=9, fontweight="bold", color="white")
-        left += values
-
-    ax.set_yticks(y)
-    ax.set_yticklabels(labels, fontsize=10)
-    ax.invert_yaxis()
-    ax.set_xlim(0, 100)
-    ax.set_xlabel("Udział odpowiedzi (%)")
-    ax.set_title("Rozkład ocen jakościowych odpowiedzi w skali 1-5")
-    ax.legend(fontsize=9, ncol=5, loc="upper center", bbox_to_anchor=(0.5, -0.12))
-    ax.grid(axis="x", alpha=0.3)
-
-    plt.tight_layout()
-    plt.savefig(os.path.join(OUTPUT_DIR, "08_llm_judge_level_distribution.png"))
-    plt.close()
-    print("  ✓ 08_llm_judge_level_distribution.png")
-
-
 def plot_9_factual_conflicts(discovered):
     """Wykres 9: Odsetek odpowiedzi ze sprzecznością faktograficzną (halucynacje)."""
     series, all_values = model_series(discovered, conflict_rate)
@@ -269,117 +174,6 @@ def plot_9_factual_conflicts(discovered):
     plt.savefig(os.path.join(OUTPUT_DIR, "09_llm_judge_factual_conflicts.png"))
     plt.close()
     print("  ✓ 09_llm_judge_factual_conflicts.png")
-
-
-def plot_10_similarity_vs_level(discovered):
-    """Wykres 10: Czy Cosine Similarity przewiduje ocenę sędziego."""
-    pooled_levels = []
-    pooled_sims = []
-    for report in discovered.values():
-        for e in report["entries"]:
-            if e["similarity"] is not None:
-                pooled_levels.append(e["level"])
-                pooled_sims.append(e["similarity"])
-
-    if not pooled_levels:
-        print("  ⚠ Brak danych do wykresu 10 (similarity vs ocena)")
-        return
-
-    pooled_levels = np.array(pooled_levels)
-    pooled_sims = np.array(pooled_sims)
-    rho = spearman(pooled_sims, pooled_levels)
-
-    fig, axes = make_grid(1, 2, 7.0, 5.0)
-
-    # Panel lewy: średnia similarity w każdej klasie oceny
-    ax = axes[0][0]
-    levels_present = [lv for lv in sorted(set(pooled_levels))]
-    means = [pooled_sims[pooled_levels == lv].mean() for lv in levels_present]
-    counts = [int((pooled_levels == lv).sum()) for lv in levels_present]
-    stds = [pooled_sims[pooled_levels == lv].std() for lv in levels_present]
-
-    bars = ax.bar([str(lv) for lv in levels_present], means,
-                  yerr=stds, capsize=4, width=0.55,
-                  color=[LEVEL_COLORS[lv] for lv in levels_present],
-                  edgecolor="white", linewidth=1.2)
-    for bar, mean, count in zip(bars, means, counts):
-        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.004,
-                f"{mean:.3f}\nn={count}", ha="center", va="bottom", fontsize=9, fontweight="bold")
-
-    ax.set_title("Średnie podobieństwo w klasach oceny", fontsize=12)
-    ax.set_xlabel("Ocena sędziego (1-5)")
-    ax.set_ylabel("Cosine Similarity")
-    ax.set_ylim(max(0.0, min(means) - 0.06), 1.0)
-    ax.grid(axis="y", alpha=0.3)
-
-    # Panel prawy: siła zależności w poszczególnych zbiorach
-    ax2 = axes[0][1]
-    keys = [(m, d) for m in EVAL_DIRS for d in DOMAINS if (m, d) in discovered]
-    rhos = []
-    for key in keys:
-        entries = [e for e in discovered[key]["entries"] if e["similarity"] is not None]
-        rhos.append(spearman([e["similarity"] for e in entries], [e["level"] for e in entries]))
-
-    y = np.arange(len(keys))
-    ax2.barh(y, rhos, color=[MODEL_COLORS.get(k[0], "#999") for k in keys],
-             edgecolor="white", linewidth=1.2, height=0.6)
-    for yi, val in enumerate(rhos):
-        ax2.text(val + 0.01, yi, f"{val:.2f}", va="center", fontsize=9, fontweight="bold")
-
-    ax2.set_yticks(y)
-    ax2.set_yticklabels([f"{m} — {DOMAIN_LABELS.get(d, d)}" for m, d in keys], fontsize=9)
-    ax2.invert_yaxis()
-    ax2.set_xlim(0, max(1.0, max(rhos) * 1.2) if rhos else 1.0)
-    ax2.set_xlabel("Korelacja Spearmana (similarity ↔ ocena)")
-    ax2.set_title("Siła zależności w poszczególnych zbiorach", fontsize=12)
-    ax2.grid(axis="x", alpha=0.3)
-
-    fig.suptitle(f"Czy podobieństwo kosinusowe zastępuje ocenę jakościową?  (ρ łącznie = {rho:.2f})",
-                 fontsize=15, fontweight="bold", y=1.01)
-
-    plt.tight_layout()
-    plt.savefig(os.path.join(OUTPUT_DIR, "10_similarity_vs_judge_level.png"))
-    plt.close()
-    print(f"  ✓ 10_similarity_vs_judge_level.png  (ρ = {rho:.3f})")
-
-
-def plot_11_rag_hit_impact(discovered):
-    """Wykres 11: Średnia ocena przy trafionym vs nietrafionym kontekście RAG."""
-    keys = [(m, d) for m in EVAL_DIRS for d in DOMAINS if (m, d) in discovered]
-    if not keys:
-        print("  ⚠ Brak danych do wykresu 11 (wpływ trafienia RAG)")
-        return
-
-    hit_values = []
-    miss_values = []
-    hit_counts = []
-    miss_counts = []
-    for key in keys:
-        entries = discovered[key]["entries"]
-        hits = [e["level"] for e in entries if e["rag_hit"] is True]
-        misses = [e["level"] for e in entries if e["rag_hit"] is False]
-        hit_values.append(float(np.mean(hits)) if hits else None)
-        miss_values.append(float(np.mean(misses)) if misses else None)
-        hit_counts.append(len(hits))
-        miss_counts.append(len(misses))
-
-    labels = [f"{m}\n{DOMAIN_LABELS.get(d, d)}" for m, d in keys]
-    series = [
-        (f"Kontekst trafiony (n={sum(hit_counts)})", "#27AE60", hit_values),
-        (f"Kontekst nietrafiony (n={sum(miss_counts)})", "#C0392B", miss_values),
-    ]
-
-    fig, ax = plt.subplots(figsize=(max(10, 1.4 * len(keys)), 5.5))
-    draw_grouped_bars(ax, labels, series, "{:.2f}", 0.04)
-    ax.set_title("Wpływ trafienia kontekstu RAG na ocenę jakościową\n(brak spadku przy nietrafieniu = model bezpiecznie odmawia zamiast halucynować)")
-    ax.set_ylabel("Średnia ocena (1-5)")
-    ax.set_ylim(1, 5.4)
-    ax.tick_params(axis="x", labelsize=9)
-
-    plt.tight_layout()
-    plt.savefig(os.path.join(OUTPUT_DIR, "11_rag_hit_impact_on_level.png"))
-    plt.close()
-    print("  ✓ 11_rag_hit_impact_on_level.png")
 
 
 def print_eval_summary(discovered):
@@ -419,7 +213,7 @@ def main():
 
     print("=" * 70)
     print("  ANALYTICS-GRAPHS: Wykresy ewaluacji LLM-as-a-Judge")
-    print(f"  Źródło: {EVAL_BASE_DIR}")
+    print(f"  Źródło: {EVAL_BASE_DIR or '— (ścieżka nieustawiona)'}")
     print("=" * 70)
 
     print("\n[1/2] Wykrywanie raportów ewaluacji...")
@@ -443,10 +237,7 @@ def main():
 
     print(f"\n[2/2] Generowanie wykresów do: {OUTPUT_DIR}")
     plot_7_avg_level(discovered)
-    plot_8_level_distribution(discovered)
     plot_9_factual_conflicts(discovered)
-    plot_10_similarity_vs_level(discovered)
-    plot_11_rag_hit_impact(discovered)
 
     print_eval_summary(discovered)
 

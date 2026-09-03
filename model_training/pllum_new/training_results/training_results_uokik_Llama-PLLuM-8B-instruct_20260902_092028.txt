@@ -1,0 +1,52 @@
+Wyniki treningu dla Llama-PLLuM-8B-instruct (Domena: uokik)
+Data i czas: 2026-09-02 09:20:28
+
+Metryki treningu:
+----------------
+Końcowa strata treningowa: 0.3309
+Czas trwania treningu: 2503.95 sekund
+Próbki na sekundę: 1.49
+
+Straty w interwałach:
+--------------------
+10% (Krok 15): Strata treningowa = 0.5623, Strata walidacyjna = 0.4419
+20% (Krok 30): Strata treningowa = 0.3693, Strata walidacyjna = 0.3226
+30% (Krok 40): Strata treningowa = 0.3446, Strata walidacyjna = 0.3226
+40% (Krok 50): Strata treningowa = 0.3022, Strata walidacyjna = 0.3025
+50% (Krok 60): Strata treningowa = 0.2937, Strata walidacyjna = 0.2962
+60% (Krok 75): Strata treningowa = 0.2962, Strata walidacyjna = 0.2955
+70% (Krok 90): Strata treningowa = 0.2539, Strata walidacyjna = 0.2938
+80% (Krok 100): Strata treningowa = 0.2580, Strata walidacyjna = 0.2938
+90% (Krok 110): Strata treningowa = 0.2547, Strata walidacyjna = 0.2931
+100% (Krok 117): Strata treningowa = 0.2547, Strata walidacyjna = 0.2931
+
+Parametry modelu LoRA:
+--------------------------
+Trainowalnych parametrów: 83,886,080 (1.81% wszystkich)
+Wszystkich parametrów: 4,624,502,784
+
+Konfiguracja modelu:
+--------------------
+Model: CYFRAGOVPL/Llama-PLLuM-8B-instruct
+Ranga LoRA (r): 32
+Alpha LoRA: 32
+Dropout LoRA: 0.1
+Moduły docelowe: q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj
+Zbiór danych: D:\MGR_2026\Dastaset_pipeline\4.dataset\output\jsonl_with_context\dataset_uokik_with_ctx.jsonl
+
+System prompt z datasetu:
+-------------------------
+Jesteś asystentem specjalizującym się w obsłudze platformy informacyjnej Urzędu Ochrony Konkurencji i Konsumentów (UOKiK). Twoim zadaniem jest udzielanie precyzyjnych, rzeczowych odpowiedzi na pytania dotyczące wymagań funkcjonalnych systemu, treści serwisu oraz informacji z zakresu ochrony konsumentów i konkurencji.
+
+Konfiguracja treningu:
+---------------------
+Rozmiar batcha (trening): 2
+Rozmiar batcha (ewaluacja): 2
+Współczynnik uczenia: 4e-05
+Liczba epok: 3
+Kroki akumulacji gradientu: 16
+Stosunek rozgrzewki (warmup ratio): 0.1
+Zanikanie wagi (weight decay): 0.05
+Maksymalna długość sekwencji: 800
+
+Katalog wyjściowy: D:\MGR_2026\model_training\pllum_new\model_uokik_lr4e5

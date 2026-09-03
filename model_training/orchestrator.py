@@ -45,36 +45,22 @@ LR_SWEEP_FROZEN_ENV = {
     "FINETUNE_LORA_ALPHA": "32",
     "FINETUNE_LORA_DROPOUT": "0.10",
     "FINETUNE_MAX_SEQ_LENGTH": "800",
+    "FINETUNE_WEIGHT_DECAY": "0.05",
+    "FINETUNE_OPTIM": "adamw_torch",
+    "FINETUNE_MAX_GRAD_NORM": "0.5",
+    "FINETUNE_EARLY_STOPPING_THRESHOLD": "0.0001",
+}
+
+LR_SWEEP_EVAL_STEPS = {
+    "uokik": "15",
+    "rynek": "20",
+    "opieka_v2": "30",
 }
 
 LR_SWEEP_POINTS = [
-    {
-        "lr": "2e-5",
-        "suffix": "_v8_lr2e5",
-        "per_model": {
-            "bielik": {"reuse": "_v7_s1"},
-            "pllum": {"reuse": "_v7_s1"},
-            "eurollm": {"train": True},
-        },
-    },
-    {
-        "lr": "3e-5",
-        "suffix": "_v8_lr3e5",
-        "per_model": {
-            "bielik": {"train": True},
-            "pllum": {"train": True},
-            "eurollm": {"reuse": "_v7_s1"},
-        },
-    },
-    {
-        "lr": "4e-5",
-        "suffix": "_v8_lr4e5",
-        "per_model": {
-            "bielik": {"train": True},
-            "pllum": {"train": True},
-            "eurollm": {"train": True},
-        },
-    },
+    {"lr": "2e-5", "suffix": "_lr2e5", "per_model": {m: {"train": True} for m in ("bielik", "pllum", "eurollm")}},
+    {"lr": "3e-5", "suffix": "_lr3e5", "per_model": {m: {"train": True} for m in ("bielik", "pllum", "eurollm")}},
+    {"lr": "4e-5", "suffix": "_lr4e5", "per_model": {m: {"train": True} for m in ("bielik", "pllum", "eurollm")}},
 ]
 
 
@@ -156,6 +142,7 @@ def uruchom_lr_sweep(args):
             else:
                 srodowisko = LR_SWEEP_FROZEN_ENV.copy()
                 srodowisko["FINETUNE_LEARNING_RATE"] = punkt["lr"]
+                srodowisko["FINETUNE_EVAL_STEPS"] = LR_SWEEP_EVAL_STEPS[domena]
                 adapter_name = f"model_{domena}{punkt['suffix']}"
                 output_dir = os.path.join(PROJECT_ROOT, "model_training", cfg["krotka"] + "_new", adapter_name)
                 srodowisko["FINETUNE_OUTPUT_DIR"] = output_dir
@@ -350,7 +337,6 @@ def main():
 
             srodowisko = series_env_base.copy()
             if series_num is not None:
-                # Dostosowanie uczenia dla EuroLLM (wyższy bazowy współczynnik)
                 if cfg["krotka"] == "eurollm":
                     if series_num == 1:
                         srodowisko["FINETUNE_LEARNING_RATE"] = "3e-5"
@@ -363,11 +349,10 @@ def main():
                 series_output_dir = os.path.join(PROJECT_ROOT, "model_training", cfg["krotka"] + "_new", adapter_name)
                 srodowisko["FINETUNE_OUTPUT_DIR"] = series_output_dir
 
-            # Wymuszenie stabilnego optymalizatora adamw_torch dla modelu Bielik na Windows/RTX 5070 Ti
             if cfg["krotka"] == "bielik":
                 srodowisko["FINETUNE_OPTIM"] = "adamw_torch"
 
-            sukces = True  # przy --test-only nie trenujemy, więc nie blokujemy testu
+            sukces = True
             if args.test_only:
                 print(f"\033[1;30m[POMINIĘTO TRENING] {cfg['nazwa']} (--test-only)\033[0m\n")
                 statusy.append({"etap": f"{naglowek_prefix}{cfg['nazwa']} (Trening)", "status": "POMINIĘTO", "czas": 0.0})

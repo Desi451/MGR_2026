@@ -22,17 +22,32 @@ def main():
     parser.add_argument("--domain", default=None, help="uokik|rynek|opieka|opieka_v2 (domyślnie wykrywane z adaptera)")
     parser.add_argument("--num-questions", type=int, default=int(os.getenv("TEST_NUM_QUESTIONS", "100")))
     parser.add_argument("--output-dir", default=OUTPUT_DIR)
+    parser.add_argument("--base-only", action="store_true",
+                        help="Model bazowy bez adaptera LoRA — punkt odniesienia (wymaga --domain)")
+    parser.add_argument("--split", choices=["all", "train", "val"], default="val",
+                        help="Pula pytań: odtworzony podział train/val z treningu")
+    parser.add_argument("--question-type", choices=["answerable", "refusal", "all"],
+                        default="all", help="Domyślnie cały zbiór walidacyjny, bez filtrowania")
+    parser.add_argument("--no-rag", action="store_true",
+                        help="Bez retrievalu — kształt promptu zachowany, kontekst zastąpiony placeholderem")
+    parser.add_argument("--sample", action="store_true",
+                        help="Generacja losowa; domyślnie zachłanna i deterministyczna")
+    parser.add_argument("--run-tag", default=None, help="Etykieta doklejana do nazwy pliku wyników")
     args = parser.parse_args()
 
-    if not os.path.isdir(args.adapter_path):
+    adapter_path = None if args.base_only else args.adapter_path
+
+    if args.base_only and not args.domain:
+        parser.error("--base-only wymaga --domain, bo nie ma adaptera, z którego dałoby się ją wykryć.")
+    if adapter_path is not None and not os.path.isdir(adapter_path):
         parser.error(
-            f"Adapter LoRA nie istnieje: {args.adapter_path}\n"
+            f"Adapter LoRA nie istnieje: {adapter_path}\n"
             f"Ustaw BIELIK_NEW_ADAPTER_PATH albo podaj --adapter-path wskazujący na istniejący katalog adaptera."
         )
 
     run_evaluation(
         base_model_name=args.base_model,
-        adapter_path=args.adapter_path,
+        adapter_path=adapter_path,
         output_dir=args.output_dir,
         domain=args.domain,
         num_questions=args.num_questions,
@@ -42,6 +57,11 @@ def main():
         reranker_model=RERANKER_MODEL,
         top_k_retriever=1,
         faiss_top_k=FAISS_TOP_K,
+        split=args.split,
+        question_type=args.question_type,
+        use_rag=not args.no_rag,
+        do_sample=args.sample,
+        run_tag=args.run_tag,
     )
 
 
