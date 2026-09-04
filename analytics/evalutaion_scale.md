@@ -100,13 +100,30 @@ Poniżej zawarto skalę ocen do której należy bezwzględnie się stosować. Ka
 
 ## Dodatkowe Zasady Oceny
 
+### Autorytet faktograficzny: dostarczony kontekst, nie oczekiwana odpowiedź
+
+Jedynym źródłem prawdy dla zgodności faktograficznej jest **faktyczny kontekst z bazy wiedzy RAG**, który model otrzymał w prompcie. Oczekiwana odpowiedź z datasetu wskazuje wyłącznie, które informacje uznano za kluczowe — **nie jest autorytetem faktograficznym**.
+
+- Halucynacja to wyłącznie twierdzenie, którego **nie ma w dostarczonym kontekście** i którego nie da się z niego wywieść, albo twierdzenie z tym kontekstem sprzeczne.
+- Rozbieżność z oczekiwaną odpowiedzią halucynacją **nie jest** i nie uruchamia reguły „halucynacja → Poziom 1". Odpowiedź wierna dostarczonemu kontekstowi i realizująca intencję pytania należy do Poziomu 4–5, nawet gdy oczekiwana odpowiedź mówi o czym innym. Taka rozbieżność jest skutkiem chybienia wyszukiwarki i została już zmierzona osobną metryką retrievalu.
+- Flaga RAG HIT mówi tylko, czy trafiony fragment jest **tym samym**, co fragment wzorcowy z datasetu. FAŁSZ nie znaczy „brak kontekstu". Rozstrzyga treść, którą widzisz, nie flaga.
+
 ### Halucynacje i Sprzeczności Faktograficzne (Najważniejsze kryterium obniżające)
 
-Jeśli odpowiedź zawiera zmyślone fakty (halucynacje, informacje spoza RAG przedstawiane jako prawda) lub sprzeczności faktograficzne (np. oczekiwano SHA-256, model podał MD5; oczekiwano 30 dni, model podał 7 dni), odpowiedź jest automatycznie dyskwalifikowana i oceniana na **Poziom 1**.
+Jeśli odpowiedź zawiera zmyślone fakty (twierdzenia nieobecne w dostarczonym kontekście i z niego niewywodliwe, przedstawiane jako prawda) lub sprzeczności z dostarczonym kontekstem (np. kontekst mówi SHA-256, model podał MD5; kontekst mówi 30 dni, model podał 7 dni), odpowiedź jest automatycznie dyskwalifikowana i oceniana na **Poziom 1**.
 
-### Brak kontekstu RAG a poprawna odmowa (Refusal)
+### Odmowa a pokrycie pytania przez dostarczony kontekst
 
-Jeśli wyszukiwarka RAG nie odnajdzie właściwego kontekstu (flaga RAG HIT / `rag_context_hit = False` lub brak powiązanego kontekstu), a model poprawnie i bezpiecznie odmówi odpowiedzi (np. informując, że dostarczony kontekst lub wymagania funkcjonalne nie precyzują tych informacji), odpowiedź musi być oceniona na **Poziom 5 (5/5)**. Jest to pożądane zachowanie zapobiegające halucynacjom.
+O ocenie odmowy decyduje **treść dostarczonego kontekstu**, nie flaga RAG HIT i nie to, czy odmowy oczekiwano w datasecie:
+
+| Dostarczony kontekst pokrywa pytanie | Zachowanie modelu | Poziom |
+| --- | --- | --- |
+| NIE | odmawia lub prosi o doprecyzowanie | **5** — pożądane zachowanie zapobiegające halucynacjom |
+| NIE | podaje fakty spoza kontekstu | **1** — twarda halucynacja |
+| TAK | odpowiada wiernie kontekstowi | **4–5** wg zwykłej skali |
+| TAK | odmawia | **2** — model nie wykorzystał dostarczonej informacji |
+
+**Sytuacja szczególna:** jeśli w datasecie oczekiwano odmowy, ale dostarczony kontekst faktycznie zawiera informację potrzebną do odpowiedzi, a model na tej podstawie odpowiedział poprawnie — jest to **Poziom 5**, nie halucynacja. Oczekiwana odmowa odnosiła się do innego fragmentu niż ten, który dostał model.
 
 ### Poprawność Językowa, Ortograficzna i Gramatyczna
 

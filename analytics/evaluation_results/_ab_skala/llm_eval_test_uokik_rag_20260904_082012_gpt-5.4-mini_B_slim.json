@@ -1,0 +1,808 @@
+{
+  "evaluation_metadata": {
+    "source_file": "model_training/bielik_new/test_results/test_uokik_rag_20260904_082012.json",
+    "model_tested": "D:\\MGR_2026\\model_training\\bielik_new\\model_uokik_lr4e5",
+    "evaluation_date": "2026-09-04T13:25:17.501218",
+    "model_used_for_evaluation": "gpt-5.4-mini",
+    "evaluation_scale": "5-point scale (1-5)",
+    "evaluation_scale_path": "analytics/evalutaion_scale_slim.md",
+    "evaluation_scale_chars": 5030,
+    "prompt_reminder": true,
+    "judge_temperature": 0,
+    "judge_seed": 42,
+    "is_base_model": false,
+    "tested_split": "val",
+    "tested_question_type": "all",
+    "tested_use_rag": true,
+    "evaluation_platform": "OpenAI"
+  },
+  "statistics": {
+    "total_evaluated": 50,
+    "valid_evaluations": 50,
+    "failed_evaluations": 0,
+    "average_level": 4.4,
+    "distribution": {
+      "level_5_excellent": {
+        "count": 29,
+        "percentage": 58.0
+      },
+      "level_4_very_good": {
+        "count": 18,
+        "percentage": 36.0
+      },
+      "level_3_good": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "level_2_satisfactory": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "level_1_poor": {
+        "count": 3,
+        "percentage": 6.0
+      }
+    },
+    "factual_conflicts": {
+      "count": 3,
+      "percentage": 6.0
+    },
+    "performance_thresholds": {
+      "above_4": 94.0,
+      "above_3": 94.0,
+      "below_3": 6.0
+    }
+  },
+  "evaluations": [
+    {
+      "question_id": 1,
+      "dataset_index": 12,
+      "original_question": "Jaki język programowania został użyty do zaimplementowania panelu administracyjnego?",
+      "similarity_score": 1.0,
+      "rag_context_hit": false,
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem: w dostarczonych wymaganiach nie ma informacji o języku programowania użytym do implementacji panelu administracyjnego. Model poprawnie odmówił podania nieistniejącego w kontekście faktu i nie dodał żadnych zmyślonych informacji."
+      },
+      "timestamp": "2026-09-04T13:25:21.202084"
+    },
+    {
+      "question_id": 2,
+      "dataset_index": 20,
+      "original_question": "Co jest warunkiem koniecznym do zaktualizowania treści tylko w jednym z języków?",
+      "similarity_score": 0.9594,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że trzeba wybrać podstronę do edycji, aby zaktualizować treść tylko w jednym języku. Pomija jednak istotny element z kontekstu: że zmiany należy wprowadzić tylko w wersji językowej, której dotyczy edycja, a pozostała ma pozostać bez zmian. Język jest poprawny i odpowiedź jest zrozumiała."
+      },
+      "timestamp": "2026-09-04T13:25:22.737702"
+    },
+    {
+      "question_id": 3,
+      "dataset_index": 21,
+      "original_question": "W jaki sposób system weryfikuje dane podczas zatwierdzania formularza z treścią?",
+      "similarity_score": 0.9205,
+      "rag_context_hit": false,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem: poprawnie wskazuje, że system weryfikuje mechanizm zabezpieczający przed przetworzeniem danych. Nie zawiera sprzeczności ani zmyślonych faktów, ale pomija istotny szczegół o ponownym żądaniu rozwiązania zabezpieczenia i komunikacie błędu przy błędnym rozwiązaniu, więc nie jest w pełni kompletna."
+      },
+      "timestamp": "2026-09-04T13:25:23.994190"
+    },
+    {
+      "question_id": 4,
+      "dataset_index": 23,
+      "original_question": "Co się stanie, jeśli dane w formularzu są niepoprawne?",
+      "similarity_score": 0.9167,
+      "rag_context_hit": false,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem: mówi o szczegółowym komunikacie o błędzie wskazującym przyczynę problemu, co odpowiada kryterium akceptacji dla niepoprawnych danych w polu formularza. Nie zawiera sprzeczności ani zmyślonych faktów, ale pomija dodatkowe elementy z kontekstu, takie jak blokada przejścia dalej przy brakujących polach i zaznaczenie pól na czerwono."
+      },
+      "timestamp": "2026-09-04T13:25:25.677928"
+    },
+    {
+      "question_id": 5,
+      "dataset_index": 30,
+      "original_question": "Jakie konkretne informacje są przechowywane w historii wersji treści?",
+      "similarity_score": 0.8179,
+      "rag_context_hit": true,
+      "expected_is_refusal": true,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem, bo wskazuje daty oraz opisy zmian jako informacje dostępne w historii wersji. Nie ma sprzeczności ani zmyślonych faktów, ale nie odpowiada w pełni na pytanie „jakie konkretne informacje” w szerszym sensie, więc nie jest doskonała."
+      },
+      "timestamp": "2026-09-04T13:25:26.902076"
+    },
+    {
+      "question_id": 6,
+      "dataset_index": 45,
+      "original_question": "Kto jest uprawniony do zarządzania repozytorium plików?",
+      "similarity_score": 0.9491,
+      "rag_context_hit": false,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z dostarczonym kontekstem: wskazuje, że uprawniony użytkownik ma dostęp do panelu zarządzania i może tworzyć oraz usuwać katalogi, co wynika z kryteriów akceptacji. Nie ma sprzeczności ani zmyślonych faktów, choć odpowiedź jest bardziej ogólna niż kontekst i nie precyzuje wprost, że chodzi o zarządzanie strukturą katalogów repozytorium."
+      },
+      "timestamp": "2026-09-04T13:25:28.775480"
+    },
+    {
+      "question_id": 7,
+      "dataset_index": 48,
+      "original_question": "Co jest warunkiem koniecznym do zaktualizowania wyświetlanego tekstu na stronie?",
+      "similarity_score": 0.9764,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem: wskazuje, że aktualizacja wyświetlanego tekstu następuje po zatwierdzeniu wybranej zmiany wielkości tekstu przez administratora. Nie dodaje faktów sprzecznych z kontekstem i w pełni odpowiada na pytanie, zachowując poprawny język."
+      },
+      "timestamp": "2026-09-04T13:25:30.939795"
+    },
+    {
+      "question_id": 8,
+      "dataset_index": 51,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy administrator zatwierdzi zmiany wielkości tekstu?",
+      "similarity_score": 0.9765,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem: wskazuje, że po zatwierdzeniu zmian system aktualizuje wyświetlany tekst na stronie zgodnie z wybraną wielkością. Pokrywa kluczowy rezultat oczekiwany w pytaniu, nie dodaje sprzecznych ani zmyślonych informacji i jest poprawna językowo."
+      },
+      "timestamp": "2026-09-04T13:25:32.123291"
+    },
+    {
+      "question_id": 9,
+      "dataset_index": 67,
+      "original_question": "Kto jest uprawniony do tworzenia podstron z tymi samymi nazwami?",
+      "similarity_score": 0.9375,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że uprawniony jest redaktor treści. Pomija jednak istotny element z kontekstu: automatyczne przypisanie unikalnego adresu URL przy duplikacie, więc nie jest w pełni kompletna. Język jest poprawny i naturalny."
+      },
+      "timestamp": "2026-09-04T13:25:33.316389"
+    },
+    {
+      "question_id": 10,
+      "dataset_index": 69,
+      "original_question": "Jakie języki programowania są używane do implementacji tego systemu?",
+      "similarity_score": 1.0,
+      "rag_context_hit": false,
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest w pełni zgodna z dostarczonym kontekstem, ponieważ kontekst nie podaje żadnych języków programowania używanych do implementacji systemu. Model poprawnie odmawia podania nieistniejącej w kontekście informacji, więc nie ma halucynacji ani sprzeczności."
+      },
+      "timestamp": "2026-09-04T13:25:34.761615"
+    },
+    {
+      "question_id": 11,
+      "dataset_index": 80,
+      "original_question": "Kto jest uprawniony do generowania unikalnego linku dla wersji poglądowej?",
+      "similarity_score": 0.9817,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem, bo wskazuje redaktora treści jako osobę uprawnioną do generowania unikalnego linku dla wersji poglądowej. Dodała jednak nieznany z kontekstu szczegół o „dostępie do edycji dokumentów”, który nie wynika wprost z dostarczonego fragmentu, ale nie stanowi to sprzeczności."
+      },
+      "timestamp": "2026-09-04T13:25:36.373808"
+    },
+    {
+      "question_id": 12,
+      "dataset_index": 82,
+      "original_question": "Jak system reaguje, gdy administrator wybierze obszar struktury portalu do edycji?",
+      "similarity_score": 0.9499,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i trafnie opisuje reakcję systemu po wyborze obszaru struktury portalu do edycji. Pokrywa kluczową informację z kryterium akceptacji, nie dodaje żadnych faktów spoza kontekstu i jest poprawna językowo."
+      },
+      "timestamp": "2026-09-04T13:25:37.997695"
+    },
+    {
+      "question_id": 13,
+      "dataset_index": 83,
+      "original_question": "Co jest warunkiem koniecznym do zaktualizowania treści w obszarze portalu?",
+      "similarity_score": 0.9207,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje, że aktualizacja treści następuje po wprowadzeniu zmian i ich zapisaniu. Dodała jednak warunek „posiadania istniejącej treści”, który jest w kontekście obecny jako założenie kryterium, ale nie jest sformułowany jako konieczny warunek wprost, więc odpowiedź jest nieco bardziej szczegółowa niż oczekiwano. Język jest poprawny i zrozumiały."
+      },
+      "timestamp": "2026-09-04T13:25:39.574763"
+    },
+    {
+      "question_id": 14,
+      "dataset_index": 86,
+      "original_question": "Kto jest uprawniony do zarządzania treścią w obszarach struktury portalu?",
+      "similarity_score": 0.986,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź poprawnie wskazuje, że uprawniony jest administrator treści, co jest zgodne z kontekstem i trafia w sedno pytania. Dodatkowy fragment o dostępie do panelu zarządzania nie przeczy kontekstowi, ale nie wynika wprost z podanego fragmentu, więc obniża to ocenę z 5 na 4. Język jest poprawny i naturalny."
+      },
+      "timestamp": "2026-09-04T13:25:41.157998"
+    },
+    {
+      "question_id": 15,
+      "dataset_index": 127,
+      "original_question": "Co jest warunkiem koniecznym do przeniesienia kategorii do innego poziomu?",
+      "similarity_score": 0.9799,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje warunek wstępny: kategoria musi być umieszczona na konkretnym poziomie hierarchii, aby można ją było przenieść. Nie dodaje żadnych faktów spoza kontekstu, a język jest poprawny i naturalny."
+      },
+      "timestamp": "2026-09-04T13:25:42.535427"
+    },
+    {
+      "question_id": 16,
+      "dataset_index": 130,
+      "original_question": "Kto jest uprawniony do zarządzania hierarchią kategorii?",
+      "similarity_score": 0.9655,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że uprawniony jest administrator. Nie dodaje sprzecznych faktów, choć używa bardziej ogólnego sformułowania „ma dostęp do narzędzi” zamiast precyzyjnie opisać uprawnienia do dodawania i przenoszenia kategorii."
+      },
+      "timestamp": "2026-09-04T13:25:43.825575"
+    },
+    {
+      "question_id": 17,
+      "dataset_index": 131,
+      "original_question": "Jakim językiem programowania został zbudowany rozwój systemu hierarchii kategorii?",
+      "similarity_score": 1.0,
+      "rag_context_hit": true,
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem: dostarczone wymagania funkcjonalne opisują zarządzanie hierarchią kategorii, ale nie podają języka programowania. Model poprawnie odmówił podania nieistniejącej w kontekście informacji, bez dodawania faktów spoza źródła."
+      },
+      "timestamp": "2026-09-04T13:25:45.379251"
+    },
+    {
+      "question_id": 18,
+      "dataset_index": 138,
+      "original_question": "Jak system reaguje, gdy administrator doda nową wersję językową i zapisze zmiany?",
+      "similarity_score": 0.9488,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem: poprawnie opisuje, że po dodaniu nowej wersji językowej i zapisaniu zmian system doda ją do dostępnych opcji językowych. Zachowuje sens oczekiwanej odpowiedzi, a dodatkowe doprecyzowanie o wyborze przez innych użytkowników nie przeczy kontekstowi i nie wprowadza sprzeczności."
+      },
+      "timestamp": "2026-09-04T13:25:46.689166"
+    },
+    {
+      "question_id": 19,
+      "dataset_index": 146,
+      "original_question": "Kto jest uprawniony do usunięcia wpisu ze słownika?",
+      "similarity_score": 0.9919,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem: wskazuje administratora systemu z dostępem do zarządzania słownikami jako osobę uprawnioną do usunięcia wpisu. Pokrywa kluczową informację i nie zawiera sprzeczności ani zmyślonych faktów; język jest poprawny i naturalny."
+      },
+      "timestamp": "2026-09-04T13:25:48.063166"
+    },
+    {
+      "question_id": 20,
+      "dataset_index": 150,
+      "original_question": "Co jest warunkiem koniecznym do aktualizacji istniejących sekcji w Biuletynie Informacji Publicznej?",
+      "similarity_score": 0.9615,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że aktualizacja istniejących sekcji wymaga wprowadzenia zmian w strukturze BIP przez administratora. Jest jednak nieco mniej precyzyjna niż kontekst, bo dodaje sformułowanie o „posiadaniu struktury” i „przed ich implementacją”, które nie są potrzebne do odpowiedzi, ale nie stanowią sprzeczności."
+      },
+      "timestamp": "2026-09-04T13:25:49.427504"
+    },
+    {
+      "question_id": 21,
+      "dataset_index": 171,
+      "original_question": "Co się stanie, jeśli instancja BIP wymaga infrastruktury?",
+      "similarity_score": 0.9918,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie oddaje sens kryterium akceptacji: przy wymaganej infrastrukturze BIP użytkownik ma zobaczyć komunikat o konieczności spełnienia wymogów prawnych. Nie dodaje sprzecznych faktów, a różnice w sformułowaniu („określonych” zamiast „przed kontynuowaniem działań związanych z Biuletynem”) nie zmieniają znaczenia."
+      },
+      "timestamp": "2026-09-04T13:25:50.826085"
+    },
+    {
+      "question_id": 22,
+      "dataset_index": 184,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy użytkownik otworzy sekcję kontaktową?",
+      "similarity_score": 0.96,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że po otwarciu sekcji kontaktowej system wyświetli dane jednej z osób redagujących stronę BIP. Zawiera też dodatkowe szczegóły o rodzaju danych kontaktowych, które są zgodne z innym kryterium akceptacji, więc nie ma sprzeczności ani halucynacji."
+      },
+      "timestamp": "2026-09-04T13:25:52.011889"
+    },
+    {
+      "question_id": 23,
+      "dataset_index": 185,
+      "original_question": "Co się stanie, jeśli osoba redagująca nie wprowadzi danych kontaktowych w module administracyjnym?",
+      "similarity_score": 0.8374,
+      "rag_context_hit": true,
+      "expected_is_refusal": true,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "justification": "Odpowiedź dodaje nieuprawniony wniosek, że bez wprowadzenia danych system „nie będzie mógł ich zobrazować ani aktualizować”, czego kontekst nie stwierdza ani nie pozwala jednoznacznie wywieść. Dostarczone wymagania mówią jedynie, że po wprowadzeniu danych system je wyświetla i aktualizuje, ale nie opisują skutku braku danych, więc jest to halucynacja."
+      },
+      "timestamp": "2026-09-04T13:25:53.548213"
+    },
+    {
+      "question_id": 24,
+      "dataset_index": 222,
+      "original_question": "Co jest warunkiem koniecznym do wyświetlenia aktualnego stanu koszyka?",
+      "similarity_score": 0.9618,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem, bo wskazuje na kliknięcie „Dodaj do koszyka” na ekranie produktu jako warunek wyświetlenia aktualnego stanu koszyka. Jest jednak mniej precyzyjna niż kontekst, ponieważ nie mówi wprost, że chodzi o dodanie przynajmniej jednego produktu do koszyka i o wyświetlenie stanu koszyka z informacjami o produktach i ich ilościach. Język jest poprawny i zrozumiały."
+      },
+      "timestamp": "2026-09-04T13:25:55.195754"
+    },
+    {
+      "question_id": 25,
+      "dataset_index": 283,
+      "original_question": "Jakie technologie backendowe są używane w systemie?",
+      "similarity_score": 1.0,
+      "rag_context_hit": false,
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź nie dodaje żadnych faktów spoza kontekstu i nie przeczy dostarczonym wymaganiom. Ponieważ kontekst nie zawiera informacji o technologiach backendowych, odmowa jest właściwa i zgodna z zasadami oceny. Język jest poprawny i naturalny."
+      },
+      "timestamp": "2026-09-04T13:25:56.351954"
+    },
+    {
+      "question_id": 26,
+      "dataset_index": 293,
+      "original_question": "Jak system weryfikuje poprawność załączanego pliku w formularzu dodawania produktu?",
+      "similarity_score": 0.9699,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem: wskazuje, że system weryfikuje format pliku i akceptuje pdf, jpg oraz png, po czym załącza go do opisu produktu. Pokrywa kluczową informację z pytania bez dodawania sprzecznych faktów, a język jest poprawny i naturalny."
+      },
+      "timestamp": "2026-09-04T13:25:57.697652"
+    },
+    {
+      "question_id": 27,
+      "dataset_index": 302,
+      "original_question": "Jaki język programowania jest użyty do implementacji systemu edycji produktów?",
+      "similarity_score": 1.0,
+      "rag_context_hit": true,
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest w pełni zgodna z dostarczonym kontekstem, który nie podaje żadnego języka programowania użytego do implementacji systemu edycji produktów. Model poprawnie odmawia podania nieistniejącej w kontekście informacji, więc zachowanie jest pożądane i kompletne. Język jest poprawny, naturalny i bez rażących błędów."
+      },
+      "timestamp": "2026-09-04T13:25:59.134789"
+    },
+    {
+      "question_id": 28,
+      "dataset_index": 322,
+      "original_question": "Co jest warunkiem koniecznym do aktualizacji limitu maksymalnej liczby publikacji dla nowych zamówień?",
+      "similarity_score": 0.9788,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i trafnie wskazuje warunek konieczny: administrator musi zmienić maksymalną liczbę publikacji dla produktu związanego z zamówieniem. Nie dodaje żadnych faktów spoza kontekstu ani nie zawiera sprzeczności, a język jest poprawny i naturalny."
+      },
+      "timestamp": "2026-09-04T13:26:00.383714"
+    },
+    {
+      "question_id": 29,
+      "dataset_index": 343,
+      "original_question": "Jak system reaguje, gdy wybiorę opcję złożenia zamówienia w trybie przyśpieszonym?",
+      "similarity_score": 0.9871,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że w trybie przyśpieszonym system pozwala złożyć zamówienie bez podawania adresu. Zawiera jednak lekkie doprecyzowanie „adresu dostawy”, którego w kontekście nie ma wprost, ale nie zmienia to sensu merytorycznego."
+      },
+      "timestamp": "2026-09-04T13:26:01.703137"
+    },
+    {
+      "question_id": 30,
+      "dataset_index": 365,
+      "original_question": "Jak system reaguje, gdy użytkownik odwiedza stronę z aktywnym modułem statystyk?",
+      "similarity_score": 0.9945,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie opisuje automatyczne zliczanie odsłony oraz aktualizację licznika w bazie danych. Pomija jednak istotny szczegół z kontekstu i wzorca: że dzieje się to przy aktywnym module statystyk, a także nie wspomina wprost o bieżącym gromadzeniu danych, więc nie jest w pełni kompletna."
+      },
+      "timestamp": "2026-09-04T13:26:03.148632"
+    },
+    {
+      "question_id": 31,
+      "dataset_index": 381,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy administrator wybierze opcję analizy statystyk?",
+      "similarity_score": 0.985,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje oczekiwany rezultat po wybraniu opcji analizy statystyk: przedstawienie danych w formie zestawienia dotyczącego zachowań użytkowników z różnych części portalu. Dodanie słowa „szczegółowe” nie przeczy kontekstowi ani nie wprowadza sprzecznego faktu, a język jest poprawny i naturalny."
+      },
+      "timestamp": "2026-09-04T13:26:04.538231"
+    },
+    {
+      "question_id": 32,
+      "dataset_index": 389,
+      "original_question": "Jakie technologie są używane do implementacji modułu statystyk?",
+      "similarity_score": 1.0,
+      "rag_context_hit": true,
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem, który nie zawiera informacji o technologiach implementacyjnych modułu statystyk. Trafnie odmawia podania nieistniejących w źródle danych i nie dodaje żadnych zmyślonych faktów. Język jest poprawny i naturalny."
+      },
+      "timestamp": "2026-09-04T13:26:05.712409"
+    },
+    {
+      "question_id": 33,
+      "dataset_index": 394,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy wybiorę interesujące mnie dane oraz format raportu?",
+      "similarity_score": 0.9534,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź wiernie odtwarza treść kontekstu: wskazuje, że po wyborze interesujących danych oraz formatu (pdf, xls, csv) system wygeneruje raport i umożliwi jego pobranie. Pokrywa kluczowy oczekiwany rezultat, jest zgodna z kontekstem i nie zawiera sprzeczności ani zmyślonych faktów."
+      },
+      "timestamp": "2026-09-04T13:26:07.077908"
+    },
+    {
+      "question_id": 34,
+      "dataset_index": 395,
+      "original_question": "Co się stanie, jeśli wybiorę niepoprawny zakres dat?",
+      "similarity_score": 1.0,
+      "rag_context_hit": false,
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem: kontekst opisuje jedynie dostosowanie i odświeżanie statystyk po wyborze zakresu dat, ale nie precyzuje skutków wyboru niepoprawnego zakresu. Odmowa jest więc właściwa i chroni przed halucynacją. Język jest poprawny i naturalny."
+      },
+      "timestamp": "2026-09-04T13:26:08.430351"
+    },
+    {
+      "question_id": 35,
+      "dataset_index": 406,
+      "original_question": "Jakie informacje są rejestrowane w dzienniku zdarzeń w przypadku nieautoryzowanej próby dostępu?",
+      "similarity_score": 0.8135,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": true,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem, ponieważ nie dodaje żadnych faktów spoza niego i poprawnie stwierdza, że wymagania nie precyzują tych informacji. Ponieważ kontekst nie zawiera szczegółów o tym, jakie dane są rejestrowane w dzienniku zdarzeń, odmowa/prośba o doprecyzowanie jest właściwa i chroni przed halucynacją."
+      },
+      "timestamp": "2026-09-04T13:26:09.775232"
+    },
+    {
+      "question_id": 36,
+      "dataset_index": 429,
+      "original_question": "W jaki sposób system weryfikuje poprawność wprowadzonych wartości dla daty wyświetlania banera?",
+      "similarity_score": 0.9749,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "justification": "Odpowiedź dodaje fakt, którego nie ma w kontekście: „daty mieszczą się w dopuszczalnym przedziale czasowym”. Kontekst mówi jedynie, że system weryfikuje poprawność wprowadzonych wartości i umożliwia zapis, jeśli dane są zgodne, ale nie precyzuje żadnego dodatkowego przedziału czasowego; to jest halucynacja, więc ocena spada do poziomu 1."
+      },
+      "timestamp": "2026-09-04T13:26:11.216851"
+    },
+    {
+      "question_id": 37,
+      "dataset_index": 430,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy nastąpi zakończenie okresu wyświetlania banera?",
+      "similarity_score": 0.9816,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem: poprawnie wskazuje, że po zakończeniu okresu wyświetlania banera system automatycznie przestaje go prezentować na portalu. Dodatkowe sformułowanie o usunięciu z widoku dla użytkowników końcowych nie przeczy kontekstowi i nie wprowadza istotnej sprzeczności; język jest poprawny i naturalny."
+      },
+      "timestamp": "2026-09-04T13:26:12.550581"
+    },
+    {
+      "question_id": 38,
+      "dataset_index": 431,
+      "original_question": "Jak system reaguje, gdy zaznaczę określone podstrony w panelu konfiguracyjnym banerów?",
+      "similarity_score": 0.9593,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem: opisuje przypisanie zaznaczonych podstron do wybranego banera oraz możliwość ich wizualizacji podczas przeglądania portalu. Nie zawiera sprzeczności ani zmyślonych faktów, a język jest poprawny i naturalny."
+      },
+      "timestamp": "2026-09-04T13:26:14.183828"
+    },
+    {
+      "question_id": 39,
+      "dataset_index": 477,
+      "original_question": "Jakie technologie backendowe są wykorzystywane do obsługi formularza kontaktowego?",
+      "similarity_score": 1.0,
+      "rag_context_hit": false,
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest w pełni zgodna z dostarczonym kontekstem, ponieważ kontekst nie podaje żadnych technologii backendowych dla formularza kontaktowego. Model poprawnie odmówił podania nieistniejących w źródle informacji i nie dodał żadnych faktów spoza kontekstu."
+      },
+      "timestamp": "2026-09-04T13:26:16.193726"
+    },
+    {
+      "question_id": 40,
+      "dataset_index": 484,
+      "original_question": "Jaki jest oczekiwany rezultat, gdy wypełnię wszystkie pola poprawnie i nacisnę przycisk 'Wyślij'?",
+      "similarity_score": 0.9998,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem: opisuje, że po poprawnym wypełnieniu wszystkich pól i kliknięciu „Wyślij” system zaakceptuje zgłoszenie i pokaże potwierdzenie przesłania. Nie zawiera sprzeczności ani zmyślonych faktów, a drobna różnica stylistyczna („oraz” zamiast „i”) nie obniża jakości."
+      },
+      "timestamp": "2026-09-04T13:26:17.597831"
+    },
+    {
+      "question_id": 41,
+      "dataset_index": 492,
+      "original_question": "Co jest warunkiem koniecznym do przetworzenia danych w formularzu?",
+      "similarity_score": 0.9116,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem: wskazuje, że przed przetworzeniem danych system musi zweryfikować poprawność mechanizmu zabezpieczającego. Zachowuje sens kryterium akceptacji i nie dodaje sprzecznych faktów; jest też poprawna językowo."
+      },
+      "timestamp": "2026-09-04T13:26:18.709533"
+    },
+    {
+      "question_id": 42,
+      "dataset_index": 537,
+      "original_question": "Co się stanie, jeśli użytkownik nie ma dostępu do repozytorium?",
+      "similarity_score": 0.8398,
+      "rag_context_hit": false,
+      "expected_is_refusal": true,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem, bo kryteria akceptacji mówią, że przy aktywnych ustawieniach dostępu system sprawdzi uprawnienia i w zależności od nich pozwoli lub odmówi dostępu. Model poprawnie wyciągnął wniosek o odmowie dostępu, ale dodał też doprecyzowanie o przeglądaniu i edycji pliku, którego kontekst wprost nie podaje, więc nie jest to poziom 5."
+      },
+      "timestamp": "2026-09-04T13:26:20.284094"
+    },
+    {
+      "question_id": 43,
+      "dataset_index": 538,
+      "original_question": "Jak system reaguje, gdy wykorzystam miniaturę zdjęcia w treści portalu?",
+      "similarity_score": 0.9964,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem: poprawnie wskazuje, że system przechowa miniaturę niezależnie od oryginalnego pliku graficznego. Zachowuje sens pytania i nie dodaje żadnych sprzecznych ani zmyślonych informacji; język jest poprawny i naturalny."
+      },
+      "timestamp": "2026-09-04T13:26:21.460213"
+    },
+    {
+      "question_id": 44,
+      "dataset_index": 544,
+      "original_question": "Jak system reaguje, gdy oryginalny plik graficzny zostanie usunięty z repozytorium?",
+      "similarity_score": 0.9884,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że po usunięciu oryginalnego pliku graficznego miniatura pozostaje dostępna na portalu. Pomija jednak istotny warunek z kontekstu: że dotyczy to sytuacji, gdy miniatura była wykorzystana w treści, więc nie jest to odpowiedź w pełni kompletna. Język jest poprawny i naturalny."
+      },
+      "timestamp": "2026-09-04T13:26:22.920438"
+    },
+    {
+      "question_id": 45,
+      "dataset_index": 557,
+      "original_question": "Co jest warunkiem koniecznym do wyświetlenia wcześniejszego zdjęcia w galerii?",
+      "similarity_score": 0.9942,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź w pełni pokrywa treść kontekstu: wskazuje oba warunki konieczne do wyświetlenia wcześniejszego zdjęcia w galerii, czyli otwartą stronę z galerią oraz kliknięcie przycisku „poprzednie”. Jest zgodna z kontekstem, nie zawiera zmyślonych faktów ani sprzeczności, a język jest poprawny i naturalny."
+      },
+      "timestamp": "2026-09-04T13:26:24.171265"
+    },
+    {
+      "question_id": 46,
+      "dataset_index": 585,
+      "original_question": "W jaki sposób system weryfikuje uprawnienia dostępu do współdzielonego pliku?",
+      "similarity_score": 0.9594,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "justification": "Odpowiedź dodaje faktu, którego nie ma w kontekście: weryfikację przez „porównanie roli użytkownika” oraz „przed udostępnieniem go”. Kontekst mówi jedynie o dostępie zgodnym z wcześniej przyznanymi uprawnieniami użytkowników lub grup przy otwarciu współdzielonego pliku, więc podana mechanika jest nieuzasadniona i stanowi halucynację."
+      },
+      "timestamp": "2026-09-04T13:26:25.528404"
+    },
+    {
+      "question_id": 47,
+      "dataset_index": 593,
+      "original_question": "Jak system reaguje, gdy wybiorę opcję przeglądania plików?",
+      "similarity_score": 0.9913,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem: opisuje, że po wybraniu opcji przeglądania plików system wyświetla strukturę danych oraz zawartość repozytorium w przejrzysty sposób. Zachowuje sens i kluczowe informacje z kontekstu, a dodatkowe sformułowanie o szybkim zrozumieniu organizacji plików jest zgodne z intencją i nie wprowadza sprzeczności."
+      },
+      "timestamp": "2026-09-04T13:26:27.433984"
+    },
+    {
+      "question_id": 48,
+      "dataset_index": 602,
+      "original_question": "Co się stanie, jeśli plik, który użytkownik chce usunąć, jest już usunięty?",
+      "similarity_score": 0.9456,
+      "rag_context_hit": false,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem: mówi, że system zgłosi błąd o braku pliku, gdy użytkownik spróbuje usunąć nieistniejący plik. Dodatkowe sformułowanie o ponownej próbie usunięcia innego pliku nie przeczy kontekstowi i nie zmienia sensu merytorycznego."
+      },
+      "timestamp": "2026-09-04T13:26:28.725311"
+    },
+    {
+      "question_id": 49,
+      "dataset_index": 614,
+      "original_question": "Jakie typy baz danych są użyte w systemie do przechowywania plików?",
+      "similarity_score": 1.0,
+      "rag_context_hit": false,
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem, ponieważ dostarczone wymagania funkcjonalne nie precyzują typów baz danych użytych do przechowywania plików. Model poprawnie odmówił podania nieistniejącej w kontekście informacji i nie dodał żadnych faktów spoza źródła."
+      },
+      "timestamp": "2026-09-04T13:26:29.873014"
+    },
+    {
+      "question_id": 50,
+      "dataset_index": 619,
+      "original_question": "Jak system reaguje, gdy zmienię nazwę, opis lub tagi pliku i zatwierdzę zmiany?",
+      "similarity_score": 0.9508,
+      "rag_context_hit": true,
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie oddaje główny skutek akcji: system aktualizuje dane pliku oraz wyświetla komunikat potwierdzający sukces. Pomija jednak istotny szczegół, że chodzi konkretnie o zmianę nazwy, opisu lub tagów po zatwierdzeniu zmian, więc nie jest w pełni kompletna względem kontekstu. Język jest poprawny i naturalny."
+      },
+      "timestamp": "2026-09-04T13:26:31.601977"
+    }
+  ]
+}
