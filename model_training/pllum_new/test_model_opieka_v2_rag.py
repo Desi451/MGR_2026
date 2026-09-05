@@ -44,6 +44,7 @@ if __name__ == "__main__":
         faiss_top_k=FAISS_TOP_K,
         split=args.split,
         question_type=args.question_type,
+        refusal_quota=args.refusal_quota,
         use_rag=not args.no_rag,
         do_sample=args.sample,
         run_tag=args.run_tag,

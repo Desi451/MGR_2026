@@ -266,12 +266,6 @@ def generuj_qa_z_fragmentu(klient, fragment_tekstu, temperatura=1.0, max_prob=3)
 
 
 def oczysc_i_waliduj_odpowiedz(pytanie: str, odpowiedz: str) -> str:
-    """
-    Oczyszcza odpowiedź z fraz-zapychaczy (anti-slop) 
-    oraz weryfikuje czy nie przedostały się zakazane terminy techniczne,
-    wycieki parsera, lub odpowiedzi będące pytaniami.
-    Zwraca oczyszczoną odpowiedź lub pusty string, jeśli odpowiedź kwalifikuje się do odrzucenia.
-    """
     odpowiedz_clean = odpowiedz.strip()
     
     odpowiedz_clean = re.sub(r'\n?\s*-+\s*$', '', odpowiedz_clean).strip()

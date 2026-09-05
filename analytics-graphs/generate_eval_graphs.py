@@ -8,7 +8,7 @@ Komplet: 3 modele (Bielik-11B, PLLuM-8B, EuroLLM-9B) × 3 domeny (uokik, rynek, 
   7, 9 — llm_eval_*.json produkowane przez analytics/TestDatasetOpenAi/evaluate_with_scale_openai.py
 
 Wykresy:
-  4. Trafność wyszukiwania kontekstu RAG (Precision@k)
+  4. Trafność wyszukiwania kontekstu RAG (Precision@k), pytania merytoryczne
   5. Średnie podobieństwo semantyczne odpowiedzi
   7. Średnia ocena jakościowa (skala 1-5) per model × domena
   9. Odsetek odpowiedzi ze sprzecznością faktograficzną
@@ -37,12 +37,18 @@ from generate_graphs import OUTPUT_DIR, DOMAINS, MODELS
 
 # ─── KONFIGURACJA ───────────────────────────────────────────────────────────
 
-# Katalog z test_results/{model}. Puste = brak testów, wykresy 4 i 5 pomijane.
+# Katalog z {model}/{TEST_SUBDIR}. Puste = brak testów, wykresy 4 i 5 pomijane.
 TEST_BASE_DIR = "d:/MGR_2026/model_training"
+
+# Która generacja testów zasila wykresy. "test_results_quota" to przebiegi ze stałą kwotą
+# 20% pytań odmownych (losowanie warstwowe, pula val); "test_results" to wcześniejsze
+# przebiegi z losowaniem prostym, gdzie udział odmów wyszedł przypadkowo 19/14/12.
+# EVAL_ROOT_DIR musi wskazywać raporty sędziego dla tej samej generacji.
+TEST_SUBDIR = "test_results_quota"
 
 # Drzewo raportów sędziego, przeszukiwane rekurencyjnie. O przypisaniu raportu do pary
 # model × domena decyduje jego source_file, a nie położenie pliku.
-EVAL_ROOT_DIR = "d:/MGR_2026/analytics/TestDatasetOpenAi/results"
+EVAL_ROOT_DIR = "d:/MGR_2026/analytics/TestDatasetOpenAi/results_quota"
 
 # Raport kanoniczny nazywa się llm_eval_{test}_{sędzia}.json. Warianty promptu sędziego
 # (eksperymenty A/B) mają dodatkowy przyrostek — używane tylko w razie braku kanonicznego,
@@ -50,10 +56,10 @@ EVAL_ROOT_DIR = "d:/MGR_2026/analytics/TestDatasetOpenAi/results"
 JUDGE_VARIANT_FALLBACK = ["A_pelna", "A2_pelna_powtorka"]
 
 DOMAIN_LABELS = {
-    "uokik": "UOKiK",
-    "rynek": "RYNEK",
-    "opieka": "OPIEKA",
-    "opieka_v2": "OPIEKA v2",
+    "uokik": "Uokik",
+    "rynek": "Rynek",
+    "opieka": "Opieka",
+    "opieka_v2": "Opieka",
 }
 
 MODEL_COLORS = {
@@ -94,7 +100,10 @@ def load_evaluation_file(filepath):
 
 def judge_variant(filename):
     """Przyrostek wariantu promptu sędziego; '' dla raportu kanonicznego, None dla obcej nazwy."""
-    m = re.match(r"llm_eval_(test_.+?_rag_\d{8}_\d{6})_(.+)\.json$", filename)
+    # Miedzy "_rag_" a znacznikiem czasu moze stac etykieta przebiegu (--run-tag),
+    # np. llm_eval_test_uokik_rag_quota20_20260905_153556_gpt-5.4-mini.json
+    m = re.match(r"llm_eval_(test_.+_rag_(?:[A-Za-z0-9]+_)?\d{8}_\d{6})_(.+)\.json$",
+                 filename)
     if not m:
         return None
     judge_and_variant = m.group(2)
@@ -196,7 +205,7 @@ def discover_tests():
 
     for model_label, model_dir in MODELS.items():
         for domain in DOMAINS:
-            pattern = os.path.join(TEST_BASE_DIR, model_dir, "test_results",
+            pattern = os.path.join(TEST_BASE_DIR, model_dir, TEST_SUBDIR,
                                    f"test_{domain}_rag_*.json")
             # Nazwa pliku kończy się znacznikiem czasu, więc sortowanie = chronologia
             matches = sorted(glob.glob(pattern))
@@ -265,48 +274,106 @@ def retrieval_setup_label(tests):
     return metric, "bez rerankingu"
 
 
+def as_percent(values):
+    """Ułamki na procenty, z zachowaniem braków."""
+    return [None if v is None else 100.0 * v for v in values]
+
+
+def precision_split(test):
+    """
+    Rozbija trafność wyszukiwania na dwie rozłączne pule pytań.
+
+    Część zbioru ewaluacyjnego to pytania, na które dokumentacja świadomie nie odpowiada —
+    wzorcową odpowiedzią jest odmowa (`expected_is_refusal`). Mają one w zbiorze `expected_context`,
+    ale jest to fragment nominalny: najbliższy tematycznie, z którego pytanie ułożono, z założenia
+    niezawierający odpowiedzi. Trafienie w niego niczego nie zmienia — poprawnym zachowaniem
+    modelu pozostaje odmowa niezależnie od tego, czy retriever go zwrócił.
+
+    Dlatego `rag_context_hit` mierzy dla tych pytań co innego niż dla pytań merytorycznych,
+    a wliczony do jednej średniej zaniża ją tym mocniej, im więcej takich pytań ma zbiór.
+    To zaniżenie mylnie wygląda jak słabszy retriever.
+    """
+    results = test.get("results") or []
+    if not results:
+        return None
+
+    def rate(rows):
+        return (sum(1 for r in rows if r.get("rag_context_hit")) / len(rows)) if rows else None
+
+    content = [r for r in results if not r.get("expected_is_refusal")]
+    refusal = [r for r in results if r.get("expected_is_refusal")]
+    hits = lambda rows: sum(1 for r in rows if r.get("rag_context_hit"))
+    return {
+        "all": rate(results), "content": rate(content), "refusal": rate(refusal),
+        "n_all": len(results), "n_content": len(content), "n_refusal": len(refusal),
+        "hits_content": hits(content), "hits_refusal": hits(refusal),
+    }
+
+
 def plot_4_rag_precision(tests):
     """
-    Wykres 4: RAG Precision@k — jeden słupek na domenę.
+    Wykres 4: trafność wyszukiwania na pytaniach merytorycznych — jeden słupek na domenę.
 
     Wyszukiwanie nie zależy od modelu generującego: przy wspólnym indeksie, wspólnym ziarnie
     i tym samym zestawie pytań wszystkie modele dostają identyczne fragmenty. Rozbicie na modele
     dawałoby trzy równe słupki i sugerowało porównanie, którego tu nie ma — wykres opisuje
     korpus i retriever, nie model.
+
+    Pytania z oczekiwaną odmową są z tego wykresu wyłączone. Dokumentacja nie zawiera na nie
+    odpowiedzi, więc nie istnieje fragment, który wyszukiwarka mogłaby trafić poprawnie;
+    `expected_context` przechowuje dla nich jedynie fragment nominalny, najbliższy tematycznie.
+    Trafienie w niego niczego nie orzeka o jakości retrievera — poprawnym zachowaniem modelu
+    pozostaje odmowa niezależnie od tego, co zostało zwrócone. Wartości dla tej klasy pytań
+    trafiają na konsolę, żeby został po nich ślad, ale nie na wykres.
     """
     values, labels = [], []
     for domain in DOMAINS:
-        per_model = {t["metadata"].get("rag_precision_at_k")
-                     for (_, d), t in tests.items()
-                     if d == domain and t["metadata"].get("rag_precision_at_k") is not None}
-        if not per_model:
+        per_domain = [precision_split(t) for (_, d), t in tests.items() if d == domain]
+        per_domain = [s for s in per_domain if s]
+        if not per_domain:
             continue
-        if len(per_model) > 1:
-            print(f"  ⚠ {domain}: modele różnią się precyzją retrievera {sorted(per_model)} — "
-                  f"to sygnał niespójnej konfiguracji testów, na wykresie średnia")
-        values.append(sum(per_model) / len(per_model))
+
+        distinct = {(s["all"], s["content"], s["refusal"]) for s in per_domain}
+        if len(distinct) > 1:
+            print(f"  ⚠ {domain}: modele różnią się trafnością wyszukiwania — "
+                  f"sygnał niespójnej konfiguracji testów, na wykresie pierwszy przebieg")
+
+        split = per_domain[0]
+        declared = {t["metadata"].get("rag_precision_at_k")
+                    for (_, d), t in tests.items() if d == domain}
+        declared.discard(None)
+        if declared and abs(min(declared) - split["all"]) > 0.005:
+            print(f"  ⚠ {domain}: metadane podają precision {min(declared):.3f} dla całej próbki, "
+                  f"a z odpowiedzi wychodzi {split['all']:.3f}")
+
+        refusal = "—" if split["refusal"] is None else f"{100 * split['refusal']:.0f}%"
+        print(f"    {domain}: merytoryczne {100 * split['content']:.0f}% (n={split['n_content']}), "
+              f"pominięte odmowne {refusal} (n={split['n_refusal']}), "
+              f"cała próbka {100 * split['all']:.0f}%")
+
+        values.append((100.0 * split["content"], split["hits_content"], split["n_content"]))
         labels.append(DOMAIN_LABELS.get(domain, domain))
 
     if not values:
         print("  ⚠ Brak danych do wykresu 4 (RAG precision)")
         return
 
-    metric, setup = retrieval_setup_label(tests)
-    counts = {t["metadata"].get("num_questions") for t in tests.values()}
-    sample = f"{counts.pop()} pytań testowych na zbiór" if len(counts) == 1 else "różna liczba pytań na zbiór"
+    metric, _ = retrieval_setup_label(tests)
 
     fig, ax = plt.subplots(figsize=(8, 5.5))
-    bars = ax.bar(labels, values, width=0.5, color="#5D6D7E", edgecolor="white", linewidth=1.2)
-    for bar, val in zip(bars, values):
-        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.012, f"{val:.2f}",
-                ha="center", va="bottom", fontweight="bold", fontsize=11)
+    bars = ax.bar(labels, [v for v, _, _ in values], width=0.5, color="#5D6D7E",
+                  edgecolor="white", linewidth=1.2)
+    for bar, (value, _, _) in zip(bars, values):
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 1.4,
+                f"{value:.1f}%".replace(".", ","),
+                ha="center", va="bottom", fontweight="bold", fontsize=12)
 
-    ax.set_title(f"Trafność wyszukiwania kontekstu RAG ({metric})\n{setup} — {sample}")
+    ax.set_title("Trafność wyszukiwania kontekstu RAG")
     ax.set_ylabel(metric)
-    ax.set_ylim(0, 1.15)
+    ax.set_ylim(0, 115)
+    ax.set_yticks(range(0, 101, 20))
+    ax.set_yticklabels([f"{t}%" for t in range(0, 101, 20)])
     ax.grid(axis="y", alpha=0.3)
-    ax.axhline(y=0.9, color="#2C3E50", linestyle="--", alpha=0.4, linewidth=1.2)
-    ax.text(ax.get_xlim()[1], 0.9, " próg 0.90", va="center", fontsize=9, color="#2C3E50")
 
     plt.tight_layout()
     plt.savefig(os.path.join(OUTPUT_DIR, "04_rag_precision.png"))
@@ -321,14 +388,19 @@ def plot_5_avg_similarity(tests):
         print("  ⚠ Brak danych do wykresu 5 (avg similarity)")
         return
 
-    # Oś przycięta do zakresu danych (różnice są rzędu 0.01, pełne 0–1 byłoby nieczytelne)
-    lower = max(0.0, np.floor((min(all_values) - 0.01) * 100) / 100)
-    upper = min(1.0, np.ceil((max(all_values) + 0.005) * 100) / 100)
+    series = [(name, color, as_percent(values)) for name, color, values in series]
+    all_values = as_percent(all_values)
+
+    # Oś przycięta do zakresu danych (różnice są rzędu jednego punktu procentowego,
+    # pełne 0–100% byłoby nieczytelne)
+    lower = max(0.0, np.floor(min(all_values) - 1.0))
+    upper = min(100.0, np.ceil(max(all_values) + 0.5))
 
     fig, ax = plt.subplots(figsize=(10, 5.5))
-    draw_grouped_bars(ax, [DOMAIN_LABELS.get(d, d) for d in DOMAINS], series, "{:.4f}", (upper - lower) * 0.02)
-    ax.set_title("Średnie podobieństwo semantyczne odpowiedzi\n(Cosine Similarity — multilingual-e5-large)")
-    ax.set_ylabel("Cosine Similarity")
+    draw_grouped_bars(ax, [DOMAIN_LABELS.get(d, d) for d in DOMAINS], series, "{:.2f}%",
+                      (upper - lower) * 0.02)
+    ax.set_title("Średnie podobieństwo semantyczne odpowiedzi")
+    ax.set_ylabel("Cosine Similarity [%]")
     ax.set_ylim(lower, upper)
 
     plt.tight_layout()
@@ -368,16 +440,11 @@ def plot_7_avg_level(discovered):
         print("  ⚠ Brak danych do wykresu 7 (średnia ocena)")
         return
 
-    counts = {len(r["entries"]) for r in discovered.values()}
-    sample = f"{counts.pop()} pytań na zbiór" if len(counts) == 1 else "różna liczba pytań na zbiór"
-
     fig, ax = plt.subplots(figsize=(10, 5.5))
     draw_grouped_bars(ax, [DOMAIN_LABELS.get(d, d) for d in DOMAINS], series, "{:.2f}", 0.04)
-    ax.set_title(f"Ocena jakościowa odpowiedzi — LLM-as-a-Judge\n(skala 1-5, sędzia: gpt-5.4-mini, {sample})")
+    ax.set_title("Średnia ocen jakościowych odpowiedzi")
     ax.set_ylabel("Średnia ocena (1-5)")
     ax.set_ylim(1, 5.4)
-    ax.axhline(y=4.0, color="#2C3E50", linestyle="--", alpha=0.4, linewidth=1.2)
-    ax.text(ax.get_xlim()[1], 4.0, " próg 4.0", va="center", fontsize=9, color="#2C3E50")
 
     plt.tight_layout()
     plt.savefig(os.path.join(OUTPUT_DIR, "07_llm_judge_avg_level.png"))
@@ -394,7 +461,7 @@ def plot_9_factual_conflicts(discovered):
 
     fig, ax = plt.subplots(figsize=(10, 5.5))
     draw_grouped_bars(ax, [DOMAIN_LABELS.get(d, d) for d in DOMAINS], series, "{:.0f}%", max(all_values) * 0.03)
-    ax.set_title("Odpowiedzi ze sprzecznością faktograficzną wobec kontekstu RAG\n(im mniej, tym lepiej)")
+    ax.set_title("Odpowiedzi ze sprzecznościami wobec kontekstu RAG")
     ax.set_ylabel("Udział odpowiedzi (%)")
     ax.set_ylim(0, max(all_values) * 1.3)
 

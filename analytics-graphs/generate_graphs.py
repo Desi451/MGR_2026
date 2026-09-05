@@ -190,10 +190,20 @@ def draw_loss_panel(ax, lr, curve):
     """
     color = LR_COLORS.get(lr, "#333")
 
+    # Krzywa walidacyjna prowadzi wykres: to ona rozstrzyga o wyborze LR i to jej kształt
+    # opisuje przebieg. Trening idzie w tle — służy tylko do odczytania rozjazdu obu krzywych.
     ax.plot([s for s, _ in curve["train"]], [v for _, v in curve["train"]],
-            "o-", color=color, linewidth=2, markersize=5, label="trening")
+            "o--", color=color, linewidth=1.3, markersize=4, alpha=0.4,
+            label="trening", zorder=2)
     ax.plot([s for s, _ in curve["eval"]], [v for _, v in curve["eval"]],
-            "o--", color=color, linewidth=2, markersize=5, label="walidacja")
+            "o-", color=color, linewidth=2.6, markersize=7, label="walidacja", zorder=3)
+
+    # Minimum walidacji — punkt, w którym `load_best_model_at_end` zatrzymuje wagi
+    if curve["eval"]:
+        best_step, best_value = min(curve["eval"], key=lambda point: point[1])
+        ax.plot(best_step, best_value, "*", color=color, markersize=17,
+                markeredgecolor="white", markeredgewidth=1.1, zorder=4,
+                label=f"minimum walidacji: {best_value:.4f}")
 
     ax.set_title(f"LR = {lr}")
     ax.set_xlabel("Krok optymalizatora")

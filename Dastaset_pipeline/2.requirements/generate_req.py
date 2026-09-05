@@ -87,7 +87,6 @@ PROMPT_SYSTEMOWY = (
 )
 
 def parsuj_argumenty():
-    """Parsowanie argumentów wiersza poleceń — wybór domeny."""
     parser = argparse.ArgumentParser(
         description="Generator wymagań funkcjonalnych z dokumentacji PDF→TXT"
     )
@@ -141,7 +140,6 @@ def pobierz_fragmenty_z_txt(sciezka_pliku):
 
 
 def stworz_prompt_generujacy(fragment_tekstu):
-    """Buduje prompt generujący wymagania funkcjonalne z fragmentu tekstu."""
     return f"""
 Twoje zadanie: Na podstawie poniższego fragmentu dokumentacji stwórz listę profesjonalnych wymagań funkcjonalnych.
 
@@ -274,11 +272,6 @@ def wyczysc_i_parsuj_json(surowy_tekst):
 
 
 def waliduj_wymaganie(wymaganie):
-    """
-    Sprawdza czy wymaganie ma prawidłową strukturę i nie zawiera
-    zakazanych terminów technologicznych.
-    Zwraca True jeśli wymaganie jest poprawne.
-    """
     if not isinstance(wymaganie, dict):
         return False
 
@@ -368,7 +361,6 @@ def generuj_wymagania_z_fragmentu(klient, fragment_tekstu, temperatura=1.0, max_
 # === GŁÓWNY SKRYPT ===
 
 def main():
-    """Główna funkcja pipeline — generowanie wymagań funkcjonalnych."""
     args = parsuj_argumenty()
 
     if not API_KEY:

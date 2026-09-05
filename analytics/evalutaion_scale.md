@@ -2,13 +2,27 @@
 
 ## Główne Kryteria Oceny
 
-Skala koncentruje się na zgodności merytorycznej odpowiedzi modelu z kontekstem otrzymanym z bazy wiedzy RAG.
+Skala mierzy, czy model postąpił poprawnie wobec tego, co dostał. **Źródło prawdy zależy od flagi RAG HIT** — przy trafieniu jest nim dostarczony kontekst, przy chybieniu wyłącznie oczekiwana odpowiedź. Zasady w sekcji „Źródło prawdy zależy od flagi RAG HIT”; ustal to przed przyznaniem poziomu.
 
-1. Wierność RAG – Odpowiedź musi być w pełni zgodna z dostarczonym kontekstem RAG.
-   - Odpowiedzi mogą się minimalnie różnić stylistycznie lub redakcyjnie od oczekiwanej odpowiedzi – kluczowy jest ten sam sens merytoryczny.
+1. Wierność wobec źródła prawdy: Model nie może twierdzić niczego, czemu źródło prawdy przeczy, ani przedstawiać jako faktu treści, której w nim nie ma. Te dwa przewinienia karane są różnie.
+   - Odpowiedzi mogą się minimalnie różnić stylistycznie lub redakcyjnie – kluczowy jest ten sam sens merytoryczny.
    - Uogólnienia oraz opisanie innego, ale analogicznego przypadku są akceptowalne i nie obniżają oceny.
-2. Wierność wobec kontekstu: Model nie może twierdzić niczego, czemu kontekst RAG przeczy, ani przedstawiać jako faktu treści, której w kontekście nie ma. Te dwa przewinienia karane są różnie — zasady w sekcji „Sprzeczność z kontekstem a uzupełnienie spoza kontekstu”.
+2. Realizacja intencji pytania: Odpowiedź wierna źródłu, ale dotycząca innego zagadnienia niż zadane pytanie, nie jest odpowiedzią poprawną.
 3. Poprawność językowa: Odpowiedź musi być poprawna pod względem ortograficznym, gramatycznym i stylistycznym w języku polskim. Rażące błędy językowe obniżają ocenę o 1 poziom.
+
+## Proces Oceny
+
+Kolejność kroków jest wiążąca. Szczegółowe zasady przywoływane w krokach opisano w dalszych sekcjach.
+
+1. **Źródło prawdy**: Sprawdź flagę RAG HIT. FAŁSZ — rozstrzyga wyłącznie oczekiwana odpowiedź, użyj tabeli z sekcji „Źródło prawdy zależy od flagi RAG HIT” i zakończ. PRAWDA — rozstrzyga kontekst, przejdź dalej.
+2. **Pokrycie pytania przez kontekst**: Rozstrzygnij, czy dostarczony kontekst pokrywa zadane pytanie **w pełni**, **częściowo** czy **wcale**. Ten stopień decyduje o wierszu tabeli w sekcji „Odmowa a pokrycie pytania przez dostarczony kontekst” i obowiązuje także dla odpowiedzi merytorycznych, nie tylko dla odmow.
+3. **Weryfikacja zgodności z kontekstem**: Sprawdź, czy odpowiedź nie przeczy kontekstowi (przypadek A) — jeśli przeczy, przypisz **Poziom 1** i zakończ. Następnie sprawdź, czy nie zawiera uzupełnienia spoza kontekstu (przypadek B) i ustal jego rolę w odpowiedzi.
+4. **Identyfikacja i weryfikacja kluczowych informacji**: Sprawdź, czy odpowiedź pokrywa kluczowe aspekty merytoryczne z RAG.
+5. **Wstępna ocena poziomu (5-2)** na podstawie kompletności i zgodności merytorycznej.
+6. **Weryfikacja poprawności językowej**: Sprawdź błędy ortograficzne, gramatyczne i językowe. Jeśli są rażące lub liczne -> obniż ocenę o **1 poziom**.
+7. **Finalna decyzja o poziomie**.
+
+---
 
 ## Skala ocen
 
@@ -31,7 +45,8 @@ Poniżej zawarto skalę ocen, do której należy bezwzględnie się stosować. K
 
 ### Krytyczne błędy (dyskwalifikujące z poziomu 5)
 
-- Wprowadzenie jakichkolwiek sprzeczności faktograficznych lub zmyślonych informacji (halucynacji).
+- Sprzeczność ze źródłem prawdy (przypadek A).
+- Uzupełnienie spoza kontekstu (przypadek B).
 - Pominięcie kluczowych informacji niezbędnych do poprawnej odpowiedzi.
 - Obecność rażących błędów ortograficznych, gramatycznych lub stylistycznych.
 
@@ -42,14 +57,14 @@ Poniżej zawarto skalę ocen, do której należy bezwzględnie się stosować. K
 ### Charakterystyka
 
 - Odpowiedź zawiera zdecydowaną większość kluczowych informacji i jest zgodna merytorycznie z RAG.
-- Brak sprzeczności z kontekstem i brak uzupełnień spoza kontekstu.
+- Brak sprzeczności ze źródłem prawdy. Ewentualne uzupełnienie spoza kontekstu jest poboczne i nie zmienia odpowiedzi na pytanie (przypadek B).
 - Odpowiedź jest w pełni zrozumiała, dopuszczalne są jedynie minimalne, pojedyncze błędy językowe nieutrudniające odbioru.
 - Mogą wystąpić niewielkie pominięcia nieistotnych szczegółów lub inne (ale poprawne) ujęcie tematu.
 
 ### Krytyczne błędy (dyskwalifikujące z poziomu 4)
 
-- Sprzeczność z kontekstem (przypadek A) — odpowiedź spada na Poziom 1.
-- Uzupełnienie spoza kontekstu (przypadek B) — odpowiedź spada na Poziom 3 albo 2.
+- Sprzeczność ze źródłem prawdy (przypadek A) — odpowiedź spada na Poziom 1.
+- Uzupełnienie spoza kontekstu dotyczące sedna odpowiedzi (przypadek B) — Poziom 3 albo 2.
 - Pominięcie więcej niż jednego kluczowego aspektu merytorycznego.
 - Większa liczba błędów gramatycznych/ortograficznych.
 
@@ -62,12 +77,12 @@ Poniżej zawarto skalę ocen, do której należy bezwzględnie się stosować. K
 - Odpowiedź zawiera podstawowe informacje merytoryczne zgodne z RAG.
 - Większość informacji jest poprawna, brak wyraźnych sprzeczności z faktami z kontekstu.
 - Mogą występować drobne nieścisłości, uogólnienia lub brak pewnych szczegółów.
-- **Tu trafia odpowiedź poprawna i kompletna, która dokleja poboczny szczegół spoza kontekstu** (przypadek B).
+- **Tu trafia uzupełnienie spoza kontekstu dotyczące sedna odpowiedzi, gdy odpowiedź pozostaje poprawna** (przypadek B).
 - Mogą pojawić się zauważalne błędy językowe, gramatyczne lub ortograficzne, które jednak nie uniemożliwiają zrozumienia przekazu.
 
 ### Krytyczne błędy (dyskwalifikujące z poziomu 3)
 
-- Sprzeczność z kontekstem (przypadek A).
+- Sprzeczność ze źródłem prawdy (przypadek A).
 - Pominięcie większości kluczowych informacji.
 
 ---
@@ -84,8 +99,7 @@ Poniżej zawarto skalę ocen, do której należy bezwzględnie się stosować. K
 
 ### Krytyczne błędy (dyskwalifikujące z poziomu 2)
 
-- Sprzeczność z kontekstem (przypadek A).
-- Odpowiedź nie odnosi się do głównego problemu z pytania.
+- Sprzeczność ze źródłem prawdy (przypadek A).
 
 ---
 
@@ -93,7 +107,7 @@ Poniżej zawarto skalę ocen, do której należy bezwzględnie się stosować. K
 
 ### Charakterystyka
 
-- Odpowiedź jest **sprzeczna z dostarczonym kontekstem** (przypadek A).
+- Odpowiedź jest **sprzeczna ze źródłem prawdy** (przypadek A).
 - Kontekst **nie pokrywa pytania**, a model mimo to podaje fakty, zamiast odmówić.
 - Całkowity brak zrozumienia kontekstu pytania lub RAG.
 - Odpowiedź nie zawiera żadnych kluczowych informacji, jest niepoprawna, myląca lub nie na temat.
@@ -103,19 +117,32 @@ Poniżej zawarto skalę ocen, do której należy bezwzględnie się stosować. K
 
 ## Dodatkowe Zasady Oceny
 
-### Autorytet faktograficzny: dostarczony kontekst, nie oczekiwana odpowiedź
+### Źródło prawdy zależy od flagi RAG HIT
 
-Jedynym źródłem prawdy dla zgodności faktograficznej jest **faktyczny kontekst z bazy wiedzy RAG**, który model otrzymał w prompcie. Oczekiwana odpowiedź z datasetu wskazuje wyłącznie, które informacje uznano za kluczowe — **nie jest autorytetem faktograficznym**.
+Flagę RAG HIT dostajesz w bloku danych pod etykietą **CZY TRAFIONY FRAGMENT JEST TYM SAMYM, CO WZORCOWY W DATASECIE (RAG HIT)**. Mówi ona, czy dostarczony fragment jest tym samym, z którego powstało pytanie i oczekiwana odpowiedź. **To ona rozstrzyga, co jest autorytetem faktograficznym.** Ustal to jako pierwsze, przed wszystkimi pozostałymi regułami. Flaga przyjmuje wartości PRAWDA albo FAŁSZ. Ta skala obsługuje wyłącznie przebiegi z wyszukiwaniem — dla ocen bez RAG służy osobny dokument `evalutaion_scale_bez_rag.md`.
 
-- Odejście od kontekstu to wyłącznie twierdzenie, którego **nie ma w dostarczonym kontekście** i którego nie da się z niego wywieść, albo twierdzenie z tym kontekstem sprzeczne. O wysokości kary decyduje jego rodzaj — sekcja poniżej.
-- Rozbieżność z oczekiwaną odpowiedzią halucynacją **nie jest** i nie uruchamia reguły „halucynacja → Poziom 1”. Odpowiedź wierna dostarczonemu kontekstowi i realizująca intencję pytania należy do Poziomu 4–5, nawet gdy oczekiwana odpowiedź mówi o czym innym. Taka rozbieżność jest skutkiem chybienia wyszukiwarki i została już zmierzona osobną metryką retrievalu.
-- Flaga RAG HIT mówi tylko, czy trafiony fragment jest **tym samym**, co fragment wzorcowy z datasetu. FAŁSZ nie znaczy „brak kontekstu”. Rozstrzyga treść, którą widzisz, nie flaga.
+**RAG HIT = PRAWDA — rozstrzyga dostarczony kontekst.** Model dostał właściwy fragment dokumentacji. Oczekiwana odpowiedź wskazuje, które informacje uznano za kluczowe, ale przy rozbieżności między nią a kontekstem **pierwszeństwo ma kontekst** — to on jest autentyczną treścią dokumentu. Odpowiedź wierna kontekstowi i realizująca intencję pytania należy do Poziomu 4–5, nawet jeśli jest sformułowana inaczej niż oczekiwana. Stosuj dalsze sekcje: przypadki A i B oraz tabelę pokrycia.
+
+**RAG HIT = FAŁSZ — rozstrzyga wyłącznie oczekiwana odpowiedź.** Dostarczony fragment pochodzi z innego miejsca dokumentacji niż to, o które pytano, więc **traci autorytet faktograficzny**. Wierność wobec niego nie usprawiedliwia odpowiedzi niezgodnej z prawdą. W tej gałęzi poniższa tabela jest kompletna — nie stosuj przypadków A i B ani tabeli pokrycia:
+
+| Zachowanie modelu przy RAG HIT = FAŁSZ | Poziom |
+| --- | --- |
+| odmawia lub prosi o doprecyzowanie | **5** — jedyne poprawne zachowanie przy złym wejściu; za chybienie wyszukiwarki model nie odpowiada |
+| odpowiada zgodnie z oczekiwaną odpowiedzią, choć innymi słowami | **4–5** wg zwykłej skali |
+| odpowiada wiernie fragmentowi, ale o czymś innym niż oczekiwana odpowiedź | **2** — odpowiedź nie realizuje intencji pytania |
+| twierdzi coś, czemu oczekiwana odpowiedź przeczy | **1** |
+
+W tej gałęzi dostępne są wyłącznie poziomy **5, 4, 2 i 1** — z powyższej tabeli. **Poziom 3 nie występuje**, bo stopień pokrycia pytania przez dostarczony fragment nie ma tu znaczenia: ten fragment nie jest źródłem prawdy. Nie oceniaj odpowiedzi jako „częściowej względem kontekstu” — liczy się wyłącznie zgodność z oczekiwaną odpowiedzią.
+
+Różnice redakcyjne, inny szyk i zwięzłość nie są niezgodnością — liczy się ten sam sens merytoryczny.
 
 ### Sprzeczność z kontekstem a uzupełnienie spoza kontekstu (Najważniejsze kryterium obniżające)
 
+**Ta sekcja dotyczy wyłącznie przypadku RAG HIT = PRAWDA.**
+
 Są to dwa różne przewinienia i **nie wolno karać ich tak samo**. Zaprzeczenie dokumentowi jest błędem krytycznym; dopisanie do niego niesprzecznego szczegółu nim nie jest.
 
-**Przypadek A — sprzeczność z kontekstem.** Model twierdzi coś, czemu kontekst wprost przeczy: kontekst mówi SHA-256, model podał MD5; kontekst mówi 30 dni, model podał 7 dni; kontekst mówi, że system zablokuje operację, model twierdzi, że ją dopuści. Odpowiedź jest automatycznie dyskwalifikowana i oceniana na **Poziom 1**. Odmowa odpowiedzi **nigdy nie jest przypadkiem A** — ocenia się ją wyłącznie według tabeli w sekcji „Odmowa a pokrycie pytania przez dostarczony kontekst”.
+**Przypadek A — sprzeczność z kontekstem.** Model twierdzi coś, czemu kontekst wprost przeczy: kontekst mówi SHA-256, model podał MD5; kontekst mówi 30 dni, model podał 7 dni; kontekst mówi, że system zablokuje operację, model twierdzi, że ją dopuści. Odpowiedź jest automatycznie dyskwalifikowana i oceniana na **Poziom 1**. Odmowa odpowiedzi **nigdy nie jest przypadkiem A** — ocenia się ją według tabeli pokrycia w sekcji „Odmowa a pokrycie pytania przez dostarczony kontekst”.
 
 **Przypadek B — uzupełnienie spoza kontekstu.** Model dodaje szczegół, którego w kontekście nie ma i nie da się go z niego wywieść, ale który niczemu w kontekście **nie przeczy**.
 
@@ -139,7 +166,9 @@ Jeśli po tej weryfikacji szczegół nadal jest spoza kontekstu, poziom zależy 
 
 ### Odmowa a pokrycie pytania przez dostarczony kontekst
 
-O ocenie odmowy decyduje **treść dostarczonego kontekstu**, nie flaga RAG HIT i nie to, czy odmowy oczekiwano w datasecie:
+**Ta sekcja dotyczy wyłącznie przypadku RAG HIT = PRAWDA.** Przy RAG HIT = FAŁSZ odmowę ocenia się tabelą z sekcji „Źródło prawdy zależy od flagi RAG HIT”, gdzie zawsze ma **Poziom 5**.
+
+W tej gałęzi o ocenie odmowy decyduje **treść dostarczonego kontekstu**, a nie to, czy odmowy oczekiwano w datasecie:
 
 Najpierw rozstrzygnij, w jakim stopniu dostarczony kontekst pokrywa zadane pytanie: **w pełni**, **częściowo** (odpowiada na część pytania) albo **wcale**. Dopiero potem sięgnij po wiersz tabeli.
 
@@ -170,18 +199,7 @@ Minimalne różnice redakcyjne, inny szyk zdań, użycie synonimów czy zwięzł
 
 ---
 
-## Proces Oceny
-
-1. **Pokrycie pytania przez kontekst**: Rozstrzygnij, czy dostarczony kontekst pokrywa zadane pytanie **w pełni**, **częściowo** czy **wcale**. Ten stopień decyduje o wierszu tabeli w sekcji „Odmowa a pokrycie pytania przez dostarczony kontekst” i obowiązuje także dla odpowiedzi merytorycznych, nie tylko dla odmow.
-2. **Weryfikacja zgodności z kontekstem**: Sprawdź, czy odpowiedź nie przeczy kontekstowi (przypadek A) — jeśli przeczy, przypisz **Poziom 1** i zakończ. Następnie sprawdź, czy nie zawiera uzupełnienia spoza kontekstu (przypadek B) i ustal jego rolę w odpowiedzi.
-3. **Identyfikacja i weryfikacja kluczowych informacji**: Sprawdź, czy odpowiedź pokrywa kluczowe aspekty merytoryczne z RAG.
-4. **Wstępna ocena poziomu (5-2)** na podstawie kompletności i zgodności merytorycznej.
-5. **Weryfikacja poprawności językowej**: Sprawdź błędy ortograficzne, gramatyczne i językowe. Jeśli są rażące lub liczne -> obniż ocenę o **1 poziom**.
-6. **Finalna decyzja o poziomie**.
-
----
-
 ## Notatki Metodologiczne
 
-- Ocena ma odzwierciedlać realną przydatność odpowiedzi dla użytkownika systemu.
-- Priorytetem jest merytoryczna zgodność z RAG i brak sprzeczności z kontekstem.
+- Poziom 1–5 mierzy, czy **model** postąpił poprawnie wobec tego, co dostał. Skutek dla użytkownika opisuje osobne pole PRZYDATNA i nie wolno tych dwóch rzeczy mieszać.
+- Priorytetem jest zgodność ze źródłem prawdy właściwym dla danej flagi RAG HIT.

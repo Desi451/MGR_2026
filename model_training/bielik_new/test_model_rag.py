@@ -28,6 +28,8 @@ def main():
                         help="Pula pytań: odtworzony podział train/val z treningu")
     parser.add_argument("--question-type", choices=["answerable", "refusal", "all"],
                         default="all", help="Domyślnie cały zbiór walidacyjny, bez filtrowania")
+    parser.add_argument("--refusal-quota", type=float, default=None,
+                        help="Stały udział odmów w próbce, np. 0.15 — losowanie warstwowe")
     parser.add_argument("--no-rag", action="store_true",
                         help="Bez retrievalu — kształt promptu zachowany, kontekst zastąpiony placeholderem")
     parser.add_argument("--sample", action="store_true",
@@ -59,6 +61,7 @@ def main():
         faiss_top_k=FAISS_TOP_K,
         split=args.split,
         question_type=args.question_type,
+        refusal_quota=args.refusal_quota,
         use_rag=not args.no_rag,
         do_sample=args.sample,
         run_tag=args.run_tag,

@@ -13,7 +13,6 @@ KATALOG_WEJSCIOWY = os.path.join(KATALOG_BAZOWY, '..', '3.Qa', 'output')
 KATALOG_WYNIKOWY = os.path.join(KATALOG_BAZOWY, 'output')
 
 DOMENY = {
-    "opieka": {"input": "dataset_opieka.txt", "output_prefix": "dataset_opieka"},
     "opieka_v2": {"input": "dataset_opieka_v2.txt", "output_prefix": "dataset_opieka_v2"},
     #"rynek":  {"input": "dataset_rynek.txt",  "output_prefix": "dataset_rynek"},
     #"uokik": {"input": "dataset_uokik.txt",  "output_prefix": "dataset_uokik"},

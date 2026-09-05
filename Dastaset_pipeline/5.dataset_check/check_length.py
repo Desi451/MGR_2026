@@ -30,8 +30,6 @@ def format_chatml(messages, tokenizer):
     return full_text
 
 def format_llama3(messages, tokenizer):
-    """Format Llama-3 (special tokens) używany przez PLLuM — zgodny z pllum_new/finetune.py::format_instruction
-    i rag_common.py::build_prompt(style="llama3"). ChatML (<|im_start|>/<|im_end|>) NIE jest formatem treningowym PLLuM."""
     system_content = ""
     user_content = ""
     response_content = ""

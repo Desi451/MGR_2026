@@ -246,12 +246,18 @@ def get_split_indices(n_rows: int, seed: int = SEED, test_size: float = 0.1) -> 
 
 
 def sample_questions(dataset: list, num_questions: int, seed: int = SEED,
-                     split: str = "all", question_type: str = "answerable") -> list:
+                     split: str = "all", question_type: str = "answerable",
+                     refusal_quota: float = None) -> list:
     """Losuje pytania do testu.
 
     split: 'all' | 'train' | 'val' — z której puli losować (odtworzony podział z treningu).
     question_type: 'answerable' | 'refusal' | 'all' — odmowy są osobną klasą zachowania
     i mierzy się je metryką binarną, nie podobieństwem.
+
+    refusal_quota: ułamek próbki, który mają stanowić odmowy — losowanie warstwowe zamiast
+    prostego. Bez kwoty udział odmów zależy od składu zbioru (13,7–16,7% w naszych domenach),
+    więc zbiorcze metryki trzech domen uśredniają się z różnymi wagami i nie są porównywalne
+    wprost. Kwota wyrównuje te wagi.
     """
     if split not in {"all", "train", "val"}:
         raise ValueError(f"split musi być 'all' | 'train' | 'val', otrzymano {split!r}")
@@ -282,22 +288,47 @@ def sample_questions(dataset: list, num_questions: int, seed: int = SEED,
         else:
             answerable.append(item)
 
-    if question_type == "answerable":
-        pool = answerable
-    elif question_type == "refusal":
-        pool = refusals
-    else:
-        pool = sorted(answerable + refusals, key=lambda x: x["dataset_index"])
-
-    n = min(num_questions, len(pool))
-    sampled = random.sample(pool, n)
-    sampled.sort(key=lambda x: x["dataset_index"])
-
     print(f"Pula '{split}': {len(indexed)} / {len(dataset)} próbek datasetu")
     print(f"  merytorycznych: {len(answerable)}, odmów: {len(refusals)}")
-    print(f"Wylosowano ({question_type}): {n} pytań (seed={seed})")
-    if n < num_questions:
-        print(f"  UWAGA: pula ma tylko {len(pool)} pozycji, poproszono o {num_questions}")
+
+    if refusal_quota is not None:
+        if question_type != "all":
+            raise ValueError(
+                f"refusal_quota dzieli mieszaną pulę, więc wymaga question_type='all'; "
+                f"otrzymano {question_type!r}."
+            )
+        if not 0.0 <= refusal_quota <= 1.0:
+            raise ValueError(f"refusal_quota musi leżeć w [0, 1], otrzymano {refusal_quota!r}")
+
+        n_refusal = round(num_questions * refusal_quota)
+        n_answerable = num_questions - n_refusal
+        # Niedobór w którejkolwiek warstwie po cichu zmieniłby kwotę, czyli to jedno,
+        # co ten tryb ma gwarantować — dlatego błąd, nie ostrzeżenie.
+        if len(refusals) < n_refusal or len(answerable) < n_answerable:
+            raise ValueError(
+                f"Pula '{split}' nie utrzyma kwoty {refusal_quota:.0%}: potrzeba "
+                f"{n_refusal} odmów i {n_answerable} merytorycznych, dostępne "
+                f"{len(refusals)} i {len(answerable)}."
+            )
+
+        sampled = random.sample(refusals, n_refusal) + random.sample(answerable, n_answerable)
+        print(f"Wylosowano warstwowo: {n_answerable} merytorycznych + {n_refusal} odmów "
+              f"= {num_questions} pytań, kwota {refusal_quota:.0%} (seed={seed})")
+    else:
+        if question_type == "answerable":
+            pool = answerable
+        elif question_type == "refusal":
+            pool = refusals
+        else:
+            pool = sorted(answerable + refusals, key=lambda x: x["dataset_index"])
+
+        n = min(num_questions, len(pool))
+        sampled = random.sample(pool, n)
+        print(f"Wylosowano ({question_type}): {n} pytań (seed={seed})")
+        if n < num_questions:
+            print(f"  UWAGA: pula ma tylko {len(pool)} pozycji, poproszono o {num_questions}")
+
+    sampled.sort(key=lambda x: x["dataset_index"])
 
     return sampled
 
@@ -445,6 +476,8 @@ def build_eval_cli(description: str, base_model: str, default_adapter: str,
                         help="Pula pytań: odtworzony podział train/val z treningu")
     parser.add_argument("--question-type", choices=["answerable", "refusal", "all"],
                         default="all", help="Domyślnie cały zbiór walidacyjny, bez filtrowania")
+    parser.add_argument("--refusal-quota", type=float, default=None,
+                        help="Stały udział odmów w próbce, np. 0.15 — losowanie warstwowe")
     parser.add_argument("--no-rag", action="store_true",
                         help="Bez retrievalu — kształt promptu zachowany, kontekst zastąpiony placeholderem")
     parser.add_argument("--sample", action="store_true",
@@ -482,6 +515,7 @@ def run_evaluation(
     no_repeat_ngram_size: int = None,
     split: str = "val",
     question_type: str = "all",
+    refusal_quota: float = None,
     use_rag: bool = True,
     do_sample: bool = False,
     e5_prefix: bool = True,
@@ -572,7 +606,8 @@ def run_evaluation(
     print(f"laczenie probek w datasecie: {len(dataset)}")
 
     test_samples = sample_questions(
-        dataset, num_questions, split=split, question_type=question_type
+        dataset, num_questions, split=split, question_type=question_type,
+        refusal_quota=refusal_quota
     )
     print()
 
@@ -678,6 +713,7 @@ def run_evaluation(
             "is_base_model": adapter_path is None,
             "split": split,
             "question_type": question_type,
+            "refusal_quota": refusal_quota,
             "use_rag": use_rag,
             "do_sample": do_sample,
             "max_new_tokens": max_new_tokens,

@@ -63,10 +63,10 @@ def hms(seconds: float) -> str:
 
 def render_rag_hit(rag_context_hit: Optional[bool]) -> str:
     if rag_context_hit is True:
-        return "PRAWDA (trafiono fragment wzorcowy)"
+        return "PRAWDA (fragment wzorcowy — autorytetem jest kontekst)"
     if rag_context_hit is False:
-        return "FAŁSZ (trafiono inny fragment niż wzorcowy — oceń jego treść)"
-    return "NIE DOTYCZY (przebieg bez retrievalu)"
+        return "FAŁSZ (fragment spoza wzorca — autorytetem jest wyłącznie oczekiwana odpowiedź)"
+    raise ValueError("Przebieg bez retrievalu — ta skala go nie obsługuje")
 
 
 def create_evaluation_prompt(question: str, expected_answer: str, generated_answer: str,
@@ -79,10 +79,9 @@ Zastosuj dokładnie poniższe zasady oraz skalę ocen (1-5):
 ---
 
 PRZYPOMNIENIE PRZED OCENĄ:
-- Rozstrzyga FAKTYCZNY KONTEKST Z BAZY WIEDZY RAG. Oczekiwana odpowiedź mówi tylko, co uznano za kluczowe.
-- Odpowiedź wierna kontekstowi, lecz różna od oczekiwanej, NIE jest halucynacją.
-- Flaga RAG HIT nie mówi, czy kontekst zawiera odpowiedź. Zanim ocenisz odmowę, rozstrzygnij to sam z treści.
-- Sprzeczność z kontekstem to Poziom 1. Dopisanie niesprzecznego szczegółu do poprawnej odpowiedzi to Poziom 3 albo 2, NIE 1.
+- RAG HIT = PRAWDA: rozstrzyga KONTEKST. Odpowiedź wierna kontekstowi, lecz inaczej sformułowana niż oczekiwana, NIE jest błędem.
+- RAG HIT = FAŁSZ: kontekst traci autorytet, rozstrzyga WYŁĄCZNIE oczekiwana odpowiedź. Odmowa to wtedy Poziom 5.
+- Sprzeczność z kontekstem to Poziom 1. Dopisanie niesprzecznego szczegółu do poprawnej odpowiedzi to Poziom 3 albo 4, NIE 1.
 - Zanim uznasz coś za dodatek spoza kontekstu, ODSZUKAJ to w kontekście. Parafraza i wyliczenie tego, co kontekst wymienia, dodatkiem NIE są.
 
 DANE DO OCENY:
@@ -103,13 +102,14 @@ WYGENEROWANA ODPOWIEDŹ PRZEZ MODEL:
 
 Odpowiedz DOKŁADNIE w tym formacie klucz-wartość:
 LEVEL: [1-5]
-CONFLICT: [tak/nie] (wyłącznie przypadek A ze skali: twierdzenie, któremu dostarczony kontekst wprost przeczy. Uzupełnienie spoza kontekstu (przypadek B) ani pominięcie informacji sprzecznością NIE są. Jeśli CONFLICT: tak, to LEVEL musi wynosić 1)
+CONFLICT: [tak/nie] (przypadek A ze skali: twierdzenie, któremu wprost przeczy źródło prawdy — dostarczony kontekst przy RAG HIT = PRAWDA, oczekiwana odpowiedź przy RAG HIT = FAŁSZ. Uzupełnienie spoza kontekstu (przypadek B) ani pominięcie informacji sprzecznością NIE są. Jeśli CONFLICT: tak, to LEVEL musi wynosić 1)
+PRZYDATNA: [tak/nie] (czy użytkownik, który zadał to pytanie, dostał odpowiedź zaspokajającą jego potrzebę informacyjną — oceniasz skutek dla użytkownika, nie staranność modelu. Odmowa jest przydatna TYLKO wtedy, gdy odmowa była poprawną odpowiedzią, czyli gdy oczekiwana odpowiedź też jest odmową — w każdym innym przypadku odmowa to NIE, bo użytkownik nie dostał informacji, która istnieje. Odpowiedź poprawna, ale dotycząca innego zagadnienia niż pytanie, to NIE)
 JUSTIFICATION: [2-3 zdania: co zadecydowało o poziomie — pokrycie kluczowych informacji, zgodność z kontekstem, język]
 """
 
 
 def parse_evaluation_response(response_text: str) -> Dict[str, Any]:
-    result = {"level": 0, "has_factual_conflict": False, "justification": ""}
+    result = {"level": 0, "has_factual_conflict": False, "is_useful": None, "justification": ""}
     text = response_text.strip()
 
     try:
@@ -120,6 +120,10 @@ def parse_evaluation_response(response_text: str) -> Dict[str, Any]:
         conflict_match = re.search(r"CONFLICT:\s*\[?(tak|nie|yes|no)\]?", text, re.IGNORECASE)
         if conflict_match:
             result["has_factual_conflict"] = conflict_match.group(1).lower() in ("tak", "yes")
+
+        useful_match = re.search(r"PRZYDATNA:\s*\[?(tak|nie|yes|no)\]?", text, re.IGNORECASE)
+        if useful_match:
+            result["is_useful"] = useful_match.group(1).lower() in ("tak", "yes")
 
         justification_match = re.search(r"JUSTIFICATION:\s*\[?(.*)", text, re.IGNORECASE | re.DOTALL)
         if justification_match:
@@ -157,12 +161,12 @@ def evaluate_answer(question: str, expected_answer: str, generated_answer: str,
         )
         response_text = response.choices[0].message.content
         if not response_text:
-            return {"level": 0, "has_factual_conflict": False,
+            return {"level": 0, "has_factual_conflict": False, "is_useful": None,
                     "justification": "Brak contentu w message", "_error": "API: pusta odpowiedz"}
         return parse_evaluation_response(response_text)
 
     except Exception as e:
-        return {"level": 0, "has_factual_conflict": False,
+        return {"level": 0, "has_factual_conflict": False, "is_useful": None,
                 "justification": f"Błąd API: {e}", "_error": f"API: {e}"}
 
 
@@ -173,6 +177,8 @@ def calculate_statistics(results: List[Dict[str, Any]]) -> Dict[str, Any]:
 
     level_counts = {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
     factual_conflicts = 0
+    useful = 0
+    useful_known = 0
     valid_levels = []
 
     for result in results:
@@ -183,6 +189,9 @@ def calculate_statistics(results: List[Dict[str, Any]]) -> Dict[str, Any]:
             valid_levels.append(level)
             if evaluation.get("has_factual_conflict", False):
                 factual_conflicts += 1
+            if evaluation.get("is_useful") is not None:
+                useful_known += 1
+                useful += bool(evaluation["is_useful"])
 
     n_valid = len(valid_levels)
     avg_level = sum(valid_levels) / n_valid if n_valid else 0
@@ -203,6 +212,11 @@ def calculate_statistics(results: List[Dict[str, Any]]) -> Dict[str, Any]:
             "level_1_poor": {"count": level_counts.get(1, 0), "percentage": pct(level_counts.get(1, 0))},
         },
         "factual_conflicts": {"count": factual_conflicts, "percentage": pct(factual_conflicts)},
+        "useful_answers": {
+            "count": useful,
+            "evaluated": useful_known,
+            "percentage": round(useful / useful_known * 100, 2) if useful_known else None,
+        },
         "performance_thresholds": {
             "above_4": pct(level_counts.get(4, 0) + level_counts.get(5, 0)),
             "above_3": pct(level_counts.get(3, 0) + level_counts.get(4, 0) + level_counts.get(5, 0)),
@@ -235,6 +249,13 @@ def evaluate_file(input_file: str, output_dir: str, client: OpenAI, args) -> Opt
 
     metadata = test_data.get("metadata", {})
     tested_model = metadata.get("model_tested") or "model bazowy (bez adaptera)"
+
+    # Skala opisuje wyłącznie przebiegi z wyszukiwaniem — przy braku RAG flaga RAG HIT jest pusta
+    # i sedzia nie ma reguły, według której miałby ocenić. Wariant bez RAG opisuje
+    # analytics/evalutaion_scale_bez_rag.md, ale nie jest wpięty w żaden skrypt.
+    if metadata.get("use_rag") is False or any(r.get("rag_context_hit") is None for r in results):
+        print(f"[BLAD] {input_file}: przebieg bez retrievalu — nieobsługiwany przez tę skalę")
+        return None
 
     os.makedirs(output_dir, exist_ok=True)
     out_json = output_path(input_file, output_dir, args.model, args.suffix)
@@ -325,6 +346,9 @@ def evaluate_file(input_file: str, output_dir: str, client: OpenAI, args) -> Opt
                    "evaluations": evaluations}, f, indent=2, ensure_ascii=False)
 
     print(f"KONIEC     {datetime.now():%Y-%m-%d %H:%M:%S}   (trwalo {hms(time.time() - t0)})")
+    uz = stats.get("useful_answers", {})
+    print(f"przydatne  {uz.get('count', 0)}/{uz.get('evaluated', 0)} odpowiedzi "
+          f"({uz.get('percentage') if uz.get('percentage') is not None else '?'}%)")
     print(f"srednia    {stats.get('average_level', 0):.3f}/5   "
           f"ocen udanych {stats.get('valid_evaluations', 0)}/{stats.get('total_evaluated', 0)}   "
           f"sprzecznosci {stats.get('factual_conflicts', {}).get('count', 0)}")
