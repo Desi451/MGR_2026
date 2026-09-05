@@ -203,6 +203,20 @@ def draw_loss_panel(ax, lr, curve):
     ax.grid(True, alpha=0.3)
 
 
+def make_panel_axes(fig, count):
+    """
+    Rozkłada panele w figurze. Trzy przebiegi idą w trójkąt — dwa u góry, trzeci wyśrodkowany
+    pod nimi. Siatka ma cztery kolumny, więc dolny panel zajmuje dwie środkowe.
+    """
+    if count == 3:
+        gs = fig.add_gridspec(2, 4)
+        return [fig.add_subplot(gs[0, 0:2]), fig.add_subplot(gs[0, 2:4]),
+                fig.add_subplot(gs[1, 1:3])]
+
+    gs = fig.add_gridspec(1, count)
+    return [fig.add_subplot(gs[0, i]) for i in range(count)]
+
+
 def plot_loss_curves(grid):
     """Jeden plik na parę model × domena, w nim panel na każdy LR — każdy z własną osią Y."""
     for model in MODELS:
@@ -217,8 +231,9 @@ def plot_loss_curves(grid):
                 print(f"  ⚠ {model} / {domain}: brak przebiegów — wykres pominięty")
                 continue
 
-            fig, axes = plt.subplots(1, len(runs), figsize=(5.2 * len(runs), 3.8), squeeze=False)
-            for ax, (lr, training) in zip(axes[0], runs):
+            figsize = (10.4, 7.6) if len(runs) == 3 else (5.2 * len(runs), 3.8)
+            fig = plt.figure(figsize=figsize)
+            for ax, (lr, training) in zip(make_panel_axes(fig, len(runs)), runs):
                 draw_loss_panel(ax, lr, training["curve"])
 
             plt.tight_layout()

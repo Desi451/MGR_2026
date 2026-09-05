@@ -3,6 +3,12 @@ model_opieka_*/
 model_rynek_*/
 model_uokik_*/
 checkpoint-*/
+val_records-*/
+val_rag_records_api_openai/
+val_rag_records_anthropic/
+val_rag_records_deepseek/
+val_rag_records_gemini/
+val_rag_records_groq/
 # Environment variables (secrets)
 .env
 
@@ -26,3 +32,9 @@ xxother/
 .idea/
 *.swp
 *.swo
+
+# Rekordy walidacyjne i skrypt ekstrakcji
+Dastaset_pipeline/5.dataset_check/val_records/
+Dastaset_pipeline/5.dataset_check/extract_val_records.py
+analytics/evaluation_results/
+analytics/Other/
