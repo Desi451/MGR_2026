@@ -33,6 +33,10 @@ env/
 # Foldery robocze i archiwa
 xxother/
 xxxxx/
+model_training/*/archive/
+model_training/formatted_results/
+model_training/*/test_results_quota/
+model_training/*/test_results_reranker_v3/
 
 # IDE & AI Assistant tooling
 .vscode/
