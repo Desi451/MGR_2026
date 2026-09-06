@@ -9,6 +9,8 @@ val_rag_records_anthropic/
 val_rag_records_deepseek/
 val_rag_records_gemini/
 val_rag_records_groq/
+notatki/
+
 # Environment variables (secrets)
 .env
 

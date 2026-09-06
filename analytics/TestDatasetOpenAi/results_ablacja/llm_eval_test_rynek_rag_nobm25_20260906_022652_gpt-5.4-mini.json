@@ -1,0 +1,1862 @@
+{
+  "evaluation_metadata": {
+    "source_file": "D:/MGR_2026/model_training/bielik_new/test_results_ablacja/test_rynek_rag_nobm25_20260906_022652.json",
+    "model_tested": "model_training/bielik_new/model_rynek_lr4e5",
+    "evaluation_date": "2026-09-06T02:26:55.665325",
+    "model_used_for_evaluation": "gpt-5.4-mini",
+    "evaluation_scale": "5-point scale (1-5)",
+    "evaluation_scale_chars": 13806,
+    "evaluation_scale_file": "D:\\MGR_2026\\analytics\\evalutaion_scale.md",
+    "judge_temperature": 0,
+    "judge_seed": 42,
+    "is_base_model": false,
+    "tested_split": "val",
+    "tested_question_type": "all",
+    "tested_use_rag": true,
+    "evaluation_platform": "OpenAI"
+  },
+  "statistics": {
+    "total_evaluated": 100,
+    "valid_evaluations": 100,
+    "failed_evaluations": 0,
+    "average_level": 3.94,
+    "distribution": {
+      "level_5_excellent": {
+        "count": 52,
+        "percentage": 52.0
+      },
+      "level_4_very_good": {
+        "count": 20,
+        "percentage": 20.0
+      },
+      "level_3_good": {
+        "count": 6,
+        "percentage": 6.0
+      },
+      "level_2_satisfactory": {
+        "count": 14,
+        "percentage": 14.0
+      },
+      "level_1_poor": {
+        "count": 8,
+        "percentage": 8.0
+      }
+    },
+    "factual_conflicts": {
+      "count": 8,
+      "percentage": 8.0
+    },
+    "useful_answers": {
+      "count": 76,
+      "evaluated": 100,
+      "percentage": 76.0
+    },
+    "performance_thresholds": {
+      "above_4": 72.0,
+      "above_3": 78.0,
+      "below_3": 22.0
+    }
+  },
+  "evaluations": [
+    {
+      "question_id": 1,
+      "dataset_index": 68,
+      "question": "Jak system reaguje, gdy wybiorę opcję pobrania Spraw w Aplikacji RYNEK?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik Referatu SA-05, chcę mieć możliwość pobrania Spraw zarejestrowanych w EZD PUW, aby efektywnie obsługiwać dokumenty przeznaczone do Aplikacji RYNEK.\nKryteria akceptacji:\n- Mając otwartą Aplikację RYNEK, Gdy wybiorę opcję pobrania Spraw, Wtedy system połączy się z EZD PUW i wyświetli listę dostępnych Spraw.\n- Mając wyświetloną listę Spraw, Gdy zaznaczę wybraną sprawę i potwierdzę pobranie, Wtedy system zapisać dane sprawy w bazie danych Aplikacji RYNEK.\n- Mając pobraną sprawę, Gdy zajrzę do jej szczegółów, Wtedy system wyświetli wszystkie informacje związane z daną Sprawą w interfejsie.",
+      "expected_answer": "Gdy pracownik Referatu SA-05 wybierze opcję pobrania Spraw w Aplikacji RYNEK, system nawiąże połączenie z EZD PUW i wyświetli listę dostępnych Spraw, umożliwiając dalsze działania.",
+      "generated_answer": "Gdy pracownik Referatu SA-05 wybierze opcję pobrania Spraw w Aplikacji RYNEK, system połączy się z EZD PUW i wyświetli listę dostępnych Spraw, umożliwiając ich przeglądanie.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9954,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem: system połączy się z EZD PUW i wyświetli listę dostępnych Spraw po wybraniu opcji pobrania. Zachowuje sens oczekiwanej odpowiedzi, a różnica „umożliwiając ich przeglądanie” jest jedynie poprawnym, pobocznym doprecyzowaniem. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 2,
+      "dataset_index": 147,
+      "question": "Jakie technologie są używane do realizacji wymiany danych z aplikacjami UMK?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę mieć możliwość wymiany danych z innymi aplikacjami UMK, aby współpracować z różnymi systemami.\nKryteria akceptacji:\n- Mając wymagane dane do wymiany, Gdy inicjuję proces wymiany za pomocą udostępnionych interfejsów, Wtedy system prześle dane do odpowiednich aplikacji UMK.\n- Mając konfigurację wymiany danych, Gdy wprowadzę niepoprawne parametry, Wtedy system wyświetli komunikat o błędzie informujący o niewłaściwych ustawieniach.\n- Mając proces wymiany danych, Gdy wymiana zakończy się sukcesem, Wtedy system zaktualizuje dziennik operacji i poinformuje mnie o zakończeniu procesu.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i z oczekiwaną odpowiedzią: poprawnie stwierdza, że wymagania funkcjonalne nie precyzują używanych technologii. Nie zawiera sprzeczności ani uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 3,
+      "dataset_index": 175,
+      "question": "Jak system reaguje, gdy użytkownik próbuje się zalogować na konto z statusu \"brak aktywności przez 92 dni\"?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator aplikacji, chcę automatycznie blokować konta użytkowników, którzy nie zalogowali się przez określoną liczbę dni, aby zarządzać aktywnością użytkowników.\nKryteria akceptacji:\n- Mając konto użytkownika, Gdy użytkownik nie zaloguje się przez 92 dni, Wtedy system automatycznie zmieni status konta na \"brak aktywności przez 92 dni\".\n- Mając blokowane konto użytkownika, Gdy spróbuję się zalogować na konto z statusu \"brak aktywności przez 92 dni\", Wtedy system wyświetli komunikat o zablokowanym koncie.\n- Mając status konta użytkownika jako \"brak aktywności przez 92 dni\", Gdy administrator wybierze opcję odblokowania, Wtedy system zmieni status konta na aktywne i pozwoli na zalogowanie.",
+      "expected_answer": "Gdy użytkownik próbuje się zalogować na konto z statusu \"brak aktywności przez 92 dni\", system wyświetli komunikat o zablokowanym koncie.",
+      "generated_answer": "Gdy użytkownik spróbuje się zalogować na konto z statusu \"brak aktywności przez 92 dni\", system wyświetli komunikat informujący o zablokowaniu konta oraz uniemożliwi logowanie.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9942,
+      "evaluation": {
+        "level": 3,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje, że system wyświetli komunikat o zablokowaniu konta. Zawiera jednak dodatkowy szczegół „uniemożliwi logowanie”, którego nie ma w kontekście, ale nie przeczy on źródłu i nie zmienia sensu odpowiedzi. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 4,
+      "dataset_index": 177,
+      "question": "Jakie konkretne informacje techniczne dotyczące implementacji mechanizmu blokady konta zastosowano w systemie?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator techniczny aplikacji, chcę mieć możliwość konfigurowania liczby dni, po których nastąpi automatyczne blokowanie konta, aby dostosować parametry aplikacji do wymagań organizacji.\nKryteria akceptacji:\n- Mając otwarty panel konfiguracyjny, Gdy wprowadzę liczbę dni w odpowiednim polu formularza i zatwierdzę zmiany, Wtedy system zapisze nową wartość i wyświetli komunikat o pomyślnym zaktualizowaniu ustawienia.\n- Mając skonfigurowaną wartość liczby dni, Gdy użytkownik przekroczy ten limit, Wtedy system automatycznie zablokuje konto użytkownika i wyśle powiadomienie o blokadzie.\n- Mając widok z ustawieniami aplikacji, Gdy ponownie otworzę panel konfiguracyjny, Wtedy system pokaże ostatnio zapisane ustawienie dotyczące liczby dni przed automatycznym blokowaniem konta.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej odpowiedzi z datasetu i nie wprowadza żadnych informacji sprzecznych z autorytetem dla RAG HIT = FAŁSZ. Jest zgodna merytorycznie, realizuje intencję pytania jako poprawna odmowa braku precyzyjnych danych technicznych, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 5,
+      "dataset_index": 233,
+      "question": "Jaki jest oczekiwany rezultat, gdy pracownik merytoryczny spróbuje edytować parametry Aplikacji bez odpowiednich uprawnień?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik merytoryczny, chcę korzystać z dostępnych funkcji Aplikacji, aby wykonywać swoje obowiązki.\nKryteria akceptacji:\n- Mając zalogowane konto pracownika merytorycznego, Gdy otworzę Aplikację, Wtedy system wyświetli dostępne funkcje, z których mogę korzystać.\n- Mając dostęp do funkcji Aplikacji, Gdy spróbuję edytować Słowniki lub parametry Aplikacji, Wtedy system wyświetli komunikat informujący o braku uprawnień.\n- Mając dostęp do Aplikacji, Gdy kliknę opcję zarządzania Użytkownikami, Wtedy system wyświetli komunikat informujący o braku uprawnień.",
+      "expected_answer": "Gdy pracownik merytoryczny spróbuje edytować parametry Aplikacji bez wymaganych uprawnień, system wyświetli komunikat informujący o braku uprawnień do tej akcji.",
+      "generated_answer": "Oczekiwanym rezultatem jest wyświetlenie przez system komunikatu informującego o braku uprawnień do edytowania Słowników oraz parametrów Aplikacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9417,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje oczekiwany rezultat: komunikat o braku uprawnień przy próbie edycji parametrów Aplikacji. Nie zawiera sprzeczności ani istotnych dodatków spoza kontekstu; język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 6,
+      "dataset_index": 310,
+      "question": "Jaki język programowania został użyty do implementacji aplikacji?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako wykonawca, chcę wdrożyć aplikację RYNEK korzystając z Systemu Centralnego Backupu, aby zapewnić standardowy backup dla całej maszyny.\nKryteria akceptacji:\n- Mając dostęp do Systemu Centralnego Backupu, Gdy rozpocznę proces wdrażania aplikacji RYNEK, Wtedy system automatycznie włączy backup dla całej maszyny.\n- Mając zainstalowaną aplikację RYNEK, Gdy zakończę jej wdrażanie, Wtedy system potwierdzi, że backup został aktywowany i dokumentuje tę informację w historii operacji.\n- Mając szczegóły polityki backupu, Gdy wykonam optymalizację tej polityki, Wtedy system wdroży zmiany i potwierdzi ich zastosowanie w logach.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej odpowiedzi z datasetu i nie wprowadza żadnych informacji sprzecznych z autorytetem przy RAG HIT = FAŁSZ. Jest zgodna merytorycznie, realizuje intencję pytania i jest poprawna językowo."
+      }
+    },
+    {
+      "question_id": 7,
+      "dataset_index": 322,
+      "question": "Kto jest uprawniony do załączenia dokumentu do Sprawy?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość ręcznego załączania dokumentów do Spraw, aby móc uzupełnić braki w dokumentacji.\nKryteria akceptacji:\n- Mając otwartą Sprawę w systemie EZD PUW, Gdy wybiorę opcję załączenia dokumentu, Wtedy system umożliwi mi wybranie dokumentu utworzonego w trybie offline z mojej lokalnej pamięci.\n- Mając wybrany dokument do załączenia, Gdy potwierdzę dodanie dokumentu do Sprawy, Wtedy system zaktualizuje stan Sprawy, dodając wybrany dokument do listy załączników.\n- Mając Sprawę z ręcznie dodanym dokumentem, Gdy ponownie uzyskam dostęp do EZD PUW, Wtedy system usunie dokumenty z gałęzi offline, zapewniając, że nie będą one dalej dostępne w trybie offline.",
+      "expected_answer": "Uprawnionym do załączenia dokumentu do Sprawy jest użytkownik systemu, który ma otwartą daną Sprawę.",
+      "generated_answer": "Uprawnionym do załączenia dokumentu do Sprawy jest każdy użytkownik systemu EZD PUW, który posiada otwartą Sprawę oraz dostęp do swojej lokalnej pamięci.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9478,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź dodaje warunek „dostęp do swojej lokalnej pamięci”, którego nie ma w kontekście i który nie wynika z niego wprost. Kontekst wskazuje jedynie, że uprawniony jest użytkownik systemu z otwartą daną Sprawą, więc odpowiedź jest niezgodna z autorytetem źródła."
+      }
+    },
+    {
+      "question_id": 8,
+      "dataset_index": 332,
+      "question": "Jak system reaguje, gdy użytkownik wybierze opcję wydruku dokumentów?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość wydruku dokumentów w ramach sprawy, aby móc fizycznie archiwizować dokumenty.\nKryteria akceptacji:\n- Mając otwartą sprawę, Gdy wybiorę opcję wydruku, Wtedy system przygotuje dokument w formacie do wydruku i wyświetli podgląd.\n- Mając przygotowany dokument do wydruku, Gdy zatwierdzę wydruk, Wtedy system zainicjuje proces drukowania z właściwymi ustawieniami.\n- Mając zrealizowany wydruk, Gdy wrócę do historii sprawy, Wtedy system zarejestruje informację o dokonanym wydruku w dzienniku aktywności.",
+      "expected_answer": "Gdy użytkownik ma otwartą sprawę w aplikacji RYNEK i wybierze opcję wydruku dokumentów, system umożliwi mu skorzystanie z dostępnego na komputerze oprogramowania do wydruku.",
+      "generated_answer": "Gdy użytkownik ma otwartą sprawę i wybierze opcję wydruku, system przygotuje dokument w formacie do wydruku oraz wyświetli jego podgląd na ekranie.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9472,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie opisuje reakcję systemu: przygotowanie dokumentu do wydruku oraz wyświetlenie podglądu. Nie zawiera sprzeczności ani istotnych błędów językowych, ale pomija element z oczekiwanej odpowiedzi o skorzystaniu z oprogramowania do wydruku, więc nie jest w pełni kompletna."
+      }
+    },
+    {
+      "question_id": 9,
+      "dataset_index": 381,
+      "question": "Co się stanie, jeśli użytkownik wpisze adres e-mail bez znaku '@'?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę wprowadzić adres e-mail, aby system mógł sprawdzić jego poprawność struktury.\nKryteria akceptacji:\n- Mając formularz do wprowadzenia adresu e-mail, Gdy wpiszę adres zawierający znak '@', Wtedy system zaakceptuje adres jako poprawny.\n- Mając formularz do wprowadzenia adresu e-mail, Gdy wpiszę adres bez znaku '@', Wtedy system wyświetli komunikat o błędzie informujący o niepoprawnym formacie adresu.\n- Mając formularz do wprowadzenia adresu e-mail, Gdy wpiszę adres z dodatkowymi niepoprawnymi znakami, Wtedy system wyświetli komunikat o błędzie wskazujący na nieprawidłowe znaki w adresie.",
+      "expected_answer": "System wyświetli komunikat o błędzie informujący użytkownika o niepoprawnym formacie adresu e-mail, co uniemożliwi dalsze przetwarzanie.",
+      "generated_answer": "Gdy użytkownik wpisze adres e-mail bez znaku '@', system wyświetli komunikat o błędzie informujący o niepoprawnym formacie adresu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9586,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie odpowiada na pytanie: przy braku znaku „@” system ma wyświetlić komunikat o błędzie informujący o niepoprawnym formacie adresu. Nie ma sprzeczności ani istotnych braków względem oczekiwanej treści, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 10,
+      "dataset_index": 433,
+      "question": "Jakie technologie są używane do realizacji formularza wyboru adresów poczty elektronicznej?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę móc wybrać adresy poczty elektronicznej wspólników spółki cywilnej, aby korespondencja była wysyłana na odpowiednie adresy.\nKryteria akceptacji:\n- Mając formularz wyboru adresów poczty elektronicznej, Gdy zaznaczę adresy wspólników, Wtedy system zapisze wybrane adresy do wysyłki korespondencji.\n- Mając formularz wyboru adresów poczty elektronicznej, Gdy nie wybiorę żadnego adresu, Wtedy system wyświetli komunikat o błędzie informujący, że muszę wybrać przynajmniej jeden adres.\n- Mając formularz wyboru adresów poczty elektronicznej, Gdy wybiorę wiele adresów i zatwierdzę, Wtedy system zapisze wszystkie wybrane adresy bez duplikatów.",
+      "expected_answer": "Dostarczony dokument nie zawiera szczegółów technicznych ani implementacyjnych na ten temat.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 0.9087,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie realizuje intencję pytania: kontekst nie zawiera żadnych szczegółów technicznych ani implementacyjnych dotyczących technologii formularza. Nie ma sprzeczności ani nieuprawnionych dopowiedzeń, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 11,
+      "dataset_index": 454,
+      "question": "W jaki sposób system weryfikuje poprawność wprowadzonego formatu danych w formularzu?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę, aby dane wejściowe były kontrolowane, aby zapewnić ich poprawność i zgodność ze standardami.\nKryteria akceptacji:\n- Mając formularz do wprowadzenia danych, Gdy wprowadzę dane do formularza, Wtedy system zweryfikuje format i standard zapisu tych danych zgodnie z ustalonymi zasadami.\n- Mając dane do wprowadzenia, Gdy wpiszę PESEL, Wtedy system sprawdzi liczbę wprowadzonych znaków oraz poprawność sumy kontrolnej.\n- Mając otwarty formularz, Gdy wprowadzę dane, które nie spełniają warunków walidacji, Wtedy system wyświetli komunikat o błędzie z informacją, jakie dane są nieprawidłowe.",
+      "expected_answer": "System sprawdza wprowadzone dane pod kątem zgodności z ustalonymi regułami formatu, a w przypadku wykrycia błędu, wyświetla odpowiedni komunikat o nieprawidłowym formacie danych.",
+      "generated_answer": "System weryfikuje poprawność wprowadzonego formatu danych przez porównanie ich z ustalonymi zasadami dotyczącymi struktury i standardów zapisu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9506,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z oczekiwaną treścią i poprawnie wyjaśnia, że system weryfikuje format danych według ustalonych zasad. Nie zawiera sprzeczności ani istotnych braków merytorycznych; jest też poprawna językowo."
+      }
+    },
+    {
+      "question_id": 12,
+      "dataset_index": 461,
+      "question": "Jakie zmiany powinny zostać wprowadzone w systemie, jeśli użytkownik poda dane kontaktowe w złym formacie?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę wprowadzać dane podmiotów wewnętrznych, aby mieć pełną bazę kontaktową dla jednostek.\nKryteria akceptacji:\n- Mając formularz dodawania podmiotu, Gdy wprowadzę poprawne dane jednostki oraz dane kontaktowe, Wtedy system zapisze podmiot w bazie danych.\n- Mając formularz dodawania podmiotu, Gdy wprowadzę niepoprawny adres e-mail, Wtedy system wyświetli komunikat o błędzie z informacją o błędnym formacie adresu.\n- Mając istniejącego podmiotu, Gdy edytuję dane kontaktowe, Wtedy system zaktualizuje te dane w bazie i potwierdzi zmianę.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Jeśli użytkownik poda dane kontaktowe w złym formacie, system powinien wyświetlić komunikat o błędzie informujący o niewłaściwym formacie adresu e-mail lub innego pola danych kontaktowych.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": false,
+      "similarity_score": 0.8525,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie jest sprzeczna z kontekstem, ale wykracza poza niego, dopowiadając „inne pole danych kontaktowych”, czego kontekst nie precyzuje. Ponieważ przy RAG HIT = FAŁSZ rozstrzyga wyłącznie oczekiwana odpowiedź, a ta mówi, że wymagania nie precyzują tych informacji, model nie powinien podawać konkretu. Językowo odpowiedź jest poprawna, ale merytorycznie nie realizuje oczekiwanej odmowy."
+      }
+    },
+    {
+      "question_id": 13,
+      "dataset_index": 470,
+      "question": "Jak system weryfikuje, czy zażądanie aktualizacji danych kontrahenta zostało zrealizowane?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę weryfikować i aktualizować dane kontrahenta w RBO, aby mieć pewność, że posiadam aktualne informacje.\nKryteria akceptacji:\n- Mając otwartą sekcję danych kontrahenta, Gdy wprowadzę nowe informacje i zatwierdzę zmiany, Wtedy system zaktualizuje dane w bazie i wyświetli komunikat potwierdzający sukces operacji.\n- Mając formularz aktualizacji danych, Gdy wprowadzę niepoprawne informacje, Wtedy system wyświetli komunikat o błędzie wskazujący na nieprawidłowe pola do uzupełnienia.\n- Mając aktualne dane kontrahenta, Gdy zapytam o ich weryfikację, Wtedy system porówna dane z zapisami w bazie i zwróci status aktualności.",
+      "expected_answer": "System weryfikuje, czy zażądanie aktualizacji danych kontrahenta zostało zrealizowane, a w przypadku braku realizacji nie wprowadza żadnych automatycznych zmian w danych.",
+      "generated_answer": "System weryfikuje realizację aktualizacji poprzez sprawdzenie, czy dane w bazie zostały zmienione oraz generuje komunikat potwierdzający sukces operacji po jej zakończeniu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9327,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem tylko częściowo: mówi o sprawdzeniu, czy dane w bazie zostały zmienione, oraz o komunikacie sukcesu, ale pomija kluczowy element z oczekiwanej odpowiedzi, że w przypadku braku realizacji system nie wprowadza automatycznych zmian. Nie ma sprzeczności z kontekstem, ale odpowiedź jest niepełna względem intencji pytania."
+      }
+    },
+    {
+      "question_id": 14,
+      "dataset_index": 492,
+      "question": "Kto jest uprawniony do wprowadzenia daty w formularzu generowania umowy?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę mieć możliwość wskazania wybranych miesięcy w roku/latach, aby móc precyzyjnie definiować okresy czasowe umowy.\nKryteria akceptacji:\n- Mając formularz generowania umowy, Gdy wybiorę format 'wybrane miesiące w roku/latach' i wprowadzę daty, Wtedy system poprawnie wyświetli to w dokumencie jako 'w miesiącach kwietniu 2023 r., maju 2023 r., czerwcu 2023 r.'.\n- Mając formularz generowania umowy, Gdy wprowadzę nieprawidłowy format daty dla wybranych miesięcy, Wtedy system wyświetli komunikat o błędzie informujący o konieczności poprawy formatu.\n- Mając formularz generowania umowy, Gdy wybiorę format 'wybrane miesiące w roku/latach', Wtedy system umożliwi mi wybór co najmniej jednego miesiąca oraz wyświetli poprawny komunikat o możliwości dodania kolejnych miesięcy.",
+      "expected_answer": "Użytkownik aplikacji jest uprawniony do wprowadzenia daty w formularzu generowania umowy.",
+      "generated_answer": "Użytkownik aplikacji jest uprawniony do wprowadzenia daty w formularzu generowania umowy, co pozwala mu na precyzyjne definiowanie okresów czasowych umowy.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9775,
+      "evaluation": {
+        "level": 3,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z oczekiwaną odpowiedzią i nie przeczy kontekstowi, ale dodaje dodatkowe wyjaśnienie („co pozwala mu na precyzyjne definiowanie okresów czasowych umowy”), którego nie ma w oczekiwanej odpowiedzi. To uzupełnienie dotyczy sedna wypowiedzi, więc obniża ocenę do poziomu 3; językowo odpowiedź jest poprawna."
+      }
+    },
+    {
+      "question_id": 15,
+      "dataset_index": 500,
+      "question": "Jaki system baz danych jest użyty w aplikacji generującej umowy?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę mieć możliwość generowania umowy, aby móc formalizować zawarte ustalenia.\nKryteria akceptacji:\n- Mając formularz generowania umowy, Gdy wprowadzę wszystkie wymagane dane oraz zaznaczę opcję braku naliczenia opłaty, Wtedy system wygeneruje umowę zgodnie z wprowadzonymi informacjami.\n- Mając wypełniony formularz, Gdy zaznaczę, że chcę wygenerować aneks, Wtedy system utworzy aneks na podstawie istniejącej umowy z aktualizacją wskazanych danych.\n- Mając opcję generowania pisemnego uzgodnienia, Gdy wprowadzę szczegóły uzgodnienia i zatwierdzę, Wtedy system wygeneruje dokument pisemny zgodny z wprowadzonymi danymi.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej treści: informuje, że wymagania funkcjonalne nie precyzują użytego systemu baz danych. Nie ma sprzeczności z oczekiwaną odpowiedzią ani problemów językowych."
+      }
+    },
+    {
+      "question_id": 16,
+      "dataset_index": 518,
+      "question": "Co jest warunkiem koniecznym do zapisania informacji o dniach roboczych i wykluczenia dni świątecznych?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę wprowadzić terminy w formie bez ciągłości, aby określić bardziej skomplikowane okresy.\nKryteria akceptacji:\n- Mając formularz do wprowadzania dat, Gdy wprowadzę terminy w formacie 'od dnia 26 maja 2023 r. do dnia 25 lipca 2024 r.', Wtedy system zapisze właściwy okres czasu bez sugerowania kolejności dni.\n- Mając formularz do wprowadzania dat, Gdy wprowadzę terminy 'od poniedziałku do soboty bez świąt od dnia 2 października 2023 r. do dnia 30 września 2024 r.', Wtedy system zapisze informacje o dniach roboczych i wykluczy dni świąteczne.\n- Mając formularz do wprowadzania dat, Gdy wprowadzę terminy w sposób niewłaściwy, Wtedy system wyświetli komunikat o błędzie, informującym o konieczności podania właściwego formatu.",
+      "expected_answer": "Warunkiem koniecznym jest wprowadzenie terminów w formacie 'od poniedziałku do soboty bez świąt od dnia 2 października 2023 r. do dnia 30 września 2024 r.'.",
+      "generated_answer": "Warunkiem koniecznym do zapisania informacji o dniach roboczych oraz wykluczenia dni świątecznych jest wprowadzenie terminów w formacie 'od poniedziałku do soboty bez świąt', obejmujących określony zakres dat.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9214,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie przeczy kontekstowi, ale istotnie go upraszcza i pomija kluczowy element: pełny wymagany format z konkretnym zakresem dat. Dodany zapis „obejmujących określony zakres dat” jest zbyt ogólny i zmienia sedno odpowiedzi, więc nie realizuje w pełni intencji pytania. Język jest poprawny."
+      }
+    },
+    {
+      "question_id": 17,
+      "dataset_index": 592,
+      "question": "Jak system reaguje, gdy wybiorę teren, który chcę wyłączyć z powiadomień?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość wyłączenia powiadomień dla wybranych terenów, aby zarządzać informacjami, które otrzymuję.\nKryteria akceptacji:\n- Mając dostęp do ustawień powiadomień, Gdy wybiorę teren, który chcę wyłączyć z powiadomień, Wtedy system umożliwi mi zapisanie tej zmiany w konfiguracji.\n- Mając wyłączoną funkcję powiadomień dla określonego terenu, Gdy inny użytkownik zainicjuje sprawę na tym terenie, Wtedy system nie wyśle mi żadnych powiadomień o tej sprawie.\n- Mając aktywne powiadomienia, Gdy dodam teren do słownika terenów wyłączonych z powiadomień, Wtedy system zaktualizuje moje preferencje i nie będzie informował mnie o sprawach na tym terenie.",
+      "expected_answer": "Gdy użytkownik wybierze teren do wyłączenia z powiadomień w ustawieniach, system umożliwi mu zapisanie tej zmiany w konfiguracji, aktualizując preferencje dotyczące powiadomień.",
+      "generated_answer": "Gdy użytkownik wybierze teren w ustawieniach powiadomień, system umożliwi mu zapisanie tej zmiany w konfiguracji, co skutkuje aktualizacją preferencji dotyczących powiadomień.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9792,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i wiernie oddaje sens oczekiwanej odpowiedzi: system umożliwia zapisanie zmiany w konfiguracji oraz aktualizuje preferencje powiadomień. Nie ma sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 18,
+      "dataset_index": 609,
+      "question": "Co jest warunkiem koniecznym do wyświetlenia komunikatu informującego o braku działki?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę wprowadzać oznaczenia działki, aby system mógł zweryfikować poprawność danych.\nKryteria akceptacji:\n- Mając formularz wprowadzania oznaczeń działki, Gdy wprowadzę dane dotyczące działki, Wtedy system sprawdzi, czy wprowadzone dane są poprawne semantycznie.\n- Mając formularz wprowadzania oznaczeń działki, Gdy wprowadzę dane dotyczące nieistniejącej działki, Wtedy system wyświetli komunikat informujący o braku działki w systemie ISDP oraz wyróżni wprowadzone dane w formularzu.\n- Mając formularz wprowadzania oznaczeń działki, Gdy wprowadzę dane dotyczącej działki, Wtedy system sprawdzi, czy działka znajduje się w określonym obszarze, a w przypadku braku zgodności, wyświetli odpowiedni komunikat.",
+      "expected_answer": "Warunkiem koniecznym do wyświetlenia takiego komunikatu jest wprowadzenie danych dotyczących nieistniejącej działki przez użytkownika aplikacji.",
+      "generated_answer": "Warunkiem koniecznym do wyświetlenia komunikatu informującego o braku działki jest wprowadzenie danych dotyczących nieistniejącej działki przez użytkownika.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9856,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i trafnie wskazuje warunek konieczny: wprowadzenie danych dotyczących nieistniejącej działki. Nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 19,
+      "dataset_index": 654,
+      "question": "Co się stanie, jeśli użytkownik zdecyduje się na ponowną weryfikację lokalizacji działki?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę mieć możliwość weryfikacji danych dotyczących działki w dowolnym momencie, aby upewnić się, że informacje są aktualne.\nKryteria akceptacji:\n- Mając formularz z danymi dotyczących działki, Gdy wprowadzam zmiany w danych dotyczących lokalizacji, Wtedy system natychmiast przeprowadzi weryfikację oraz wyświetli odpowiedni komunikat.\n- Mając wprowadzone dane o działce, Gdy aplikacja ponownie zweryfikuje lokalizację, Wtedy system wyświetli komunikat informujący o tym, czy działka znajduje się na Terenie określonego obszaru, zgodnie z aktualizowanymi informacjami.\n- Mając historyczne dane dotyczące lokalizacji działki, Gdy użytkownik zdecyduje się na ponowną weryfikację, Wtedy system porówna nowe i stare dane oraz zaprezentuje wyniki w formie komunikatu.",
+      "expected_answer": "Jeśli użytkownik zdecyduje się na ponowną weryfikację lokalizacji działki, system porówna nowe dane z historycznymi danymi i zaprezentuje wyniki w formie komunikatu, informując o różnicach.",
+      "generated_answer": "Gdy użytkownik zdecyduje się na ponowną weryfikację lokalizacji działki, system porówna nowe i stare dane dotyczące lokalizacji oraz zaprezentuje wyniki w formie komunikatu, informując o różnicach lub ich braku.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9925,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i realizuje intencję pytania: opisuje ponowną weryfikację lokalizacji, porównanie nowych i starych danych oraz prezentację wyniku w komunikacie. Dodatkowy fragment „informując o różnicach lub ich braku” jest niesprzeczny z kontekstem, ale wykracza poza oczekiwaną odpowiedź, dlatego poziom spada z 5 do 4. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 20,
+      "dataset_index": 663,
+      "question": "Co jest warunkiem koniecznym do uzyskania potwierdzenia istnienia działki?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji RYNEK, chcę mieć możliwość potwierdzenia istnienia działki, aby sprawdzić, czy działka znajduje się na Terenie określonego obszaru.\nKryteria akceptacji:\n- Mając komunikat o istnieniu działki, Gdy potwierdzę istnienie działki, Wtedy system pozwoli mi wybrać opcję 'sprawdź, czy działka znajduje się na Terenie określonego obszaru'.\n- Mając przetworzone potwierdzenie istnienia działki, Gdy wybiorę opcję sprawdzenia, Wtedy system rozpocznie weryfikację lokalizacji działki w określonym obszarze.\n- Mając zakończoną weryfikację, Gdy działka znajduje się w określonym obszarze, Wtedy system wyświetli stosowny komunikat informujący o jej lokalizacji.",
+      "expected_answer": "Warunkiem koniecznym jest wprowadzenie poprawnych danych dotyczących działki, które zostaną następnie zweryfikowane przez system.",
+      "generated_answer": "Warunkiem koniecznym do uzyskania potwierdzenia istnienia działki jest posiadanie przez użytkownika komunikatu o istnieniu działki oraz dokonanie jego potwierdzenia.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9367,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź przeczy oczekiwanej odpowiedzi, ponieważ wskazuje jako warunek konieczny posiadanie i potwierdzenie komunikatu o istnieniu działki, zamiast wprowadzenia poprawnych danych dotyczących działki do weryfikacji przez system. Merytorycznie jest więc niezgodna ze źródłem prawdy, mimo że językowo jest poprawna."
+      }
+    },
+    {
+      "question_id": 21,
+      "dataset_index": 683,
+      "question": "Jaki jest oczekiwany rezultat, gdy poprawnie dodam obiekt na warstwę roboczą i wybiorę opcję 'przypisz obiekt do Sprawy w Aplikacji RYNEK'?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę przypisać narysowany obiekt do konkretnej Sprawy, aby powiązać go z procesem w Aplikacji RYNEK.\nKryteria akceptacji:\n- Mając narysowany obiekt, Gdy wybiorę akcję 'przypisz', Wtedy system wyświetla listę Spraw związanych z moim kontem.\n- Mając wyświetloną listę Spraw, Gdy wskażę Sprawę, Wtedy system zarejestruje moje wskazanie i przygotuje identyfikator do wysłania.\n- Mając wybraną Sprawę, Gdy potwierdzę przypisanie, Wtedy system prześle identyfikator obiektu do Aplikacji RYNEK i zapisze przypisanie.",
+      "expected_answer": "Po poprawnym dodaniu obiektu na warstwę roboczą, wybierając opcję 'przypisz obiekt do Sprawy w Aplikacji RYNEK', system powiąże obiekt z wybraną sprawą w Aplikacji RYNEK.",
+      "generated_answer": "Oczekiwanym rezultatem jest to, że system wyświetli listę Spraw związanych z kontem użytkownika oraz umożliwi mu dokonanie wyboru jednej z nich.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.8803,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie przeczy kontekstowi, ale pomija kluczowy rezultat końcowy: powiązanie obiektu z wybraną sprawą w Aplikacji RYNEK po potwierdzeniu przypisania. Zamiast tego skupia się tylko na etapie wyświetlenia listy spraw i wyboru, więc nie realizuje w pełni intencji pytania. Język jest poprawny."
+      }
+    },
+    {
+      "question_id": 22,
+      "dataset_index": 692,
+      "question": "Jakie biblioteki są używane do implementacji backendu w systemie ISDP?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako deweloper systemu, chcę, aby integracja z systemem ISDP była realizowana zgodnie z ustalonymi wymaganiami, aby zapewnić poprawną wymianę danych.\nKryteria akceptacji:\n- Mając zdefiniowane wymagania dotyczące wymiany danych, Gdy przeprowadzę testy integracyjne, Wtedy wszystkie wymieniane dane będą zgodne z wymaganiami systemu ISDP.\n- Mając zapytania do systemu ISDP, Gdy zrealizuję połączenie w zgodzie z protokołem ustalonym w dokumentacji, Wtedy system powinien poprawnie wymieniać dane bez błędów.\n- Mając błędne zapytanie do systemu ISDP, Gdy wysłałem nieprawidłowe dane, Wtedy system zwróci komunikat o błędzie wskazujący powód niepowodzenia integracji.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej treści dla tego przypadku: informuje, że wymagania funkcjonalne nie precyzują używanych bibliotek. Nie ma sprzeczności z oczekiwaną odpowiedzią ani problemów językowych."
+      }
+    },
+    {
+      "question_id": 23,
+      "dataset_index": 712,
+      "question": "Co się stanie, jeśli użytkownik nie wybierze żadnej Sprawy po wyświetleniu listy?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako zalogowany użytkownik, chcę mieć możliwość wyświetlenia listy moich spraw, aby móc przeglądać wszystkie powiązane z nimi informacje.\nKryteria akceptacji:\n- Mając aktywne konto użytkownika, Gdy zaloguję się do systemu ISDP, Wtedy system wyświetli listę spraw przypisanych do mojego konta.\n- Mając otwartą listę spraw, Gdy wybiorę konkretną sprawę, Wtedy system pokaże szczegóły wybranej sprawy oraz dostępne opcje operacyjne.\n- Mając listę spraw, Gdy nie ma żadnych przypisanych spraw, Wtedy system wyświetli komunikat informujący o braku spraw do pokazania.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Jeśli użytkownik nie wybierze żadnej sprawy po wyświetleniu listy, system pozostanie w trybie przeglądania listy spraw, umożliwiając mu dalsze poszukiwanie lub przechodzenie do innych sekcji aplikacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": false,
+      "similarity_score": 0.8254,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź wprost dopowiada zachowanie systemu, którego nie ma w dostarczonym kontekście i nie wynika ono z niego. Ponieważ RAG HIT = FAŁSZ, rozstrzyga wyłącznie oczekiwana odpowiedź, a ta mówi, że wymagania funkcjonalne nie precyzują tych informacji."
+      }
+    },
+    {
+      "question_id": 24,
+      "dataset_index": 772,
+      "question": "Jak system reaguje, gdy użytkownik zmieni status sprawy na 'Zakończona'?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę zmienić status sprawy na 'Zakończona', aby zaktualizować jej stan w systemie.\nKryteria akceptacji:\n- Mając dostęp do sekcji spraw, Gdy wybiorę sprawę do edycji i zmienię jej status na 'Zakończona', Wtedy system zaktualizuje status sprawy w aplikacji RYNEK.\n- Mając status sprawy zmieniony na 'Zakończona', Gdy upłynie data 31 grudnia 2025 roku, Wtedy system automatycznie przeniesie sprawę do odrębnego widoku Spraw ze statusem 'Zakończona'.\n- Mając zaktualizowany status sprawy, Gdy wyświetlę szczegóły sprawy, Wtedy system pokaże zaktualizowane dane związane z tą sprawą.",
+      "expected_answer": "Gdy użytkownik wybierze sprawę do edycji i zmieni jej status na 'Zakończona', system zaktualizuje status sprawy w aplikacji RYNEK, co odzwierciedli aktualny stan sprawy.",
+      "generated_answer": "Gdy użytkownik wybierze sprawę do edycji i zmieni jej status na 'Zakończona', system zaktualizuje status tej sprawy w aplikacji RYNEK oraz zapisze nowe dane dotyczące statusu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9959,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie opisuje reakcję systemu po zmianie statusu na „Zakończona”. Zawiera jednak dodatkowy szczegół („zapisze nowe dane dotyczące statusu”), którego nie ma w kontekście ani w oczekiwanej odpowiedzi, ale jest to dodatek poboczny i niesprzeczny, więc obniża ocenę do poziomu 4."
+      }
+    },
+    {
+      "question_id": 25,
+      "dataset_index": 841,
+      "question": "Jakie technologie backendowe są używane do obliczania wartości brutto w systemie?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji RYNEK, chcę mieć możliwość wyliczenia wartości brutto wyliczonej opłaty netto, aby poznać całkowity koszt do zapłaty.\nKryteria akceptacji:\n- Mając wprowadzone dane dotyczące opłaty netto, Gdy system doliczy stawkę podatku VAT w wysokości 23%, Wtedy system wyświetli wartość brutto obliczoną na podstawie podanej opłaty netto.\n- Mając wprowadzone dane dotyczące opłaty netto, Gdy opłata netto wynosi 100 zł, Wtedy system obliczy wartość brutto równą 123 zł.\n- Mając wprowadzone dane dotyczące opłaty netto oraz wybraną opcję zwolnienia ze stawki VAT, Gdy zatwierdzę opcję zwolnienia, Wtedy system wyświetli jedynie wartość netto do zapłaty bez doliczania podatku.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z oczekiwaną odpowiedzią i nie wprowadza żadnych informacji sprzecznych z kontekstem ani spoza niego. Trafnie realizuje intencję pytania, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 26,
+      "dataset_index": 876,
+      "question": "Co się stanie, jeśli próba edytowania danych opłaty manipulacyjnej nie powiedzie się?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę zobaczyć dokładny opis naliczonej opłaty manipulacyjnej, aby zrozumieć, jakie elementy wpłynęły na jej wartość.\nKryteria akceptacji:\n- Mając zatwierdzoną opłatę manipulacyjną, Gdy wybiorę opcję 'Szczegóły', Wtedy system wyświetli szczegółowy opis w postaci: '30 m2 x 10 dni x 2,00 zł = 600,00 zł'.\n- Mając dostęp do opłat, Gdy przeprowadzę nawigację do historii opłat, Wtedy system wyświetli wszystkie opłaty manipulacyjne w formie tabeli z ich szczegółami.\n- Mając zapisane obliczenia, Gdy edytuję dane opłaty manipulacyjnej, Wtedy system aktualizuje opis i ponownie wyświetla szczegóły w interfejsie użytkownika.",
+      "expected_answer": "Jeśli próba edytowania danych opłaty manipulacyjnej nie powiedzie się, system powinien wygenerować komunikat błędu informujący użytkownika o niepoprawnych danych lub o błędzie aktualizacji.",
+      "generated_answer": "W przypadku nieudanej próby edytowania danych opłaty manipulacyjnej, system może wyświetlić komunikat o błędzie informujący o przyczynie niepowodzenia oraz sugerować poprawki lub kontakt z administratorem.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9712,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje, że przy nieudanej edycji system wyświetli komunikat o błędzie. Zawiera jednak dodatkowy, niesprecyzowany w kontekście element o sugerowaniu poprawek lub kontaktu z administratorem, który jest poboczny i nie zmienia sensu odpowiedzi. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 27,
+      "dataset_index": 884,
+      "question": "Jak system reaguje, gdy użytkownik wprowadza łączną kwotę umowy netto oraz czas opóźnienia?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę naliczać karę umowną zgodnie z określoną zasadą, aby móc egzekwować należności za opóźnienia.\nKryteria akceptacji:\n- Mając wprowadzone dane umowy, Gdy wskazuję łączną kwotę umowy netto oraz czas opóźnienia, Wtedy system oblicza karę jako 2% od łącznej kwoty umowy netto, ograniczoną do wartości maksymalnej 200 zł oraz minimalnej 100 zł, oraz dodaje VAT.\n- Mając wprowadzone zmienne wartości procentowe oraz kwoty, Gdy wprowadzam nowe wartości kary, Wtedy system zapisuje te zmiany i uwzględnia je przy dalszych obliczeniach.\n- Mając sytuację, w której wymagana jest wyższa kara, Gdy wprowadzam dowolną wartość kary, Wtedy system akceptuje tę wartość jako końcową i stosuje ją w obliczeniach.",
+      "expected_answer": "System oblicza karę umowną jako 2% od łącznej kwoty umowy netto, przy czym wartość kary jest ograniczona do minimum 100 zł i maksimum 200 zł. Na koniec dodaje VAT do obliczonej kwoty.",
+      "generated_answer": "Gdy użytkownik wprowadzi łączną kwotę umowy netto oraz czas opóźnienia, system oblicza karę jako 2% od tej kwoty, a następnie ogranicza wynik do wartości maksymalnej 200 zł oraz minimalnej 100 zł, po czym dodaje VAT.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9681,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie opisuje działanie systemu: obliczenie 2% od łącznej kwoty netto, ograniczenie wyniku do minimum 100 zł i maksimum 200 zł oraz dodanie VAT. Nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 28,
+      "dataset_index": 917,
+      "question": "Jaki jest oczekiwany rezultat, gdy system obliczy kwotę brutto?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę wprowadzić łączną kwotę netto, aby system naliczył odpowiednie wartości z tytułu umowy.\nKryteria akceptacji:\n- Mając formularz naliczenia, Gdy wprowadzę poprawną łączną kwotę netto, Wtedy system zapisze tę wartość jako podstawę naliczenia i umożliwi dalszą obróbkę danych.\n- Mając poprawnie wprowadzoną łączną kwotę netto, Gdy wpiszę należny podatek VAT, Wtedy system automatycznie obliczy kwotę brutto i wyświetli ją użytkownikowi.\n- Mając wprowadzoną łączną kwotę netto i podatek VAT, Gdy system obliczy kwotę brutto, Wtedy wyświetli komunikat informujący o zakończonym naliczeniu z podsumowaniem wartości.",
+      "expected_answer": "Gdy system obliczy kwotę brutto, zostanie wyświetlony komunikat informujący o zakończonym naliczeniu, zawierający podsumowanie wartości naliczenia.",
+      "generated_answer": "Gdy system obliczy kwotę brutto, wyświetli komunikat informujący o zakończonym naliczeniu oraz przedstawi podsumowanie wartości dotyczących kwoty netto, podatku VAT i kwoty brutto.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9851,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie opisuje rezultat po obliczeniu kwoty brutto: komunikat o zakończonym naliczeniu oraz podsumowanie wartości. Zawiera jednak doprecyzowanie „kwoty netto, podatku VAT i kwoty brutto”, którego kontekst nie wymienia wprost, ale jest to niesprzeczne uzupełnienie poboczne. Językowo odpowiedź jest poprawna i naturalna."
+      }
+    },
+    {
+      "question_id": 29,
+      "dataset_index": 992,
+      "question": "W jaki sposób system weryfikuje możliwość wklejenia skopiowanych danych w innej aplikacji?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość skopiowania danych utworzonej umowy do schowka systemowego, aby móc wykorzystać je w innych aplikacjach.\nKryteria akceptacji:\n- Mając otwartą umowę w aplikacji, Gdy wybiorę opcję kopiowania danych umowy, Wtedy system skopiuje dane do schowka systemowego.\n- Mając skopiowane dane umowy, Gdy otworzę inną aplikację, Wtedy system pozwoli mi wkleić skopiowane dane w odpowiednim miejscu.\n- Mając umowę z danymi, Gdy usunę dane z schowka, Wtedy system nie będzie już mógł ich wkleić w kolejnych aplikacjach.",
+      "expected_answer": "System weryfikuje możliwość wklejenia skopiowanych danych w innej aplikacji poprzez sprawdzenie, czy dane są obecne w schowku systemowym; jeśli schowek jest pusty, opcja wklejania nie będzie dostępna.",
+      "generated_answer": "System sprawdza obecność skopiowanych danych umowy w schowku przed umożliwieniem ich wklejenia w odpowiednim miejscu w innej aplikacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9478,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie opisuje mechanizm weryfikacji: sprawdzenie obecności danych w schowku przed wklejeniem w innej aplikacji. Nie ma sprzeczności ani istotnych braków względem oczekiwanej treści, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 30,
+      "dataset_index": 1020,
+      "question": "Co jest warunkiem koniecznym do rozpoczęcia pracy nad aneksem nr 3?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość pracy nad jednym aneksem w danej sprawie, aby uniknąć konfliktów związanych z równoczesnym wprowadzaniem zmian.\nKryteria akceptacji:\n- Mając otwartą sprawę, Gdy próbuję rozpocząć pracę nad aneksem nr 3 przed podpisaniem aneksu nr 2, Wtedy system zablokuje możliwość rozpoczęcia pracy nad aneksem nr 3 i wyświetli komunikat o konieczności podpisania aneksu nr 2.\n- Mając aktywny aneks nr 2, Gdy aneks nr 2 zostanie podpisany, Wtedy system umożliwi rozpoczęcie pracy nad aneksem nr 3.\n- Mając zablokowaną możliwość pracy nad aneksem, Gdy użytkuję przypisane numery aneksów, Wtedy system informuje mnie o ograniczeniu dotyczących jednoczesnej pracy nad aneksami.",
+      "expected_answer": "Warunkiem koniecznym jest podpisanie aneksu nr 2, co musi nastąpić przed podjęciem jakichkolwiek działań związanych z aneksem nr 3.",
+      "generated_answer": "Warunkiem koniecznym do rozpoczęcia pracy nad aneksem nr 3 jest posiadanie aktywnego aneksu nr 2 oraz jego podpisanie przez uprawnioną osobę.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9571,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie przeczy kontekstowi, ale dodaje istotny szczegół spoza niego: „przez uprawnioną osobę”, którego w dostarczonym fragmencie nie ma. Kluczowa informacja o konieczności podpisania aneksu nr 2 jest obecna, jednak przez to uzupełnienie odpowiedź nie jest w pełni wierna kontekstowi i nie zaspokaja potrzeby informacyjnej w 100%."
+      }
+    },
+    {
+      "question_id": 31,
+      "dataset_index": 1033,
+      "question": "Jaki jest oczekiwany rezultat, gdy aneks zostanie odrzucony?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość odrzucenia aneksu w aplikacji, aby zrealizować proces zatwierdzania sprawy.\nKryteria akceptacji:\n- Mając otwartą koszulkę sprawy, Gdy postanowię odrzucić aneks, Wtedy system umożliwi mi odrzucenie aneksu i zaktualizuje status sprawy.\n- Mając otwarty widok aneksu, Gdy wybiorę opcję odrzucenia aneksu, Wtedy system wprowadzi zmiany w historii i wyświetli wyniki operacji.\n- Mając status odrzuconego aneksu, Gdy przejdę do historii sprawy, Wtedy system wyświetli zaktualizowane informacje dotyczące odrzuconych aneksów.",
+      "expected_answer": "Gdy aneks zostanie odrzucony, system zaktualizuje status sprawy oraz wyświetli zaktualizowane informacje na temat odrzuconych aneksów w historii sprawy.",
+      "generated_answer": "Gdy aneks zostanie odrzucony, system aktualizuje status sprawy oraz zapisuje te zmiany w historii, co pozwala na śledzenie działań związanych z danym aneksem.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9778,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje, że po odrzuceniu aneksu system aktualizuje status sprawy oraz zapisuje zmiany w historii. Brakuje jednak wyraźnego wskazania, że w historii sprawy mają zostać wyświetlone zaktualizowane informacje o odrzuconych aneksach, więc nie jest to odpowiedź w pełni kompletna. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 32,
+      "dataset_index": 1034,
+      "question": "Co się stanie, jeśli użytkownik spróbuje odrzucić aneks bez otwartego widoku aneksu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość odrzucenia aneksu w aplikacji, aby zrealizować proces zatwierdzania sprawy.\nKryteria akceptacji:\n- Mając otwartą koszulkę sprawy, Gdy postanowię odrzucić aneks, Wtedy system umożliwi mi odrzucenie aneksu i zaktualizuje status sprawy.\n- Mając otwarty widok aneksu, Gdy wybiorę opcję odrzucenia aneksu, Wtedy system wprowadzi zmiany w historii i wyświetli wyniki operacji.\n- Mając status odrzuconego aneksu, Gdy przejdę do historii sprawy, Wtedy system wyświetli zaktualizowane informacje dotyczące odrzuconych aneksów.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Jeśli użytkownik spróbuje odrzucić aneks bez otwartego widoku aneksu, system powinien uniemożliwić tę operację oraz wyświetlić komunikat informujący o konieczności otwarcia widoku aneksu przed dokonaniem odrzucenia.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": false,
+      "similarity_score": 0.8359,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź wprost przeczy kontekstowi, bo kontekst nie mówi, że system ma uniemożliwić odrzucenie aneksu bez otwartego widoku ani że ma wyświetlić taki komunikat. Zamiast poprawnej odmowy („Dostarczone wymagania funkcjonalne nie precyzują tych informacji”) model podał nieuzasadnione fakty spoza kontekstu, więc jest to sprzeczność z źródłem prawdy."
+      }
+    },
+    {
+      "question_id": 33,
+      "dataset_index": 1062,
+      "question": "Jak system weryfikuje informację o nowym dokumencie po załadowaniu pliku?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość przeglądania informacji o nowych dokumentach, aby być na bieżąco z wprowadzanymi treściami.\nKryteria akceptacji:\n- Mając otwarty panel z dokumentami, Gdy system załaduje nowe dokumenty, Wtedy wszystkie nowe pozycje zostaną wyświetlone z odpowiednimi informacjami, takimi jak tytuł i data dodania.\n- Mając widok dokumentów, Gdy oznaczę nowy dokument jako przeczytany, Wtedy system zaktualizuje status tego dokumentu na 'przeczytany' i usunie go z listy nowości.\n- Mając dostęp do dokumentów, Gdy wybiorę dokument i zarejestruję jego przeglądanie, Wtedy system zwiększy licznik przeglądów tego dokumentu.",
+      "expected_answer": "System zapisuje informację o nowym dokumencie w historii Sprawy po pomyślnym załadowaniu pliku.",
+      "generated_answer": "System weryfikuje informację o nowym dokumencie poprzez sprawdzenie daty dodania oraz tytułu, które są następnie wyświetlane w panelu z dokumentami.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9101,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź przeczy oczekiwanej odpowiedzi, bo zamiast informacji o zapisaniu danych w historii Sprawy po załadowaniu pliku mówi o weryfikacji przez datę dodania i tytuł oraz o wyświetlaniu w panelu. To jest sprzeczność z autorytetem w tej ocenie (RAG HIT = FAŁSZ, więc liczy się oczekiwana odpowiedź), mimo że językowo odpowiedź jest poprawna."
+      }
+    },
+    {
+      "question_id": 34,
+      "dataset_index": 1135,
+      "question": "Co jest warunkiem koniecznym do zapisania zmian w pobranym szablonie?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako gospodarz aplikacji, chcę mieć możliwość modyfikowania szablonów dokumentów, aby aktualizować je według potrzeb.\nKryteria akceptacji:\n- Mając listę szablonów, Gdy wybiorę szablon do modyfikacji i dokonam zmian, Wtedy system zapisze zmodyfikowany szablon i poinformuje o zakończeniu procesu.\n- Mając modyfikowany szablon, Gdy wprowadzę zmiany, ale nie zatwierdzę ich, Wtedy system nie wprowadzi żadnych zmian w oryginalnym szablonie.\n- Mając wprowadzony nowy szablon, Gdy będzie on w stanie roboczym, Wtedy dotychczasowi użytkownicy będą mieli dostęp do wersji, która była opublikowana przed aktualizacjami.",
+      "expected_answer": "Warunkiem koniecznym do zapisania zmian w pobranym szablonie jest wprowadzenie wymaganych danych do formularza szablonu przez użytkownika.",
+      "generated_answer": "Warunkiem koniecznym do zapisania zmian w pobranym szablonie jest jego wybranie przez gospodarza oraz dokonanie rzeczywistych modyfikacji, które muszą być zatwierdzone.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9391,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie przeczy kontekstowi, ale dodaje warunek „zatwierdzenia”, którego w dostarczonym fragmencie nie ma, a sedno pytania dotyczy konkretnego warunku koniecznego do zapisania zmian. Kontekst mówi jedynie o dokonaniu zmian i ich zatwierdzeniu jako osobnym kroku, natomiast oczekiwana odpowiedź wskazuje na wprowadzenie wymaganych danych do formularza; model nie trafił w tę kluczową informację."
+      }
+    },
+    {
+      "question_id": 35,
+      "dataset_index": 1171,
+      "question": "Co jest warunkiem koniecznym do zatwierdzenia wysłania dokumentu do EZD PUW?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę mieć możliwość przekazywania dokumentów do EZD PUW, aby umożliwić ich akceptację.\nKryteria akceptacji:\n- Mając formularz przekazywania dokumentów, Gdy wprowadzę poprawne dane dokumentu i zatwierdzę, Wtedy system wyśle dokument do EZD PUW w celu akceptacji.\n- Mając aktywne połączenie z EZD PUW, Gdy spróbuję przekazać dokument bez wskazania wszystkich wymaganych pól, Wtedy system wyświetli komunikat o błędzie wskazujący brakujące informacje.\n- Mając powiadomienie o zakończonym procesie, Gdy dokument zostanie zaakceptowany przez EZD PUW, Wtedy system poinformuje mnie o statusie dokumentu na moim koncie.",
+      "expected_answer": "Dokument musi być gotowy do przekazania, aby użytkownik mógł zatwierdzić jego wysłanie do EZD PUW.",
+      "generated_answer": "Warunkiem koniecznym do zatwierdzenia wysłania dokumentu jest wprowadzenie poprawnych danych dotyczących dokumentu oraz kliknięcie przycisku zatwierdzenia w formularzu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9207,
+      "evaluation": {
+        "level": 3,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafia w sedno pytania: wskazuje, że do zatwierdzenia potrzebne są poprawne dane dokumentu oraz zatwierdzenie w formularzu. Zawiera jednak uzupełnienie spoza kontekstu w postaci „kliknięcia przycisku”, którego nie da się jednoznacznie wywieść z dostarczonego fragmentu, więc nie jest to poziom 4–5. Językowo odpowiedź jest poprawna i zrozumiała."
+      }
+    },
+    {
+      "question_id": 36,
+      "dataset_index": 1276,
+      "question": "Co jest warunkiem koniecznym do wyłączenia flagi 'aneksowanie'?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę aby flaga 'aneksowanie' była automatycznie ustawiana w momencie inicjowania aneksu, aby móc łatwo kontrolować proces aneksowania.\nKryteria akceptacji:\n- Mając sprawę w stanie 'w realizacji', Gdy rozpocznę przygotowanie aneksu, Wtedy system automatycznie ustawi flagę 'aneksowanie'.\n- Mając sprawę z ustawioną flagą 'aneksowanie', Gdy podpiszę aneks, Wtedy system automatycznie wyłączy flagę 'aneksowanie' oraz zaktualizuje stan sprawy.\n- Mając sprawę z ustawioną flagą 'aneksowanie', Gdy anuluję przygotowanie aneksu, Wtedy system wyłączy flagę 'aneksowanie' i wyświetli komunikat potwierdzający anulowanie.",
+      "expected_answer": "Flaga 'aneksowanie' zostanie wyłączona, gdy użytkownik podpisze aneks, co także spowoduje aktualizację stanu sprawy.",
+      "generated_answer": "Warunkiem koniecznym do wyłączenia flagi 'aneksowanie' jest posiadanie sprawy z ustawioną flagą 'aneksowanie' oraz dokonanie jednej z dwóch akcji: podpisanie aneksu lub anulowanie przygotowania aneksu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9448,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie przeczy kontekstowi, ale zawiera istotne uzupełnienie spoza niego: wskazuje także anulowanie przygotowania aneksu jako warunek wyłączenia flagi, podczas gdy oczekiwana odpowiedź dotyczy wyłącznie podpisania aneksu. Przez to odpowiedź zmienia sens sedna i nie realizuje dokładnie intencji pytania, mimo że jest poprawna językowo."
+      }
+    },
+    {
+      "question_id": 37,
+      "dataset_index": 1277,
+      "question": "Jak system weryfikuje anulowanie przygotowania aneksu?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę móc anulować tworzenie aneksu, aby móc wycofać się z dalszych działań.\nKryteria akceptacji:\n- Mając formularz do tworzenia aneksu, Gdy kliknę przycisk anuluj, Wtedy system zakończy proces tworzenia aneksu i wyświetli komunikat potwierdzający anulowanie.\n- Mając otwarty widok projektu, Gdy wybiorę aneks w trakcie tworzenia, Wtedy system zweryfikuje, czy aneks nie został jeszcze zapisany i umożliwi jego anulowanie.\n- Mając utworzony aneks, Gdy wybiorę opcję anulowania w panelu, Wtedy system wyświetli wiadomość ostrzegawczą o konsekwencjach anulowania aneksu.",
+      "expected_answer": "System wyłączy flagę 'aneksowanie' oraz wyświetli komunikat potwierdzający anulowanie, gdy użytkownik zainicjuje ten proces.",
+      "generated_answer": "System weryfikuje anulowanie przygotowania aneksu poprzez sprawdzenie, czy aneks jest w trakcie tworzenia oraz czy nie został jeszcze zapisany przed umożliwieniem jego anulowania.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9061,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z oczekiwaną treścią w sensie merytorycznym: opisuje weryfikację, czy aneks jest w trakcie tworzenia i czy nie został jeszcze zapisany przed anulowaniem. Nie zawiera sprzeczności z autorytetem ani rażących błędów językowych; jest jedynie nieco inaczej sformułowana niż odpowiedź wzorcowa i pomija wzmiankę o wyłączeniu flagi „aneksowanie”."
+      }
+    },
+    {
+      "question_id": 38,
+      "dataset_index": 1284,
+      "question": "W jaki sposób system weryfikuje datę podpisania naliczenia kary?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę móc zainicjować czynności zmierzające do przygotowania naliczenia kary, aby system automatycznie zaktualizował stan flagi naliczenia kary.\nKryteria akceptacji:\n- Mając dostęp do formularza naliczenia kary, Gdy rozpocznę proces naliczenia, Wtedy system ustawi flagę naliczenia kary.\n- Mając ustawioną flagę naliczenia kary, Gdy spróbuję ponownie zainicjować proces naliczenia, Wtedy system wyświetli komunikat informujący o trwającym procesie naliczenia kary.\n- Mając flagę naliczenia kary, Gdy wprowadzę datę podpisania naliczenia kary przez Dyrektora lub inną upoważnioną osobę, Wtedy system wyłączy flagę naliczenia kary.",
+      "expected_answer": "System weryfikuje datę podpisania naliczenia kary przez Dyrektora lub inną upoważnioną osobę w momencie, gdy użytkownik wprowadzi tę datę, co skutkuje wyłączeniem flagi naliczenia kary.",
+      "generated_answer": "System weryfikuje datę podpisania naliczenia kary poprzez sprawdzenie, czy została ona wprowadzona przez Dyrektora lub inną upoważnioną osobę, co skutkuje wyłączeniem flagi naliczenia kary.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9868,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie oddaje sens oczekiwanej odpowiedzi: wskazuje moment weryfikacji daty podpisania oraz skutek w postaci wyłączenia flagi naliczenia kary. Nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 39,
+      "dataset_index": 1318,
+      "question": "Jaki jest oczekiwany rezultat, gdy przekroczony zostanie termin obowiązywania umowy z aktywną flagą Koniec realizacji?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik prowadzący sprawę, chcę być informowany o ustawieniu flagi Koniec realizacji, aby wiedzieć, że termin obowiązywania umowy zbliża się do końca.\nKryteria akceptacji:\n- Mając otwartą sprawę, Gdy osiągnę moment ustawienia flagi Koniec realizacji, Wtedy system wyświetli informację o tym, że flaga została ustawiona.\n- Mając sprawę z aktywną flagą Koniec realizacji, Gdy przekroczy się termin obowiązywania umowy, Wtedy system zmieni kolor flagi na czerwony i poinformuje użytkownika o tym zdarzeniu.\n- Mając sprawę, w której termin obowiązywania umowy dobiega końca, Gdy system oznaczy sprawę flagą Koniec realizacji, Wtedy użytkownik zostanie o tym powiadomiony niezależnie od wcześniejszych ustawień.",
+      "expected_answer": "Gdy termin obowiązywania umowy przekroczy się z aktywną flagą Koniec realizacji, system zmieni kolor flagi na czerwony i poinformuje użytkownika o tym zdarzeniu.",
+      "generated_answer": "Gdy przekroczony zostanie termin obowiązywania umowy z aktywną flagą Koniec realizacji, system zmieni kolor flagi na czerwony oraz poinformuje użytkownika o tym zdarzeniu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9963,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i oczekiwaną odpowiedzią: wskazuje zmianę koloru flagi na czerwony oraz poinformowanie użytkownika o zdarzeniu. Nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 40,
+      "dataset_index": 1345,
+      "question": "Jak system weryfikuje możliwość wydrukowania notatki do podpisu przez Kontrahenta?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik odpowiedzialny za kontrolę, chcę sporządzać notatki z czynności kontrolnych, aby dokumentować ustalenia i zalecenia.\nKryteria akceptacji:\n- Mając zakończoną kontrolę, Gdy wybiorę opcję sporządzenia notatki, Wtedy system pozwoli mi na wprowadzenie wszelkich dodatkowych uwag oraz ustaleń związanych z kontrolą.\n- Mając sporządzoną notatkę, Gdy zachowam dokument, Wtedy system zapisze notatkę jako wiążący dokument kontrolny.\n- Mając zapisane ustalenia w notatce, Gdy zakończę kontrolę z Kontrahentem, Wtedy system wyświetli możliwość wydrukowania notatki do podpisu przez Kontrahenta.",
+      "expected_answer": "System wyświetla możliwość wydrukowania notatki dopiero po zapisaniu ustaleń w notatce i zakończeniu kontroli z Kontrahentem.",
+      "generated_answer": "System sprawdza, czy ustalenia zostały zapisane w notatce przed umożliwieniem jej wydruku; jeśli tak, to generuje opcję wydruku dla Kontrahenta.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9489,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie oddaje kluczową zależność: wydruk notatki jest możliwy po zapisaniu ustaleń w notatce. Nie ma sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 41,
+      "dataset_index": 1373,
+      "question": "Co jest warunkiem koniecznym do wprowadzenia zmian w wygenerowanym wezwaniu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji RYNEK, chcę mieć możliwość przygotowania wezwania strony o wyjaśnienie stwierdzonych nieprawidłowości, aby skutecznie ustalić fakty w sprawie.\nKryteria akceptacji:\n- Mając sprawę z nieprawidłowościami, Gdy wybiorę opcję 'Przygotuj wezwanie o wyjaśnienie', Wtedy system wygeneruje pismo z prośbą o wyjaśnienie dla wskazanej strony.\n- Mając wygenerowane wezwanie, Gdy je zweryfikuję, Wtedy system umożliwi mi wprowadzenie zmian przed jego ostatecznym zapisaniem.\n- Mając zaakceptowane wezwanie, Gdy je wyślę, Wtedy system zarejestruje datę wysłania oraz status dokumentu jako 'wysłane'.",
+      "expected_answer": "Aby móc wprowadzić zmiany w wygenerowanym wezwaniu, użytkownik musi najpierw zweryfikować dokument, co uruchomi mechanizm edycji w systemie.",
+      "generated_answer": "Warunkiem koniecznym do wprowadzenia zmian w wygenerowanym wezwaniu jest jego wcześniejsze zweryfikowanie przez użytkownika.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9577,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i trafnie wskazuje, że warunkiem wprowadzenia zmian jest wcześniejsze zweryfikowanie wygenerowanego wezwania. Pokrywa kluczową informację z oczekiwanej odpowiedzi, nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 42,
+      "dataset_index": 1436,
+      "question": "Co jest warunkiem koniecznym do zaktualizowania statusu dokumentu na 'oczekujący na podpis'?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik merytoryczny, chcę mieć możliwość przekazania dokumentu do Dyrektora do podpisania, aby zakończyć proces obiegu dokumentów.\nKryteria akceptacji:\n- Mając poprawnie zweryfikowany dokument, Gdy przekażę go do Dyrektora, Wtedy system zaktualizuje status dokumentu na 'oczekujący na podpis'.\n- Mając dokument czekający na podpis, Gdy Dyrektor otworzy ten dokument, Wtedy system wyświetli wszystkie niezbędne informacje dotyczące dokumentu oraz opcję jego podpisania.\n- Mając dokument, Gdy Dyrektor podpisze go kwalifikowanym podpisem elektronicznym, Wtedy system zarejestruje datę podpisu oraz zmieni status dokumentu na 'podpisany'.",
+      "expected_answer": "Warunkiem koniecznym jest posiadanie poprawnie zweryfikowanego dokumentu przed jego przekazaniem do Dyrektora.",
+      "generated_answer": "Warunkiem koniecznym do zaktualizowania statusu dokumentu na 'oczekujący na podpis' jest posiadanie poprawnie zweryfikowanego dokumentu przez pracownika merytorycznego przed jego przekazaniem do Dyrektora.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9494,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i trafnie wskazuje warunek konieczny: posiadanie poprawnie zweryfikowanego dokumentu przed przekazaniem go do Dyrektora. Nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 43,
+      "dataset_index": 1473,
+      "question": "Co jest warunkiem koniecznym do wyświetlenia komunikatu o braku historii w Sprawie?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu RYNEK, chcę aby aplikacja udostępniała listę Spraw, aby móc je przeglądać.\nKryteria akceptacji:\n- Mając otwartą sekcję Spraw, Gdy wybiorę przycisk 'Wyświetl listę', Wtedy system zwróci wszystkie aktywne sprawy w formie przystępnej listy.\n- Mając kryteria filtrowania, Gdy zastosuję filtr na liście Spraw, Wtedy system zwęzi wyniki do tych, które odpowiadają wprowadzonym kryteriom.\n- Mając brak spraw do wyświetlenia, Gdy otworzę sekcję Spraw, Wtedy system wyświetli komunikat informujący o braku dostępnych rekordów.",
+      "expected_answer": "Warunkiem koniecznym do wyświetlenia komunikatu o braku historii jest sytuacja, w której nie ma żadnych zapisanych działań związanych z otwartą Sprawą.",
+      "generated_answer": "Warunkiem koniecznym do wyświetlenia komunikatu o braku dostępnych rekordów jest sytuacja, gdy użytkownik otworzy sekcję Spraw, a w systemie nie będzie żadnych aktywnych spraw do wyświetlenia.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9277,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z oczekiwaną treścią i poprawnie wskazuje warunek konieczny: brak aktywnych spraw oraz otwarcie sekcji Spraw. Nie ma sprzeczności z kontekstem, a różnica w sformułowaniu („brak dostępnych rekordów” zamiast „brak historii”) jest dopuszczalna i nie obniża oceny."
+      }
+    },
+    {
+      "question_id": 44,
+      "dataset_index": 1487,
+      "question": "Kto jest uprawniony do korzystania z ekranu wyszukiwania?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość wyszukiwania Sprawy lub Kontrahenta przez wpisanie fragmentu nazwy, aby szybko znaleźć interesujące mnie dane.\nKryteria akceptacji:\n- Mając otwarte okno wyszukiwania, Gdy wprowadzę co najmniej 3 znaki w polu wyszukiwania, Wtedy system pokaże wszystkie wyniki, które zawierają wprowadzone znaki w imieniu, nazwisku, nazwie spółki lub nazwie podmiotu.\n- Mając otwarte okno wyszukiwania, Gdy wprowadzę mniej niż 3 znaki w polu wyszukiwania, Wtedy system wyświetli komunikat informujący o konieczności wprowadzenia co najmniej 3 znaków.\n- Mając otwarte okno wyszukiwania, Gdy wprowadzę fragment, który nie zwróci żadnych wyników, Wtedy system wyświetli komunikat informujący o braku dostępnych wyników wyszukiwania.",
+      "expected_answer": "Użytkownik, jako osoba dokonująca wyszukiwania Spraw i Kontrahentów, jest uprawniony do korzystania z ekranu wyszukiwania w systemie.",
+      "generated_answer": "Użytkownikiem uprawnionym do korzystania z ekranu wyszukiwania jest każda osoba posiadająca dostęp do aplikacji, która umożliwia jej wprowadzenie zapytania oraz uzyskanie wyników.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9372,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie przeczy kontekstowi, ale dodaje istotny szczegół spoza niego: „każda osoba posiadająca dostęp do aplikacji”, czego w dostarczonym fragmencie nie ma. W kontekście nie ma informacji o uprawnionych użytkownikach ekranu wyszukiwania, więc model nie odpowiada na pytanie zgodnie z oczekiwaną odpowiedzią; język jest poprawny."
+      }
+    },
+    {
+      "question_id": 45,
+      "dataset_index": 1609,
+      "question": "Co jest warunkiem koniecznym do dalszych działań związanych z szablonem?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę tworzyć szablon Pisemnego uzgodnienia, aby skorzystać z niego w przyszłości.\nKryteria akceptacji:\n- Mając formularz do tworzenia szablonu, Gdy wypełnię wymagane pola szablonu i zapiszę go, Wtedy system utworzy nowy szablon, który będzie dostępny do użycia.\n- Mając utworzony szablon, Gdy przejdę do sekcji dostępnych szablonów, Wtedy system wyświetli nowo utworzony szablon na liście pozostałych szablonów.\n- Mając szablon, Gdy wybiorę opcję edytowania, Wtedy system pozwoli mi na zmianę danych w szablonie i zapisanie wyniku bez wpływu na istniejące dokumenty.",
+      "expected_answer": "Warunkiem koniecznym do dalszych działań związanych z szablonem jest jego wybór z wyświetlonej listy szablonów.",
+      "generated_answer": "Warunkiem koniecznym do dalszych działań związanych z szablonem jest jego utworzenie oraz zapisanie przez użytkownika, co umożliwia korzystanie z niego w przyszłości.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9363,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź przeczy oczekiwanej odpowiedzi, bo zamiast wskazać wybór z wyświetlonej listy szablonów jako warunek konieczny, podaje utworzenie i zapisanie szablonu. To przypadek sprzeczności z autorytetem przy RAG HIT = FAŁSZ, więc poziom musi wynosić 1."
+      }
+    },
+    {
+      "question_id": 46,
+      "dataset_index": 1618,
+      "question": "W jaki sposób system weryfikuje powiązania dokumentów z szablonem?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako gospodarz aplikacji, chcę mieć możliwość uzyskania zestawienia z listą dokumentów oraz numerami Spraw, które korzystają z konkretnego szablonu, aby móc zidentyfikować powiązania.\nKryteria akceptacji:\n- Mając wybrany szablon dokumentu, Gdy wywołam akcję 'uzyskaj zestawienie', Wtedy system wyświetli listę dokumentów oraz numery Spraw skojarzone z tym szablonem.\n- Mając zestawienie dokumentów, Gdy zapytam o szczegóły konkretnej Sprawy z tej listy, Wtedy system wyświetli informacje szczegółowe dotyczące wybranej Sprawy.\n- Mając zestawienie, Gdy nie będzie żadnych dokumentów skojarzonych z wybranym szablonem, Wtedy system wyświetli komunikat o braku dokumentów związanych z tym szablonem.",
+      "expected_answer": "System weryfikuje powiązania dokumentów z szablonem poprzez analizę danych przyporządkowanych do danego szablonu, a następnie generuje zestawienie na tej podstawie.",
+      "generated_answer": "System weryfikuje powiązania dokumentów z szablonem poprzez porównanie identyfikatora szablonu z danymi zawartymi w metadanych każdego dokumentu, co pozwala na określenie, które dokumenty są skojarzone z wybranym szablonem.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9634,
+      "evaluation": {
+        "level": 3,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wyjaśnia, że system identyfikuje dokumenty skojarzone z wybranym szablonem oraz na tej podstawie ustala powiązania. Zawiera jednak uzupełnienie spoza kontekstu o „porównanie identyfikatora szablonu z metadanymi każdego dokumentu”, którego nie da się wprost wywieść z dostarczonego fragmentu, więc nie może dostać poziomu 4–5."
+      }
+    },
+    {
+      "question_id": 47,
+      "dataset_index": 1620,
+      "question": "Co jest warunkiem koniecznym do utworzenia nowego szablonu dokumentu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako gospodarz aplikacji, chcę mieć możliwość dodawania nowych szablonów dokumentów, aby rozszerzać dostępne opcje w aplikacji.\nKryteria akceptacji:\n- Mając formularz dodawania szablonu, Gdy wybiorę opcję 'dodaj nowy szablon' i wypełnię wszystkie wymagane pola, Wtedy system utworzy nowy szablon dokumentu i zapisze go w bazie danych.\n- Mając możliwość dodania szablonu opartego na istniejącym, Gdy wybiorę istniejący szablon jako bazę i dokonam modyfikacji, Wtedy system stworzy nowy szablon oparty na wybranym z oryginalnymi danymi.\n- Mając formularz dodawania nowego szablonu, Gdy nie wypełnię wymaganych pól, Wtedy system wyświetli komunikat o błędzie informujący o brakujących danych.",
+      "expected_answer": "Użytkownik musi wypełnić wszystkie wymagane pola w formularzu dodawania szablonu oraz wybrać opcję 'dodaj nowy szablon'.",
+      "generated_answer": "Warunkiem koniecznym do utworzenia nowego szablonu dokumentu jest wypełnienie wszystkich wymaganych pól w formularzu dodawania szablonu oraz wybranie opcji 'dodaj nowy szablon'.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9637,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź w pełni pokrywa kluczowe informacje z kontekstu: wskazuje, że konieczne jest wypełnienie wszystkich wymaganych pól oraz wybranie opcji „dodaj nowy szablon”. Nie ma sprzeczności z kontekstem ani uzupełnień spoza niego, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 48,
+      "dataset_index": 1628,
+      "question": "Jaki jest oczekiwany rezultat, gdy zmodyfikuję szablon i zatwierdzę zmiany?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość umieszczania pól w tworzonym lub modyfikowanym szablonie, aby dostosować dokument do moich potrzeb.\nKryteria akceptacji:\n- Mając otwarty edytor szablonów, Gdy dodam nowe pole do szablonu i zapiszę zmiany, Wtedy nowe pole zostanie widoczne w szablonie podczas jego kolejnego otwarcia.\n- Mając istniejący szablon, Gdy zmodyfikuję istniejące pole i zatwierdzę zmiany, Wtedy system zaktualizuje definicję pola w tym szablonie oraz w dokumentach opartych na tym szablonie.\n- Mając listę dostępnych pól, Gdy usunę pole z szablonu, Wtedy system usunie to pole z zapisanej definicji szablonu oraz związanego dokumentu.",
+      "expected_answer": "Oczekiwanym rezultatem jest zapis zmodyfikowanego szablonu w systemie oraz otrzymanie informacji o zakończeniu procesu, co potwierdza zakończenie aktualizacji.",
+      "generated_answer": "Oczekiwanym rezultatem po zmodyfikowaniu szablonu i zatwierdzeniu zmian jest aktualizacja definicji pola w szablonie oraz we wszystkich dokumentach opartych na tym szablonie.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9343,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem tylko częściowo: opisuje aktualizację definicji pola w szablonie i dokumentach opartych na nim, ale nie odpowiada na oczekiwany rezultat po zatwierdzeniu zmian, czyli zapis zmodyfikowanego szablonu i informację o zakończeniu procesu. Nie ma sprzeczności z kontekstem, ale pomija kluczowy element odpowiedzi i przez to nie zaspokaja potrzeby użytkownika."
+      }
+    },
+    {
+      "question_id": 49,
+      "dataset_index": 1632,
+      "question": "Jaki jest oczekiwany rezultat, gdy wprowadzę poprawne hasło w trybie ochrony?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako Gospodarz Aplikacji, chcę mieć możliwość zablokowania fragmentów szablonu, aby chronić zawartość dokumentu.\nKryteria akceptacji:\n- Mając formularz tworzenia lub edytowania szablonu, Gdy zaznaczę fragment do zablokowania i aktywuję funkcję ochrony dokumentów, Wtedy system zablokuje wybrany fragment wewnątrz szablonu.\n- Mając zablokowany fragment szablonu, Gdy spróbuję go edytować, Wtedy system wyświetli komunikat o błędzie, informując o braku uprawnień do edycji.\n- Mając szablon w trybie ochrony, Gdy wprowadzę poprawne hasło, Wtedy system odblokuje dostęp do zablokowanego fragmentu szablonu.",
+      "expected_answer": "System odblokuje dostęp do zablokowanego fragmentu szablonu, umożliwiając jego edytowanie.",
+      "generated_answer": "Gdy Gospodarz Aplikacji wprowadzi poprawne hasło w trybie ochrony, system odblokuje dostęp do zablokowanego fragmentu szablonu, umożliwiając jego edycję.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9481,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i z oczekiwaną odpowiedzią: poprawne hasło w trybie ochrony odblokowuje dostęp do zablokowanego fragmentu szablonu. Zachowuje sens merytoryczny, realizuje intencję pytania i jest poprawna językowo."
+      }
+    },
+    {
+      "question_id": 50,
+      "dataset_index": 1688,
+      "question": "Jaki jest oczekiwany rezultat, gdy dodam nowy teren do Kalendarza zajętości?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć dostęp do kalendarza zajętości terenu, aby móc planować działania w dostępnych terminach.\nKryteria akceptacji:\n- Mając otwarty kalendarz, Gdy przeglądam dostępne dni, Wtedy system wyświetli informację o zajętości terenu na wybrane dni.\n- Mając wybrany dzień, Gdy dodam nową rezerwację, Wtedy system zaktualizuje status zajętości dnia i potwierdzi dodanie rezerwacji.\n- Mając zarezerwowany teren, Gdy spróbuję dodać nową rezerwację w tym samym okresie, Wtedy system wyświetli komunikat o zajętości terenu.",
+      "expected_answer": "Gdy użytkownik doda nowy teren do Kalendarza zajętości, system wprowadzi ten teren do bazy danych oraz umożliwi jego śledzenie w kontekście zajętości, w tym przyszłych wydarzeń.",
+      "generated_answer": "Gdy użytkownik doda nową rezerwację dla wybranego dnia, system zaktualizuje status zajętości tego dnia oraz potwierdzi dodanie rezerwacji poprzez odpowiedni komunikat.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.917,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem, ale dotyczy dodania nowej rezerwacji, a nie dodania nowego terenu do Kalendarza zajętości. Nie realizuje więc intencji pytania i pomija kluczowy element oczekiwanej odpowiedzi; język jest poprawny."
+      }
+    },
+    {
+      "question_id": 51,
+      "dataset_index": 1714,
+      "question": "Jakie dane techniczne są używane do przetwarzania rezerwacji w systemie?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość dokonania rezerwacji, aby zarezerwować teren na planowane przedsięwzięcie.\nKryteria akceptacji:\n- Mając formularz rezerwacji, Gdy wprowadzę dane kontrahenta, nazwę przedsięwzięcia, teren oraz termin, Wtedy system zapisze te informacje oraz utworzy nową rezerwację.\n- Mając dane dotyczące działki, Gdy system przetworzy te informacje, Wtedy system wyświetli listę innych przedsięwzięć, które mają się odbyć w tym samym czasie lub pokrywają się z planowanym terminem na tym samym terenie.\n- Mając włączoną funkcję wyłączenia terenów, Gdy teren, na który składam rezerwację, zawiera się w słowniku terenów wyłączonych z powiadomień, Wtedy system nie wyświetli tego terenu na liście dostępnych do rezerwacji.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej treści i jest zgodna z kontekstem RAG, który nie precyzuje danych technicznych używanych do przetwarzania rezerwacji. Nie ma sprzeczności ani uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 52,
+      "dataset_index": 1731,
+      "question": "Co się stanie, jeśli użytkownik spróbuje usunąć wyróżnienie, nie potwierdzając operacji?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik Aplikacji, chcę mieć możliwość wyróżnienia każdego rodzaju zajętości Terenów za pomocą Słownika wyróżnień, aby lepiej zarządzać informacjami o zajętości terenu.\nKryteria akceptacji:\n- Mając dostęp do Słownika wyróżnień, Gdy wybiorę rodzaj zajętości Terenu, Wtedy system umożliwi mi przypisanie wyróżnienia do danego Terenu.\n- Mając wprowadzone wyróżnienie, Gdy przypiszę je do Terenu, Wtedy system będzie widocznie oznaczał ten Teren zgodnie z przypisanym wyróżnieniem.\n- Mając wprowadzone dane o zajętości Terenu, Gdy próbuję usunąć wyróżnienie, Wtedy system zapyta o potwierdzenie operacji przed jego usunięciem.",
+      "expected_answer": "Jeśli użytkownik nie potwierdzi operacji usunięcia wyróżnienia, system zachowa dotychczasowe ustawienia Terenu, a wyróżnienie nie zostanie usunięte.",
+      "generated_answer": "Jeśli użytkownik spróbuje usunąć wyróżnienie bez potwierdzenia operacji, system nie pozwoli na dokonanie tej czynności i pozostawi wyróżnienie przypisane do Terenu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9724,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie odpowiada na pytanie: po braku potwierdzenia operacji wyróżnienie nie zostanie usunięte, a ustawienie pozostanie przypisane do Terenu. Nie ma sprzeczności ani istotnych braków merytorycznych, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 53,
+      "dataset_index": 1747,
+      "question": "Co jest warunkiem koniecznym do wyświetlenia komunikatu informującego o braku dostępności?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość sprawdzenia w Kalendarzu zajętości wybranego Terenu w wybranym czasie, aby móc planować swoje działania.\nKryteria akceptacji:\n- Mając otwarty Kalendarz zajętości, Gdy wybiorę konkretny Teren oraz określę datę i godzinę, Wtedy system wyświetli dostępność danego Terenu w wybranym czasie.\n- Mając otwarty Kalendarz, Gdy wybiorę data, która nie jest dostępna, Wtedy system wyświetli komunikat informujący o braku dostępności w danym terminie.\n- Mając otwarty Kalendarz, Gdy będę przeglądać różne daty, Wtedy system umożliwi mi łatwe przełączanie między dniami i tygodniami, aby ułatwić nawigację.",
+      "expected_answer": "Warunkiem koniecznym do wyświetlenia komunikatu informującego o braku dostępności jest wybór daty, która nie jest dostępna w otwartym Kalendarzu, co skutkuje informacją zwrotną dla użytkownika.",
+      "generated_answer": "Warunkiem koniecznym do wyświetlenia komunikatu informującego o braku dostępności jest wybranie daty, która nie jest dostępna w Kalendarzu zajętości.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9739,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje warunek konieczny: wybór niedostępnej daty w otwartym Kalendarzu. Nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 54,
+      "dataset_index": 1899,
+      "question": "Jak system reaguje, gdy wybiorę dzień nieparzysty w formularzu tworzenia umowy?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę tworzyć umowy i aneksy, aby mieć możliwość formalizacji uzgodnień.\nKryteria akceptacji:\n- Mając formularz tworzenia umowy, Gdy wybiorę dzień parzysty, Wtedy system umożliwi mi zapisanie umowy.\n- Mając formularz tworzenia umowy, Gdy wybiorę dzień nieparzysty, Wtedy system umożliwi mi zapisanie umowy.\n- Mając formularz tworzenia umowy, Gdy wybiorę dzień weekendowy lub świąteczny, Wtedy system wyświetli komunikat informujący, że nie mogę wybrać tego dnia.",
+      "expected_answer": "Gdy użytkownik wybierze dzień nieparzysty w formularzu tworzenia umowy, system także umożliwi mu zapisanie umowy, nie wprowadzając żadnych ograniczeń.",
+      "generated_answer": "Gdy użytkownik wybierze dzień nieparzysty w formularzu tworzenia umowy, system umożliwi mu zapisanie umowy, co oznacza, że data ta jest akceptowalna do utworzenia dokumentu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9864,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem: dla dnia nieparzystego system umożliwia zapisanie umowy. Zachowuje sens oczekiwanej odpowiedzi, a dodatkowe sformułowanie o „akceptowalności” nie wprowadza sprzeczności ani istotnej informacji spoza kontekstu. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 55,
+      "dataset_index": 1973,
+      "question": "Jaki jest oczekiwany rezultat, gdy system zapisuje datę i godzinę wprowadzenia danych?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator systemu, chcę aby system zapisywał datę i godzinę wprowadzenia danych, aby mieć pełną historię zmian w systemie.\nKryteria akceptacji:\n- Mając formularz do wprowadzania danych, Gdy wprowadzę nowe dane i je zatwierdzę, Wtedy system automatycznie zapisze datę oraz godzinę wprowadzenia danych.\n- Mając zapisany rekord danych w systemie, Gdy przeglądam szczegóły rekordu, Wtedy system wyświetli dokładną datę oraz godzinę, kiedy dane zostały wprowadzone.\n- Mając dostęp do historii zmian, Gdy otworzę log zmian, Wtedy system wyświetli listę wszystkich wprowadzonych danych wraz z datami i godzinami ich wprowadzenia.",
+      "expected_answer": "Oczekiwanym rezultatem jest pełna historia zmian w systemie, umożliwiająca administratorowi śledzenie, kiedy dane zostały dodane.",
+      "generated_answer": "Oczekiwanym rezultatem jest to, że po zatwierdzeniu formularza przez administratora, system automatycznie zapisze datę oraz godzinę wprowadzenia danych, co umożliwi śledzenie historii zmian.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9338,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie oddaje oczekiwany rezultat: automatyczny zapis daty oraz godziny wprowadzenia danych oraz możliwość śledzenia historii zmian. Nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 56,
+      "dataset_index": 2026,
+      "question": "Jaki jest oczekiwany rezultat, gdy użytkownik skorzysta z opcji sortowania?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć dostęp do listy spraw, które prowadzę, aby zarządzać nimi w sposób efektywny.\nKryteria akceptacji:\n- Mając otwartą aplikację, Gdy zaloguję się, Wtedy system domyślnie wyświetli listę spraw prowadzonych przez mnie.\n- Mając wyświetloną listę spraw, Gdy przełączę widok na wszystkie sprawy, Wtedy system zaprezentuje pełną listę wszystkich spraw.\n- Mając listę spraw, Gdy zastosuję filtr lub sortowanie, Wtedy system zaktualizuje wyświetlaną listę zgodnie z moimi preferencjami.",
+      "expected_answer": "Oczekiwanym rezultatem przy skorzystaniu z opcji sortowania jest posortowanie rejestrów według wybranego kryterium, co pozwala użytkownikowi łatwiej zidentyfikować interesujące go operacje.",
+      "generated_answer": "Gdy użytkownik zastosuje filtr lub sortowanie, system zaktualizuje wyświetlaną listę spraw zgodnie z jego preferencjami, umożliwiając lepsze zarządzanie danymi.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9148,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z oczekiwaną intencją: mówi, że po zastosowaniu sortowania system aktualizuje listę zgodnie z preferencjami użytkownika. Nie zawiera sprzeczności z kontekstem, a jedynie pomija doprecyzowanie, że chodzi o sortowanie według wybranego kryterium; język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 57,
+      "dataset_index": 2036,
+      "question": "Co jest warunkiem koniecznym do pobrania raportu o historii sesji?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę generować raport o historii sesji użytkowników, aby monitorować ich aktywność w systemie.\nKryteria akceptacji:\n- Mając dostęp do panelu administracyjnego, Gdy wybiorę opcję generowania raportu o historii sesji, Wtedy system wygeneruje raport zawierający dane: login, nazwisko, imię, jednostka, komórka organizacyjna, data i godzina początku sesji, data i godzina zakończenia sesji oraz adres IP komputera.\n- Mając wygenerowany raport, Gdy zaznaczę opcję zapisu raportu, Wtedy system umożliwi pobranie raportu w formacie dokumentu biurowego.\n- Mając stan bez aktywnych sesji, Gdy spróbuję wygenerować raport o historii sesji, Wtedy system wyświetli komunikat, że nie ma aktywnych sesji do zarejestrowania.",
+      "expected_answer": "Warunkiem koniecznym do pobrania raportu o historii sesji jest zaznaczenie opcji zapisu raportu przez administratora, co umożliwi systemowi generację raportu w formacie dokumentu biurowego.",
+      "generated_answer": "Warunkiem koniecznym do pobrania raportu o historii sesji jest posiadanie wygenerowanego raportu przez administratora oraz zaznaczenie opcji zapisu raportu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9815,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje, że do pobrania raportu potrzebne jest zaznaczenie opcji zapisu raportu. Dodała jednak dodatkowy warunek („posiadanie wygenerowanego raportu”), którego nie ma w kontekście, ale nie zmienia on zasadniczo sensu odpowiedzi. Język jest poprawny i zrozumiały."
+      }
+    },
+    {
+      "question_id": 58,
+      "dataset_index": 2053,
+      "question": "Jakie szczegóły techniczne dotyczące przetwarzania danych logowania są zapisane w wymaganiach?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako przedstawiciel Zamawiającego, chcę mieć dostęp do bazy danych, aby móc analizować dane zgodnie z uprawnieniami.\nKryteria akceptacji:\n- Mając otrzymane uprawnienia, Gdy wprowadzę poprawne dane logowania, Wtedy system przyzna mi dostęp do bazy danych.\n- Mając dostęp do bazy danych, Gdy wykonam zapytanie o dane, Wtedy system wyświetli wyniki zgodne z moimi uprawnieniami.\n- Mając niepoprawne dane logowania, Gdy spróbuję zalogować się do bazy danych, Wtedy system wyświetli komunikat o błędzie informujący o nieprawidłowych danych.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej odpowiedzi z datasetu i nie wprowadza żadnych dodatkowych informacji. Jest zgodna z autorytetem dla RAG HIT = FAŁSZ, czyli z oczekiwaną odpowiedzią, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 59,
+      "dataset_index": 2109,
+      "question": "W jaki sposób system weryfikuje dostęp do logów działań użytkowników?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć dostęp do logów interfejsu ISDP, aby móc monitorować zdarzenia i błędy.\nKryteria akceptacji:\n- Mając otwartą sekcję logów, Gdy wybiorę datę oraz zakres czasowy, Wtedy system wyświetli logi tylko z wybranego okresu.\n- Mając prawidłowe uprawnienia, Gdy zainicjuję przeglądanie logów, Wtedy system wyświetli szczegółowe informacje o zdarzeniach w czytelnej formie.\n- Mając brak dostępu do logów, Gdy spróbuję uzyskać do nich dostęp, Wtedy system wyświetli komunikat informujący o braku odpowiednich uprawnień.",
+      "expected_answer": "System weryfikuje dostęp do logów działań użytkowników poprzez autoryzację, zapewniając, że tylko uprawniony administrator może przeglądać te logi.",
+      "generated_answer": "System sprawdza uprawnienia użytkownika przed umożliwieniem mu dostępu do logów; jeśli użytkownik nie posiada odpowiednich uprawnień, wyświetla komunikat o braku dostępu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9459,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z oczekiwaną treścią i poprawnie wskazuje weryfikację uprawnień oraz komunikat o braku dostępu. Nie zawiera sprzeczności z kontekstem, ale jest nieco mniej precyzyjna niż wzorzec, bo nie wspomina wprost o autoryzacji ani o roli administratora. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 60,
+      "dataset_index": 2138,
+      "question": "Jak system reaguje, gdy użytkownik wybierze opcję eksportu raportu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość wyeksportowania generowanych raportów do plików w różnych formatach, aby dostosować dane do swoich potrzeb.\nKryteria akceptacji:\n- Mając dostęp do generowanego raportu, Gdy wybiorę opcję eksportu, Wtedy system umożliwi mi wybór formatu pliku z listy dostępnych opcji, w tym XLSX i CSV.\n- Mając wybrany format eksportu, Gdy zatwierdzę wybór, Wtedy system wygeneruje i pobierze raport w wybranym formacie na mój lokalny komputer.\n- Mając aktywny raport, Gdy wybiorę format eksportu, Wtedy system sprawdzi dostępność wybranego formatu i wyświetli informację o ewentualnych błędach lub ograniczeniach.",
+      "expected_answer": "Gdy użytkownik wybierze opcję eksportu generowanego raportu, system umożliwi mu wybór formatu pliku z dostępnej listy, która obejmuje między innymi formaty XLSX i CSV.",
+      "generated_answer": "Gdy użytkownik wybierze opcję eksportu raportu, system umożliwi mu wybór formatu pliku z listy dostępnych opcji, takich jak XLSX i CSV.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9912,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i odpowiada na pytanie o reakcję systemu po wyborze opcji eksportu. Zawiera kluczową informację o umożliwieniu wyboru formatu pliku oraz wymienia przykładowe formaty XLSX i CSV, bez sprzeczności i bez istotnych pominięć. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 61,
+      "dataset_index": 2161,
+      "question": "Jak system reaguje, gdy nie wprowadzę żadnej wartości w polu identyfikatora i spróbuję kontynuować?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji RYNEK, chcę, aby system sprawdził obecność identyfikatora, aby mieć pewność, że wszystkie dane są poprawne.\nKryteria akceptacji:\n- Mając formularz do wprowadzenia identyfikatora, Gdy nie wprowadzę żadnej wartości w polu identyfikatora i spróbuję kontynuować, Wtedy system wyświetli komunikat informujący o konieczności podania identyfikatora.\n- Mając formularz do wprowadzenia identyfikatora, Gdy wprowadzę poprawny identyfikator, Wtedy system uzna go za ważny i umożliwi dalsze działania w aplikacji.\n- Mając formularz do wprowadzenia identyfikatora, Gdy wprowadzę pustą wartość, Wtedy system pobierze identyfikator z RBO za pomocą odpowiedniego interfejsu integracyjnego.",
+      "expected_answer": "System wyświetli komunikat informujący o konieczności podania identyfikatora, co zatrzyma proces dalszego działania w aplikacji.",
+      "generated_answer": "Gdy użytkownik nie wprowadzi żadnej wartości w polu identyfikatora i spróbuje kontynuować, system wyświetli komunikat informujący o konieczności podania identyfikatora, uniemożliwiając dalsze działania.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.956,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie realizuje intencję pytania: system wyświetla komunikat o konieczności podania identyfikatora. Zachowuje też sens oczekiwanej odpowiedzi, jedynie parafrazuje fragment o zatrzymaniu dalszego działania, bez sprzeczności i bez istotnych błędów językowych."
+      }
+    },
+    {
+      "question_id": 62,
+      "dataset_index": 2183,
+      "question": "W jaki sposób system weryfikuje zmiany w uprawnieniach zgłoszone przez zewnętrzny system?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość integrowania interfejsu do nadawania uprawnień z innymi systemami, aby automatyzować proces.\nKryteria akceptacji:\n- Mając skonfigurowany interfejs integracyjny, Gdy wyślę żądanie o nadanie uprawnień do systemu zewnętrznego, Wtedy system uzyska potwierdzenie nadania uprawnień i zaktualizuje status w bazie danych.\n- Mając interfejs do integracji, Gdy przydzielę uprawnienia użytkownikowi, Wtedy system automatycznie przekaże odpowiednie dane do zewnętrznego systemu.\n- Mając uprawnienia użytkownika w systemie, Gdy zewnętrzny system zgłosi zmiany w uprawnieniach, Wtedy system zaktualizuje i dostosuje rolę użytkownika w oparciu o definicje dostępne w hierarchii.",
+      "expected_answer": "System weryfikuje zmiany w uprawnieniach, gdy zewnętrzny system zgłasza takie zmiany, aktualizując rolę użytkownika na podstawie definicji dostępnych w hierarchii uprawnień.",
+      "generated_answer": "System aktualizuje i dostosowuje rolę użytkownika w oparciu o definicje dostępne w hierarchii, gdy zewnętrzny system zgłosi zmiany w uprawnieniach.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9779,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie opisuje, że po zgłoszeniu zmian przez zewnętrzny system rola użytkownika jest aktualizowana i dostosowywana na podstawie definicji w hierarchii uprawnień. Nie ma sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 63,
+      "dataset_index": 2184,
+      "question": "Kto jest uprawniony do konfigurowania interfejsu integracyjnego?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość integrowania interfejsu do nadawania uprawnień z innymi systemami, aby automatyzować proces.\nKryteria akceptacji:\n- Mając skonfigurowany interfejs integracyjny, Gdy wyślę żądanie o nadanie uprawnień do systemu zewnętrznego, Wtedy system uzyska potwierdzenie nadania uprawnień i zaktualizuje status w bazie danych.\n- Mając interfejs do integracji, Gdy przydzielę uprawnienia użytkownikowi, Wtedy system automatycznie przekaże odpowiednie dane do zewnętrznego systemu.\n- Mając uprawnienia użytkownika w systemie, Gdy zewnętrzny system zgłosi zmiany w uprawnieniach, Wtedy system zaktualizuje i dostosuje rolę użytkownika w oparciu o definicje dostępne w hierarchii.",
+      "expected_answer": "Uprawnionym do konfigurowania interfejsu integracyjnego jest administrator systemu, który posiada odpowiednie uprawnienia do zarządzania integracjami.",
+      "generated_answer": "Uprawnionym do konfigurowania interfejsu integracyjnego jest administrator, który posiada odpowiednie role i uprawnienia w systemie.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9941,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i z oczekiwaną treścią: wskazuje administratora jako osobę uprawnioną do konfigurowania interfejsu integracyjnego. Zachowuje sens merytoryczny, a różnica „administrator systemu” vs „administrator” oraz doprecyzowanie o rolach i uprawnieniach nie wprowadza sprzeczności ani istotnego dodatku spoza kontekstu."
+      }
+    },
+    {
+      "question_id": 64,
+      "dataset_index": 2197,
+      "question": "Jaki jest oczekiwany rezultat, gdy nastąpi cykliczna aktualizacja w aktywnym module integracyjnym?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik modułu integracyjnego, chcę mieć możliwość pobrania danych z ISDP, aby uzyskać syntetyczne informacje o obiektach z warstw referencyjnych.\nKryteria akceptacji:\n- Mając dostęp do modułu integracyjnego, Gdy wybiorę opcję pobrania danych z ISDP, Wtedy system pobierze i wyświetli syntetyczne informacje o obiektach z warstw referencyjnych.\n- Mając zdefiniowane atrybuty w konfiguracji warstw, Gdy uruchomię proces łączenia atrybutów z obiektami, Wtedy system odpowiednio połączy atrybuty z danymi obiektów na podstawie przecięć.\n- Mając moduł integracyjny w stanie aktywnym, Gdy nastąpi cykliczna aktualizacja, Wtedy system zaktualizuje wyniki o nowe informacje zgodne z danymi z warstwy referencyjnej.",
+      "expected_answer": "Gdy nastąpi cykliczna aktualizacja w aktywnym module integracyjnym, system zaktualizuje wyniki o nowe informacje zgodne z danymi z warstwy referencyjnej.",
+      "generated_answer": "Oczekiwanym rezultatem cyklicznej aktualizacji w aktywnym module integracyjnym jest zaktualizowanie wyników o nowe informacje zgodne z danymi z warstwy referencyjnej.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9835,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i oczekiwaną odpowiedzią: poprawnie wskazuje, że przy cyklicznej aktualizacji w aktywnym module integracyjnym system zaktualizuje wyniki o nowe informacje zgodne z danymi z warstwy referencyjnej. Nie ma sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 65,
+      "dataset_index": 2235,
+      "question": "Kto jest uprawniony do przypisania obiektu narysowanego w ISDP do Sprawy?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość przypisania obiektu narysowanego w ISDP do Sprawy, aby właściwie zarządzać procesami ewidencyjnymi.\nKryteria akceptacji:\n- Mając narysowany obiekt w ISDP, Gdy wybiorę obiekt i przypiszę go do Sprawy, Wtedy system zaktualizuje informacje o obiekcie w ewidencji, przypisując go do odpowiedniej Sprawy.\n- Mając obiekt narysowany w ISDP, Gdy przypiszę go do Sprawy, Wtedy system wyświetli komunikat potwierdzający, że obiekt został przypisany do Sprawy.\n- Mając obiekt narysowany w ISDP, Gdy spróbuję przypisać obiekt do Sprawy, która jest już zamknięta, Wtedy system poinformuje mnie, że nie mogę przypisać obiektu do zamkniętej Sprawy.",
+      "expected_answer": "Użytkownik systemu jest uprawniony do przypisania obiektu narysowanego w ISDP do Sprawy.",
+      "generated_answer": "Użytkownik systemu jest uprawniony do przypisania obiektu narysowanego w ISDP do Sprawy, co umożliwia mu skuteczne zarządzanie procesami ewidencyjnymi.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9763,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie odpowiada na pytanie, wskazując, że uprawniony jest użytkownik systemu. Dodatkowe doprecyzowanie o zarządzaniu procesami ewidencyjnymi nie przeczy kontekstowi i nie zmienia sensu odpowiedzi. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 66,
+      "dataset_index": 2238,
+      "question": "Jak system reaguje, gdy wprowadzone są odpowiednie kryteria wyszukiwania i formularz jest zatwierdzany?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość pobrania szczegółowych danych obiektu według filtra, aby uzyskać precyzyjne informacje.\nKryteria akceptacji:\n- Mając formularz filtracji danych obiektu, Gdy wprowadzę odpowiednie kryteria wyszukiwania i zatwierdzę formularz, Wtedy system zwróci szczegółowe dane obiektu odpowiadające wprowadzonym kryteriom.\n- Mając formularz filtracji wypełniony niepoprawnymi danymi, Gdy zatwierdzę formularz, Wtedy system wyświetli komunikat o błędzie wskazujący na konieczność poprawienia wprowadzonych danych.\n- Mając załadowane dane obiektu, Gdy wybiorę konkretne kryterium filtra, Wtedy system zaktualizuje wyświetlaną listę obiektów zgodnie z nowymi kryteriami wyszukiwania.",
+      "expected_answer": "Gdy użytkownik wprowadzi odpowiednie kryteria wyszukiwania w formularzu filtracji danych obiektu i zatwierdzi formularz, system zwróci szczegółowe dane obiektu, które odpowiadają tym kryteriom, prezentując je w odpowiednim formacie na ekranie.",
+      "generated_answer": "Gdy użytkownik wprowadzi odpowiednie kryteria wyszukiwania w formularzu filtracji danych obiektu i zatwierdzi formularz, system zwróci szczegółowe dane obiektu, które odpowiadają tym kryteriom.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9941,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie realizuje intencję pytania: opisuje, że po wprowadzeniu odpowiednich kryteriów i zatwierdzeniu formularza system zwróci szczegółowe dane obiektu odpowiadające tym kryteriom. Jest to wierna parafraza kluczowego kryterium akceptacji; brak jedynie dodatkowego doprecyzowania o prezentacji na ekranie, co nie obniża oceny. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 67,
+      "dataset_index": 2343,
+      "question": "Co jest warunkiem koniecznym do utworzenia nowego zgłoszenia?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji Atmosfera, chcę mieć możliwość tworzenia nowych zgłoszeń, aby zgłaszać problemy związane z działaniem aplikacji.\nKryteria akceptacji:\n- Mając otwarte okno zgłoszenia, Gdy wprowadzę wymagane dane oraz dokument XML zgodny z określoną strukturą, Wtedy system utworzy nowe zgłoszenie i potwierdzi jego zapis komunikatem zwrotnym.\n- Mając aktywne połączenie z aplikacją, Gdy nie wprowadzę dokumentu XML lub wprowadzę dokument w nieprawidłowej strukturze, Wtedy system wyświetli komunikat błędu informujący o konieczności dostarczenia prawidłowego dokumentu.\n- Mając możliwość wyboru pomiędzy autoryzacją jako użytkownik serwisowy a autoryzacją jako inny użytkownik, Gdy zautoryzuję się jako użytkownik serwisowy, Wtedy system przyzna mi dostęp do funkcji administracyjnych związanych z tworzeniem zgłoszeń.",
+      "expected_answer": "Warunkiem koniecznym do utworzenia nowego zgłoszenia jest wprowadzenie wymaganych danych oraz dokumentu XML zgodnego z określoną strukturą.",
+      "generated_answer": "Warunkiem koniecznym do utworzenia nowego zgłoszenia jest wprowadzenie wymaganych danych oraz dostarczenie dokumentu XML zgodnego z określoną strukturą.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9977,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje warunek konieczny utworzenia nowego zgłoszenia: wymagane dane oraz dokument XML zgodny z określoną strukturą. Różnica „wprowadzenie” vs „dostarczenie” jest jedynie redakcyjna i nie zmienia sensu, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 68,
+      "dataset_index": 2391,
+      "question": "Jakie technologie użyto w implementacji systemu?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako wykonawca, chcę wdrożyć aplikację RYNEK korzystając z Systemu Centralnego Backupu, aby zapewnić standardowy backup dla całej maszyny.\nKryteria akceptacji:\n- Mając dostęp do Systemu Centralnego Backupu, Gdy rozpocznę proces wdrażania aplikacji RYNEK, Wtedy system automatycznie włączy backup dla całej maszyny.\n- Mając zainstalowaną aplikację RYNEK, Gdy zakończę jej wdrażanie, Wtedy system potwierdzi, że backup został aktywowany i dokumentuje tę informację w historii operacji.\n- Mając szczegóły polityki backupu, Gdy wykonam optymalizację tej polityki, Wtedy system wdroży zmiany i potwierdzi ich zastosowanie w logach.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej treści: informuje, że wymagania funkcjonalne nie precyzują użytych technologii. Nie ma sprzeczności z autorytetem dla RAG HIT = FAŁSZ, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 69,
+      "dataset_index": 2415,
+      "question": "Co jest warunkiem koniecznym do zaktualizowania listy spraw po zastosowaniu filtru kategorii?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę mieć widok spraw z podziałem na symbole i kategorie, aby szybciej identyfikować ich status oraz przypisanie.\nKryteria akceptacji:\n- Mając dostęp do widoku spraw, Gdy wybiorę filtr na symbole, Wtedy system wyświetli tylko te sprawy, które odpowiadają wybranemu symbolowi.\n- Mając użyty filtr kategorii, Gdy zastosuję dodatkowe kryteria, Wtedy system zaktualizuje listę spraw, wyświetlając jedynie te, które spełniają oba warunki.\n- Mając pełną listę spraw, Gdy zamknę filtr, Wtedy system przywróci pierwotny widok z wszystkimi sprawami.",
+      "expected_answer": "Warunkiem koniecznym do zaktualizowania listy spraw jest zastosowanie dodatkowych kryteriów filtrujących, aby system mógł wyświetlić jedynie te sprawy, które spełniają oba warunki: filtr symboli i filtr kategorii.",
+      "generated_answer": "Warunkiem koniecznym do zaktualizowania listy spraw po zastosowaniu filtru kategorii jest użycie dodatkowych kryteriów, co spowoduje, że system wyświetli jedynie te sprawy, które spełniają oba warunki.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9841,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że warunkiem jest zastosowanie dodatkowych kryteriów filtrujących, aby system wyświetlił sprawy spełniające oba warunki. Nie ma sprzeczności ani istotnych braków względem oczekiwanej treści, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 70,
+      "dataset_index": 2444,
+      "question": "Jak system reaguje, gdy użytkownik kliknie przycisk walidacji formularza wniosku?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość walidacji danych z wniosku, aby upewnić się, że są one poprawne przed złożeniem.\nKryteria akceptacji:\n- Mając formularz wniosku wypełniony danymi, Gdy kliknę przycisk walidacji, Wtedy system sprawdzi poprawność wszystkich wymaganych pól i wyświetli odpowiednie komunikaty o błędach.\n- Mając formularz wniosku, Gdy wprowadzę błędne dane w wymaganym polu, Wtedy system oznaczy to pole jako niepoprawne i zablokuje możliwość złożenia wniosku.\n- Mając poprawnie wypełniony formularz, Gdy włączę walidację, Wtedy system potwierdzi gotowość do złożenia wniosku.",
+      "expected_answer": "System sprawdzi poprawność wszystkich wymaganych pól formularza, a w przypadku stwierdzenia błędów, wyświetli odpowiednie komunikaty o błędach, wskazując, które pola wymagają korekty.",
+      "generated_answer": "Gdy użytkownik kliknie przycisk walidacji, system sprawdzi poprawność wszystkich wymaganych pól w formularzu oraz wyświetli odpowiednie komunikaty o błędach, jeśli jakiekolwiek pole jest niepoprawne.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9629,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie opisuje reakcję systemu po kliknięciu walidacji: sprawdzenie wszystkich wymaganych pól oraz wyświetlenie komunikatów o błędach przy niepoprawnych danych. Nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 71,
+      "dataset_index": 2525,
+      "question": "Kto jest uprawniony do wprowadzania zmian w datach przedsięwzięcia?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę wprowadzać różne terminy trwania przedsięwzięcia, aby dostosować czas realizacji do specyfiki projektu.\nKryteria akceptacji:\n- Mając formularz dodawania przedsięwzięcia, Gdy wybiorę opcję dodawania terminu trwania, Wtedy system umożliwi mi wybór dni oraz miesięcy zdefiniowanych w słownikach.\n- Mając już dodany termin, Gdy przeprowadzę jego edycję i zmienię datę zakończenia, Wtedy system zaktualizuje te dane i wyświetli komunikat o pomyślnej operacji.\n- Mając formularz dodawania terminu, Gdy wprowadzę nieznaną jednostkę czasu, Wtedy system wyświetli komunikat o błędzie informujący o błędnym formacie.",
+      "expected_answer": "Użytkownik aplikacji jest uprawniony do wprowadzania zmian w datach przedsięwzięcia, co wiąże się z automatycznym przeliczeniem dni oraz godzin przez system.",
+      "generated_answer": "Użytkownik posiadający dostęp do formularza dodawania terminu jest uprawniony do wprowadzania zmian w datach przedsięwzięcia poprzez edycję istniejącego terminu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9326,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje, że uprawniony jest użytkownik posiadający dostęp do formularza dodawania terminu oraz że zmiana odbywa się przez edycję istniejącego terminu. Nie zawiera sprzeczności, ale pomija istotny element oczekiwanej odpowiedzi o automatycznym przeliczeniu dni oraz godzin przez system, dlatego nie jest idealna."
+      }
+    },
+    {
+      "question_id": 72,
+      "dataset_index": 2537,
+      "question": "Jaki jest oczekiwany rezultat, gdy użytkownik włączy powiadomienia dla danego terenu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę otrzymywać powiadomienia o innych sprawach na danym terenie, aby być na bieżąco z wszelkimi ważnymi informacjami.\nKryteria akceptacji:\n- Mając aktywne powiadomienia, Gdy nastąpi dodanie nowej sprawy na danym terenie, Wtedy system automatycznie wyśle powiadomienie do wszystkich zainteresowanych użytkowników.\n- Mając włączone powiadomienia, Gdy zmieni się status sprawy, Wtedy system powiadomi użytkowników z listy subskrybentów o zmianie.\n- Mając opcje powiadomień, Gdy deaktywuję powiadomienia dla danego terenu, Wtedy system przestanie wysyłać jakiekolwiek informacje dotyczące tego obszaru.",
+      "expected_answer": "Gdy użytkownik włączy powiadomienia dla danego terenu, system zacznie wysyłać informacje o nowych sprawach oraz zmianach statusów spraw, zapewniając użytkownika o bieżących wydarzeniach w tym obszarze.",
+      "generated_answer": "Gdy użytkownik włączy powiadomienia dla danego terenu, system będzie regularnie informował go o nowo dodanych sprawach oraz zmianach statusu istniejących spraw na tym terenie.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9872,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie opisuje oczekiwany rezultat włączenia powiadomień: informowanie o nowych sprawach oraz zmianach statusu istniejących spraw na danym terenie. Nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 73,
+      "dataset_index": 2561,
+      "question": "W jaki sposób system weryfikuje poprawność danych działki?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę weryfikować poprawność danych działki w systemie, aby upewnić się, że dane są rzetelne.\nKryteria akceptacji:\n- Mając formularz weryfikacji danych działki, Gdy wprowadzę dane działki i zatwierdzę formularz, Wtedy system sprawdzi dane pod kątem poprawności i wyświetli komunikat o wyniku weryfikacji.\n- Mając błędnie wprowadzone dane, Gdy zatwierdzę formularz, Wtedy system wyświetli konkretne komunikaty o błędach wskazujące, co trzeba poprawić.\n- Mając poprawnie wprowadzone dane, Gdy system zakończy weryfikację, Wtedy wyświetli komunikat potwierdzający poprawność danych działki.",
+      "expected_answer": "System weryfikuje poprawność danych działki poprzez sprawdzenie wprowadzonych informacji zgodnie z ustalonymi regułami walidacyjnymi i następnie informuje użytkownika o wyniku.",
+      "generated_answer": "System weryfikuje poprawność danych działki przez porównanie wprowadzonych informacji z określonymi regułami walidacyjnymi oraz standardami dotyczącymi formatu i zakresu danych.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9779,
+      "evaluation": {
+        "level": 3,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie opisuje weryfikację danych działki przez zastosowanie reguł walidacyjnych. Zawiera jednak dodatkowy szczegół o „standardach dotyczących formatu i zakresu danych”, którego nie ma w kontekście, ale nie zmienia on sensu odpowiedzi."
+      }
+    },
+    {
+      "question_id": 74,
+      "dataset_index": 2630,
+      "question": "Jakie technologie są wykorzystywane do generowania dokumentów w systemie?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość korzystania ze szablonów Word z parametrami Aplikacji RYNEK w formacie XML, aby szybko generować dokumenty.\nKryteria akceptacji:\n- Mając dostępne szablony, Gdy wybiorę szablon z formatu XML i rozpocznę proces generowania, Wtedy system użyje wybranego szablonu do przygotowania dokumentu.\n- Mając wybrany szablon, Gdy wprowadzę wymagane parametry i zatwierdzę, Wtedy system wygeneruje dokument na podstawie tego szablonu.\n- Mając gotowy dokument, Gdy otworzę go, Wtedy system wyświetli wszystkie parametry zawarte w szablonie.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej odpowiedzi z datasetu i nie wprowadza żadnych informacji sprzecznych ani spoza źródła prawdy. Jest zgodna merytorycznie, realizuje intencję pytania i jest poprawna językowo."
+      }
+    },
+    {
+      "question_id": 75,
+      "dataset_index": 2733,
+      "question": "Kto jest uprawniony do wyboru opcji kopiowania w systemie?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik, chcę kopiować informacje po utworzeniu umowy, aby móc szybko tworzyć podobne dokumenty.\nKryteria akceptacji:\n- Mając utworzoną umowę, Gdy wybiorę opcję kopiowania, Wtedy system stworzy nową umowę z wszystkimi danymi skopiowanymi z oryginału.\n- Mając zalogowane konto, Gdy spróbuję skopiować umowę, Wtedy system zweryfikuje moje uprawnienia do tego działania i pozwoli na kopiowanie tylko w przypadku posiadania odpowiednich ról.\n- Mając nową umowę po skopiowaniu, Gdy dokonam edycji jakiegokolwiek pola, Wtedy system pozwoli na zapisanie zmian.",
+      "expected_answer": "Uprawnienie do wyboru opcji kopiowania w systemie ma każdy użytkownik, który ma dostęp do funkcji tworzenia oraz edytowania aneksów.",
+      "generated_answer": "Uprawnienie do wyboru opcji kopiowania mają jedynie pracownicy, którzy posiadają odpowiednie role w systemie, co musi być potwierdzone przez mechanizm weryfikacyjny przed rozpoczęciem procesu kopiowania.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9075,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie przeczy kontekstowi, ale nie odpowiada dokładnie na pytanie użytkownika i zawęża uprawnienie do „pracowników z odpowiednimi rolami”, podczas gdy oczekiwana odpowiedź wskazuje na każdego użytkownika mającego dostęp do tworzenia oraz edytowania aneksów. To istotne pominięcie i zmiana sensu odpowiedzi, więc poziom to 2. Język jest poprawny i zrozumiały."
+      }
+    },
+    {
+      "question_id": 76,
+      "dataset_index": 2745,
+      "question": "Kto jest uprawniony do usunięcia załączników z Pisemnego uzgodnienia?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę dołączać załączniki do Pisemnego uzgodnienia, aby uzupełnić jego treść.\nKryteria akceptacji:\n- Mając formularz Pisemnego uzgodnienia, Gdy wybiorę opcję dodania załącznika i właściwy plik, Wtedy system załączy plik i potwierdzi jego dodanie na formularzu.\n- Mając załącznik do Pisemnego uzgodnienia, Gdy zapiszę uzgodnienie, Wtedy system przechowa załącznik jako część dokumentacji Pisemnego uzgodnienia.\n- Mając dołączone załączniki, Gdy zdecyduję się na ich usunięcie, Wtedy system zaktualizuje formularz, usuwając wskazane załączniki i wyświetli komunikat potwierdzający.",
+      "expected_answer": "Użytkownik systemu jest uprawniony do usunięcia załączników z Pisemnego uzgodnienia, gdy zdecyduje się na ich usunięcie z formularza.",
+      "generated_answer": "Użytkownik systemu jest uprawniony do usunięcia załączników z Pisemnego uzgodnienia poprzez wybranie opcji usunięcia oraz wskazanie załączników do usunięcia.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.987,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że uprawnienie do usunięcia załączników wynika z decyzji użytkownika o ich usunięciu. Dodaje jedynie doprecyzowanie „poprzez wybranie opcji usunięcia oraz wskazanie załączników”, którego kontekst wprost nie zawiera, ale nie zmienia ono sensu odpowiedzi. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 77,
+      "dataset_index": 2774,
+      "question": "Jak system reaguje, gdy wprowadzę poprawne dane o odbiorcy i zatwierdzę formularz?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę definiować nowych odbiorców korespondencji, aby dostosować grupę odbiorców do moich potrzeb.\nKryteria akceptacji:\n- Mając formularz definiowania odbiorcy, Gdy wprowadzę poprawne dane o odbiorcy i zatwierdzę formularz, Wtedy system doda nowego odbiorcę do bazy danych.\n- Mając formularz definiowania odbiorcy, Gdy wprowadzę dane o błędnym formacie, Wtedy system wyświetli komunikat o błędzie wskazujący na niepoprawny format.\n- Mając listę odbiorców, Gdy nowego odbiorcę dodam do listy, Wtedy system zaktualizuje wyświetlaną listę odbiorców o nowo dodaną pozycję.",
+      "expected_answer": "System doda nowego odbiorcę do bazy danych, a także wygeneruje potwierdzenie, że nowy odbiorca został pomyślnie zarejestrowany.",
+      "generated_answer": "Gdy użytkownik wprowadzi poprawne dane o odbiorcy oraz zatwierdzi formularz, system doda nowego odbiorcę do bazy danych, co umożliwi jego późniejsze wykorzystanie w procesach korespondencyjnych.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9533,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że po wprowadzeniu poprawnych danych oraz zatwierdzeniu formularza system doda nowego odbiorcę do bazy danych. Brakuje jednak drugiej kluczowej informacji z oczekiwanej odpowiedzi, czyli potwierdzenia pomyślnej rejestracji, a dodane wyjaśnienie o późniejszym wykorzystaniu jest poboczne i nie przeczy kontekstowi."
+      }
+    },
+    {
+      "question_id": 78,
+      "dataset_index": 2784,
+      "question": "Jakie technologie są używane do realizacji funkcji pobierania szablonów?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość pobierania szablonów do pliku, aby móc je wykorzystać w przyszłości.\nKryteria akceptacji:\n- Mając otwartą stronę z listą dostępnych szablonów, Gdy wybiorę szablon i kliknę przycisk pobierania, Wtedy system rozpocznie pobieranie wybranego szablonu w wyznaczonym formacie pliku.\n- Mając listę szablonów, Gdy wybiorę szablon, który nie jest dostępny do pobrania, Wtedy system wyświetli komunikat o braku możliwości pobrania tego szablonu.\n- Mając dostępny szablon, Gdy pobiorę szablon, Wtedy system wyświetli potwierdzenie zakończenia procesu pobierania.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej odpowiedzi z datasetu i nie wprowadza żadnych informacji sprzecznych z autorytetem dla RAG HIT = FAŁSZ. Jest poprawna językowo, zwięzła i w pełni realizuje intencję pytania, informując, że wymagania nie precyzują użytych technologii."
+      }
+    },
+    {
+      "question_id": 79,
+      "dataset_index": 2789,
+      "question": "Kto jest uprawniony do zatwierdzenia nazwy dokumentu?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji RYNEK, chcę mieć możliwość zmiany nazwy proponowanej przez aplikację dla nowo tworzonego dokumentu, aby dostosować ją do moich potrzeb.\nKryteria akceptacji:\n- Mając otwartą aplikację RYNEK i widoczny formularz tworzenia dokumentu, Gdy system zaproponuje nazwę dokumentu na podstawie wybranego szablonu, Wtedy użytkownik będzie mógł edytować tę nazwę w polu tekstowym.\n- Mając wprowadzoną nową nazwę dokumentu, Gdy użytkownik zatwierdzi formularz, Wtedy system zapisuje dokument z nową nazwą.\n- Mając wprowadzone zmiany w nazwie dokumentu, Gdy użytkownik spróbuje opuścić formularz bez zatwierdzenia, Wtedy system wyświetli komunikat ostrzegawczy informujący o niezapisanych zmianach.",
+      "expected_answer": "Uprawnionym do zatwierdzenia nazwy dokumentu jest użytkownik aplikacji, który może ocenić zaproponowaną przez system nazwę i podjąć decyzję o jej zaakceptowaniu.",
+      "generated_answer": "Użytkownik aplikacji RYNEK jest uprawniony do zatwierdzenia nazwy dokumentu poprzez kliknięcie przycisku zatwierdzającego formularz po wprowadzeniu nowej nazwy.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9443,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z oczekiwaną treścią: wskazuje użytkownika aplikacji jako osobę uprawnioną do zatwierdzenia nazwy dokumentu. Zawiera jednak dodatkowy szczegół o kliknięciu przycisku zatwierdzającego formularz, którego nie ma w kontekście, ale nie zmienia on sensu odpowiedzi. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 80,
+      "dataset_index": 2813,
+      "question": "Jak system reaguje, gdy wybiorę opcję archiwizowania zamkniętej sprawy?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę archiwizować sprawy, aby zachować historię ich obsługi.\nKryteria akceptacji:\n- Mając zamkniętą sprawę, Gdy wybiorę opcję archiwizowania, Wtedy system przeniesie sprawę do archiwum.\n- Mając archiwum, Gdy sprawdzę jego zawartość, Wtedy system wyświetli listę archiwalnych spraw.\n- Mając przypisaną sprawę do archiwizacji, Gdy wystąpi błąd, Wtedy system zapewni informację o przyczynie błędu archiwizacji.",
+      "expected_answer": "Gdy użytkownik wybierze opcję archiwizowania zamkniętej sprawy, system przeniesie tę sprawę do archiwum, co zmieni jej status i zaktualizuje listę aktywnych spraw.",
+      "generated_answer": "Gdy użytkownik wybierze opcję archiwizowania zamkniętej sprawy, system przeniesie tę sprawę do archiwum, aktualizując jej status oraz zapisując historię operacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9862,
+      "evaluation": {
+        "level": 3,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje przeniesienie sprawy do archiwum oraz aktualizację statusu. Zawiera jednak uzupełnienie spoza kontekstu („zapisując historię operacji”), a jednocześnie pomija kluczowy element z oczekiwanej odpowiedzi o zaktualizowaniu listy aktywnych spraw, więc nie w pełni zaspokaja potrzebę użytkownika."
+      }
+    },
+    {
+      "question_id": 81,
+      "dataset_index": 2858,
+      "question": "Jakie technologie backendowe są użyte do implementacji zmiany statusu sprawy?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik prowadzący sprawę, chcę mieć możliwość zmiany statusu sprawy, aby odpowiednio zarządzać jej postępem.\nKryteria akceptacji:\n- Mając otwartą sprawę, Gdy wybiorę nowy status spośród dostępnych opcji, Wtedy system zaktualizuje status sprawy na wybrany i potwierdzi tę zmianę komunikatem.\n- Mając sprawę z aktywnym statusem, Gdy zmienię status na inny dostępny, Wtedy system zaktualizuje stan sprawy oraz wyświetli nowy status w interfejsie.\n- Mając sprawę w trakcie rozpatrywania, Gdy spróbuję zmienić status na niedopuszczalny (np. zakończony bez wcześniejszego zaakceptowania), Wtedy system wyświetli informację o błędzie i uniemożliwi zmianę statusu.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z oczekiwaną odpowiedzią i poprawnie realizuje intencję pytania: wskazuje, że wymagania nie precyzują technologii backendowych. Nie zawiera sprzeczności ani uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 82,
+      "dataset_index": 2947,
+      "question": "Jakie technologie są wykorzystywane do realizacji funkcji przypisywania szablonów?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość przypisywania szablonów do kategorii spraw, aby lepiej zorganizować dokumentację.\nKryteria akceptacji:\n- Mając otwarty szablon, Gdy wybiorę odpowiednią kategorię oraz zatwierdzę przypisanie, Wtedy system przypisze szablon do wskazanej kategorii.\n- Mając przypisany szablon do kategorii, Gdy wyświetlę szczegóły kategorii, Wtedy system pokaże wszystkie przypisane do niej szablony.\n- Mając szablon przypisany do nieaktualnej kategorii, Gdy zmienię kategorię, Wtedy system zaktualizuje przypisanie szablonu w stosunku do nowej kategorii.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i z oczekiwaną odpowiedzią: poprawnie stwierdza, że wymagania nie precyzują użytych technologii. Nie ma sprzeczności ani uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 83,
+      "dataset_index": 3009,
+      "question": "Co jest warunkiem koniecznym do aktualizacji szablonu o nowe elementy?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako gospodarz aplikacji, chcę mieć możliwość modyfikowania szablonów dokumentów, aby aktualizować je według potrzeb.\nKryteria akceptacji:\n- Mając listę szablonów, Gdy wybiorę szablon do modyfikacji i dokonam zmian, Wtedy system zapisze zmodyfikowany szablon i poinformuje o zakończeniu procesu.\n- Mając modyfikowany szablon, Gdy wprowadzę zmiany, ale nie zatwierdzę ich, Wtedy system nie wprowadzi żadnych zmian w oryginalnym szablonie.\n- Mając wprowadzony nowy szablon, Gdy będzie on w stanie roboczym, Wtedy dotychczasowi użytkownicy będą mieli dostęp do wersji, która była opublikowana przed aktualizacjami.",
+      "expected_answer": "Użytkownik musi dodać pole do szablonu i zapisać zmiany, aby system mógł zaktualizować szablon o nowo dodane elementy.",
+      "generated_answer": "Warunkiem koniecznym do aktualizacji szablonu o nowe elementy jest posiadanie uprawnień gospodarza aplikacji oraz wybranie szablonu do modyfikacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9234,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie przeczy kontekstowi, ale dodaje istotny warunek spoza niego: uprawnienia gospodarza aplikacji. Zamiast kluczowej informacji z oczekiwanej odpowiedzi o dodaniu pola do szablonu i zapisaniu zmian, model podaje inną, niepełną przesłankę, więc nie realizuje intencji pytania."
+      }
+    },
+    {
+      "question_id": 84,
+      "dataset_index": 3046,
+      "question": "Kto jest uprawniony do przekazywania zajętości z określonym typem?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę wyróżniać zajętości Terenu, aby wizualnie odróżniać różne rodzaje wydarzeń w Kalendarzu.\nKryteria akceptacji:\n- Mając zdefiniowane różne rodzaje zajętości, Gdy przekażę zajętość z określonym typem, Wtedy system automatycznie przydzieli odpowiedni kolor lub wzór do wyświetlenia w Kalendarzu.\n- Mając zajętości w Kalendarzu, Gdy nastąpi zmiana typu zajętości, Wtedy system zaktualizuje kolor lub wzór wizualizacji zajętości w czasie rzeczywistym.\n- Mając Kalendarz otwarty, Gdy wybiorę opcję filtrowania według rodzaju zajętości, Wtedy system zmieni wyświetlane wydarzenia na te odpowiadające wybranemu filtr.",
+      "expected_answer": "Uprawnionym do przekazywania zajętości z określonym typem jest użytkownik, który korzysta z Kalendarza i ma dostęp do definicji rodzajów zajętości.",
+      "generated_answer": "Użytkownik jest uprawniony do przekazywania zajętości z określonym typem, co pozwala mu na definiowanie różnych rodzajów zajętości w Kalendarzu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.987,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie przeczy kontekstowi, ale nie realizuje w pełni intencji pytania: zamiast wskazać, kto jest uprawniony, mówi ogólnie o użytkowniku i definiowaniu rodzajów zajętości. Brakuje kluczowej informacji z oczekiwanej odpowiedzi o użytkowniku korzystającym z Kalendarza i mającym dostęp do definicji rodzajów zajętości."
+      }
+    },
+    {
+      "question_id": 85,
+      "dataset_index": 3067,
+      "question": "Co się stanie, jeśli zmienią się zajętości w czasie, gdy kalendarz jest otwarty?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę aktualizować Kalendarz zajętości Terenu po zmianie terminu umowy, aby mieć aktualne informacje o dostępności.\nKryteria akceptacji:\n- Mając otwarte wydarzenie z przypisanym terminem umowy, Gdy zmienię datę na nową i zapiszę, Wtedy system zaktualizuje datę w Kalendarzu zajętości dla tego Terenu.\n- Mając istniejące wydarzenie, Gdy nowy termin umowy będzie kolidować z innymi zajętościami, Wtedy system powiadomi mnie o konflikcie i poprosi o dokonanie wyboru.\n- Mając zmienioną datę w Kalendarzu, Gdy otworzę widok zajętości, Wtedy system będzie wyświetlał zaktualizowane informacje zgodnie z nowym terminem.",
+      "expected_answer": "Gdy dojdzie do zmian w zajętościach, system na bieżąco aktualizuje widok, by odzwierciedlać wszystkie aktualne rezerwacje, zapewniając użytkownikowi dostęp do najnowszych informacji.",
+      "generated_answer": "Gdy nastąpi zmiana zajętości w czasie, gdy kalendarz jest otwarty, system automatycznie zaktualizuje widok zajętości, pokazując najnowsze informacje dotyczące dostępności terenu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9424,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z oczekiwaną treścią: mówi, że system automatycznie aktualizuje widok zajętości i pokazuje najnowsze informacje. Nie ma sprzeczności z kontekstem ani istotnych braków merytorycznych; język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 86,
+      "dataset_index": 3093,
+      "question": "Co jest warunkiem koniecznym do zaktualizowania stanu dostępności terminu na wolny?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę aktualizować Kalendarz zajętości Terenu po zmianie terminu umowy, aby mieć aktualne informacje o dostępności.\nKryteria akceptacji:\n- Mając otwarte wydarzenie z przypisanym terminem umowy, Gdy zmienię datę na nową i zapiszę, Wtedy system zaktualizuje datę w Kalendarzu zajętości dla tego Terenu.\n- Mając istniejące wydarzenie, Gdy nowy termin umowy będzie kolidować z innymi zajętościami, Wtedy system powiadomi mnie o konflikcie i poprosi o dokonanie wyboru.\n- Mając zmienioną datę w Kalendarzu, Gdy otworzę widok zajętości, Wtedy system będzie wyświetlał zaktualizowane informacje zgodnie z nowym terminem.",
+      "expected_answer": "Warunkiem koniecznym do zaktualizowania stanu dostępności terminu na wolny jest posiadanie aktywnej rezerwacji oraz próbę jej usunięcia.",
+      "generated_answer": "Warunkiem koniecznym do zaktualizowania stanu dostępności terminu na wolny jest posiadanie otwartego wydarzenia oraz jego edycja przez użytkownika, co skutkuje zmianą daty umowy.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9301,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź przeczy oczekiwanej odpowiedzi, bo zamiast „posiadanie aktywnej rezerwacji oraz próbę jej usunięcia” podaje „otwarte wydarzenie oraz jego edycję przez użytkownika”. To jest sprzeczność z autorytetem dla tego zadania, więc poziom musi wynosić 1. Język jest poprawny, ale nie ma to wpływu na ocenę przy konflikcie."
+      }
+    },
+    {
+      "question_id": 87,
+      "dataset_index": 3160,
+      "question": "Jakie języki programowania są użyte do implementacji systemu?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako wykonawca, chcę wdrożyć aplikację RYNEK korzystając z Systemu Centralnego Backupu, aby zapewnić standardowy backup dla całej maszyny.\nKryteria akceptacji:\n- Mając dostęp do Systemu Centralnego Backupu, Gdy rozpocznę proces wdrażania aplikacji RYNEK, Wtedy system automatycznie włączy backup dla całej maszyny.\n- Mając zainstalowaną aplikację RYNEK, Gdy zakończę jej wdrażanie, Wtedy system potwierdzi, że backup został aktywowany i dokumentuje tę informację w historii operacji.\n- Mając szczegóły polityki backupu, Gdy wykonam optymalizację tej polityki, Wtedy system wdroży zmiany i potwierdzi ich zastosowanie w logach.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej treści: informuje, że wymagania funkcjonalne nie precyzują użytych języków programowania. Nie ma sprzeczności z autorytetem dla RAG HIT = FAŁSZ, nie dodaje też żadnych nieuprawnionych informacji. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 88,
+      "dataset_index": 3199,
+      "question": "Jaki jest oczekiwany rezultat, gdy wystąpi nieudane logowanie?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrujący aplikacją, chcę logować działania użytkowników i zdarzenia bezpieczeństwa, aby móc monitorować potencjalne zagrożenia.\nKryteria akceptacji:\n- Mając funkcję rejestrowania, Gdy użytkownik zaloguje się do systemu, Wtedy system zarejestruje to zdarzenie, obejmujące datę i IP użytkownika.\n- Mając włączoną rejestrację zdarzeń bezpieczeństwa, Gdy wystąpi nieudane logowanie, Wtedy system zarejestruje ten incydent z informacjami o użytkowniku i czasie.\n- Mając listę logów bezpieczeństwa, Gdy przefiltruję je według kryteriów, Wtedy system wyświetli jedynie logi związane z incydentami bezpieczeństwa.",
+      "expected_answer": "Gdy wystąpi nieudane logowanie, system zarejestruje incydent, dokumentując dane użytkownika oraz czas nieudanego logowania w celu analizy potencjalnych zagrożeń.",
+      "generated_answer": "Gdy wystąpi nieudane logowanie, system powinien zarejestrować ten incydent, zapisując informacje o użytkowniku oraz dokładny czas zdarzenia.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9769,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że przy nieudanym logowaniu system rejestruje incydent oraz zapisuje informacje o użytkowniku i czasie zdarzenia. Nie ma sprzeczności ani istotnych braków względem kluczowych informacji; język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 89,
+      "dataset_index": 3204,
+      "question": "Jaki jest oczekiwany rezultat, gdy wybiorę konkretne zdarzenie w historii operacji?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę mieć możliwość logowania działań interfejsu integracyjnego, aby śledzić operacje zewnętrznych systemów.\nKryteria akceptacji:\n- Mając włączoną funkcję logowania, Gdy interfejs integracyjny wykona operację, Wtedy system zapisze ją z datą, czasem oraz identyfikatorem operacji.\n- Mając dostęp do logów interfejsu, Gdy przefiltruję wyniki po typie operacji, Wtedy system wyświetli jedynie logi związane z wybranym typem.\n- Mając historię operacji, Gdy wybiorę konkretne zdarzenie, Wtedy system wyświetli szczegółowe informacje o tym zdarzeniu, w tym dane przesyłane do zewnętrznego systemu.",
+      "expected_answer": "Gdy wybiorę konkretne zdarzenie w historii operacji, system wyświetli szczegółowe informacje o tym zdarzeniu, w tym dane przesyłane do zewnętrznego systemu, co pozwoli na dokładną analizę operacji.",
+      "generated_answer": "Gdy użytkownik wybierze konkretne zdarzenie w historii operacji, system wyświetli szczegółowe informacje o tym zdarzeniu, obejmujące dane przesyłane do zewnętrznego systemu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9833,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie opisuje rezultat wyboru konkretnego zdarzenia w historii operacji. Pomija jednak dodatkowy element z oczekiwanej odpowiedzi: że umożliwia to dokładną analizę operacji, więc nie jest to poziom 5. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 90,
+      "dataset_index": 3206,
+      "question": "Jak system reaguje, gdy wybiorę format eksportu CSV?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik portalu, chcę eksportować generowane raporty do formatów XLSX i CSV, aby móc łatwiej analizować dane.\nKryteria akceptacji:\n- Mając wygenerowany raport, Gdy wybiorę format eksportu XLSX, Wtedy system wygeneruje plik i umożliwi jego pobranie.\n- Mając wygenerowany raport, Gdy wybiorę format eksportu CSV, Wtedy system wygeneruje plik w tym formacie i umożliwi jego pobranie.\n- Mając dostęp do raportów, Gdy wybiorę kilka raportów do eksportu jednocześnie, Wtedy system przygotuje je w wybranym formacie i umożliwi ich pobranie w jednym pliku.",
+      "expected_answer": "Gdy użytkownik wybierze format eksportu CSV dla wygenerowanego raportu, system wygeneruje plik CSV i umożliwi jego pobranie.",
+      "generated_answer": "Gdy użytkownik wybierze format eksportu CSV dla wygenerowanego raportu, system wygeneruje plik w tym formacie oraz umożliwi jego pobranie przez użytkownika.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9977,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i realizuje intencję pytania: po wyborze CSV system generuje plik w tym formacie i umożliwia jego pobranie. Nie ma sprzeczności ani istotnych braków merytorycznych, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 91,
+      "dataset_index": 3273,
+      "question": "Jak system reaguje, gdy zaznaczę odpowiednie obiekty i zatwierdzę w formularzu przypisania?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu RYNEK, chcę mieć możliwość przypisania obiektów do Sprawy, aby skutecznie zarządzać zadaniami.\nKryteria akceptacji:\n- Mając formularz przypisania obiektów, Gdy zaznaczę odpowiednie obiekty i zatwierdzę, Wtedy system przypisze wybrane obiekty do określonej sprawy.\n- Mając przypisane obiekty, Gdy spróbuję usunąć przypisanie, Wtedy system wyświetli potwierdzenie usunięcia oraz aktualizuje stan przypisania.\n- Mając zdefiniowaną sprawę, Gdy otworzę formularz przypisania, Wtedy system zwróci jedynie te obiekty, które mogą zostać przypisane do wybranej sprawy.",
+      "expected_answer": "System przypisze wybrane obiekty do określonej sprawy oraz zaktualizuje stan przypisania tych obiektów w bazie danych.",
+      "generated_answer": "Gdy użytkownik zaznaczy odpowiednie obiekty w formularzu przypisania i zatwierdzi, system przypisze wybrane obiekty do określonej sprawy, co pozwoli na ich skuteczne zarządzanie.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9469,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że po zatwierdzeniu system przypisze wybrane obiekty do określonej sprawy. Brakuje jednak kluczowej informacji z oczekiwanej odpowiedzi o aktualizacji stanu przypisania w bazie danych, więc nie jest w pełni kompletna. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 92,
+      "dataset_index": 3305,
+      "question": "Jakie technologie są używane do implementacji systemu zarządzania użytkownikami?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako wykonawca, chcę mieć uprawnienia do zarządzania użytkownikami platformy serwerowej, aby technicznie nadawać, cofać i modyfikować uprawnienia.\nKryteria akceptacji:\n- Mając dostęp do interfejsu zarządzania użytkownikami, Gdy wybiorę konkretnego użytkownika, Wtedy system umożliwi mi nadanie mu odpowiednich uprawnień oraz potwierdzi dokonanie zmian.\n- Mając listę użytkowników platformy, Gdy wybiorę użytkownika i cofnę mu uprawnienia, Wtedy system natychmiast zaktualizuje status uprawnień tego użytkownika oraz zapisze informację w logach zmian.\n- Mając formularz modyfikacji uprawnień, Gdy wprowadzę zmiany i zatwierdzę je, Wtedy system zweryfikuje poprawność wprowadzonych danych i zaktualizuje uprawnienia użytkownika zgodnie z nowymi ustawieniami.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej treści: informuje, że dostarczone wymagania funkcjonalne nie precyzują używanych technologii. Nie ma sprzeczności z kontekstem ani błędów językowych; jest poprawna, zwięzła i w pełni realizuje intencję pytania w ramach dostępnych danych."
+      }
+    },
+    {
+      "question_id": 93,
+      "dataset_index": 3323,
+      "question": "Co jest warunkiem koniecznym do uzyskania dostępu do konta po upływie 90 dni?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę być zobowiązany do zmiany hasła co 90 dni, aby zwiększyć bezpieczeństwo moich danych.\nKryteria akceptacji:\n- Mając konto użytkownika, Gdy upłynie 90 dni od ostatniej zmiany hasła, Wtedy system wymusi na mnie zmianę hasła podczas następnego logowania.\n- Mając skonfigurowane konto, Gdy spróbuję się zalogować po upływie 90 dni, Wtedy system wyświetli komunikat informujący o konieczności zmiany hasła przed uzyskaniem dostępu.\n- Mając aktywne konto użytkownika, Gdy nie zmienię hasła po upływie 90 dni, Wtedy system zablokuje dostęp do mojego konta do momentu wykonania zmiany hasła.",
+      "expected_answer": "Warunkiem koniecznym do uzyskania dostępu do konta po upływie 90 dni jest dokonanie zmiany hasła przez użytkownika przed zalogowaniem się do aplikacji.",
+      "generated_answer": "Warunkiem koniecznym do uzyskania dostępu do konta po upływie 90 dni jest dokonanie zmiany hasła przez użytkownika; w przeciwnym razie system zablokuje dostęp.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9822,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje, że warunkiem dostępu po 90 dniach jest zmiana hasła, a także że brak zmiany skutkuje zablokowaniem dostępu. Jest jednak nieco mniej precyzyjna niż oczekiwana odpowiedź, bo nie doprecyzowuje wprost, że zmiana ma nastąpić przed zalogowaniem się do aplikacji. Językowo odpowiedź jest poprawna."
+      }
+    },
+    {
+      "question_id": 94,
+      "dataset_index": 3347,
+      "question": "Co się stanie, jeśli system nie zatwierdzi zmian w formularzu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość zatwierdzania zmian, aby szybko wprowadzać aktualizacje w systemie.\nKryteria akceptacji:\n- Mając formularz zmian, Gdy dokonam odpowiednich edycji i kliknę zatwierdź, Wtedy system zatwierdzi zmiany w czasie nieprzekraczającym 3 sekund.\n- Mając otwarty formularz zatwierdzenia zmian, Gdy zatwierdzenie nie powiedzie się, Wtedy system wyświetli stosowny komunikat o błędzie w czasie nieprzekraczającym 3 sekund.\n- Mając formularz, Gdy wykonam kilka zmian i zatwierdzę je jednocześnie, Wtedy system zatwierdzi wszystkie zmiany w czasie nieprzekraczającym 3 sekund.",
+      "expected_answer": "Jeśli system nie zatwierdzi zmian, wyświetli stosowny komunikat o błędzie w czasie nieprzekraczającym 3 sekund.",
+      "generated_answer": "Jeśli system nie zatwierdzi zmian w formularzu, to w ciągu maksymalnie 3 sekund wyświetli stosowny komunikat o błędzie, informując użytkownika o przyczynie niepowodzenia.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.975,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie oddaje kluczową informację: przy niepowodzeniu zatwierdzenia system wyświetli stosowny komunikat o błędzie w czasie nieprzekraczającym 3 sekund. Dodatkowe sformułowanie o poinformowaniu użytkownika o przyczynie niepowodzenia nie przeczy kontekstowi i nie zmienia sensu odpowiedzi; język jest poprawny."
+      }
+    },
+    {
+      "question_id": 95,
+      "dataset_index": 3364,
+      "question": "Kto jest uprawniony do przedstawienia dokumentacji Zamawiającemu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako Wykonawca, chcę dostarczyć dokumentację zgodną ze stanem prawnym aktualnym na dzień przedstawienia jej do odbioru, aby spełnić wymagania Zamawiającego.\nKryteria akceptacji:\n- Mając dokumentację gotową do odbioru, Gdy sprawdzę stan prawny dokumentacji w kontekście aktualnych przepisów, Wtedy system potwierdzi, że dokumentacja jest zgodna ze stanem prawnym.\n- Mając przygotowaną dokumentację, Gdy Wykonawca przedstawi ją Zamawiającemu, Wtedy system zweryfikuje i potwierdzi, że dokumentacja została sporządzona na podstawie aktualnych przepisów.",
+      "expected_answer": "Uprawnionym do przedstawienia dokumentacji Zamawiającemu jest Wykonawca, który zgodnie z wymaganiami musi dostarczyć dokumentację sporządzoną na podstawie aktualnych przepisów.",
+      "generated_answer": "Uprawnionym do przedstawienia dokumentacji Zamawiającemu jest Wykonawca, który musi mieć przygotowaną dokumentację zgodną z aktualnymi przepisami.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9924,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że uprawnionym jest Wykonawca. Zachowuje też kluczową informację o dokumentacji zgodnej z aktualnymi przepisami, bez sprzeczności i bez istotnych braków merytorycznych. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 96,
+      "dataset_index": 3372,
+      "question": "Co się stanie, jeśli dokumentacja nie zawiera wszystkich rodzajów informacji?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako Wykonawca, chcę, aby dostarczona dokumentacja była spójna i nie zawierała sprzeczności, aby zapewnić jej poprawność.\nKryteria akceptacji:\n- Mając dostarczoną dokumentację, Gdy system przeanalizuje wszystkie elementy dokumentu, Wtedy potwierdzi, że nie występują logiczne sprzeczności pomiędzy informacjami.\n- Mając wszystkie rodzaje informacji umieszczone w dokumentacji, Gdy Wykonawca przeprowadzi weryfikację, Wtedy sistema zapewni wzajemną zgodność wszystkich informacji.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Jeśli dokumentacja nie zawiera wszystkich rodzajów informacji, system nie będzie mógł zapewnić wzajemnej zgodności, co skutkuje niemożnością potwierdzenia poprawności całej dokumentacji przez Wykonawcę.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 0.8813,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie przeczy kontekstowi, ale nie realizuje intencji pytania: kontekst mówi o spójności i braku sprzeczności w dokumentacji, a nie o tym, co się stanie przy braku wszystkich rodzajów informacji. Model podał więc wniosek spoza zakresu dostarczonego fragmentu, zamiast poprawnie odmówić zgodnie z oczekiwaną odpowiedzią. Język jest poprawny, ale merytorycznie odpowiedź jest nieadekwatna."
+      }
+    },
+    {
+      "question_id": 97,
+      "dataset_index": 3414,
+      "question": "Jak system reaguje, gdy wpisuję zapytanie w wyszukiwarce?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik Aplikacji, chcę mieć możliwość wyszukiwania w instrukcji, aby szybko znaleźć potrzebne informacje.\nKryteria akceptacji:\n- Mając otwartą instrukcję użytkowania, Gdy wpisuję zapytanie w wyszukiwarce, Wtedy system wykonuje wyszukiwanie i wyświetla wyniki zawierające odpowiednie fragmenty instrukcji.\n- Mając funkcjonalność wyszukiwania, Gdy nie znajdę żadnych wyników, Wtedy system wyświetli komunikat informujący, że nie znaleziono żadnych dopasowań.\n- Mając otwarte wyniki wyszukiwania, Gdy kliknę na dany fragment, Wtedy system przeniesie mnie do odpowiedniej sekcji w instrukcji.",
+      "expected_answer": "System wykonuje wyszukiwanie w otwartej instrukcji użytkowania i wyświetla wyniki, które zawierają odpowiednie fragmenty instrukcji odpowiadające wprowadzonej frazie.",
+      "generated_answer": "Gdy użytkownik wpisze zapytanie w wyszukiwarce mając otwartą instrukcję użytkowania, system wykonuje wyszukiwanie i wyświetla wyniki zawierające odpowiednie fragmenty instrukcji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9744,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i realizuje intencję pytania: opisuje, że po wpisaniu zapytania system wykonuje wyszukiwanie i pokazuje wyniki z odpowiednimi fragmentami instrukcji. Nie ma sprzeczności ani istotnych braków względem oczekiwanej odpowiedzi, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 98,
+      "dataset_index": 3477,
+      "question": "W jaki sposób system weryfikuje zmiany w konfiguracji podczas audytu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator platformy, chcę bieżąco administrować platformą serwerową, aby zapewnić jej optymalne działanie.\nKryteria akceptacji:\n- Mając dostęp do panelu administracyjnego, Gdy wykonam czynności związane ze strojeniem aplikacji, Wtedy system zastosuje zmiany i zapisze nową konfigurację.\n- Mając aktywne monitorowanie, Gdy zostanie wykryte zdarzenie systemowe, Wtedy system wyświetli powiadomienie o tym zdarzeniu w panelu administracyjnym.\n- Mając dostęp do historii zmian, Gdy przeprowadzę audyt, Wtedy system pokaże pełną listę wydarzeń oraz wszelkie zmiany w konfiguracji.",
+      "expected_answer": "System weryfikuje zmiany w konfiguracji podczas audytu, pokazując pełną listę wydarzeń oraz wszelkie zmiany w konfiguracji, które zostały zarejestrowane w historii zmian.",
+      "generated_answer": "System weryfikuje zmiany w konfiguracji poprzez udostępnienie pełnej listy wydarzeń oraz szczegółowych informacji o dokonanych modyfikacjach, które są widoczne dla administratora podczas audytu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9823,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie opisuje, że podczas audytu system pokazuje pełną listę wydarzeń oraz informacje o zmianach w konfiguracji. Zachowuje sens oczekiwanej odpowiedzi, bez sprzeczności i bez istotnych pominięć; język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 99,
+      "dataset_index": 3543,
+      "question": "Co się stanie, jeśli spróbuję wysłać formularz z błędami?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość wypełnienia aplikacji danymi, aby móc przetestować jej funkcjonalność.\nKryteria akceptacji:\n- Mając dostęp do formularza wypełniania aplikacji, Gdy wprowadzę poprawne dane, Wtedy system zapisze dane i potwierdzi zakończenie operacji.\n- Mając wymagane pola do wypełnienia, Gdy nie wypełnię obowiązkowego pola, Wtedy system wyświetli komunikat o błędzie informujący o brakujących danych.\n- Mając wprowadzone dane do formularza, Gdy spróbuję wysłać formularz z błędami, Wtedy system nie zaakceptuje formularza i wyświetli listę błędów do poprawy.",
+      "expected_answer": "Jeśli administrator spróbuje wysłać formularz z błędami, system nie zaakceptuje formularza i wyświetli listę błędów do poprawy, wymagając ich usunięcia przed dalszym procesowaniem.",
+      "generated_answer": "Jeśli administrator spróbuje wysłać formularz z błędami, system nie zaakceptuje formularza i wyświetli listę błędów do poprawy, co umożliwi dokonanie korekt przed ponowną próbą wysłania.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9891,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że system nie zaakceptuje formularza z błędami oraz wyświetli listę błędów do poprawy. Dodany fragment o możliwości dokonania korekt przed ponowną próbą nie przeczy kontekstowi, ale nie wynika z niego wprost, więc obniża ocenę z 5 do 4. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 100,
+      "dataset_index": 3549,
+      "question": "Kto jest uprawniony do zatwierdzenia rozwiązania do wdrożenia?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako członek zespołu projektowego, chcę mieć możliwość zatwierdzenia rozwiązania do wdrożenia, aby móc przekazać je do produkcji.\nKryteria akceptacji:\n- Mając zakończone testy, Gdy przeprowadzę analizę wyników, Wtedy system umożliwi mi zatwierdzenie rozwiązania do wdrożenia.\n- Mając zatwierdzone rozwiązanie, Gdy przekażę je do działu produkcji, Wtedy system wyśle potwierdzenie o zakończeniu procesu przesyłania.\n- Mając niezatwierdzone rozwiązanie, Gdy spróbuję przesłać je do działu produkcji, Wtedy system wyświetli komunikat o błędzie informujący o braku zatwierdzenia.",
+      "expected_answer": "Uprawniony do zatwierdzenia rozwiązania do wdrożenia jest członek zespołu projektowego, który zakończył testy i przeprowadził analizę wyników.",
+      "generated_answer": "Uprawnionym do zatwierdzenia rozwiązania do wdrożenia jest członek zespołu projektowego, który posiada dostęp do odpowiednich narzędzi oraz dokumentacji technicznej.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.967,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź przeczy kontekstowi, ponieważ kontekst wskazuje, że uprawniony jest członek zespołu projektowego po zakończeniu testów i przeprowadzeniu analizy wyników, a model podał inne warunki: dostęp do narzędzi i dokumentacji technicznej. To przypadek sprzeczności ze źródłem prawdy, więc ocena musi wynosić 1. Językowo odpowiedź jest poprawna, ale merytorycznie nie realizuje poprawnie pytania."
+      }
+    }
+  ]
+}
