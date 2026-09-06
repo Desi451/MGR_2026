@@ -46,6 +46,7 @@ if __name__ == "__main__":
         question_type=args.question_type,
         refusal_quota=args.refusal_quota,
         use_rag=not args.no_rag,
+        use_bm25=not args.no_bm25,
         do_sample=args.sample,
         run_tag=args.run_tag,
     )

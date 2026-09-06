@@ -32,6 +32,8 @@ def main():
                         help="Stały udział odmów w próbce, np. 0.15 — losowanie warstwowe")
     parser.add_argument("--no-rag", action="store_true",
                         help="Bez retrievalu — kształt promptu zachowany, kontekst zastąpiony placeholderem")
+    parser.add_argument("--no-bm25", action="store_true",
+                        help="Wyszukiwanie samym FAISS, bez warstwy leksykalnej i fuzji RRF (ablacja)")
     parser.add_argument("--sample", action="store_true",
                         help="Generacja losowa; domyślnie zachłanna i deterministyczna")
     parser.add_argument("--run-tag", default=None, help="Etykieta doklejana do nazwy pliku wyników")
@@ -63,6 +65,7 @@ def main():
         question_type=args.question_type,
         refusal_quota=args.refusal_quota,
         use_rag=not args.no_rag,
+        use_bm25=not args.no_bm25,
         do_sample=args.sample,
         run_tag=args.run_tag,
     )

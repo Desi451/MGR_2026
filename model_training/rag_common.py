@@ -56,7 +56,6 @@ def clean_and_tokenize(text: str) -> list:
 
 
 class BM25:
-    """Implementacja BM25 zoptymalizowana dla języka polskiego."""
     def __init__(self, corpus: list, k1: float = 1.5, b: float = 0.75):
         self.k1 = k1
         self.b = b
@@ -480,6 +479,8 @@ def build_eval_cli(description: str, base_model: str, default_adapter: str,
                         help="Stały udział odmów w próbce, np. 0.15 — losowanie warstwowe")
     parser.add_argument("--no-rag", action="store_true",
                         help="Bez retrievalu — kształt promptu zachowany, kontekst zastąpiony placeholderem")
+    parser.add_argument("--no-bm25", action="store_true",
+                        help="Wyszukiwanie samym FAISS, bez warstwy leksykalnej i fuzji RRF (ablacja)")
     parser.add_argument("--sample", action="store_true",
                         help="Generacja losowa; domyślnie zachłanna i deterministyczna")
     parser.add_argument("--run-tag", default=None, help="Etykieta doklejana do nazwy pliku wyników")
@@ -517,6 +518,7 @@ def run_evaluation(
     question_type: str = "all",
     refusal_quota: float = None,
     use_rag: bool = True,
+    use_bm25: bool = True,
     do_sample: bool = False,
     e5_prefix: bool = True,
     no_context_placeholder: str = "brak",
@@ -628,7 +630,8 @@ def run_evaluation(
 
         if use_rag:
             retrieval_k = faiss_top_k if (use_reranker and reranker) else top_k_retriever
-            rag_result = rag_retriever.retrieve(raw_question, top_k=retrieval_k)
+            rag_result = rag_retriever.retrieve(raw_question, top_k=retrieval_k,
+                                                use_bm25=use_bm25)
             hits = rag_result["hits"]
 
             if use_reranker and reranker:
@@ -715,6 +718,7 @@ def run_evaluation(
             "question_type": question_type,
             "refusal_quota": refusal_quota,
             "use_rag": use_rag,
+            "use_bm25": use_bm25,
             "do_sample": do_sample,
             "max_new_tokens": max_new_tokens,
             "repetition_penalty": repetition_penalty,
