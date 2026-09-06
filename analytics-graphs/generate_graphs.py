@@ -148,20 +148,13 @@ def draw_loss_panel(ax, lr, curve):
     color = LR_COLORS.get(lr, "#333")
 
     ax.plot([s for s, _ in curve["train"]], [v for _, v in curve["train"]],
-            "o--", color=color, linewidth=1.3, markersize=4, alpha=0.4,
-            label="trening", zorder=2)
+            "o-", color=color, linewidth=2, markersize=5, label="trening")
     ax.plot([s for s, _ in curve["eval"]], [v for _, v in curve["eval"]],
-            "o-", color=color, linewidth=2.6, markersize=7, label="walidacja", zorder=3)
-
-    if curve["eval"]:
-        best_step, best_value = min(curve["eval"], key=lambda point: point[1])
-        ax.plot(best_step, best_value, "*", color=color, markersize=17,
-                markeredgecolor="white", markeredgewidth=1.1, zorder=4,
-                label=f"minimum walidacji: {best_value:.4f}")
+            "o--", color=color, linewidth=2, markersize=5, label="walidacja")
 
     ax.set_title(f"LR = {lr}")
-    ax.set_xlabel("Krok treningu")
-    ax.set_ylabel("Strata")
+    ax.set_xlabel("Krok optymalizatora")
+    ax.set_ylabel("Loss")
     ax.set_xlim(0, curve["max_steps"] * 1.02)
     ax.legend(fontsize=9, frameon=False)
     ax.grid(True, alpha=0.3)
