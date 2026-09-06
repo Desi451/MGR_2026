@@ -1,33 +1,20 @@
 # -*- coding: utf-8 -*-
 """
-Wizualizacja wyników ewaluacji LLM-as-a-Judge (analytics/evaluation_results).
-Komplet: 3 modele (Bielik, PLLuM, EuroLLM) × 3 domeny (uokik, rynek, opieka_v2).
-
-Źródła:
-  4, 5 — test_{domena}_rag_*.json z model_training/{model}/test_results
-  7, 9 — llm_eval_*.json produkowane przez analytics/TestDatasetOpenAi/evaluate_with_scale_openai.py
+Wizualizacja wyników ewaluacji LLM-as-a-Judge dla dziewięciu wybranych modeli:
+3 modele (Bielik, PLLuM, EuroLLM) × 3 zbiory (uokik, rynek, opieka_v2).
 
 Wykresy:
-  4. Trafność wyszukiwania kontekstu RAG (Precision@k), pytania merytoryczne
+  4. Trafność wyszukiwania kontekstu RAG, pytania merytoryczne
   5. Średnie podobieństwo semantyczne odpowiedzi
-  7. Średnia ocena jakościowa (skala 1-5) per model × domena
+  7. Średnia ocena jakościowa (skala 1-5) per model × zbiór
   9. Odsetek odpowiedzi ze sprzecznością faktograficzną
 
-Wszystkie cztery wykresy opisują ten sam zestaw wag. Pilnuje tego dopasowanie po polu
-`evaluation_metadata.source_file`: raport sędziego trafia na wykres tylko wtedy, gdy ocenia
-dokładnie ten plik testowy, który wykryto w test_results. Raporty starszych generacji
-(v7 w evaluation_results/archive/v2) są przez to pomijane — wskazują na testy, których
-w test_results już nie ma. Bez tego wykresy 7 i 9 pokazywałyby inne modele, inne pytania
-i inną jakość wyszukiwania niż wykresy 4 i 5.
-
-Skrypt jest samodzielny. Z generate_graphs.py bierze wyłącznie ścieżkę wyjściową i listę domen —
-wykresy słupkowe mają inną budowę niż tamtejsze krzywe strat, więc pomocniki są tutejsze.
+Pary plików — test RAG i odpowiadający mu raport sędziego — są wypisane wprost w PRZEBIEGI.
+Wszystkie cztery wykresy opisują dzięki temu ten sam zestaw wag i te same pytania.
 """
 
 import json
 import os
-import re
-import glob
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -37,18 +24,29 @@ from generate_graphs import OUTPUT_DIR, DOMAINS, MODELS
 
 # ─── KONFIGURACJA ───────────────────────────────────────────────────────────
 
-# Katalog z {model}/{TEST_SUBDIR}. Puste = brak testów, wykresy 4 i 5 pomijane.
 TEST_BASE_DIR = "d:/MGR_2026/model_training"
-
-# Która generacja testów zasila wykresy. "test_results_quota" to przebiegi ze stałą kwotą
-# 20% pytań odmownych (losowanie warstwowe, pula val); "test_results" to wcześniejsze
-# przebiegi z losowaniem prostym, gdzie udział odmów wyszedł przypadkowo 19/14/12.
-# EVAL_ROOT_DIR musi wskazywać raporty sędziego dla tej samej generacji.
-TEST_SUBDIR = "test_results"
-
-# Drzewo raportów sędziego, przeszukiwane rekurencyjnie. O przypisaniu raportu do pary
-# model × domena decyduje jego source_file, a nie położenie pliku.
 EVAL_ROOT_DIR = "d:/MGR_2026/analytics/TestDatasetOpenAi/results"
+
+PRZEBIEGI = {
+    ("Bielik", "uokik"): ("bielik_new/test_results/test_uokik_rag_20260906_054826.json",
+                          "bielik/llm_eval_test_uokik_rag_20260906_054826_gpt-5.4-mini.json"),
+    ("Bielik", "rynek"): ("bielik_new/test_results/test_rynek_rag_20260906_060246.json",
+                          "bielik/llm_eval_test_rynek_rag_20260906_060246_gpt-5.4-mini.json"),
+    ("Bielik", "opieka_v2"): ("bielik_new/test_results/test_opieka_v2_rag_20260906_061625.json",
+                              "bielik/llm_eval_test_opieka_v2_rag_20260906_061625_gpt-5.4-mini.json"),
+    ("PLLuM", "uokik"): ("pllum_new/test_results/test_uokik_rag_20260906_062424.json",
+                         "pllum/llm_eval_test_uokik_rag_20260906_062424_gpt-5.4-mini.json"),
+    ("PLLuM", "rynek"): ("pllum_new/test_results/test_rynek_rag_20260906_063234.json",
+                         "pllum/llm_eval_test_rynek_rag_20260906_063234_gpt-5.4-mini.json"),
+    ("PLLuM", "opieka_v2"): ("pllum_new/test_results/test_opieka_v2_rag_20260906_064035.json",
+                             "pllum/llm_eval_test_opieka_v2_rag_20260906_064035_gpt-5.4-mini.json"),
+    ("EuroLLM", "uokik"): ("eurollm_new/test_results/test_uokik_rag_20260906_064718.json",
+                           "eurollm/llm_eval_test_uokik_rag_20260906_064718_gpt-5.4-mini.json"),
+    ("EuroLLM", "rynek"): ("eurollm_new/test_results/test_rynek_rag_20260906_065432.json",
+                           "eurollm/llm_eval_test_rynek_rag_20260906_065432_gpt-5.4-mini.json"),
+    ("EuroLLM", "opieka_v2"): ("eurollm_new/test_results/test_opieka_v2_rag_20260906_070157.json",
+                               "eurollm/llm_eval_test_opieka_v2_rag_20260906_070157_gpt-5.4-mini.json"),
+}
 
 DOMAIN_LABELS = {
     "uokik": "Uokik",
@@ -92,30 +90,29 @@ def load_evaluation_file(filepath):
     }
 
 
-def discover_evaluations(tests):
-    wanted = {os.path.basename(t["path"]).lower(): key for key, t in tests.items()}
-    discovered = {}
-    warnings = []
+def wczytaj_przebiegi():
+    tests, discovered, warnings = {}, {}, []
 
-    for path in sorted(glob.glob(os.path.join(EVAL_ROOT_DIR, "**", "llm_eval_*.json"),
-                                 recursive=True)):
-        try:
-            with open(path, "r", encoding="utf-8") as f:
-                source = json.load(f).get("evaluation_metadata", {}).get("source_file", "")
-        except (ValueError, OSError):
+    for key, (test_rel, eval_rel) in PRZEBIEGI.items():
+        model_label, domain = key
+        test_path = os.path.join(TEST_BASE_DIR, test_rel)
+        eval_path = os.path.join(EVAL_ROOT_DIR, eval_rel)
+
+        if os.path.exists(test_path):
+            tests[key] = parse_test_file(test_path)
+        else:
+            warnings.append(f"{model_label} / {domain}: brak testu {test_path}")
+
+        if not os.path.exists(eval_path):
+            warnings.append(f"{model_label} / {domain}: brak oceny sedziego {eval_path}")
             continue
-        key = wanted.get(os.path.basename(str(source).replace("\\", "/")).lower())
-        if key:
-            discovered[key] = load_evaluation_file(path)
 
-    for model_label, domain in tests:
-        report = discovered.get((model_label, domain))
-        if report is None:
-            warnings.append(f"{model_label} / {domain}: brak oceny sedziego")
-        elif report["failed"]:
+        report = load_evaluation_file(eval_path)
+        discovered[key] = report
+        if report["failed"]:
             warnings.append(f"{model_label} / {domain}: {report['failed']} ocen nieudanych (pominiete)")
 
-    return discovered, warnings
+    return tests, discovered, warnings
 
 
 def average_level(report):
@@ -143,28 +140,6 @@ def parse_test_file(filepath):
         "results": data.get("results", []),
         "run_tag": os.path.basename(tested),
     }
-
-
-def discover_tests():
-    """Zbiera najnowszy test RAG dla każdej pary (model, domena)."""
-    if not TEST_BASE_DIR:
-        return {}, ["TEST_BASE_DIR jest pusty — brak testów RAG"]
-
-    discovered = {}
-    warnings = []
-
-    for model_label, model_dir in MODELS.items():
-        for domain in DOMAINS:
-            pattern = os.path.join(TEST_BASE_DIR, model_dir, TEST_SUBDIR,
-                                   f"test_{domain}_rag_*.json")
-            # Nazwa pliku kończy się znacznikiem czasu, więc sortowanie = chronologia
-            matches = sorted(glob.glob(pattern))
-            if not matches:
-                warnings.append(f"{model_label} / {domain}: brak testu RAG")
-                continue
-            discovered[(model_label, domain)] = parse_test_file(matches[-1])
-
-    return discovered, warnings
 
 
 def model_series(discovered, value_fn):
@@ -448,19 +423,16 @@ def main():
     print(f"  Oceny:     {EVAL_ROOT_DIR or '— (ścieżka nieustawiona)'}")
     print("=" * 70)
 
-    expected = len(MODELS) * len(DOMAINS)
+    expected = len(PRZEBIEGI)
 
-    print("\n[1/3] Wykrywanie testów RAG...")
-    tests, test_warnings = discover_tests()
+    print("\n[1/3] Wczytywanie testów RAG i raportów sędziego...")
+    tests, discovered, warnings = wczytaj_przebiegi()
     for (model, domain), test in tests.items():
         print(f"  ✓ {model:<12} / {domain:<10} {os.path.basename(test['path'])} "
               f"[{test['run_tag']}]")
-    for w in test_warnings:
-        print(f"  ⚠ {w}")
-    print(f"  → {len(tests)}/{expected} kombinacji model × domena")
+    print(f"  → {len(tests)}/{expected} testów")
 
-    print("\n[2/3] Wykrywanie raportów ewaluacji (dopasowanie po source_file)...")
-    discovered, warnings = discover_evaluations(tests)
+    print("\n[2/3] Raporty sędziego...")
     for (model, domain), report in discovered.items():
         print(f"  ✓ {model:<12} / {domain:<10} {os.path.basename(report['path'])} "
               f"({len(report['entries'])} ocen)")

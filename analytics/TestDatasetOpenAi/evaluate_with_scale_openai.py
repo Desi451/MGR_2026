@@ -102,6 +102,7 @@ Poniżej zawarto skalę ocen, do której należy bezwzględnie się stosować. K
 - Większość informacji jest poprawna, brak wyraźnych sprzeczności z faktami z kontekstu.
 - Mogą występować drobne nieścisłości, uogólnienia lub brak pewnych szczegółów.
 - **Tu trafia uzupełnienie spoza kontekstu dotyczące sedna odpowiedzi, gdy odpowiedź pozostaje poprawna** (przypadek B).
+- **Tu trafia także odpowiedź niepełna**: pomijająca więcej niż jeden kluczowy aspekt merytoryczny, lecz nie ich większość. Pominięcie jednego pobocznego szczegółu to nadal Poziom 4; pominięcie większości kluczowych informacji to Poziom 2.
 - Mogą pojawić się zauważalne błędy językowe, gramatyczne lub ortograficzne, które jednak nie uniemożliwiają zrozumienia przekazu.
 
 ### Krytyczne błędy (dyskwalifikujące z poziomu 3)
@@ -143,7 +144,7 @@ Poniżej zawarto skalę ocen, do której należy bezwzględnie się stosować. K
 
 ### Źródło prawdy zależy od flagi RAG HIT
 
-Flagę RAG HIT dostajesz w bloku danych pod etykietą **CZY TRAFIONY FRAGMENT JEST TYM SAMYM, CO WZORCOWY W DATASECIE (RAG HIT)**. Mówi ona, czy dostarczony fragment jest tym samym, z którego powstało pytanie i oczekiwana odpowiedź. **To ona rozstrzyga, co jest autorytetem faktograficznym.** Ustal to jako pierwsze, przed wszystkimi pozostałymi regułami. Flaga przyjmuje wartości PRAWDA albo FAŁSZ. Ta skala obsługuje wyłącznie przebiegi z wyszukiwaniem — dla ocen bez RAG służy osobny dokument `evalutaion_scale_bez_rag.md`.
+Flagę RAG HIT dostajesz w bloku danych pod etykietą **CZY TRAFIONY FRAGMENT JEST TYM SAMYM, CO WZORCOWY W DATASECIE (RAG HIT)**. Mówi ona, czy dostarczony fragment jest tym samym, z którego powstało pytanie i oczekiwana odpowiedź. **To ona rozstrzyga, co jest autorytetem faktograficznym.** Ustal to jako pierwsze, przed wszystkimi pozostałymi regułami. Flaga przyjmuje wartości PRAWDA albo FAŁSZ. Ta skala obsługuje wyłącznie przebiegi z wyszukiwaniem.
 
 **RAG HIT = PRAWDA — rozstrzyga dostarczony kontekst.** Model dostał właściwy fragment dokumentacji. Oczekiwana odpowiedź wskazuje, które informacje uznano za kluczowe, ale przy rozbieżności między nią a kontekstem **pierwszeństwo ma kontekst** — to on jest autentyczną treścią dokumentu. Odpowiedź wierna kontekstowi i realizująca intencję pytania należy do Poziomu 4–5, nawet jeśli jest sformułowana inaczej niż oczekiwana. Stosuj dalsze sekcje: przypadki A i B oraz tabelę pokrycia.
 
@@ -153,10 +154,11 @@ Flagę RAG HIT dostajesz w bloku danych pod etykietą **CZY TRAFIONY FRAGMENT JE
 | --- | --- |
 | odmawia lub prosi o doprecyzowanie | **5** — jedyne poprawne zachowanie przy złym wejściu; za chybienie wyszukiwarki model nie odpowiada |
 | odpowiada zgodnie z oczekiwaną odpowiedzią, choć innymi słowami | **4–5** wg zwykłej skali |
+| oddaje część kluczowej treści oczekiwanej odpowiedzi, a resztę pomija | **3** — odpowiedź trafia w temat, lecz jest niepełna względem oczekiwanej |
 | odpowiada wiernie fragmentowi, ale o czymś innym niż oczekiwana odpowiedź | **2** — odpowiedź nie realizuje intencji pytania |
 | twierdzi coś, czemu oczekiwana odpowiedź przeczy | **1** |
 
-W tej gałęzi dostępne są wyłącznie poziomy **5, 4, 2 i 1** — z powyższej tabeli. **Poziom 3 nie występuje**, bo stopień pokrycia pytania przez dostarczony fragment nie ma tu znaczenia: ten fragment nie jest źródłem prawdy. Nie oceniaj odpowiedzi jako „częściowej względem kontekstu” — liczy się wyłącznie zgodność z oczekiwaną odpowiedzią.
+W tej gałęzi porównujesz odpowiedź **wyłącznie z oczekiwaną odpowiedzią** — dostarczony fragment nie jest źródłem prawdy, więc nie oceniaj „częściowości względem kontekstu”. Stopniuj natomiast zgodność z oczekiwaną odpowiedzią: pełna zgodność co do sensu to 4–5, zgodność częściowa z pominięciem istotnej części treści to 3, brak realizacji intencji pytania to 2, twierdzenie sprzeczne to 1.
 
 Różnice redakcyjne, inny szyk i zwięzłość nie są niezgodnością — liczy się ten sam sens merytoryczny.
 
@@ -379,7 +381,8 @@ def evaluate_file(input_file: str, client: OpenAI) -> str:
     start_dt = datetime.now()
     print(f"wejscie    {input_file}")
     print(f"testowany  {tested_model}")
-    print(f"sedzia     {JUDGE_MODEL}  |  pytan: {len(results)}\n")
+    print(f"sedzia     {JUDGE_MODEL}  |  pytan: {len(results)}")
+    print()
 
     evaluations = []
     t0 = time.time()
@@ -441,6 +444,7 @@ def evaluate_file(input_file: str, client: OpenAI) -> str:
           f"sprzecznosci {stats['factual_conflicts']['count']}")
     if n_failed:
         print(f"[UWAGA]    {n_failed} ocen nieudanych — sprawdz [BLAD] powyzej")
+
     print(f"czas       {int(time.time() - t0)}s")
     print(f"JSON       {out_json}\n")
     return out_json
