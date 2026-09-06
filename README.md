@@ -1,0 +1,1 @@
+Każda linia w kodzie oraz każde zdanie w pracy są wynikiem głębokiego namysłu autora i pozostają w zgodzie z rozporządzeniem rektora nr 5/2026. Niezależnie od tego, że w pracy korzystano z narzędzi AI w zakresie korekt gramatycznych oraz generowania prostych podpowiedzi w środowisku programistycznym
