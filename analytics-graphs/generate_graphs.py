@@ -30,9 +30,9 @@ LOSS_CURVES_DIR = "01_loss_curves"
 
 # Etykieta modelu → katalog roboczy w model_training
 MODELS = {
-    "Bielik-11B": "bielik_new",
-    "PLLuM-8B": "pllum_new",
-    "EuroLLM-9B": "eurollm_new",
+    "Bielik": "bielik_new",
+    "PLLuM": "pllum_new",
+    "EuroLLM": "eurollm_new",
 }
 
 # Komplet domen bez opieki v1 (zastąpiona przez opieka_v2)
@@ -206,8 +206,8 @@ def draw_loss_panel(ax, lr, curve):
                 label=f"minimum walidacji: {best_value:.4f}")
 
     ax.set_title(f"LR = {lr}")
-    ax.set_xlabel("Krok optymalizatora")
-    ax.set_ylabel("Loss")
+    ax.set_xlabel("Krok treningu")
+    ax.set_ylabel("Strata")
     ax.set_xlim(0, curve["max_steps"] * 1.02)
     ax.legend(fontsize=9, frameon=False)
     ax.grid(True, alpha=0.3)

@@ -10,7 +10,7 @@ KEEP_MODELS = [
     "models--speakleash--Bielik-11B-v3.0-Instruct",
     "models--utter-project--EuroLLM-9B-Instruct",
     "models--intfloat--multilingual-e5-large",
-    "models--sdadas--polish-reranker-roberta-v3",
+    "models--sdadas--polish-reranker-large-ranknet",
     "models--sentence-transformers--paraphrase-multilingual-MiniLM-L12-v2"
 ]
 

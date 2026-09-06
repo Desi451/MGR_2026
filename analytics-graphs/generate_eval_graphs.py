@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Wizualizacja wyników ewaluacji LLM-as-a-Judge (analytics/evaluation_results).
-Komplet: 3 modele (Bielik-11B, PLLuM-8B, EuroLLM-9B) × 3 domeny (uokik, rynek, opieka_v2).
+Komplet: 3 modele (Bielik, PLLuM, EuroLLM) × 3 domeny (uokik, rynek, opieka_v2).
 
 Źródła:
   4, 5 — test_{domena}_rag_*.json z model_training/{model}/test_results
@@ -44,28 +44,22 @@ TEST_BASE_DIR = "d:/MGR_2026/model_training"
 # 20% pytań odmownych (losowanie warstwowe, pula val); "test_results" to wcześniejsze
 # przebiegi z losowaniem prostym, gdzie udział odmów wyszedł przypadkowo 19/14/12.
 # EVAL_ROOT_DIR musi wskazywać raporty sędziego dla tej samej generacji.
-TEST_SUBDIR = "test_results_quota"
+TEST_SUBDIR = "test_results"
 
 # Drzewo raportów sędziego, przeszukiwane rekurencyjnie. O przypisaniu raportu do pary
 # model × domena decyduje jego source_file, a nie położenie pliku.
-EVAL_ROOT_DIR = "d:/MGR_2026/analytics/TestDatasetOpenAi/results_quota"
-
-# Raport kanoniczny nazywa się llm_eval_{test}_{sędzia}.json. Warianty promptu sędziego
-# (eksperymenty A/B) mają dodatkowy przyrostek — używane tylko w razie braku kanonicznego,
-# w kolejności z tej listy.
-JUDGE_VARIANT_FALLBACK = ["A_pelna", "A2_pelna_powtorka"]
+EVAL_ROOT_DIR = "d:/MGR_2026/analytics/TestDatasetOpenAi/results"
 
 DOMAIN_LABELS = {
     "uokik": "Uokik",
     "rynek": "Rynek",
-    "opieka": "Opieka",
     "opieka_v2": "Opieka",
 }
 
 MODEL_COLORS = {
-    "Bielik-11B": "#E74C3C",
-    "PLLuM-8B": "#3498DB",
-    "EuroLLM-9B": "#2ECC71",
+    "Bielik": "#E74C3C",
+    "PLLuM": "#3498DB",
+    "EuroLLM": "#2ECC71",
 }
 
 
@@ -98,37 +92,13 @@ def load_evaluation_file(filepath):
     }
 
 
-def judge_variant(filename):
-    """Przyrostek wariantu promptu sędziego; '' dla raportu kanonicznego, None dla obcej nazwy."""
-    # Miedzy "_rag_" a znacznikiem czasu moze stac etykieta przebiegu (--run-tag),
-    # np. llm_eval_test_uokik_rag_quota20_20260905_153556_gpt-5.4-mini.json
-    m = re.match(r"llm_eval_(test_.+_rag_(?:[A-Za-z0-9]+_)?\d{8}_\d{6})_(.+)\.json$",
-                 filename)
-    if not m:
-        return None
-    judge_and_variant = m.group(2)
-    parts = judge_and_variant.split("_", 1)
-    return parts[1] if len(parts) > 1 else ""
-
-
 def discover_evaluations(tests):
-    """
-    Zbiera raporty sędziego dla wykrytych testów RAG.
-
-    Dopasowanie idzie po `source_file` raportu, nie po jego położeniu — raport liczy się
-    tylko wtedy, gdy ocenia ten sam plik testowy, który stoi za wykresami 4 i 5.
-    """
-    if not EVAL_ROOT_DIR or not tests:
-        return {}, ["brak testów RAG albo EVAL_ROOT_DIR jest pusty — pomijam oceny sędziego"]
-
     wanted = {os.path.basename(t["path"]).lower(): key for key, t in tests.items()}
-    candidates = {}
+    discovered = {}
+    warnings = []
 
     for path in sorted(glob.glob(os.path.join(EVAL_ROOT_DIR, "**", "llm_eval_*.json"),
                                  recursive=True)):
-        variant = judge_variant(os.path.basename(path))
-        if variant is None:
-            continue
         try:
             with open(path, "r", encoding="utf-8") as f:
                 source = json.load(f).get("evaluation_metadata", {}).get("source_file", "")
@@ -136,37 +106,17 @@ def discover_evaluations(tests):
             continue
         key = wanted.get(os.path.basename(str(source).replace("\\", "/")).lower())
         if key:
-            candidates.setdefault(key, []).append((variant, path))
+            discovered[key] = load_evaluation_file(path)
 
-    discovered = {}
-    warnings = []
-
-    for model_label, model_dir in MODELS.items():
-        for domain in DOMAINS:
-            key = (model_label, domain)
-            if key not in tests:
-                continue
-
-            found = dict(candidates.get(key, []))
-            variant = next((v for v in [""] + JUDGE_VARIANT_FALLBACK if v in found), None)
-            if variant is None:
-                warnings.append(f"{model_label} / {domain}: brak oceny sędziego dla "
-                                f"{os.path.basename(tests[key]['path'])}")
-                continue
-            if variant:
-                warnings.append(f"{model_label} / {domain}: brak raportu kanonicznego, "
-                                f"użyto wariantu '{variant}'")
-
-            report = load_evaluation_file(found[variant])
-            if report["failed"]:
-                warnings.append(f"{model_label} / {domain}: {report['failed']} ocen nieudanych (pominięte)")
-
-            discovered[key] = report
+    for model_label, domain in tests:
+        report = discovered.get((model_label, domain))
+        if report is None:
+            warnings.append(f"{model_label} / {domain}: brak oceny sedziego")
+        elif report["failed"]:
+            warnings.append(f"{model_label} / {domain}: {report['failed']} ocen nieudanych (pominiete)")
 
     return discovered, warnings
 
-
-# ─── POMOCNIKI ──────────────────────────────────────────────────────────────
 
 def average_level(report):
     levels = [e["level"] for e in report["entries"]]
@@ -261,19 +211,6 @@ def draw_grouped_bars(ax, group_labels, series, value_fmt, label_offset):
 
 # ─── GENERATORY WYKRESÓW ────────────────────────────────────────────────────
 
-def retrieval_setup_label(tests):
-    """Buduje opis konfiguracji retrievera na podstawie metadanych testów."""
-    top_ks = {t["metadata"].get("top_k_retriever") for t in tests.values()}
-    faiss_ks = {t["metadata"].get("faiss_top_k") for t in tests.values()}
-    rerankers = {bool(t["metadata"].get("use_reranker")) for t in tests.values()}
-
-    top_k = top_ks.pop() if len(top_ks) == 1 else "k"
-    metric = f"Precision@{top_k}"
-    if rerankers == {True} and len(faiss_ks) == 1:
-        return metric, f"reranking do {top_k} chunka z FAISS top-{faiss_ks.pop()}"
-    return metric, "bez rerankingu"
-
-
 def as_percent(values):
     """Ułamki na procenty, z zachowaniem braków."""
     return [None if v is None else 100.0 * v for v in values]
@@ -358,7 +295,6 @@ def plot_4_rag_precision(tests):
         print("  ⚠ Brak danych do wykresu 4 (RAG precision)")
         return
 
-    metric, _ = retrieval_setup_label(tests)
 
     fig, ax = plt.subplots(figsize=(8, 5.5))
     bars = ax.bar(labels, [v for v, _, _ in values], width=0.5, color="#5D6D7E",
@@ -369,7 +305,7 @@ def plot_4_rag_precision(tests):
                 ha="center", va="bottom", fontweight="bold", fontsize=12)
 
     ax.set_title("Trafność wyszukiwania kontekstu RAG")
-    ax.set_ylabel(metric)
+    ax.set_ylabel("Wartość procentowa")
     ax.set_ylim(0, 115)
     ax.set_yticks(range(0, 101, 20))
     ax.set_yticklabels([f"{t}%" for t in range(0, 101, 20)])
@@ -400,7 +336,7 @@ def plot_5_avg_similarity(tests):
     draw_grouped_bars(ax, [DOMAIN_LABELS.get(d, d) for d in DOMAINS], series, "{:.2f}%",
                       (upper - lower) * 0.02)
     ax.set_title("Średnie podobieństwo semantyczne odpowiedzi")
-    ax.set_ylabel("Cosine Similarity [%]")
+    ax.set_ylabel("Wartość procentowa")
     ax.set_ylim(lower, upper)
 
     plt.tight_layout()
@@ -443,7 +379,7 @@ def plot_7_avg_level(discovered):
     fig, ax = plt.subplots(figsize=(10, 5.5))
     draw_grouped_bars(ax, [DOMAIN_LABELS.get(d, d) for d in DOMAINS], series, "{:.2f}", 0.04)
     ax.set_title("Średnia ocen jakościowych odpowiedzi")
-    ax.set_ylabel("Średnia ocena (1-5)")
+    ax.set_ylabel("Ocena")
     ax.set_ylim(1, 5.4)
 
     plt.tight_layout()
@@ -462,7 +398,7 @@ def plot_9_factual_conflicts(discovered):
     fig, ax = plt.subplots(figsize=(10, 5.5))
     draw_grouped_bars(ax, [DOMAIN_LABELS.get(d, d) for d in DOMAINS], series, "{:.0f}%", max(all_values) * 0.03)
     ax.set_title("Odpowiedzi ze sprzecznościami wobec kontekstu RAG")
-    ax.set_ylabel("Udział odpowiedzi (%)")
+    ax.set_ylabel("Wartość procentowa")
     ax.set_ylim(0, max(all_values) * 1.3)
 
     plt.tight_layout()

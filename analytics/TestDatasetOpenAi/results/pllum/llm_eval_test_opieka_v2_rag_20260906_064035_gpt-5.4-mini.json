@@ -1,0 +1,1826 @@
+{
+  "evaluation_metadata": {
+    "source_file": "D:\\MGR_2026\\model_training\\pllum_new\\test_results\\test_opieka_v2_rag_20260906_064035.json",
+    "model_tested": "D:\\MGR_2026\\model_training\\pllum_new\\model_opieka_v2_lr4e5",
+    "evaluation_date": "2026-09-06T09:18:42.901888",
+    "model_used_for_evaluation": "gpt-5.4-mini",
+    "judge_temperature": 0,
+    "judge_seed": 42
+  },
+  "statistics": {
+    "total_evaluated": 100,
+    "valid_evaluations": 100,
+    "failed_evaluations": 0,
+    "average_level": 4.1,
+    "factual_conflicts": {
+      "count": 10,
+      "percentage": 10.0
+    },
+    "useful_answers": {
+      "count": 80,
+      "percentage": 80.0
+    }
+  },
+  "evaluations": [
+    {
+      "question_id": 1,
+      "dataset_index": 108,
+      "question": "Jak system reaguje, gdy administracja wprowadza grupę zawodową z przypisanymi jednostkami organizacyjnymi?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość definiowania grup zawodowych dla pracowników, aby zarządzać ich rolami w organizacji.\nKryteria akceptacji:\n- Mając formularz definiowania grup zawodowych, Gdy wprowadzę grupę zawodową z przypisanymi jednostkami organizacyjnymi, Wtedy system zapisze te informacje w profilu pracownika.\n- Mając zapisane grupy zawodowe, Gdy chcę sprawdzić przypisanie grup do jednostek organizacyjnych, Wtedy system wyświetli wszystkie definicje grup oraz ich powiązania.\n- Mając grupy zawodowe, Gdy zmienię przypisanie jednostki organizacyjnej, Wtedy system zaktualizuje wszystkie powiązania grup zawodowych.",
+      "expected_answer": "Gdy administrator wprowadzi grupę zawodową z przypisanymi jednostkami organizacyjnymi, system zapisze te informacje w profilu pracownika oraz odnotuje zmiany w bazie danych.",
+      "generated_answer": "Gdy administrator wprowadzi grupę zawodową w formularzu definiowania grup zawodowych, system zapisze te informacje w profilu pracownika, co umożliwi dalsze zarządzanie rolami w organizacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9598,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje zapisanie informacji w profilu pracownika po wprowadzeniu grupy zawodowej z jednostkami organizacyjnymi. Pomija jednak istotny element z oczekiwanej odpowiedzi, czyli odnotowanie zmian w bazie danych, a dodatkowe sformułowanie o „dalszym zarządzaniu rolami” nie wynika wprost z kontekstu, choć nie przeczy mu."
+      }
+    },
+    {
+      "question_id": 2,
+      "dataset_index": 291,
+      "question": "Co się stanie, jeśli administrator spróbuje usunąć rodzaj łóżka, który nie istnieje?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator słownika, chcę zarządzać rodzajami łóżek, aby utrzymywać aktualną bazę danych.\nKryteria akceptacji:\n- Mając dostęp do słownika rodzajów łóżek, Gdy dodam nowy rodzaj łóżka, Wtedy system zapamięta tę informację i wyświetli zaktualizowaną listę rodzajów łóżek.\n- Mając listę rodzajów łóżek, Gdy wybiorę istniejący rodzaj łóżka i zmienię jego dane, Wtedy system zaktualizuje jego informacje i potwierdzi zmianę.\n- Mając rodzaj łóżka, Gdy zdecyduję się go usunąć, Wtedy system usunie go z bazy danych i poinformuje o zakończeniu operacji.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "System nie pozwoli na usunięcie rodzaju łóżka, który nie został wcześniej dodany do bazy danych, a administrator zostanie poinformowany o braku takiego rodzaju.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": false,
+      "similarity_score": 0.8418,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź wprost przeczy kontekstowi, bo kontekst nie mówi, że system blokuje próbę usunięcia nieistniejącego rodzaju łóżka ani że administrator dostanie taką informację. Dostarczone wymagania nie precyzują zachowania w tej sytuacji, więc model zmyślił fakt zamiast wskazać brak informacji; językowo odpowiedź jest poprawna."
+      }
+    },
+    {
+      "question_id": 3,
+      "dataset_index": 419,
+      "question": "Jak system reaguje, gdy wprowadzę numer PESEL w niepoprawnym formacie?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik izby przyjęć, chcę, aby system sprawdzał poprawność numeru PESEL podczas wprowadzania danych pacjenta, aby zapewnić wysoką jakość wprowadzanych informacji.\nKryteria akceptacji:\n- Mając formularz wprowadzenia danych pacjenta, Gdy wprowadzę niepoprawny numer PESEL, Wtedy system wyświetli komunikat o błędzie wskazujący na nieprawidłowy format numeru.\n- Mając otwarty formularz, Gdy wprowadzę prawidłowy numer PESEL, Wtedy system automatycznie uzupełni datę urodzenia i płeć na podstawie numeru.\n- Mając formularz wprowadzania danych, Gdy nie wprowadzę numeru PESEL, Wtedy system wyświetli ostrzeżenie o konieczności jego uzupełnienia przed zapisem.",
+      "expected_answer": "System zweryfikuje wprowadzony numer PESEL, a następnie wyświetli komunikat o błędzie, informujący o niepoprawnym formacie numeru PESEL.",
+      "generated_answer": "Gdy pracownik izby przyjęć wprowadzi niepoprawny numer PESEL, system wyświetli komunikat o błędzie, informując o nieprawidłowym formacie numeru.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9628,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z oczekiwaną treścią i z kontekstem: system po wprowadzeniu niepoprawnego numeru PESEL wyświetla komunikat o błędzie dotyczący nieprawidłowego formatu. Nie ma sprzeczności ani istotnych braków, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 4,
+      "dataset_index": 462,
+      "question": "Jakie technologie są użyte do zarządzania danymi lekarzy w systemie?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator systemu, chcę mieć możliwość zarządzania listą lekarzy kierujących, aby utrzymać aktualność danych dotyczących personelu.\nKryteria akceptacji:\n- Mając dostęp do listy lekarzy kierujących, Gdy dodam nowego lekarza z wymaganymi danymi, Wtedy system zapisze informacje o nowym lekarzu i pokaże je na liście.\n- Mając listę lekarzy, Gdy zaktualizuję dane jednego z lekarzy, Wtedy system zapisze zmiany i wyświetli stosowny komunikat o sukcesie operacji.\n- Mając istniejącego lekarza na liście, Gdy usunę jego rekord, Wtedy system usunie go z bazy oraz potwierdzi zakończenie działania.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej treści: informuje, że wymagania funkcjonalne nie precyzują użytych technologii. Nie ma sprzeczności z kontekstem ani błędów językowych; jest poprawna, zwięzła i w pełni realizuje intencję pytania."
+      }
+    },
+    {
+      "question_id": 5,
+      "dataset_index": 696,
+      "question": "Co jest warunkiem koniecznym do zablokowania informowania o pobycie pacjenta?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik rejestracji, chcę mieć możliwość oznakowania pacjenta ze względu na zakaz informowania o jego pobycie, aby zachować prywatność pacjenta.\nKryteria akceptacji:\n- Mając otwartą kartę pacjenta, Gdy zaznaczę pole dotyczące zakazu informowania, Wtedy system zapisze tę informację i wyświetli odpowiedni komunikat potwierdzający zmianę.\n- Mając oznakowanego pacjenta, Gdy próba informowania o jego pobycie zostanie podjęta, Wtedy system zablokuje taką informację i wyświetli komunikat o zakazie.\n- Mając pacjenta, dla którego wprowadzono zakaz informowania, Gdy ponownie otworzę jego kartę, Wtedy system wyświetli informację o stanie zakazu informowania.",
+      "expected_answer": "Warunkiem koniecznym do zablokowania informowania o pobycie pacjenta jest oznakowanie pacjenta zakazem informowania o jego pobycie.",
+      "generated_answer": "Warunkiem koniecznym do zablokowania informowania o pobycie pacjenta jest posiadanie pacjenta, który został wcześniej oznakowany jako mający zakaz informowania.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9775,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje kluczowy warunek: pacjent musi być wcześniej oznakowany zakazem informowania o pobycie. To jedynie parafraza oczekiwanej odpowiedzi, bez sprzeczności i bez istotnych braków. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 6,
+      "dataset_index": 703,
+      "question": "Kto jest uprawniony do wyboru pacjenta z rejestru?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik rejestracji, chcę mieć możliwość przyjęcia pacjenta z księgi oczekujących, aby zrealizować jego wizytę.\nKryteria akceptacji:\n- Mając listę pacjentów w księdze oczekujących, Gdy wybiorę pacjenta do przyjęcia, Wtedy system przekaże dane pacjenta do kolejnych procesów rejestracji.\n- Mając pacjenta wybranego do przyjęcia, Gdy niepotwierdzone są jego dane osobowe, Wtedy system wyświetli komunikat z prośbą o potwierdzenie lub edytowanie tych danych.\n- Mając pacjenta w procesie przyjęcia, Gdy system potwierdzi przyjęcie, Wtedy dokumentacja pacjenta jest zamykana i rejestracja zostaje zakończona.",
+      "expected_answer": "Uprawnionym do wyboru pacjenta z rejestru jest pracownik rejestracji, który ma dostęp do funkcji przeglądania i zarządzania danymi pacjentów.",
+      "generated_answer": "Uprawnionym do wyboru pacjenta z rejestru jest pracownik rejestracji, który posiada dostęp do listy pacjentów w księdze oczekujących.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9762,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że uprawniony jest pracownik rejestracji. Zawiera jednak lekkie przesunięcie względem oczekiwanej odpowiedzi: zamiast „funkcji przeglądania i zarządzania danymi pacjentów” mówi o dostępie do listy pacjentów w księdze oczekujących, co nie przeczy kontekstowi, ale jest mniej precyzyjne. Językowo odpowiedź jest poprawna."
+      }
+    },
+    {
+      "question_id": 7,
+      "dataset_index": 806,
+      "question": "Jak system reaguje, gdy wybiorę opcję edycji numeru Księgi Oddziałowej?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik administracyjny, chcę mieć możliwość ręcznej edycji numeru Księgi Oddziałowej, aby dostosować ją do wymagań szpitala.\nKryteria akceptacji:\n- Mając numer Księgi Oddziałowej, Gdy wybiorę opcję edycji, Wtedy system umożliwi mi wprowadzenie nowego numeru po potwierdzeniu tożsamości.\n- Mając otwarty formularz edycyjny, Gdy wprowadzę niepoprawny numer Księgi Oddziałowej, Wtedy system wyświetli komunikat o błędzie i poprosi o poprawne dane.\n- Mając potwierdzone zmiany, Gdy system zapisze nowy numer Księgi Oddziałowej, Wtedy zaktualizowany numer pojawi się natychmiast w dokumentacji szpitalnej.",
+      "expected_answer": "System umożliwi wprowadzenie nowego numeru Księgi Oddziałowej po potwierdzeniu tożsamości pracownika administracyjnego.",
+      "generated_answer": "Gdy pracownik administracyjny wybierze opcję edycji numeru Księgi Oddziałowej, system umożliwi mu wprowadzenie nowego numeru po potwierdzeniu tożsamości.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9761,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i trafnie realizuje intencję pytania: system umożliwia wprowadzenie nowego numeru po potwierdzeniu tożsamości. Nie ma sprzeczności ani istotnych braków, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 8,
+      "dataset_index": 898,
+      "question": "Co jest warunkiem koniecznym do rozpoczęcia procesu drukowania dokumentu?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość wykonania wydruku na podstawie zdefiniowanego formularza, aby uzyskać dokument w formie fizycznej.\nKryteria akceptacji:\n- Mając zdefiniowany formularz w systemie, Gdy wybiorę opcję wydruku, Wtedy system rozpocznie proces drukowania wybranego formularza.\n- Mając poprawnie skonfigurowane urządzenie drukujące, Gdy przeprowadzę próbny wydruk, Wtedy dokument zostanie wydrukowany bez błędów.\n- Mając zdefiniowany formularz, Gdy wybiorę opcję wydruku, Wtedy system wygeneruje dokument zgodny z szablonem, który powinien być zgodny z wymaganiami prawnymi.",
+      "expected_answer": "Warunkiem koniecznym do rozpoczęcia procesu drukowania dokumentu jest posiadanie wypełnionego formularza dokumentu, który został wcześniej odtworzony na podstawie wybranej opcji z panelu wydruku.",
+      "generated_answer": "Warunkiem koniecznym do rozpoczęcia procesu drukowania dokumentu jest posiadanie zdefiniowanego formularza w systemie oraz dokonanie wyboru opcji wydruku przez użytkownika.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9735,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z oczekiwaną odpowiedzią co do sensu: wskazuje na zdefiniowany formularz w systemie oraz wybór opcji wydruku jako warunki rozpoczęcia drukowania. Nie ma sprzeczności z oczekiwanym źródłem prawdy, a różnica redakcyjna i skrótowość nie obniżają oceny poniżej 4."
+      }
+    },
+    {
+      "question_id": 9,
+      "dataset_index": 922,
+      "question": "Co się stanie, jeśli nie wybiorę żadnego lekarza z listy?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako lekarz, chcę mieć możliwość zmiany lekarza prowadzącego podczas wypisu pacjenta, aby zaktualizować opiekę nad pacjentem.\nKryteria akceptacji:\n- Mając formularz wypisu, Gdy wybiorę innego lekarza prowadzącego z listy dostępnych pracowników, Wtedy system zaktualizuje dane pacjenta o nowego lekarza prowadzącego.\n- Mając dokonany wybór nowego lekarza, Gdy potwierdzę zmiany, Wtedy system zapisze zmiany w profilu pacjenta i wyświetli komunikat o sukcesie operacji.\n- Mając formularz, Gdy nie wybiorę żadnego lekarza z listy, Wtedy system wyświetli komunikat o błędzie, informując o konieczności dokonania wyboru.",
+      "expected_answer": "Jeśli lekarz nie wybierze żadnego lekarza z listy, system wyświetli komunikat o błędzie, informując o konieczności dokonania wyboru.",
+      "generated_answer": "Jeśli lekarz nie wybierze żadnego lekarza z listy dostępnych pracowników, system wyświetli komunikat o błędzie, informując o konieczności dokonania wyboru.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.992,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i oczekiwaną odpowiedzią: zawiera komunikat o błędzie oraz informację o konieczności dokonania wyboru. Dodatkowe sformułowanie „dostępnych pracowników” jest zgodne z kontekstem i nie zmienia sensu. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 10,
+      "dataset_index": 928,
+      "question": "Co jest warunkiem koniecznym do wyświetlenia pełnej historii leczenia pacjenta?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako personel medyczny, chcę mieć szybki wgląd w pełną dokumentację medyczną pacjenta, aby szybko podejmować decyzje w sytuacjach nagłych.\nKryteria akceptacji:\n- Mając otwartą kartę pacjenta, Gdy wybiorę opcję przeglądania dokumentacji, Wtedy system wyświetli wszystkie zapisane informacje medyczne pacjenta.\n- Mając dostęp do dokumentacji, Gdy znajduję się w trybie przeglądania, Wtedy mogę wyszukiwać dokumenty według daty lub typu.\n- Mając pełną dokumentację, Gdy przeprowadzę przegląd historii, Wtedy system umożliwi mi wydruk wszystkich danych medycznych pacjenta.",
+      "expected_answer": "Warunkiem koniecznym jest posiadanie historii choroby pacjenta oraz wybór opcji przeglądu w systemie.",
+      "generated_answer": "Warunkiem koniecznym do wyświetlenia pełnej historii leczenia pacjenta jest posiadanie otwartej karty pacjenta oraz dostęp do dokumentacji medycznej.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9394,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie jest sprzeczna z kontekstem, ale pomija kluczowy element z oczekiwanej odpowiedzi: wybór opcji przeglądu w systemie. Dodatkowo zastępuje „historię choroby pacjenta” i „pełną historię leczenia” innymi sformułowaniami, przez co odpowiada tylko częściowo i nie w pełni realizuje intencję pytania. Język jest poprawny."
+      }
+    },
+    {
+      "question_id": 11,
+      "dataset_index": 1017,
+      "question": "Jaki jest oczekiwany rezultat, gdy zastosuję filtr wieku?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik rejestracji, chcę mieć możliwość wyszukiwania pacjentów według różnych parametrów, aby szybko znaleźć potrzebne informacje.\nKryteria akceptacji:\n- Mając otwartą sekcję wyszukiwania pacjentów, Gdy wprowadzę imię w odpowiednie pole, Wtedy system wyświetli listę pacjentów z tym imieniem.\n- Mając otwartą sekcję wyszukiwania pacjentów, Gdy wprowadzę numer PESEL, Wtedy system zwróci informacje o pacjencie, którego PESEL jest zgodny z podanym.\n- Mając otwartą sekcję wyszukiwania pacjentów, Gdy zastosuję filtr wieku, Wtedy system pokaże tylko pacjentów w wybranym zakresie wiekowym.",
+      "expected_answer": "Oczekiwanym rezultatem, gdy zastosuję filtr wieku, jest wyświetlenie jedynie pacjentów, którzy są w wybranym przedziale wiekowym, co ułatwia dalsze działania związane z tą grupą.",
+      "generated_answer": "Gdy pracownik rejestracji zastosuje filtr wieku, system pokaże jedynie pacjentów, którzy mieszczą się w wybranym zakresie wiekowym.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9609,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i trafnie odpowiada na pytanie o rezultat zastosowania filtra wieku. Zawiera kluczową informację, że system pokaże jedynie pacjentów mieszczących się w wybranym zakresie wiekowym, bez sprzeczności i bez istotnych pominięć."
+      }
+    },
+    {
+      "question_id": 12,
+      "dataset_index": 1032,
+      "question": "Jaki jest oczekiwany rezultat, gdy nie znajdę pacjentów w danym okresie?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę wyszukiwać terminy wizyt na podstawie zdefiniowanych grafików, aby łatwiej planować wizyty.\nKryteria akceptacji:\n- Mając dostęp do grafiku wizyt, Gdy wybiorę datę i lekarza, Wtedy system wyświetli dostępne terminy wizyt dla wybranego okresu.\n- Mając zdefiniowany grafik wizyt, Gdy nie będzie dostępnych terminów, Wtedy system wyświetli komunikat o braku dostępnych wizyt.\n- Mając wiele grafików wizyt, Gdy wybiorę konkretnego lekarza, Wtedy system przeszuka i wyświetli terminy tylko dla tego lekarza.",
+      "expected_answer": "Oczekiwanym rezultatem, gdy administrator nie znajdzie pacjentów w danym okresie, jest wyświetlenie przez system informacji o braku danych w tym zakresie.",
+      "generated_answer": "Gdy użytkownik nie znajdzie żadnych pacjentów w danym okresie, system powinien wyświetlić komunikat informujący o braku dostępnych wizyt.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9486,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje komunikat o braku dostępnych wizyt, co odpowiada oczekiwanemu rezultatowi. Jest jednak sformułowana nieco inaczej niż pytanie i oczekiwana odpowiedź, a także używa „pacjentów” zamiast „administrator”, ale nie wprowadza sprzeczności ani istotnej halucynacji."
+      }
+    },
+    {
+      "question_id": 13,
+      "dataset_index": 1134,
+      "question": "Co się stanie, jeśli w formularzu do tworzenia karty informacyjnej zabraknie jakiegoś wymaganego pola?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik medyczny, chcę móc zdefiniować kartę informacyjną dla pacjenta, aby zawierała ważne wyniki badań oraz procedury wykonane podczas pobytu.\nKryteria akceptacji:\n- Mając formularz do tworzenia karty informacyjnej, Gdy wprowadzę wszystkie wymagane dane, Wtedy system zapisze kartę informacyjną pacjenta i wyświetli komunikat potwierdzający zapis.\n- Mając zdefiniowaną kartę informacyjną, Gdy dodam nowe wyniki badań, Wtedy system zaktualizuje kartę i uwzględni nowe informacje w zestawieniu.\n- Mając kartę informacyjną, Gdy zweryfikuję wprowadzone dane, Wtedy system wyświetli wszystkie wyniki badań oraz procedure w jednoznaczny sposób.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "System nie pozwoli na zapisanie karty informacyjnej i wyświetli komunikat o błędzie, informując o konieczności uzupełnienia brakujących danych.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": false,
+      "similarity_score": 0.8752,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź wprost przeczy oczekiwanemu wynikowi: zamiast stwierdzić, że wymagania nie precyzują tej informacji, podaje konkretny mechanizm blokady zapisu i komunikat błędu. To przypadek sprzeczności z autorytetem przy RAG HIT = PRAWDA, więc poziom 1. Językowo odpowiedź jest poprawna, ale merytorycznie niezgodna z kontekstem."
+      }
+    },
+    {
+      "question_id": 14,
+      "dataset_index": 1168,
+      "question": "Jak system reaguje, gdy wprowadzę dane pacjenta, który ma więcej niż 65 lat?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik służby zdrowia, chcę mieć możliwość wystawiania recept dla pacjentów powyżej 65 roku życia, aby dostosować leczenie do ich potrzeb.\nKryteria akceptacji:\n- Mając formularz wystawiania recepty, Gdy wprowadzę dane pacjenta, który ma więcej niż 65 lat i wypełnię formularz, Wtedy system umożliwi mi zapisanie recepty.\n- Mając formularz wystawiania recepty, Gdy wprowadzę dane pacjenta, który ma 65 lat lub mniej, Wtedy system nie wyświetli dodatkowych opcji dla seniorów.\n- Mając wystawioną receptę dla pacjenta powyżej 65 roku życia, Gdy przejrzę historię pacjenta, Wtedy system wyświetli tę receptę z odpowiednią adnotacją.",
+      "expected_answer": "System umożliwi zapisanie recepty, gdy w formularzu wystawiania recepty wprowadzono dane pacjenta powyżej 65 roku życia oraz formularz został poprawnie wypełniony.",
+      "generated_answer": "Gdy pracownik służby zdrowia wprowadzi dane pacjenta, który ma więcej niż 65 lat, a formularz zostanie wypełniony, system umożliwi zapisanie recepty, co pozwoli na dostosowanie leczenia do potrzeb seniora.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9778,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i realizuje intencję pytania: wskazuje, że po wprowadzeniu danych pacjenta powyżej 65 lat i poprawnym wypełnieniu formularza system umożliwia zapisanie recepty. Nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 15,
+      "dataset_index": 1244,
+      "question": "Co się stanie, jeśli pielęgniarka nie wybierze żadnych elementów ze słownika podczas definiowania planu opieki?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pielęgniarka, chcę definiować plan opieki pielęgniarskiej, aby skutecznie planować działania terapeutyczne dla pacjentów.\nKryteria akceptacji:\n- Mając formularz planu opieki, Gdy rozpocznę jego definiowanie i wybiorę elementy ze słownika, Wtedy system zapisze utworzony plan w kontekście pacjenta.\n- Mając plan opieki, Gdy dodam nowe działania, Wtedy system umożliwi ich zapis oraz przypisanie do konkretnego pacjenta.\n- Mając zapisany plan opieki, Gdy wrócę do edycji, Wtedy system załaduje wcześniej wprowadzone elementy, umożliwiając ich modyfikację.",
+      "expected_answer": "System nie zapisze planu opieki, ponieważ wymagane jest wybranie przynajmniej jednego elementu ze słownika, aby plan mógł być uznany za kompletny.",
+      "generated_answer": "Jeśli pielęgniarka nie wybierze żadnych elementów ze słownika podczas definiowania planu opieki, system nie zapisze planu w kontekście pacjenta, co uniemożliwi dalsze działania terapeutyczne.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.954,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie odpowiada na pytanie: brak wyboru elementów ze słownika skutkuje niezapisaniem planu opieki w kontekście pacjenta. Zachowuje sens oczekiwanej odpowiedzi, a dodatkowe sformułowanie o uniemożliwieniu dalszych działań terapeutycznych nie przeczy kontekstowi i nie zmienia meritum."
+      }
+    },
+    {
+      "question_id": 16,
+      "dataset_index": 1305,
+      "question": "Jaki jest oczekiwany rezultat, gdy pielęgniarka wprowadzi kryteria wyszukiwania dotyczące zakażeń?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pielęgniarka, chcę mieć możliwość zliczania danych na podstawie kart odleżyn i zakażeń, aby analizować statystyki opieki.\nKryteria akceptacji:\n- Mając zrealizowane karty odleżyn, Gdy wybiorę zakres dat oraz filtruję według typu zdarzeń, Wtedy system wyświetli dokładne zestawienie ilości zarejestrowanych kart odleżyn w wybranym okresie.\n- Mając karty zakażeń, Gdy wprowadzę kryteria wyszukiwania według daty oraz typu infekcji, Wtedy system przedstawi szczegółowe statystyki dotyczące wszystkich zarejestrowanych przypadków infekcji.\n- Mając dostęp do statystyk, Gdy wybiorę raport miesięczny, Wtedy system pokaże podsumowanie ilości odleżyn i zakażeń w formie graficznej oraz tabelarycznej.",
+      "expected_answer": "Oczekiwanym rezultatem wprowadzenia kryteriów wyszukiwania dotyczących zakażeń jest przedstawienie szczegółowych statystyk dotyczących wszystkich zarejestrowanych przypadków infekcji w wybranym zakresie.",
+      "generated_answer": "Oczekiwanym rezultatem jest przedstawienie przez system szczegółowych statystyk dotyczących wszystkich zarejestrowanych przypadków infekcji, które odpowiadają wprowadzonym kryteriom wyszukiwania.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9811,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje oczekiwany rezultat: przedstawienie szczegółowych statystyk dotyczących wszystkich zarejestrowanych przypadków infekcji. Zachowuje sens merytoryczny oczekiwanej odpowiedzi, bez sprzeczności i bez istotnych braków; język jest poprawny."
+      }
+    },
+    {
+      "question_id": 17,
+      "dataset_index": 1329,
+      "question": "Co jest warunkiem koniecznym do zapisania dokumentu w odpowiednim formacie?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik ochrony zdrowia, chcę mieć możliwość składowania dokumentów medycznych, aby zachować zgodność z obowiązującymi standardami.\nKryteria akceptacji:\n- Mając otwartą sekcję składowania dokumentów, Gdy dodam nowy dokument medyczny, Wtedy system zapisze dokument zgodnie ze standardem IHE-XDS.\n- Mając wypełniony formularz składowania, Gdy wprowadzę niepoprawny format dokumentu, Wtedy system wyświetli komunikat o błędzie informujący o niespełnionych wymaganiach.\n- Mając wcześniej zapisany dokument medyczny, Gdy spróbuję dodać go ponownie, Wtedy system wyświetli komunikat o duplikacie dokumentu.",
+      "expected_answer": "Warunkiem koniecznym do zapisania dokumentu w odpowiednim formacie jest zatwierdzenie wymiany przez użytkownika, co skutkuje aktualizacją statusu wymiany na 'oczekujące'.",
+      "generated_answer": "Warunkiem koniecznym do zapisania dokumentu w odpowiednim formacie jest posiadanie wypełnionego formularza składowania oraz wprowadzenie poprawnego formatu dokumentu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9056,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź przeczy oczekiwanej odpowiedzi, bo zamiast warunku koniecznego wskazuje wypełniony formularz i poprawny format dokumentu. To jest sprzeczność z źródłem prawdy przy RAG HIT = FAŁSZ, więc poziom musi wynosić 1. Językowo odpowiedź jest poprawna, ale merytorycznie nie trafia w wymaganie."
+      }
+    },
+    {
+      "question_id": 18,
+      "dataset_index": 1361,
+      "question": "Jakie konkretne metody zabezpieczeń są zastosowane w systemie?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę zapewnić bezpieczeństwo wymiany dokumentów, aby chronić prywatność pacjentów.\nKryteria akceptacji:\n- Mając dokument gotowy do przesyłania, Gdy rozpocznie się proces wymiany, Wtedy system automatycznie szyfruje dane oraz dodaje podpis elektroniczny.\n- Mając podłączony system do zewnętrznego, Gdy przesyłam dokument, Wtedy system zapewnia, że dostęp do dokumentu mają tylko osoby uprawnione.\n- Mając zapis na temat przesyłanych danych, Gdy wystąpi próba nieautoryzowanego dostępu, Wtedy system zgłosi incydent do administratora.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie zgadza się z oczekiwaną odpowiedzią z datasetu i nie wprowadza żadnych sprzecznych ani dodatkowych informacji. Jest poprawna językowo, zwięzła i w pełni realizuje intencję pytania w ramach tego zadania."
+      }
+    },
+    {
+      "question_id": 19,
+      "dataset_index": 1413,
+      "question": "Jakie są szczegóły dotyczące używanej technologii do archiwizacji plików PDF?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość archiwizowania dokumentacji medycznej w formacie PDF, aby ułatwić jej przechowywanie i udostępnianie.\nKryteria akceptacji:\n- Mając dokumentację medyczną, Gdy wybiorę opcję archiwizacji, Wtedy system zarchiwizuje dokumentację w formacie PDF.\n- Mając zarchiwizowaną dokumentację w formacie PDF, Gdy otworzę zarchiwizowany plik, Wtedy system umożliwi mi przeglądanie jego zawartości w sposób dostępny dla użytkownika.\n- Mając możliwości archiwizacji, Gdy zrealizuję proces archiwizacji po podpisaniu dokumentu, Wtedy system automatycznie zapisze zaktualizowaną wersję dokumentacji.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i z oczekiwaną odpowiedzią: poprawnie stwierdza, że wymagania nie precyzują szczegółów technologii archiwizacji PDF. Nie zawiera sprzeczności ani nie dodaje informacji spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 20,
+      "dataset_index": 1535,
+      "question": "Kto jest uprawniony do autoryzacji wyniku zlecenia w pracowni diagnostycznej?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako lekarz, chcę mieć możliwość podglądu wyników pacjenta z pracowni diagnostycznych, aby mieć dostęp do całościowej diagnozy.\nKryteria akceptacji:\n- Mając aktywne zlecenie dla pacjenta, Gdy wybiorę opcję podglądu wyników, Wtedy system wyświetli wyniki z obecnego pobytu na oddziale.\n- Mając dostęp do wyników, Gdy wybiorę konkretną pracownię, Wtedy system pokaże tylko wyniki z tej pracowni.\n- Mając historię wyników pacjenta, Gdy wybiorę podgląd wszystkich wyników, Wtedy system wyświetli pełną listę wyników dla danego pacjenta.",
+      "expected_answer": "Uprawnionym do autoryzacji wyniku zlecenia w pracowni diagnostycznej jest personel medyczny, który ma dostęp do konkretnego zlecenia oraz odpowiednie kwalifikacje.",
+      "generated_answer": "Uprawnionym do autoryzacji wyniku zlecenia w pracowni diagnostycznej jest lekarz, który posiada aktywne zlecenie dla pacjenta oraz dostęp do wyników.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.976,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie jest sprzeczna z oczekiwaną odpowiedzią, ale dodaje nieuzasadniony szczegół „lekarz” oraz zawęża uprawnionego do autoryzacji, podczas gdy oczekiwana odpowiedź mówi o personelu medycznym z dostępem do konkretnego zlecenia i odpowiednimi kwalifikacjami. To istotne pominięcie i zawężenie sensu odpowiedzi, więc poziom spada do 2."
+      }
+    },
+    {
+      "question_id": 21,
+      "dataset_index": 1597,
+      "question": "Jakie szczegóły techniczne dotyczą implementacji systemu do zlecania usług?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako zamawiający, chcę mieć możliwość zgłaszania prac serwisowych na wezwanie, aby uzyskać wsparcie dla wdrożonych modułów.\nKryteria akceptacji:\n- Mając dostęp do formularza zgłoszeniowego, Gdy wypełnię formularz zgłoszeniowy i wyślę go do wykonawcy, Wtedy system potwierdzi otrzymanie zgłoszenia i wyświetli komunikat o dalszym procesie.\n- Mając zgłoszenie serwisowe złożone przed godziną 16.00 w dniu roboczym, Gdy wykonawca przyjmie zgłoszenie, Wtedy system zaplanuje realizację zgłoszenia w tym samym dniu.\n- Mając zgłoszenie serwisowe złożone po godzinie 16.00 w dniu roboczym, Gdy wykonawca przyjmie zgłoszenie, Wtedy system zaplanuje realizację zgłoszenia na następny dzień roboczy.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie zgadza się z oczekiwaną odpowiedzią i nie wprowadza żadnych informacji sprzecznych z kontekstem. W tej sytuacji, przy RAG HIT = FAŁSZ, poprawna odmowa/brak precyzyjnych danych jest właściwą odpowiedzią, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 22,
+      "dataset_index": 1700,
+      "question": "W jaki sposób system weryfikuje wprowadzone dane przed wysłaniem do NFZ?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik służby zdrowia, chcę weryfikować kompletność danych w zakresie sprawozdawczości do NFZ i PZH, aby zapewnić prawidłowe raportowanie.\nKryteria akceptacji:\n- Mając formularz sprawozdawczy, Gdy kliknę przycisk weryfikacji, Wtedy system sprawdzi, czy wszystkie wymagane dane zostały wypełnione.\n- Mając dane do sprawozdawczości, Gdy system wykryje brakujące informacje, Wtedy system powinien wyświetlić komunikaty wskazujące na konkretne błędy.\n- Mając poprawnie wypełniony formularz, Gdy zatwierdzę dane do NFZ, Wtedy system powinien potwierdzić ich zapis i przygotowanie do wysyłki.",
+      "expected_answer": "System weryfikuje poprawność wszystkich wprowadzonych danych poprzez kontrolę, czy wszystkie wymagane informacje zostały uzupełnione oraz czy nie ma błędów logicznych w danych.",
+      "generated_answer": "System weryfikuje wprowadzone dane przed wysłaniem do NFZ poprzez sprawdzenie, czy wszystkie wymagane pola formularza są wypełnione oraz czy dane spełniają określone kryteria jakości.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9473,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie opisuje weryfikację kompletności danych przed wysłaniem do NFZ: sprawdzanie, czy wymagane pola są wypełnione. Dodaje jednak „określone kryteria jakości”, czego w kontekście nie ma wprost, ale jest to dodatek niesprzeczny i nie zmienia sensu odpowiedzi. Język jest poprawny i zrozumiały."
+      }
+    },
+    {
+      "question_id": 23,
+      "dataset_index": 1781,
+      "question": "Jak system reaguje, gdy odnotuję wykonanie pierwszego zabiegu dla pacjenta na liście oczekujących?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako personel medyczny, chcę, aby system automatycznie skreślał pacjenta z listy oczekujących na zabiegi rehabilitacyjne po wykonaniu pierwszego zabiegu, aby efektywnie zarządzać przydziałem dostępnych zasobów.\nKryteria akceptacji:\n- Mając pacjenta na liście oczekujących, Gdy odnotuję wykonanie pierwszego zabiegu, Wtedy system automatycznie usunie pacjenta z listy oczekujących.\n- Mając pacjenta już skreślonego z listy oczekujących, Gdy spróbuję ponownie odnotować wykonanie zabiegu, Wtedy system wyświetli komunikat informujący, że pacjent już nie oczekuje na zabiegi.\n- Mając pacjentów w systemie, Gdy wykonam zabieg na pacjencie, Wtedy system zweryfikuje status i odpowiednio zaktualizuje listę oczekujących.",
+      "expected_answer": "System automatycznie usunie pacjenta z listy oczekujących po odnotowaniu wykonania pierwszego zabiegu, co pozwoli na efektywne zarządzanie przydziałem dostępnych zasobów.",
+      "generated_answer": "Gdy personel medyczny odnotuje wykonanie pierwszego zabiegu dla pacjenta na liście oczekujących, system automatycznie usunie tego pacjenta z listy oczekujących, co umożliwi efektywne zarządzanie przydziałem dostępnych zasobów.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9855,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i oczekiwaną treścią: system automatycznie usuwa pacjenta z listy oczekujących po odnotowaniu pierwszego zabiegu. Nie ma sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 24,
+      "dataset_index": 1943,
+      "question": "Jakie zdarzenie inicjuje aktualizację rezerwacji dodatkowych?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość rezerwacji wizyty dodatkowej oraz korzystania z mechanizmu kontroli liczby wizyt dodatkowych, aby lepiej zarządzać dostępnością.\nKryteria akceptacji:\n- Mając zdefiniowaną wizytę, Gdy dodam wizytę dodatkową, Wtedy system zaktualizuje listę wizyt i wyświetli komunikat o pomyślnym dodaniu.\n- Mając ustaloną maksymalną liczbę wizyt dodatkowych, Gdy spróbuję dodać więcej wizyt niż dozwolone, Wtedy system zablokuje tę operację i wyświetli komunikat o przekroczeniu limitu.\n- Mając zarezerwowaną dodatkową wizytę, Gdy odwołam jedną z wizyt głównych, Wtedy system automatycznie zaktualizuje wszystkie powiązane rezerwacje dodatkowe.",
+      "expected_answer": "Aktualizacja rezerwacji dodatkowych następuje w wyniku odwołania jednej z wizyt głównych przez użytkownika.",
+      "generated_answer": "Aktualizacja rezerwacji dodatkowych jest inicjowana przez odwołanie jednej z wizyt głównych, co skutkuje automatyczną aktualizacją wszystkich powiązanych rezerwacji dodatkowych.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9696,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i trafnie wskazuje, że aktualizacja rezerwacji dodatkowych następuje po odwołaniu jednej z wizyt głównych. Zawiera wszystkie kluczowe informacje z oczekiwanej odpowiedzi, bez sprzeczności i bez istotnych braków, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 25,
+      "dataset_index": 1973,
+      "question": "Kto jest uprawniony do pobrania e-skierowania z systemu P1?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik rejestracji, chcę pobrać e-skierowanie z systemu P1, aby uprościć proces rejestracji wizyt.\nKryteria akceptacji:\n- Mając dostęp do opcji pobrania e-skierowania, Gdy zaloguję się do systemu P1, Wtedy system pobierze aktualne e-skierowanie pacjenta.\n- Mając pobrane e-skierowanie, Gdy wybiorę je do rejestracji wizyty, Wtedy system wyświetli wszystkie dane zawarte w skierowaniu i umożliwi ich edycję.\n- Mając wygenerowane wizyty na podstawie e-skierowania, Gdy zakończę rejestrację wizyty, Wtedy system zapisze te wizyty jako powiązane z e-skierowaniem.",
+      "expected_answer": "Uprawnionym do pobrania e-skierowania z systemu P1 jest pracownik rejestracji, który ma odpowiednie uprawnienia do korzystania z opcji pobrania skierowania.",
+      "generated_answer": "Uprawnionym do pobrania e-skierowania z systemu P1 jest pracownik rejestracji, który posiada dostęp do opcji pobrania e-skierowania.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9967,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie odpowiada na pytanie, wskazując pracownika rejestracji jako uprawnionego do pobrania e-skierowania. Nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu; język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 26,
+      "dataset_index": 2008,
+      "question": "Jakie technologie zostały wykorzystane do zaimplementowania systemu rezerwacji?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość rezerwacji zasobów, aby efektywnie wykorzystać dostępne zasoby.\nKryteria akceptacji:\n- Mając dostęp do sekcji rezerwacji zasobów, Gdy wybiorę dostępny zasób, Wtedy system zarejestruje moje zapotrzebowanie na ten zasób.\n- Mając formularz rezerwacji zasobów, Gdy wprowadzę poprawne dane rezerwacji, Wtedy system potwierdzi rezerwację i zaktualizuje dostępność zasobu.\n- Mając aktywną rezerwację zasobu, Gdy przeglądam kalendarz, Wtedy zarezerwowany zasób będzie widoczny z odpowiednim oznaczeniem w grafiku.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej odpowiedzi z datasetu i nie wprowadza żadnych informacji sprzecznych z kontekstem ani spoza niego. Jest poprawna językowo, zwięzła i w pełni realizuje intencję pytania, wskazując że wymagania nie precyzują użytych technologii."
+      }
+    },
+    {
+      "question_id": 27,
+      "dataset_index": 2017,
+      "question": "Jakie technologie są zastosowane w systemie do zarządzania kalendarzem?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość zarządzania wyglądami kalendarza, aby dostosować jego prezentację do moich preferencji.\nKryteria akceptacji:\n- Mając dostęp do ustawień kalendarza, Gdy wybiorę preferowany widok (np. tygodniowy bez weekendów), Wtedy system zmieni wyświetlanie kalendarza na wybrany widok.\n- Mając opcję zmiany kolorów kalendarza, Gdy wybiorę nową kolorystykę, Wtedy system zaktualizuje kolory w kalendarzu w czasie rzeczywistym.\n- Mając kalendarz ustawiony na widok miesięczny, Gdy zapiszę zmiany, Wtedy nowy widok kalendarza będzie dostępny przy każdym otwarciu tego widoku.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej odpowiedzi z datasetu i nie wprowadza żadnych informacji sprzecznych z kontekstem. Przy RAG HIT = FAŁSZ rozstrzyga wyłącznie oczekiwana odpowiedź, a model podał ją wiernie, w poprawnym języku polskim."
+      }
+    },
+    {
+      "question_id": 28,
+      "dataset_index": 2019,
+      "question": "Co jest warunkiem koniecznym do wykluczenia grafiku z harmonogramu na dni wolne?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator grafiku, chcę definiować czy dany grafik obowiązuje w dni wolny od pracy, aby dostosować grafik do potrzeb pacjentów.\nKryteria akceptacji:\n- Mając grafik, Gdy zaznaczę opcję 'Obowiązuje w dniu wolnym', Wtedy system uwzględni ten grafik w dostępnych terminach również w dni wolne.\n- Mając aktywne grafiki, Gdy zmienię właściwości grafiku na 'Nie obowiązuje w dniu wolnym', Wtedy system wykluczy ten grafik z harmonogramu na dni wolne od pracy.\n- Mając grafiki z różnymi opcjami, Gdy dokonam przeglądu harmonogramu, Wtedy system poprawnie wyświetli grafiki zgodnie z ich ustawieniami dotyczącymi dni wolnych.",
+      "expected_answer": "Warunkiem koniecznym do wykluczenia grafiku z harmonogramu na dni wolne jest zmiana właściwości grafiku na 'Nie obowiązuje w dniu wolnym', co powoduje, że system nie uwzględnia go w dostępnych terminach w tych dniach.",
+      "generated_answer": "Warunkiem koniecznym do wykluczenia grafiku z harmonogramu na dni wolne jest zmiana właściwości grafiku na 'Nie obowiązuje w dniu wolnym'.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9917,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje warunek konieczny: ustawienie grafiku na „Nie obowiązuje w dniu wolnym”. Pomija jednak dodatkowy element z oczekiwanej odpowiedzi o skutku w postaci nieuwzględniania grafiku w dostępnych terminach, więc nie jest w pełni kompletna. Językowo odpowiedź jest poprawna."
+      }
+    },
+    {
+      "question_id": 29,
+      "dataset_index": 2021,
+      "question": "Jaki jest oczekiwany rezultat, gdy administrator zmieni właściwości grafiku na 'Nie obowiązuje w dniu wolnym'?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator grafiku, chcę definiować czy dany grafik obowiązuje w dni wolny od pracy, aby dostosować grafik do potrzeb pacjentów.\nKryteria akceptacji:\n- Mając grafik, Gdy zaznaczę opcję 'Obowiązuje w dniu wolnym', Wtedy system uwzględni ten grafik w dostępnych terminach również w dni wolne.\n- Mając aktywne grafiki, Gdy zmienię właściwości grafiku na 'Nie obowiązuje w dniu wolnym', Wtedy system wykluczy ten grafik z harmonogramu na dni wolne od pracy.\n- Mając grafiki z różnymi opcjami, Gdy dokonam przeglądu harmonogramu, Wtedy system poprawnie wyświetli grafiki zgodnie z ich ustawieniami dotyczącymi dni wolnych.",
+      "expected_answer": "Oczekiwanym rezultatem jest to, że system wykluczy dany grafik z harmonogramu na dni wolne od pracy, co wpływa na dostępność terminów dla pacjentów.",
+      "generated_answer": "Oczekiwanym rezultatem jest to, że system wykluczy ten grafik z harmonogramu na dni wolne od pracy, co uniemożliwi jego wykorzystanie w tym czasie.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.966,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że system wykluczy grafik z harmonogramu na dni wolne od pracy. Dodany fragment „uniemożliwi jego wykorzystanie w tym czasie” jest niesprzeczny, ale nie wynika wprost z kontekstu, więc obniża ocenę z 5 do 4. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 30,
+      "dataset_index": 2123,
+      "question": "Jakie szczegóły techniczne dotyczą języka programowania, w którym stworzony jest system do zarządzania przyjęciami?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako kierownik oddziału, chcę aby system obsługiwał wiele Ksiąg Głównych, aby śledzić przyjęcia pacjentów w różnych jednostkach.\nKryteria akceptacji:\n- Mając dostęp do funkcji zarządzania książkami głównymi, Gdy dodam nową Księgę Główną, Wtedy system utworzy nową, unikalną księgę pozwalającą na odrębne śledzenie pacjentów.\n- Mając wiele Ksiąg Głównych w systemie, Gdy przeglądam listę ksiąg, Wtedy system wyświetli wszystkie zarejestrowane księgi z ich unikalnymi numerami.\n- Mając wybraną Księgę Główną, Gdy wprowadzę dane o pacjentach, Wtedy system będzie mógł segregować informacje zgodnie z wybraną księgą.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej odpowiedzi z datasetu i nie wprowadza żadnych informacji sprzecznych z autorytetem dla RAG HIT = FAŁSZ. Jest poprawna językowo, zwięzła i w pełni realizuje intencję pytania, informując, że wymagania nie precyzują szczegółów technicznych języka programowania."
+      }
+    },
+    {
+      "question_id": 31,
+      "dataset_index": 2161,
+      "question": "Jakie informacje techniczne dotyczą używanej bazy danych do przechowywania diagnoz?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik medyczny, chcę aby system gromadził statystyki częstości użycia diagnoz i procedur, aby móc analizować dane medyczne w jednostce organizacyjnej.\nKryteria akceptacji:\n- Mając bazę danych diagnoz i procedur, Gdy wprowadzę dane dotyczące leczenia, Wtedy system uaktualni statystyki na podstawie częstotliwości użycia.\n- Mając zgromadzone dane statystyczne, Gdy wybiorę opcję generowania raportu, Wtedy system wygeneruje raport zawierający analizę częstości użycia diagnoz i procedur.\n- Mając zaktualizowane statystyki, Gdy przeszukam według diagnoz, Wtedy system wyświetli listę diagnoz posortowanych według częstości użycia.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej odpowiedzi i nie wprowadza żadnych informacji sprzecznych z kontekstem ani spoza niego. Jest zgodna merytorycznie, realizuje intencję pytania i jest poprawna językowo."
+      }
+    },
+    {
+      "question_id": 32,
+      "dataset_index": 2162,
+      "question": "Jak system reaguje, gdy wypełnię wszystkie wymagane pola formularza?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik medyczny, chcę korzystać ze zdefiniowanych w systemie formularzy do wpisywania danych, aby zagwarantować spójność danych w dokumentacji.\nKryteria akceptacji:\n- Mając dostęp do formularza, Gdy wypełnię wszystkie wymagane pola, Wtedy system zatwierdzi formularz i zapisze dane w odpowiednich miejscach.\n- Mając formularz z wydzielonymi polami, Gdy wpiszę niepoprawne dane w pojedyncze pole, Wtedy system wyświetli komunikat o błędzie i nie pozwoli na zatwierdzenie formularza.\n- Mając zapisane dane w formularzu, Gdy przejrzę historię wypełnionych formularzy, Wtedy system wyświetli wszystkie dane z zachowaniem struktury formularza.",
+      "expected_answer": "Gdy pracownik medyczny wypełni wszystkie wymagane pola formularza, system zatwierdzi formularz i zapisze dane w odpowiednich miejscach w dokumentacji.",
+      "generated_answer": "Gdy pracownik medyczny wypełni wszystkie wymagane pola formularza, system zatwierdzi formularz i zapisze dane w odpowiednich miejscach, zapewniając ich spójność w dokumentacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9931,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i realizuje intencję pytania: po wypełnieniu wszystkich wymaganych pól system zatwierdza formularz i zapisuje dane w odpowiednich miejscach. Dodatkowe sformułowanie o zapewnieniu spójności danych jest zgodne z historyjką użytkownika i nie wprowadza sprzeczności. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 33,
+      "dataset_index": 2400,
+      "question": "Kto jest uprawniony do wprowadzania nowych danych do grupowania?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik szpitala, chcę mieć dostęp do funkcjonalności optymalizatora i grupera w zakresie wyznaczania grup JGP, aby zwiększyć efektywność rozliczeń.\nKryteria akceptacji:\n- Mając dostęp do optymalizatora, Gdy wprowadzę dane dotyczące pacjentów, Wtedy system przeanalizuje te dane i zaproponuje optymalne grupy JGP.\n- Mając wprowadzone dane, Gdy skorzystam z funkcji grupera, Wtedy system wyznaczy grupy ambulatoryjnych świadczeń specjalistycznych na podstawie wprowadzonych kryteriów.\n- Mając dostęp do tej funkcjonalności, Gdy zmienię dane pacjenta, Wtedy system automatycznie zaktualizuje wyznaczone grupy JGP.",
+      "expected_answer": "Z treści wymagań nie wynika, kto jest dokładnie uprawniony do wprowadzania nowych danych do grupowania, więc nie można określić tej informacji.",
+      "generated_answer": "Uprawnionymi do wprowadzania nowych danych są pracownicy szpitala, którzy mają dostęp do funkcjonalności optymalizatora i grupera.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.8898,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź twierdzi, że uprawnionymi są pracownicy szpitala z dostępem do optymalizatora i grupera, podczas gdy oczekiwana odpowiedź mówi wprost, że z treści wymagań nie wynika, kto jest dokładnie uprawniony. To jest sprzeczność z autorytetem dla tego zadania (RAG HIT = FAŁSZ, więc rozstrzyga oczekiwana odpowiedź). Językowo odpowiedź jest poprawna, ale merytorycznie błędna i nie zaspokaja potrzeby użytkownika."
+      }
+    },
+    {
+      "question_id": 34,
+      "dataset_index": 2477,
+      "question": "Jakie technologie są używane do generacji raportów w systemie?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość generowania raportów z danych przetwarzanych w systemie, aby analizować dużą ilość informacji.\nKryteria akceptacji:\n- Mając interfejs do generowania raportów, Gdy wprowadzę wymagane kryteria, Wtedy system powinien wygenerować raport i udostępnić go do pobrania.\n- Mając wcześniej wygenerowany raport, Gdy wybiorę opcję edycji, Wtedy system powinien umożliwić mi zmianę kryteriów oraz aktualizację danych w raporcie.\n- Mając raport zawierający dane, Gdy spróbuję go wygenerować bez wprowadzenia danych, Wtedy system powinien wyświetlić komunikat o błędzie z informacją o konieczności uzupełnienia danych.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z oczekiwaną odpowiedzią dla RAG HIT = FAŁSZ i poprawnie stwierdza, że wymagania funkcjonalne nie precyzują użytych technologii. Nie zawiera sprzeczności ani niepotrzebnych uzupełnień, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 35,
+      "dataset_index": 2538,
+      "question": "Jaki jest oczekiwany rezultat, gdy wprowadzę dane, które spełniają wymogi?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę móc generować wyniki zgodne z EDM, aby zachować standardy dokumentacji.\nKryteria akceptacji:\n- Mając formularz generowania wyniku, Gdy wybiorę opcję generowania zgodnie z EDM, Wtedy system wygeneruje wynik w odpowiednim formacie.\n- Mając zapisany wynik, Gdy sprawdzę jego zgodność z EDM, Wtedy system wyświetli informacje o poprawności lub błędach w formacie.\n- Mając formularz, Gdy wprowadzę dane, które nie spełniają wymogów EDM, Wtedy system wyświetli komunikat ostrzegawczy o błędach w danych.",
+      "expected_answer": "Gdy pracownik szpitala wprowadzi dane, które spełniają wymogi, system umożliwi dostęp do listy grup bez odrzuceń i odpowiednio zaktualizuje informacje konieczne do dalszych wniosków.",
+      "generated_answer": "Gdy użytkownik wprowadzi dane zgodne z wymogami EDM, system wygeneruje wynik w odpowiednim formacie oraz potwierdzi jego poprawność.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.8903,
+      "evaluation": {
+        "level": 3,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź jest zgodna z dostarczonym kontekstem: mówi o wygenerowaniu wyniku w odpowiednim formacie i potwierdzeniu poprawności, co odpowiada kryterium akceptacji dla danych spełniających wymogi. Jednocześnie nie pokrywa oczekiwanego przez dataset skutku biznesowego, czyli dostępu do listy grup bez odrzuceń i aktualizacji informacji do dalszych wniosków, więc jest poprawna, ale dotyczy tylko części sedna odpowiedzi. Język jest poprawny."
+      }
+    },
+    {
+      "question_id": 36,
+      "dataset_index": 2730,
+      "question": "Jaki jest oczekiwany rezultat, gdy zainicjuję proces wystawienia faktury korygującej?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość wystawiania faktur, aby odpowiednio dokumentować wykonane usługi.\nKryteria akceptacji:\n- Mając dostęp do formularza wystawiania faktury, Gdy dodam pozycje usługi z wykorzystaniem słownika oraz cennika usług, Wtedy system zapisze wystawioną fakturę jako dokument w rejestrze faktur.\n- Mając otwartą fakturę, Gdy ustawię pozycję jako anulowaną, Wtedy system odpowiednio zaktualizuje status tej pozycji na 'anulowane'.\n- Mając wystawioną fakturę, Gdy zainicjuję proces wystawienia faktury korygującej, Wtedy system utworzy nowy dokument korygujący z odniesieniem do oryginalnej faktury.",
+      "expected_answer": "Gdy użytkownik zainicjuje proces wystawienia faktury korygującej, system utworzy nowy dokument korygujący z odniesieniem do oryginalnej faktury.",
+      "generated_answer": "Gdy użytkownik zainicjuje proces wystawienia faktury korygującej, system utworzy nowy dokument korygujący, który będzie zawierał odniesienie do oryginalnej faktury.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9967,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i realizuje intencję pytania: wskazuje, że system utworzy nowy dokument korygujący z odniesieniem do oryginalnej faktury. Różnica redakcyjna („będzie zawierał odniesienie” zamiast „z odniesieniem”) nie zmienia sensu i nie stanowi sprzeczności."
+      }
+    },
+    {
+      "question_id": 37,
+      "dataset_index": 2742,
+      "question": "Jak system weryfikuje zakończenie operacji eksportu?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako kierownik, chcę mieć możliwość eksportu danych do systemu finansowo-księgowego, aby zautomatyzować procesy związane z kosztami materiałów.\nKryteria akceptacji:\n- Mając dane o zużyciu materiałów, Gdy wybiorę format dla eksportu, Wtedy system rozpocznie proces eksportu danych do systemu finansowo-księgowego zgodnie z wybranym formatem.\n- Mając dostęp do sekcji eksportu danych, Gdy wprowadzę szczegóły dotyczące materiałów, Wtedy system wyświetli podsumowanie danych przed finalizacją eksportu.\n- Mając status eksportu, Gdy zakończę proces, Wtedy system przekaże informację o pomyślnym zakończeniu eksportu lub błędach, jeśli wystąpiły.",
+      "expected_answer": "System wyświetla komunikat o pomyślnym zakończeniu operacji eksportu, co potwierdza, że plik został pomyślnie przesłany do systemu finansowo-księgowego.",
+      "generated_answer": "System weryfikuje zakończenie operacji eksportu poprzez monitorowanie statusu procesu oraz generowanie komunikatu o pomyślnym zakończeniu lub błędach, jeśli takowe wystąpiły.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9505,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie przeczy kontekstowi, ale dodaje istotny szczegół spoza niego: „monitorowanie statusu procesu”, którego w dostarczonym fragmencie nie ma. Z kontekstu wynika jedynie przekazanie informacji o pomyślnym zakończeniu eksportu lub błędach, więc odpowiedź jest zbyt rozbudowana względem źródła i nie trafia dokładnie w oczekiwaną treść."
+      }
+    },
+    {
+      "question_id": 38,
+      "dataset_index": 2761,
+      "question": "Jak system weryfikuje daty w formularzu definiowania okresu rozliczeniowego?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako menedżer grafików, chcę określić okres rozliczeniowy dla każdej grupy grafików, aby efektywnie monitorować czas pracy.\nKryteria akceptacji:\n- Mając formularz do definiowania okresu rozliczeniowego, Gdy wprowadzę daty rozpoczęcia i zakończenia, Wtedy system zapisze te dane dla wybranej grupy grafików.\n- Mając zdefiniowany okres rozliczeniowy, Gdy przeglądam grupę grafików, Wtedy system wyświetli przypisany okres rozliczeniowy w zintegrowanym widoku.\n- Mając formularz do definiowania okresu rozliczeniowego, Gdy wprowadzę błędne daty, Wtedy system poinformuje mnie o błędzie i zażąda poprawnych danych.",
+      "expected_answer": "System weryfikuje daty, porównując datę końcową z datą początkową i w przypadku, gdy data końcowa jest wcześniejsza, wyświetla komunikat błędu informujący o niewłaściwych datach.",
+      "generated_answer": "System weryfikuje daty w formularzu definiowania okresu rozliczeniowego poprzez sprawdzenie, czy są one poprawne; w przypadku błędnych dat, system poinformuje użytkownika o błędzie i zażąda poprawnych danych.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9352,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z oczekiwaną treścią w sensie merytorycznym: wskazuje, że błędne daty są wykrywane i system zgłasza błąd oraz prosi o poprawne dane. Brakuje jednak kluczowego szczegółu z oczekiwanej odpowiedzi, czyli porównania daty końcowej z początkową i warunku, że końcowa nie może być wcześniejsza, więc nie jest to poziom 5."
+      }
+    },
+    {
+      "question_id": 39,
+      "dataset_index": 2791,
+      "question": "Co jest warunkiem koniecznym do poprawnego wygenerowania paragonu?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator systemu, chcę aby system obsługiwał drukarki fiskalne przynajmniej w środowisku Windows, aby zapewnić prawidłowe wystawianie paragonów.\nKryteria akceptacji:\n- Mając skonfigurowaną drukarkę fiskalną w systemie, Gdy próbuję wysłać ponownie paragon do druku, Wtedy system nawiązuje połączenie z drukarką fiskalną i wydrukuję paragon.\n- Mając aktywną drukarkę fiskalną, Gdy wystawiam paragon, Wtedy system wysyła dane do drukarki bez błędów.\n- Mając zainstalowaną aplikację w środowisku Windows, Gdy przeprowadzę testowe wydrukowanie paragonu, Wtedy system wydrukuje paragon bez błędów.",
+      "expected_answer": "Warunkiem koniecznym do poprawnego wygenerowania paragonu jest posiadanie unikalnych danych placówki, które system wykorzysta do jego wytworzenia.",
+      "generated_answer": "Warunkiem koniecznym do poprawnego wygenerowania paragonu jest posiadanie skonfigurowanej drukarki fiskalnej w systemie oraz jej aktywacja przed wystawieniem paragonu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.906,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź przeczy oczekiwanej odpowiedzi, bo zamiast unikalnych danych placówki wskazuje skonfigurowaną i aktywną drukarkę fiskalną jako warunek konieczny. Przy RAG HIT = FAŁSZ rozstrzyga oczekiwana odpowiedź, więc to sprzeczność z źródłem prawdy. Językowo odpowiedź jest poprawna, ale merytorycznie błędna i nie zaspokaja potrzeby użytkownika."
+      }
+    },
+    {
+      "question_id": 40,
+      "dataset_index": 2826,
+      "question": "Jaki jest oczekiwany rezultat, gdy wybiorę kanał komunikacji?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik apteki, chcę wybierać kanał komunikacji z pacjentami, aby dostosować formę kontaktu do ich potrzeb.\nKryteria akceptacji:\n- Mając formularz wiadomości, Gdy wybiorę kanał komunikacji jako 'sms', Wtedy system umożliwi mi wprowadzenie numeru telefonu pacjenta.\n- Mając formularz wiadomości, Gdy wybiorę kanał komunikacji jako 'email', Wtedy system umożliwi mi wprowadzenie adresu e-mail pacjenta.\n- Mając wybór kanału komunikacji, Gdy wybiorę kanał, Wtedy system zapisze ten wybór oraz przypisze go do wysyłanej wiadomości.",
+      "expected_answer": "Gdy pracownik apteki wybierze konkretny kanał komunikacji, system zapisze ten wybór oraz przypisze go do wysyłanej wiadomości.",
+      "generated_answer": "Oczekiwanym rezultatem, gdy pracownik apteki wybierze kanał komunikacji, jest zapisanie tego wyboru przez system oraz jego przypisanie do wysyłanej wiadomości.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9852,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i z oczekiwaną odpowiedzią: wskazuje, że po wyborze kanału komunikacji system zapisze ten wybór i przypisze go do wysyłanej wiadomości. Nie ma sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 41,
+      "dataset_index": 2841,
+      "question": "Co jest warunkiem koniecznym do wyświetlenia nazw asortymentu przypisanych do konkretnego dostawcy?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość definiowania nazw asortymentu dla poszczególnych dostawców, aby móc wprowadzać na fakturze VAT odpowiednie asortymenty zgodnie z wymaganiami dostawcy.\nKryteria akceptacji:\n- Mając formularz definiowania nazw asortymentu, Gdy wprowadzę nazwę asortymentu dla konkretnego dostawcy i zatwierdzę, Wtedy system zapisze nową nazwę w bazie danych.\n- Mając aktualną listę asortymentu, Gdy wybiorę dostawcę, Wtedy system wyświetli nazwy asortymentu przypisane tylko temu dostawcy.\n- Mając fakturę VAT, Gdy wybiorę asortyment pochodzący od konkretnego dostawcy, Wtedy system automatycznie wprowadzi zdefiniowaną nazwę asortymentu.",
+      "expected_answer": "Warunkiem koniecznym jest wybranie dostawcy z aktualnej listy asortymentu, co pozwala systemowi na filtrację i wyświetlenie odpowiednich nazw.",
+      "generated_answer": "Warunkiem koniecznym do wyświetlenia nazw asortymentu przypisanych do konkretnego dostawcy jest wybranie tego dostawcy z aktualnej listy asortymentu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9779,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje warunek konieczny: wybranie dostawcy z aktualnej listy asortymentu. Pokrywa kluczową informację z oczekiwanej odpowiedzi, nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 42,
+      "dataset_index": 2888,
+      "question": "Co jest warunkiem koniecznym do wyświetlenia dodanego produktu na liście asortymentów?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik, chcę mieć możliwość definiowania asortymentu, którego nie ma w bazie leków, aby móc rejestrować nowe produkty.\nKryteria akceptacji:\n- Mając formularz dodawania nowego asortymentu, Gdy wprowadzę szczegóły dotyczące produktu i zapiszę, Wtedy system doda asortyment do bazy jako nowy rekord.\n- Mając otwartą listę asortymentów, Gdy spróbuję znaleźć dodany produkt według nazwy, Wtedy system wyświetli ten produkt na liście asortymentów.\n- Mając formularz dodawania nowego produktu, Gdy wprowadzę niepoprawne dane, Wtedy system wyświetli komunikat o błędzie i nie zapisze asortymentu.",
+      "expected_answer": "Warunkiem koniecznym do wyświetlenia nowego produktu na liście asortymentów jest jego wcześniejsze dodanie do bazy danych przez pracownika.",
+      "generated_answer": "Warunkiem koniecznym do wyświetlenia dodanego produktu na liście asortymentów jest posiadanie tego produktu w bazie oraz wpisanie jego nazwy w wyszukiwarce.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9542,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź dodaje warunek „wpisanie jego nazwy w wyszukiwarce”, którego nie ma w kontekście i który zmienia sens odpowiedzi względem źródła prawdy. Zgodnie z kontekstem wystarczy wcześniejsze dodanie produktu do bazy; język jest poprawny, ale sprzeczność z kontekstem obniża ocenę do poziomu 1."
+      }
+    },
+    {
+      "question_id": 43,
+      "dataset_index": 2895,
+      "question": "Jak system weryfikuje przeterminowanie leków przy dodawaniu do zamówienia?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik działu kontroli jakości, chcę mieć kontrolę przeterminowania leków, aby móc skutecznie zarządzać stanami magazynowymi.\nKryteria akceptacji:\n- Mając dostęp do listy leków, Gdy sprawdzę daty ważności, Wtedy system wyświetli wszystkie leki, które są przeterminowane lub zbliżają się do daty ważności.\n- Mając lek przeterminowany, Gdy spróbuję go wprowadzić do zamówienia, Wtedy system zablokuje możliwość dodania tego leku i wyświetli stosowny komunikat.\n- Mając raport z kontrolą przeterminowania, Gdy zakończę przegląd, Wtedy system umożliwi wydrukowanie lub zapisanie raportu na zewnętrznym nośniku danych.",
+      "expected_answer": "System weryfikuje przeterminowanie leków poprzez porównanie daty ważności leku z bieżącą datą. Jeśli data ważności leku jest wcześniejsza niż dzisiejsza data, to system blokuje możliwość jego dodania do zamówienia.",
+      "generated_answer": "System weryfikuje przeterminowanie leków poprzez porównanie daty ważności z aktualną datą, a następnie blokuje możliwość dodania leku do zamówienia, jeśli data ważności jest przeterminowana.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9907,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i realizuje intencję pytania: opisuje weryfikację przez porównanie daty ważności z aktualną datą oraz blokadę dodania przeterminowanego leku do zamówienia. Nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 44,
+      "dataset_index": 2947,
+      "question": "Co jest warunkiem koniecznym do wyświetlenia ostrzeżenia o konieczności weryfikacji danych?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik działu płac, chcę mieć możliwość sygnalizacji wystąpienia istotnych dla systemu Płace zdarzeń, aby szybko reagować na nieprawidłowości i obowiązki podatkowe.\nKryteria akceptacji:\n- Mając dane systemowe, Gdy system wykryje przekroczenie 30-to krotności przeciętnego wynagrodzenia, Wtedy wyświetli komunikat o konieczności sprawdzenia nadpłaty składek.\n- Mając dane podatkowe, Gdy system zidentyfikuje przekroczenie progu podatkowego, Wtedy wyświetli ostrzeżenie dla pracownika działu kadrowego.\n- Mając zarejestrowane zdarzenia, Gdy nadejdzie termin składania formularzy ZUS-owskich, Wtedy system przypomni użytkownikowi o konieczności ich wygenerowania oraz umożliwi to działanie w odpowiednim czasie.",
+      "expected_answer": "Warunkiem koniecznym do wyświetlenia ostrzeżenia o konieczności weryfikacji danych jest brak dostępu do zapisanych przychodów bez fakturowych przez magazyniera.",
+      "generated_answer": "Warunkiem koniecznym do wyświetlenia ostrzeżenia o konieczności weryfikacji danych jest posiadanie danych podatkowych oraz zidentyfikowanie przekroczenia progu podatkowego przez system.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9297,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź jest sprzeczna z oczekiwaną odpowiedzią, która wskazuje na brak dostępu do zapisanych przychodów bez fakturowych przez magazyniera jako warunek konieczny. Model podał zupełnie inny warunek, związany z danymi podatkowymi i przekroczeniem progu podatkowego, więc nie realizuje poprawnie odpowiedzi. Językowo odpowiedź jest poprawna, ale konflikt merytoryczny przesądza o poziomie 1."
+      }
+    },
+    {
+      "question_id": 45,
+      "dataset_index": 3048,
+      "question": "Kto jest uprawniony do dodawania lub modyfikowania elementów w słownikach?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator systemu, chcę mieć możliwość rozszerzania dostępnych w aplikacji słowników, aby dostosować aplikację do zmieniających się potrzeb organizacji.\nKryteria akceptacji:\n- Mając dostęp do sekcji słowników, Gdy dodam nowy element do słownika, Wtedy system zapisze go i umożliwi korzystanie w innych częściach aplikacji.\n- Mając istniejący słownik, Gdy zmienię dane danego elementu, Wtedy system zaktualizuje go we wszystkich miejscach, gdzie jest on używany.\n- Mając zrealizowane zmiany w słownikach, Gdy zatwierdzę aktualizację, Wtedy system potwierdzi dokonane zmiany oraz pozwoli na ich przeglądanie.",
+      "expected_answer": "Uprawnionym do dodawania lub modyfikowania elementów w słownikach jest administrator systemu, który ma dostęp do sekcji słowników.",
+      "generated_answer": "Uprawnionym do dodawania lub modyfikowania elementów w słownikach jest administrator systemu, który posiada odpowiednie uprawnienia do zarządzania słownikami.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9927,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje administratora systemu jako osobę uprawnioną do dodawania lub modyfikowania elementów w słownikach. Drobna różnica polega na parafrazie „posiada odpowiednie uprawnienia do zarządzania słownikami” zamiast dosłownego „ma dostęp do sekcji słowników”, ale sens merytoryczny pozostaje ten sam."
+      }
+    },
+    {
+      "question_id": 46,
+      "dataset_index": 3054,
+      "question": "Jak system weryfikuje uprawnienia użytkownika przy próbie uzyskania dostępu do magazynów?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako osoba zarządzająca, chcę mieć możliwość podglądu stanu magazynów, aby monitorować dostępność leków w zależności od uprawnień.\nKryteria akceptacji:\n- Mając otwarty panel magazynowy, Gdy wybiorę magazyn do podglądu, Wtedy system wyświetli aktualny stan zasobów dla wybranego magazynu.\n- Mając odpowiednie uprawnienia, Gdy zaloguję się do systemu, Wtedy system przydzieli mi widok do wszystkich dostępnych magazynów.\n- Mając otwarty podgląd stanu magazynu, Gdy użytkownik bez odpowiednich uprawnień spróbuje uzyskać dostęp, Wtedy system wyświetli komunikat o braku uprawnień do podglądu.",
+      "expected_answer": "System weryfikuje uprawnienia użytkownika podczas logowania oraz przy każdej próbie dostępu do podglądu magazynów, przydzielając widok tylko tym użytkownikom, którzy spełniają wymagane kryteria uprawnień.",
+      "generated_answer": "System weryfikuje uprawnienia użytkownika poprzez sprawdzenie, czy posiada on odpowiednie role lub uprawnienia do podglądu magazynów przed umożliwieniem mu dostępu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9722,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że system sprawdza uprawnienia przed udzieleniem dostępu do podglądu magazynów. Jest jednak nieco uboższa od oczekiwanej odpowiedzi, bo nie wspomina o weryfikacji podczas logowania ani o przydzielaniu widoku wszystkim uprawnionym użytkownikom."
+      }
+    },
+    {
+      "question_id": 47,
+      "dataset_index": 3194,
+      "question": "Co jest warunkiem koniecznym do zarejestrowania zamówienia na leki?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik apteki, chcę składać zamówienia na leki do apteki centralnej na podstawie zleceń dokonanych w module Zleceń Leków na Pacjenta, aby usprawnić proces zaopatrzenia.\nKryteria akceptacji:\n- Mając listę zleceń leków, Gdy wybiorę konkretne zlecenie, Wtedy system wyświetli szczegóły związane z zamówieniem, w tym dostępność leków.\n- Mając formularz zamówienia, Gdy zatwierdzę zamówienie na leki, Wtedy system zarejestruje zamówienie i wyśle potwierdzenie do apteki centralnej.\n- Mając złożone zamówienie, Gdy status zamówienia ulegnie zmianie, Wtedy system zaktualizuje informację o statusie i powiadomi użytkownika.",
+      "expected_answer": "Warunkiem koniecznym do zarejestrowania zamówienia jest zatwierdzenie formularza zamówienia przez pracownika apteki, co uruchamia proces rejestracji oraz wysłania potwierdzenia do apteki centralnej.",
+      "generated_answer": "Warunkiem koniecznym do zarejestrowania zamówienia na leki jest zatwierdzenie formularza zamówienia przez pracownika apteki.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9796,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje warunek konieczny: zatwierdzenie formularza zamówienia przez pracownika apteki. Pomija jednak dodatkową informację z kontekstu o uruchomieniu rejestracji oraz wysłaniu potwierdzenia do apteki centralnej, więc nie jest w pełni kompletna. Językowo odpowiedź jest poprawna i naturalna."
+      }
+    },
+    {
+      "question_id": 48,
+      "dataset_index": 3199,
+      "question": "Jak system reaguje, gdy farmaceuta wprowadzi informacje o stanie leku oraz pacjenta?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako farmaceuta, chcę mieć możliwość przechowywania informacji o stanie leków własnych pacjenta, aby śledzić ich dostępność.\nKryteria akceptacji:\n- Mając formularz dodawania leków, Gdy wprowadzę informacje o stanie leku oraz pacjenta, Wtedy system zapisze te informacje i wyświetli potwierdzenie dodania.\n- Mając listę leków, Gdy zaznaczę lek i wybiorę opcję przeglądania stanu, Wtedy system pokaże aktualny stan leku przypisany do danego pacjenta.\n- Mając zaktualizowane informacje o stanie leków, Gdy zmienię ich status na 'zużyty', Wtedy system natychmiast odnotuje tę zmianę i zaktualizuje stan w bazie danych.",
+      "expected_answer": "System zapisze wprowadzone informacje o stanie leku i pacjenta, a następnie wyświetli potwierdzenie dodania danych.",
+      "generated_answer": "Gdy farmaceuta wprowadzi informacje o stanie leku oraz pacjenta w formularzu dodawania leków, system zapisze te dane i wyświetli potwierdzenie dodania, informując o pomyślnym zakończeniu operacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9669,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem: system zapisuje wprowadzone informacje o stanie leku i pacjenta oraz wyświetla potwierdzenie dodania. Nie ma sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 49,
+      "dataset_index": 3202,
+      "question": "Kto jest uprawniony do wprowadzania informacji o stanie leków w systemie?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako farmaceuta, chcę mieć możliwość przechowywania informacji o stanie leków własnych pacjenta, aby śledzić ich dostępność.\nKryteria akceptacji:\n- Mając formularz dodawania leków, Gdy wprowadzę informacje o stanie leku oraz pacjenta, Wtedy system zapisze te informacje i wyświetli potwierdzenie dodania.\n- Mając listę leków, Gdy zaznaczę lek i wybiorę opcję przeglądania stanu, Wtedy system pokaże aktualny stan leku przypisany do danego pacjenta.\n- Mając zaktualizowane informacje o stanie leków, Gdy zmienię ich status na 'zużyty', Wtedy system natychmiast odnotuje tę zmianę i zaktualizuje stan w bazie danych.",
+      "expected_answer": "Uprawniony do wprowadzania informacji o stanie leków jest farmaceuta, który ma dostęp do formularza dodawania leków.",
+      "generated_answer": "Uprawnionym do wprowadzania informacji o stanie leków w systemie jest farmaceuta, który ma dostęp do formularza dodawania leków.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9958,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i trafnie wskazuje farmaceutę jako osobę uprawnioną do wprowadzania informacji o stanie leków. Pokrywa kluczową informację z oczekiwanej odpowiedzi, nie zawiera sprzeczności ani dodatków spoza kontekstu, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 50,
+      "dataset_index": 3210,
+      "question": "Jaki jest oczekiwany rezultat, gdy filtruję zamówienia po rodzaju?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako farmaceuta, chcę móc definiować różne rodzaje zamówień składanych na leki, aby dostosować proces do specyfiki leków.\nKryteria akceptacji:\n- Mając formularz zamówienia, Gdy wybiorę rodzaj zamówienia jako 'leki narkotyczne' i wprowadzę dane, Wtedy system utworzy zamówienie z wybraną kategorią.\n- Mając historię zamówień, Gdy filtrować zamówienia po rodzaju, Wtedy system pokaże wyniki tylko dla wybranego typu zamówienia.\n- Mając zamówienie na leki, Gdy powiążę je z odpowiednimi wydrukami, Wtedy system zaktualizuje informacje o powiązaniach w bazie danych.",
+      "expected_answer": "Oczekiwanym rezultatem jest wyświetlenie listy zamówień, które odpowiadają wybranemu typowi, ograniczając wyniki do określonego rodzaju zamówienia.",
+      "generated_answer": "Oczekiwanym rezultatem jest pokazanie wyników tylko dla wybranego typu zamówienia, co umożliwia farmaceutom efektywną analizę zamówień.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9522,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem: system ma pokazać wyniki tylko dla wybranego typu zamówienia. Zachowuje sens oczekiwanej odpowiedzi, a dodatkowe sformułowanie o efektywnej analizie jest poboczne i nie zmienia znaczenia; język jest poprawny."
+      }
+    },
+    {
+      "question_id": 51,
+      "dataset_index": 3225,
+      "question": "Kto jest uprawniony do rozpoczęcia inwentaryzacji za pomocą czytnika kodów kreskowych?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako farmaceuta, chcę mieć możliwość wykorzystania czytników kodów kreskowych podczas inwentaryzacji, aby usprawnić ten proces.\nKryteria akceptacji:\n- Mając włączony czytnik kodów kreskowych, Gdy zeskanuję kod leku, Wtedy system automatycznie doda go do listy inwentaryzacyjnej.\n- Mając skończoną inwentaryzację, Gdy zakończę proces skanowania, Wtedy system przedstawi raport z wszystkimi zeskanowanymi lekami oraz ich stanem.\n- Mając wprowadzone leki do systemu, Gdy zeskanowany lek nie jest w rejestrze, Wtedy system wyświetli komunikat o błędzie i nie doda leku do inwentaryzacji.",
+      "expected_answer": "Uprawnionym do rozpoczęcia inwentaryzacji za pomocą czytnika kodów kreskowych jest farmaceuta, który posiada dostęp do systemu i włączył odpowiedni czytnik.",
+      "generated_answer": "Uprawnionym do rozpoczęcia inwentaryzacji za pomocą czytnika kodów kreskowych jest farmaceuta, który posiada dostęp do systemu inwentaryzacyjnego.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9958,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje farmaceutę jako osobę uprawnioną do rozpoczęcia inwentaryzacji. Brakuje jednak istotnego elementu z oczekiwanej odpowiedzi: informacji, że trzeba jeszcze włączyć odpowiedni czytnik kodów kreskowych, więc nie jest to odpowiedź w pełni kompletna. Językowo odpowiedź jest poprawna i zrozumiała."
+      }
+    },
+    {
+      "question_id": 52,
+      "dataset_index": 3230,
+      "question": "Jaki jest oczekiwany rezultat, gdy spróbuję złożyć zamówienie z apteczki, która nie ma uprawnień?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako farmaceuta, chcę mieć możliwość określenia relacji „może zamawiać z” oraz „nie może zamawiać z” pomiędzy apteczkami, aby zarządzać procesem zamówień.\nKryteria akceptacji:\n- Mając ustawienia apteczek, Gdy zdefiniuję relacje pomiędzy dwoma apteczkami, Wtedy system zapisze te relacje i wyświetli potwierdzenie.\n- Mając listę apteczek, Gdy sprawdzę ich relacje, Wtedy system pokaże wszystkie apteczki z przypisanymi zasadami zamawiania.\n- Mając zdefiniowane relacje, Gdy spróbuję złożyć zamówienie z apteczki, która nie ma do tego uprawnień, Wtedy system wyświetli komunikat o błędzie i zablokuje zamówienie.",
+      "expected_answer": "Oczekiwanym rezultatem jest wyświetlenie komunikatu o błędzie oraz zablokowanie możliwości złożenia zamówienia z tej apteczki, co skutkuje zapobieganiem nieautoryzowanych transakcji.",
+      "generated_answer": "Gdy farmaceuta spróbuje złożyć zamówienie z apteczki, która nie ma uprawnień, system wyświetli komunikat o błędzie i zablokuje możliwość złożenia zamówienia.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9499,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie realizuje intencję pytania: wskazuje wyświetlenie komunikatu o błędzie oraz zablokowanie zamówienia. Nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 53,
+      "dataset_index": 3327,
+      "question": "W jaki sposób system weryfikuje obowiązkowe pola w formularzu?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik formularza, chcę mieć możliwość wskazania, które pola są obowiązkowe, aby uniknąć błędów w wypełnianiu formularza.\nKryteria akceptacji:\n- Mając formularz do wypełnienia, Gdy oznaczę konkretne pola jako obowiązkowe, Wtedy system wyświetli wizualne oznaczenie tych pól, informujące użytkownika o ich obowiązkowości.\n- Mając formularz, Gdy użytkownik nie wypełni obowiązkowego pola i spróbuje przesłać formularz, Wtedy system wyświetli komunikat o błędzie z informacją, które pole jest puste.\n- Mając formularz w trybie edycji, Gdy zmienię status pola z obowiązkowego na opcjonalne, Wtedy system usunie wizualne oznaczenie dotyczące obowiązkowości tego pola.",
+      "expected_answer": "System weryfikuje obowiązkowe pola poprzez sprawdzenie, czy zostały one wypełnione przed próbą zapisania formularza, a w przypadku niedopełnienia wymusi ich uzupełnienie.",
+      "generated_answer": "System weryfikuje obowiązkowe pola poprzez sprawdzenie, czy wszystkie oznaczone pola zostały wypełnione przed próbą wysłania formularza; w przypadku braku wypełnienia któregoś z nich, wyświetla stosowny komunikat o błędzie.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9798,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z oczekiwaną treścią i poprawnie opisuje weryfikację obowiązkowych pól przez sprawdzenie, czy zostały wypełnione przed wysłaniem formularza, oraz pokazanie komunikatu błędu przy braku danych. Jest nieco bardziej szczegółowa stylistycznie niż wzorzec, ale nie wprowadza sprzeczności ani istotnych informacji spoza kontekstu."
+      }
+    },
+    {
+      "question_id": 54,
+      "dataset_index": 3433,
+      "question": "Co jest warunkiem koniecznym do podłączenia formularza strukturyzowanego do dokumentacji formularzowej?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość podłączania wcześniej stworzonych formularzy strukturyzowanych do dokumentacji formularzowej, aby ułatwić proces ich obsługi.\nKryteria akceptacji:\n- Mając dokument formularzowy otwarty w edytorze, Gdy wybiorę opcję podłączenia formularza strukturyzowanego, Wtedy system wyświetli listę dostępnych formularzy do podłączenia.\n- Mając wybraną listę formularzy strukturyzowanych, Gdy wybiorę jeden z nich i zatwierdzę, Wtedy system podłączy formularz do dokumentu i wyświetli potwierdzenie operacji.\n- Mając podłączony formularz strukturyzowany, Gdy zaktualizuję dane w formularzu, Wtedy system automatycznie zaktualizuje odpowiednie elementy w dokumentacji formularzowej.",
+      "expected_answer": "Aby podłączyć formularz strukturyzowany, użytkownik musi mieć otwarty dokument formularzowy w edytorze oraz musi wybrać odpowiednią opcję podłączenia formularza.",
+      "generated_answer": "Warunkiem koniecznym do podłączenia formularza strukturyzowanego jest posiadanie otwartego dokumentu formularzowego w edytorze oraz dokonanie wyboru formularza z listy dostępnych formularzy strukturyzowanych.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9781,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafia w sedno pytania: wskazuje otwarty dokument formularzowy w edytorze oraz wybór formularza z listy jako warunki konieczne. Różni się od oczekiwanej odpowiedzi głównie redakcyjnie, ale nie zawiera sprzeczności ani istotnych błędów językowych."
+      }
+    },
+    {
+      "question_id": 55,
+      "dataset_index": 3464,
+      "question": "Jak system reaguje, gdy wprowadzę wszystkie wymagane dane zgodnie z wymogami sprawozdawczości?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator systemu, chcę mieć możliwość rejestracji pacjentów zgodnie z wymogami sprawozdawczości elektronicznej do NFZ, aby zapewnić prawidłowe funkcjonowanie systemu.\nKryteria akceptacji:\n- Mając formularz rejestracji pacjenta, Gdy wprowadzę wszystkie wymagane dane zgodnie z wymogami sprawozdawczości, Wtedy system zapisuje dane pacjenta i potwierdza ich przyjęcie komunikatem.\n- Mając formularz rejestracji pacjenta, Gdy wprowadzę niekompletne dane, Wtedy system wyświetla komunikat o błędzie wskazującym, które informacje są wymagane.\n- Mając formularz rejestracji pacjenta, Gdy wprowadzę błędne informacje, Wtedy system zwraca komunikat o błędzie wskazującym na niewłaściwy format danych.",
+      "expected_answer": "System zapisuje dane pacjenta w bazie danych oraz wyświetla komunikat potwierdzający przyjęcie informacji o pacjencie.",
+      "generated_answer": "Gdy administrator wprowadzi wszystkie wymagane dane w formularzu rejestracji pacjenta, system zapisuje te dane oraz generuje komunikat potwierdzający ich przyjęcie.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9543,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i realizuje intencję pytania: opisuje, że po wprowadzeniu wszystkich wymaganych danych system zapisuje dane pacjenta i potwierdza ich przyjęcie. Nie ma sprzeczności ani istotnych braków, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 56,
+      "dataset_index": 3708,
+      "question": "Co się stanie, jeśli pielęgniarka nie ma otwartej karty pacjenta, a chce sprawdzić wyniki badań?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pielęgniarka, chcę mieć możliwość sprawdzenia wyników badań pacjenta w ramach pobytu, aby monitorować ich stan zdrowia.\nKryteria akceptacji:\n- Mając otwartą kartę pacjenta, Gdy przejdę do sekcji wyników badań, Wtedy system wyświetli wszystkie dostępne wyniki badań z aktualnego pobytu pacjenta.\n- Mając dostęp do listy badań, Gdy wybiorę konkretne badanie, Wtedy system pokaże szczegółowe informacje dotyczące tego badania oraz jego wyniku.\n- Mając zlecone badania dla pacjenta, Gdy kliknę na przycisk 'odśwież wyniki', Wtedy system zaktualizuje widok wyników badań z uwzględnieniem najnowszych danych.",
+      "expected_answer": "Jeśli pielęgniarka nie ma otwartej karty pacjenta, system nie wyświetli dostępnych wyników badań, co uniemożliwi monitorowanie stanu zdrowia pacjenta.",
+      "generated_answer": "Jeśli pielęgniarka nie ma otwartej karty pacjenta, system nie wyświetli żadnych wyników badań, co uniemożliwi monitorowanie stanu zdrowia pacjenta.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.999,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i realizuje intencję pytania: wskazuje, że bez otwartej karty pacjenta system nie wyświetli wyników badań i monitorowanie stanu zdrowia będzie niemożliwe. Różnica „żadnych wyników” zamiast „dostępnych wyników” nie zmienia sensu merytorycznego, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 57,
+      "dataset_index": 3712,
+      "question": "Kto jest uprawniony do zmiany parametrów podania leku?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako lekarz, chcę mieć możliwość modyfikacji zlecenia leku, aby dostosować dawki i godziny podania leku.\nKryteria akceptacji:\n- Mając zlecenie leku, Gdy zmienię dawkę pojedynczego podania, Wtedy system zapisze nową dawkę i zaktualizuje harmonogram podania.\n- Mając otwartą historię podań leku, Gdy wybiorę zlecenie do edycji, Wtedy system wyświetli aktualne informacje o dawce oraz godzinach podania.\n- Mając modyfikowane zlecenie, Gdy potwierdzę zmiany, Wtedy system zaktualizuje informacje w historii i poinformuje o sukcesie operacji.",
+      "expected_answer": "Uprawnionym do zmiany parametrów podania leku jest lekarz, który złożył zlecenie, ponieważ system wymaga autoryzacji tego użytkownika do wprowadzania zmian w zapisie.",
+      "generated_answer": "Uprawnionym do zmiany parametrów podania leku jest lekarz, który posiada dostęp do systemu i odpowiednie uprawnienia do modyfikacji zleceń.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9828,
+      "evaluation": {
+        "level": 3,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź nie przeczy kontekstowi, ale dodaje istotny szczegół spoza niego: w kontekście nie ma informacji o „dostępie do systemu i odpowiednich uprawnieniach”, jest tylko mowa o lekarzu i możliwości modyfikacji zlecenia. Sens odpowiedzi jest jednak zgodny z oczekiwaną odpowiedzią na poziomie ogólnym, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 58,
+      "dataset_index": 3765,
+      "question": "Co się stanie, jeśli spróbuję potwierdzić zrealizowany zabieg ponownie?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako personel rehabilitacyjny, chcę mieć możliwość potwierdzania realizacji zabiegów rehabilitacyjnych, aby utrzymać dokładne zapisy dotyczące postępów pacjenta.\nKryteria akceptacji:\n- Mając zaplanowany zabieg rehabilitacyjny, Gdy potwierdzę jego zakończenie w systemie, Wtedy system zaktualizuje status zabiegu na 'zrealizowany' i zarejestruje datę oraz czas potwierdzenia.\n- Mając zrealizowany zabieg, Gdy spróbuję potwierdzić ten sam zabieg ponownie, Wtedy system wyświetli komunikat, że zabieg został już potwierdzony.\n- Mając otwarty formularz potwierdzenia zabiegu, Gdy wpiszę komentarze dotyczące zabiegu, Wtedy system zapisze te dodatkowe informacje w rekordzie pacjenta.",
+      "expected_answer": "Gdy spróbujesz potwierdzić zrealizowany zabieg ponownie, system wyświetli komunikat informujący, że zabieg został już potwierdzony.",
+      "generated_answer": "Gdy personel rehabilitacyjny spróbuje potwierdzić zrealizowany zabieg ponownie, system wyświetli komunikat informujący, że zabieg został już potwierdzony.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9766,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i realizuje intencję pytania: wskazuje, że system wyświetli komunikat o wcześniejszym potwierdzeniu zabiegu. Nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 59,
+      "dataset_index": 3842,
+      "question": "Jakie technologie są używane do generowania plików PDF w tym systemie?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę, aby system automatycznie generował podgląd dokumentu faktury w formacie PDF na podstawie danych z Krajowego Systemu e-Faktur, aby mieć dostęp do wizualizacji dokumentu.\nKryteria akceptacji:\n- Mając pobraną fakturę z Krajowego Systemu e-Faktur, Gdy nie został dodany żaden załącznik, Wtedy system powinien automatycznie wygenerować podgląd w formacie PDF.\n- Mając załącznik w postaci PDF, Gdy system próbuje wygenerować podgląd, Wtedy użytkownik powinien zobaczyć załączony plik jako wizualizację dokumentu.\n- Mając brak danych potrzebnych do wygenerowania podglądu, Gdy system napotyka problem w czasie generacji, Wtedy powinien wyświetlić komunikat informujący o niewłaściwych danych źródłowych.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej odpowiedzi z datasetu i nie wprowadza żadnych informacji sprzecznych z kontekstem ani spoza niego. Jest poprawna językowo, zwięzła i w pełni realizuje intencję pytania, wskazując że wymagania nie precyzują użytych technologii."
+      }
+    },
+    {
+      "question_id": 60,
+      "dataset_index": 3903,
+      "question": "Co się stanie, jeśli pacjent nie będzie mógł dołączyć do połączenia wideo?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pacjent, chcę mieć możliwość rezerwacji wideo konsultacji z lekarzem, aby uzyskać porady medyczne na odległość.\nKryteria akceptacji:\n- Mając stronę rezerwacji, Gdy wybiorę lekarza i dostępny termin, Wtedy system zapisze moją rezerwację i wyświetli potwierdzenie z informacjami o konsultacji.\n- Mając zaplanowaną wideo konsultację, Gdy skontaktuję się z lekarzem w wyznaczonym czasie, Wtedy system nawiąże połączenie wideo pomiędzy mną a lekarzem.\n- Mając zaplanowaną wideo konsultację, Gdy nie będę mógł dołączyć do połaczenia, Wtedy system wyświetli wiadomość informującą o niemożności dołączenia i ewentualnych krokach, które mogę podjąć.",
+      "expected_answer": "Jeśli pacjent nie będzie mógł dołączyć do połączenia, system wyświetli wiadomość informującą o niemożności dołączenia oraz ewentualnych krokach, które pacjent może podjąć, by rozwiązać problem.",
+      "generated_answer": "Jeśli pacjent nie będzie mógł dołączyć do połączenia wideo, system wyświetli wiadomość informującą o niemożności dołączenia oraz wskaże ewentualne kroki, które pacjent może podjąć w tej sytuacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9834,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i realizuje intencję pytania: system ma wyświetlić komunikat o niemożności dołączenia oraz wskazać ewentualne kroki do podjęcia. Nie ma sprzeczności ani istotnych braków merytorycznych; język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 61,
+      "dataset_index": 3930,
+      "question": "Kto jest uprawniony do konfiguracji ankiety w panelu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator portalu, chcę móc skonfigurować ankiety, aby użytkownicy mogli łatwo wypełniać formularze.\nKryteria akceptacji:\n- Mając dostęp do panelu konfiguracyjnego, Gdy dodam nową ankietę i wybiorę typy pytań, Wtedy system zapisze konfigurację ankiety i wyświetli potwierdzenie.\n- Mając utworzoną ankietę, Gdy przeprowadzę próbne wypełnienie formularza, Wtedy system zapisze wypełnione odpowiedzi lokalnie do przesłania.\n- Mając wypełnioną ankietę, Gdy zatwierdzę przesłanie, Wtedy system automatically przyporządkuje dane do rekordu pacjenta w systemie HIS/EDM.",
+      "expected_answer": "Uprawnionym do konfiguracji ankiety w panelu jest administrator portalu, który posiada odpowiednie uprawnienia do dostępu do funkcji konfiguracyjnych.",
+      "generated_answer": "Uprawnionym do konfiguracji ankiety w panelu jest administrator portalu, który posiada dostęp do opcji dodawania nowych ankiet.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9874,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i z oczekiwaną odpowiedzią: wskazuje administratora portalu jako osobę uprawnioną do konfiguracji ankiety w panelu. Nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 62,
+      "dataset_index": 4001,
+      "question": "Co się stanie, jeśli baza danych słownikowych będzie niedostępna podczas wprowadzania danych?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę, aby system miał dostęp do wspólnej bazy danych słownikowych, aby poprawić jakość wprowadzanych danych.\nKryteria akceptacji:\n- Mając otwarty formularz wprowadzania danych, Gdy chcę wprowadzić dane dotyczące płatnika, Wtedy system wyświetli dostępne opcje w bazie danych słownikowych.\n- Mając słownik ulic, Gdy zacznę wpisywać nazwę ulicy, Wtedy system będzie podpowiadał możliwe opcje na podstawie danych w słowniku.\n- Mając skonfigurowaną wspólną bazę danych, Gdy dodam nowy wpis do słownika, Wtedy wszystkie uprawnione moduły powinny mieć do niego dostęp w czasie rzeczywistym.",
+      "expected_answer": "Jeśli baza danych słownikowych będzie niedostępna w momencie wprowadzania danych, użytkownik nie otrzyma dostępu do podpowiedzi ani dostępnych opcji, co utrudni poprawne wprowadzenie danych dotyczących płatnika.",
+      "generated_answer": "Jeśli baza danych słownikowych będzie niedostępna, system może nie wyświetlić opcji lub podpowiedzi dla użytkownika, co utrudni wprowadzenie poprawnych danych.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.972,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje, że brak bazy słownikowej może spowodować brak podpowiedzi lub opcji, co utrudni wprowadzanie danych. Jest nieco bardziej ogólna niż oczekiwana odpowiedź, bo nie doprecyzowuje „danych dotyczących płatnika”, ale nie zmienia sensu i nie zawiera sprzeczności."
+      }
+    },
+    {
+      "question_id": 63,
+      "dataset_index": 4124,
+      "question": "W jaki sposób system weryfikuje numerację dokumentów w przypadku zakończonych dokumentów?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość kontroli dokumentu w czasie jego ewidencji, aby zapewnić zgodność z regulacjami podatkowymi.\nKryteria akceptacji:\n- Mając otwarty dokument, Gdy zostanie przeprowadzona kontrola VAT, Wtedy system sprawdzi zgodność stawki VAT i wyświetli wynik kontroli.\n- Mając dokument, Gdy przeprowadzę kontrolę kręgu kosztowego, Wtedy system zweryfikuje, czy przypisanie kosztów jest poprawne według aktualnych zasad.\n- Mając dokument zakończony, Gdy przeprowadzę kontrolę numeracji, Wtedy system upewni się, że numeracja dowodów jest ciągła i zgodna z wymaganiami.",
+      "expected_answer": "Gdy przeprowadzona zostanie kontrola numeracji zakończonego dokumentu, system upewni się, że numeracja dowodów jest ciągła, sprawdzając, czy nie występują luki między numerami dokumentów oraz czy spełniają one określone wymagania.",
+      "generated_answer": "System weryfikuje numerację dokumentów w przypadku zakończonych dokumentów, upewniając się, że numeracja dowodów jest ciągła i zgodna z wymaganiami, co zapewnia ich prawidłowość.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9779,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie odpowiada na pytanie o weryfikację numeracji zakończonych dokumentów. Zachowuje kluczowy sens: numeracja dowodów ma być ciągła i zgodna z wymaganiami, bez sprzeczności z kontekstem. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 64,
+      "dataset_index": 4169,
+      "question": "Co jest warunkiem koniecznym do aktualizacji danych identyfikacyjnych kontrahenta?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę gromadzić informacje identyfikacyjne kontrahentów, aby efektywnie zarządzać relacjami biznesowymi.\nKryteria akceptacji:\n- Mając formularz dodawania kontrahenta, Gdy wprowadzę dane identyfikacyjne i zatwierdzę, Wtedy system zapisze te informacje w kartotece kontrahentów.\n- Mając informacje o kontrahencie, Gdy zmienię dane identyfikacyjne, Wtedy system pozwoli na ich aktualizację oraz zachowa historię zmian.\n- Mając listę kontrahentów, Gdy skorzystam z opcji filtrowania, Wtedy system wyświetli tylko tych kontrahentów, którzy spełniają wybrane kryteria.",
+      "expected_answer": "Wymagane jest posiadanie informacji o kontrahencie, które umożliwiają systemowi dostosowanie istniejących danych oraz zachowanie historii zmian wprowadzonych do tych danych identyfikacyjnych.",
+      "generated_answer": "Warunkiem koniecznym do aktualizacji danych identyfikacyjnych kontrahenta jest posiadanie już istniejących informacji o tym kontrahencie w systemie.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9635,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje, że do aktualizacji danych identyfikacyjnych potrzebne są już istniejące informacje o kontrahencie. Zachowuje sens oczekiwanej odpowiedzi, nie wprowadza sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 65,
+      "dataset_index": 4178,
+      "question": "Jak system reaguje, gdy wybiorę opcję podglądu syntetycznego w kartotece kontrahenta?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik działu finansowego, chcę mieć możliwość uzyskania syntetycznej informacji o stanie transakcji z kontrahentem, aby szybko ocenić aktualny stan współpracy.\nKryteria akceptacji:\n- Mając otwarte okno kartoteki kontrahenta, Gdy wybiorę opcję podglądu syntetycznego, Wtedy system wyświetli ogólną informację o stanie transakcji z tym kontrahentem.\n- Mając dostęp do kartoteki z danymi kontrahenta, Gdy zmienię filtry wyświetlania transakcji, Wtedy system zaktualizuje widok syntetyczny zgodnie z nowymi ustawieniami.\n- Mając kartotekę kontrahenta bez otwartych transakcji, Gdy wybiorę opcję podglądu syntetycznego, Wtedy system poinformuje o braku transakcji.",
+      "expected_answer": "Gdy pracownik działu finansowego wybierze opcję podglądu syntetycznego w otwartym oknie kartoteki kontrahenta, system wyświetli ogólną informację o stanie transakcji z tym kontrahentem.",
+      "generated_answer": "Gdy pracownik działu finansowego wybierze opcję podglądu syntetycznego w kartotece kontrahenta, system wyświetli ogólną informację o stanie transakcji z tym kontrahentem, umożliwiając szybką ocenę aktualnego stanu współpracy.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9914,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i realizuje intencję pytania: po wyborze opcji podglądu syntetycznego system wyświetla ogólną informację o stanie transakcji z kontrahentem. Dodatkowe sformułowanie o szybkiej ocenie aktualnego stanu współpracy jest spójne z kontekstem i nie wprowadza sprzeczności. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 66,
+      "dataset_index": 4271,
+      "question": "W jaki sposób system weryfikuje poprawność danych dotyczących wartości eksportu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość rejestrowania eksportu usług, aby prawidłowo ująć dokument w deklaracji VAT7.\nKryteria akceptacji:\n- Mając formularz rejestracji eksportu usług, Gdy wprowadzę poprawne dane dotyczące eksportu i zatwierdzę formularz, Wtedy system zapisze te dane oraz zaktualizuje deklarację VAT7.\n- Mając formularz rejestracji eksportu usług, Gdy wprowadzę błędne dane dotyczące wartości eksportu, Wtedy system wyświetli komunikat błędu informujący o nieprawidłowej wartości.\n- Mając otwartą deklarację VAT7, Gdy dodam dane dotyczące eksportu usług, Wtedy system zaktualizuje sekcję eksportu w deklaracji VAT7.",
+      "expected_answer": "System weryfikuje poprawność danych dotyczących wartości eksportu, porównując wprowadzone dane z ustalonymi regułami walidacji; w przypadku stwierdzenia błędów, weryfikacja skutkuje wyświetleniem komunikatu o nieprawidłowej wartości.",
+      "generated_answer": "System weryfikuje poprawność danych dotyczących wartości eksportu poprzez sprawdzenie, czy wprowadzone wartości są zgodne z wymaganymi formatami oraz czy nie przekraczają dozwolonych limitów.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.971,
+      "evaluation": {
+        "level": 3,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i nie przeczy mu, ale dodaje szczegół („wymagane formaty” i „dozwolone limity”), którego w kontekście nie ma. Pokrywa intencję pytania tylko częściowo, bo kontekst mówi jedynie o błędnych danych i komunikacie o nieprawidłowej wartości, bez opisu konkretnych reguł walidacji."
+      }
+    },
+    {
+      "question_id": 67,
+      "dataset_index": 4351,
+      "question": "Jak system reaguje, gdy wprowadzę nazwę i wskaźniki Ośrodków w menu do tworzenia grup?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako analityk, chcę mieć możliwość tworzenia grup Ośrodków Powstawania Kosztów, aby móc generować analizy dotyczące kosztów z grup.\nKryteria akceptacji:\n- Mając otwarte menu do tworzenia grup, Gdy wprowadzę nazwę i wskaźniki Ośrodków, Wtedy system umożliwi mi utworzenie nowej grupy.\n- Mając utworzoną grupę, Gdy dodam lub usunę Ośrodki z grupy, Wtedy system zaktualizuje skład grupy w bazie danych.\n- Mając grupę Ośrodków, Gdy poproszę o analizę kosztów grupy, Wtedy system przedstawi podsumowanie wydatków dla wybranej grupy Ośrodków.",
+      "expected_answer": "System umożliwi utworzenie nowej grupy Ośrodków Powstawania Kosztów, podstawiając wprowadzone dane do odpowiednich pól w bazie danych.",
+      "generated_answer": "Gdy analityk wprowadzi nazwę oraz wskaźniki Ośrodków w otwartym menu do tworzenia grup, system umożliwi mu utworzenie nowej grupy, co pozwoli na dalsze analizy kosztów.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9373,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i realizuje intencję pytania: system umożliwia utworzenie nowej grupy po wprowadzeniu nazwy i wskaźników Ośrodków w otwartym menu. Nie ma sprzeczności ani istotnych uzupełnień spoza kontekstu; język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 68,
+      "dataset_index": 4463,
+      "question": "Jak system weryfikuje kolizje wniosków urlopowych?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik, chcę mieć możliwość wnioskowania o urlop wypoczynkowy, aby móc planować swoje wolne dni.\nKryteria akceptacji:\n- Mając formularz wniosku urlopowego, Gdy wprowadzę poprawne daty rozpoczęcia i zakończenia urlopu, Wtedy system zapisze wniosek i zmieni jego status na 'oczekujący' oraz powiadomi mnie o tym.\n- Mając formularz wniosku urlopowego, Gdy wprowadzę daty, które kolidują z innymi już złożonymi wnioskami, Wtedy system wyświetli komunikat o błędzie, informując mnie o kolizji.\n- Mając zatwierdzony wniosek urlopowy, Gdy nastąpi data rozpoczęcia urlopu, Wtedy system automatycznie zaktualizuje stan dostępnych dni urlopowych pracownika.",
+      "expected_answer": "System weryfikuje kolizje wniosków urlopowych poprzez porównanie wprowadzonych dat z istniejącymi wnioskami w bazie danych.",
+      "generated_answer": "System weryfikuje kolizje wniosków urlopowych poprzez porównanie dat wprowadzonych przez pracownika z już złożonymi wnioskami; jeśli daty kolidują, wyświetla komunikat o błędzie informujący o kolizji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.979,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie opisuje mechanizm weryfikacji kolizji: porównanie dat z już złożonymi wnioskami oraz wyświetlenie błędu przy kolizji. Nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 69,
+      "dataset_index": 4474,
+      "question": "Jaki jest oczekiwany rezultat, gdy nastąpi zmiana płatnika?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość zmiany wykonawcy zadania na danym etapie procesu, aby dostosować przydział zadań do zmieniającej się sytuacji.\nKryteria akceptacji:\n- Mając otwarte zadanie, Gdy zmienię wykonawcę i zatwierdzę zmiany, Wtedy system zaktualizuje informacje o wykonawcy bez wpływu na ścieżkę procesu.\n- Mając zadanie z aktualnym wykonawcą, Gdy zmienię wykonawcę na tym samym etapie, Wtedy system nie rozliczy dotychczasowych działań wykonawcy.\n- Mając zadanie, Gdy dokonam zmiany wykonawcy, Wtedy system wyświetli potwierdzenie wykonania tej akcji oraz zachowa historię wykonawcy.",
+      "expected_answer": "Gdy nastąpi zmiana płatnika, oczekiwanym rezultatem jest automatyczna aktualizacja rekordów płatności przez system, co zapewnia, że nowe dane będą odzwierciedlały aktualną sytuację płatniczą pracownika.",
+      "generated_answer": "Oczekiwanym rezultatem zmiany wykonawcy jest aktualizacja informacji o nowym wykonawcy w systemie, co pozwala na dostosowanie przydziału zadań do zmieniającej się sytuacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9178,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź jest zgodna z dostarczonym kontekstem, ale dotyczy zmiany wykonawcy, a nie zmiany płatnika, więc nie realizuje intencji pytania. To uzupełnienie/odpowiedź na inne zagadnienie niż oczekiwane, bez sprzeczności z kontekstem; język jest poprawny."
+      }
+    },
+    {
+      "question_id": 70,
+      "dataset_index": 4477,
+      "question": "Co się stanie, jeśli wprowadzę niewłaściwe dane w formularzu definiowania typów absencji?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik, chcę mieć możliwość definiowania własnych typów absencji, aby móc lepiej zarządzać moimi wnioskami.\nKryteria akceptacji:\n- Mając formularz do definiowania typów absencji, Gdy wprowadzę nazwę oraz opis nowego typu, Wtedy system doda nowy typ do listy dostępnych opcji.\n- Mając istniejące typy absencji, Gdy zmienię nazwę jednego z nich, Wtedy system zaktualizuje wszystkie wnioski związane z tym typem.\n- Mając formularz do definiowania typów absencji, Gdy wprowadzę niewłaściwe dane (np. puste pole), Wtedy system wyświetli komunikat o błędzie.",
+      "expected_answer": "Gdy pracownik wprowadzi niewłaściwe dane, na przykład puste pole, system wyświetli komunikat o błędzie, informując o konieczności poprawienia danych.",
+      "generated_answer": "Gdy wprowadzę niewłaściwe dane, takie jak puste pole, system wyświetli komunikat o błędzie, informując mnie o konieczności poprawienia danych przed zapisaniem.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9737,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem: przy niewłaściwych danych system wyświetla komunikat o błędzie. Zachowuje sens oczekiwanej odpowiedzi, jedynie doprecyzowując, że poprawa danych następuje przed zapisaniem, co nie przeczy kontekstowi i nie zmienia znaczenia."
+      }
+    },
+    {
+      "question_id": 71,
+      "dataset_index": 4495,
+      "question": "Jaki język programowania jest użyty w systemie do obsługi formularzy?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość korzystania ze zdefiniowanych formularzy do wpisywania danych, aby wprowadzać dane w sposób sformalizowany.\nKryteria akceptacji:\n- Mając zdefiniowany formularz w systemie, Gdy rozpocznę wypełnianie formularza, Wtedy system pokaże wszystkie wydzielone pola do wprowadzenia danych.\n- Mając wypełniony formularz, Gdy zapiszę dane, Wtedy system zweryfikuje poprawność wprowadzonych informacji i zapisze je w trwałym magazynie danych.\n- Mając formularz z błędnymi danymi, Gdy spróbuję go zatwierdzić, Wtedy system wyświetli komunikat o błędach oraz wyróżni pola, które wymagają poprawy.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej treści: informuje, że wymagania funkcjonalne nie precyzują użytego języka programowania. Nie ma sprzeczności z kontekstem ani uzupełnień spoza niego, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 72,
+      "dataset_index": 4642,
+      "question": "Kto jest uprawniony do określenia kryteriów rozbicia kosztów?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako kadrowy, chcę mieć możliwość rozbicia kosztów wynagrodzenia i narzutów według różnych kryteriów kosztowych, aby lepiej analizować wydatki.\nKryteria akceptacji:\n- Mając dostępne dane o kosztach, Gdy określę kryteria rozbicia kosztów, Wtedy system przestawi szczegółowe zestawienie kosztów wynagrodzeń według zadanych kryteriów.\n- Mając szczegółowe dane o kosztach, Gdy wykonam operację eksportu do działu księgowego, Wtedy system wyeksportuje wszystkie wymagane dane w zadanym formacie.\n- Mając zdefiniowane słowniki kosztowe, Gdy zmienię zasady rozbicia, Wtedy system wprowadzi odpowiednie zmiany na podstawie zaktualizowanych słowników.",
+      "expected_answer": "Uprawnionym do określenia kryteriów rozbicia kosztów jest kadrowy, który korzysta z dostępnych danych o kosztach.",
+      "generated_answer": "Uprawnionym do określenia kryteriów rozbicia kosztów jest kadrowy, który posiada dostęp do danych o kosztach wynagrodzeń.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.986,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i realizuje intencję pytania: wskazuje, że uprawniony jest kadrowy. Drobna różnica redakcyjna („posiada dostęp” zamiast „korzysta z dostępnych danych”) nie zmienia sensu merytorycznego, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 73,
+      "dataset_index": 4709,
+      "question": "Jak system reaguje, gdy wprowadzę wyniki oceny oraz rekomendacje dla pracownika?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik działu kadr, chcę mieć możliwość wprowadzania wyników przeprowadzonych ocen pracowniczych, aby móc monitorować rozwój pracowników.\nKryteria akceptacji:\n- Mając formularz oceny pracowniczej, Gdy wprowadzę wyniki oceny oraz rekomendacje, Wtedy system zapisze te dane do profilu ocenianego pracownika.\n- Mając wprowadzone oceny, Gdy przeprowadzę wyszukiwanie w systemie, Wtedy będą dostępne wszystkie wcześniejsze oceny dla wybranego pracownika.\n- Mając wprowadzone oceny, Gdy spróbuję wygenerować raport o rozwoju zawodowym, Wtedy system uwzględni te oceny w historii rozwoju pracownika.",
+      "expected_answer": "System zapisze wprowadzone dane do profilu ocenianego pracownika, aktualizując jego informacje dotyczące ocen.",
+      "generated_answer": "Gdy pracownik działu kadr wprowadzi wyniki oceny oraz rekomendacje w formularzu oceny pracowniczej, system zapisze te dane do profilu ocenianego pracownika, co umożliwi ich późniejsze przetwarzanie.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9543,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem: system zapisze wprowadzone wyniki oceny oraz rekomendacje do profilu ocenianego pracownika. Zachowuje też sens oczekiwanej odpowiedzi, jedynie dodając poboczne doprecyzowanie o późniejszym przetwarzaniu, które nie przeczy kontekstowi. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 74,
+      "dataset_index": 4810,
+      "question": "Jakie są szczegóły użytej bazy danych do przechowywania danych o środkach trwałych?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik działu finansowego, chcę mieć możliwość przechowywania danych o środkach trwałych, aby mieć do nich stały dostęp oraz móc generować odpowiednie raporty.\nKryteria akceptacji:\n- Mając formularz dodawania środka trwałego, Gdy wprowadzę wszystkie wymagane dane, w tym status zlikwidowany lub umorzony, Wtedy system zapisze dane środka trwałego w trwałym magazynie danych.\n- Mając dostęp do panelu zarządzania majątkiem, Gdy wybiorę opcję generacji raportu, Wtedy system wygeneruje raport na podstawie przechowywanych danych i udostępni go do pobrania.\n- Mając zapisane dane o środkach trwałych, Gdy ocenię historię operacji, Wtedy system wyświetli szczegółową historię operacji dla wybranego środka trwałego.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej odpowiedzi z datasetu i nie wprowadza żadnych informacji sprzecznych z autorytetem dla RAG HIT = FAŁSZ. Jest poprawna językowo, zwięzła i w pełni realizuje intencję pytania poprzez odmowę podania nieprecyzowanych szczegółów."
+      }
+    },
+    {
+      "question_id": 75,
+      "dataset_index": 4905,
+      "question": "Co się stanie, jeśli nie będę miał otwartej Księgi głównej i spróbuję przeglądać dekret?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość współpracy z modułem realizującym funkcjonalność z zakresu Finanse – Księgowość, aby móc dokonywać dekretów do Księgi głównej.\nKryteria akceptacji:\n- Mając dostęp do modułu Finanse – Księgowość, Gdy wprowadzę dane dekretu, Wtedy system zapisze dekret w Księdze głównej i wyświetli komunikat o jego pomyślnym dodaniu.\n- Mając otwartą Księgę główną, Gdy wybiorę opcję przeglądania dekretów, Wtedy system wyświetli listę wszystkich zapisanych dekretów z odpowiednimi szczegółami.\n- Mając wprowadzone błędne dane dekretu, Gdy spróbuję zapisać dekret, Wtedy system wyświetli komunikat o błędzie z informacjami, które dane były niepoprawne.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Jeśli użytkownik nie będzie miał otwartej Księgi głównej, system nie wyświetli listy dekretów, co uniemożliwi przeglądanie zapisanych dokumentów.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": false,
+      "similarity_score": 0.8401,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź wykracza poza dostarczony kontekst i twierdzi o skutku, którego kontekst wprost nie podaje. W kontekście jest tylko informacja, że przeglądanie dekretów wymaga otwartej Księgi głównej oraz że bez niej system wyświetla listę dekretów po wybraniu opcji przeglądania; nie ma podstaw do stwierdzenia, że „system nie wyświetli listy dekretów” w opisanej formie jako pewnik."
+      }
+    },
+    {
+      "question_id": 76,
+      "dataset_index": 4921,
+      "question": "Jaki jest oczekiwany rezultat, gdy wybiorę typ dokumentu jako faktura korygująca?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość określenia typu wystawianego dokumentu, aby móc prawidłowo dokumentować transakcje.\nKryteria akceptacji:\n- Mając formularz wystawiania dokumentu, Gdy wybiorę typ dokumentu (faktura lub faktura korygująca), Wtedy system odpowiednio wypełni pola formularza zgodnie z wybranym typem.\n- Mając dokument wystawiony jako faktura korygująca, Gdy wprowadzam dane faktury korygowanej, Wtedy system wymusi na mnie podanie numeru faktury korygowanej.\n- Mając otwarty formularz dokumentu, Gdy wybiorę typ dokumentu, Wtedy system wyświetli odpowiednie sekcje formularza z wymaganymi informacjami do uzupełnienia.",
+      "expected_answer": "Gdy użytkownik wybierze typ dokumentu jako faktura korygująca, system wyświetli sekcje formularza wymagające podania danych związanych z korektą, co może obejmować numer faktury korygowanej oraz przyczyny korekty.",
+      "generated_answer": "Gdy użytkownik wybierze typ dokumentu jako faktura korygująca, system wymusi na nim podanie numeru faktury korygowanej, co zapewnia poprawność danych w dokumencie.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9717,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje kluczowy element dla faktury korygującej: obowiązek podania numeru faktury korygowanej. Jest jednak nieco uboższa od oczekiwanej odpowiedzi, bo pomija informację o wyświetleniu odpowiednich sekcji formularza oraz możliwych przyczynach korekty. Językowo jest poprawna."
+      }
+    },
+    {
+      "question_id": 77,
+      "dataset_index": 4974,
+      "question": "Kto jest uprawniony do przypisania faktury do dokumentu PZ?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość powiązania dokumentów PZ z fakturami zakupowymi, aby monitorować ich zgodność.\nKryteria akceptacji:\n- Mając wprowadzone dokumenty PZ oraz faktury, Gdy przypiszę odpowiednią fakturę do dokumentu PZ, Wtedy system zaktualizuje status powiązania i widoczność obu dokumentów w systemie.\n- Mając powiązane dokumenty PZ z fakturami, Gdy spróbuję usunąć powiązanie, Wtedy system wyświetli komunikat o błędzie, informujący, że powiązanie jest aktualnie obowiązujące i nie może być usunięte.\n- Mając raport dotyczący dokumentów PZ i faktur zakupowych, Gdy przefiltruję raport po statusie powiązania, Wtedy system pokaże jedynie dokumenty, które są prawidłowo powiązane lub oczekują na powiązanie.",
+      "expected_answer": "Użytkownik systemu jest uprawniony do przypisania faktury do dokumentu PZ, co umożliwia mu monitorowanie zgodności dokumentacji zakupowej.",
+      "generated_answer": "Uprawnienie do przypisania faktury do dokumentu PZ posiada każdy użytkownik systemu, który ma dostęp do zarządzania dokumentami PZ oraz fakturami.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9548,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie przeczy kontekstowi, ale dodaje istotny szczegół spoza niego: warunek posiadania dostępu do zarządzania dokumentami PZ oraz fakturami. W kontekście jest tylko informacja, że użytkownik systemu może przypisać fakturę do dokumentu PZ; nie ma podstaw do zawężania uprawnienia do określonej grupy użytkowników."
+      }
+    },
+    {
+      "question_id": 78,
+      "dataset_index": 5090,
+      "question": "Jakie elementy techniczne są używane do implementacji opcji wyświetlania grafików?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako menedżer grafików, chcę mieć możliwość wyświetlania grafików w różnym układzie, aby łatwiej analizować dane.\nKryteria akceptacji:\n- Mając dostęp do opcji wyświetlania, Gdy wybiorę inny układ graficzny, Wtedy system przestawi grafik w wybranym układzie.\n- Mając wyświetlony grafik w nowym układzie, Wtedy system zagwarantuje, że wszystkie dane są widoczne i zrozumiałe dla użytkownika.\n- Mając aktywny grafik, Gdy zmienię preferencje układu, Wtedy system zapamięta mój wybór i zastosuje go przy kolejnych otwarciach.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i z oczekiwaną odpowiedzią: poprawnie stwierdza, że wymagania nie precyzują użytych elementów technicznych. Nie zawiera sprzeczności ani uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 79,
+      "dataset_index": 5236,
+      "question": "Jaki jest oczekiwany rezultat, gdy użytkownik przegląda dane analizy hospitalizacji?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę móc komunikować się z analizą hospitalizacji, aby zrozumieć parametry dotyczące przebiegu leczenia.\nKryteria akceptacji:\n- Mając pulpit, Gdy wybiorę opcję analizy hospitalizacji, Wtedy system przedstawi szczegółowe dane dotyczące hospitalizacji pacjentów.\n- Mając dostęp do danych analizy hospitalizacji, Gdy będę przeglądał informacje, Wtedy system umożliwi mi sortowanie danych według różnych kryteriów.\n- Mając szczegółowe wyniki analizy, Gdy zechcę wygenerować raport, Wtedy system pozwoli mi na zapisanie wyników w formacie dokumentu biurowego.",
+      "expected_answer": "Użytkownik powinien mieć możliwość sortowania danych według różnych kryteriów, co umożliwi mu lepsze zrozumienie przebiegu leczenia i parametrów hospitalizacji.",
+      "generated_answer": "Oczekiwanym rezultatem, gdy użytkownik przegląda dane analizy hospitalizacji, jest możliwość sortowania tych danych według różnych kryteriów, co ułatwia ich interpretację.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9645,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje kluczowy rezultat: możliwość sortowania danych według różnych kryteriów podczas przeglądania analizy hospitalizacji. Zachowuje sens oczekiwanej odpowiedzi, jedynie inaczej ją formułując, bez sprzeczności i bez istotnych braków."
+      }
+    },
+    {
+      "question_id": 80,
+      "dataset_index": 5293,
+      "question": "Co jest warunkiem koniecznym do przestawienia danych dotyczących liczby pobytów w określonych godzinach?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako analityk szpitalny, chcę mieć możliwość analizy liczby pobytów pacjentów w trakcie hospitalizacji, aby uzyskać wgląd w dane dotyczące hospitalizacji.\nKryteria akceptacji:\n- Mając dostęp do pulpitu analitycznego, Gdy wybiorę jednostki kierujące jako wymiar analizy, Wtedy system wyświetli liczbę pobytów pacjentów grupowanych według jednostek kierujących.\n- Mając opcję wyboru wymiarów analizy, Gdy zdecyduję się na analizę wykresów w zakresie godzin przyjęcia, Wtedy system przestawi dane dotyczące liczby pobytów w określonych godzinach, uwzględniając pory przyjęć.\n- Mając zdefiniowane okresy analizy, Gdy wybiorę wskaźniki KPI do przeglądu, Wtedy system obliczy i wyświetli średni czas pobytu oraz relację średniego czasu pobytu do okresu porównania.",
+      "expected_answer": "Warunkiem koniecznym do przestawienia danych dotyczących liczby pobytów w określonych godzinach jest decyzja analityka o analizie wykresów w zakresie godzin przyjęcia.",
+      "generated_answer": "Warunkiem koniecznym do przestawienia danych dotyczących liczby pobytów w określonych godzinach jest wybór opcji analizy wykresów w zakresie godzin przyjęcia przez analityka szpitalnego.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9761,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje warunek konieczny: wybór analizy wykresów w zakresie godzin przyjęcia. Zachowuje sens oczekiwanej odpowiedzi, nie zawiera sprzeczności ani istotnych braków, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 81,
+      "dataset_index": 5347,
+      "question": "Jakie technologie będą użyte do implementacji analizy porównawczej?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako analityk, chcę mieć możliwość analizy porównawczej podmiotu z regionem, aby ocenić różnice w danych.\nKryteria akceptacji:\n- Mając otwarty pulpit, Gdy wybiorę podmiot do porównania, Wtedy system umożliwi mi porównanie tego podmiotu z regionem (województwem) lub innym wybranym podmiotem.\n- Mając wybrane podmioty do analizy, Gdy zainicjuję porównanie, Wtedy system wygeneruje raport z wynikami analizy porównawczej.\n- Mając raport analizy porównawczej, Gdy spróbuję zapisać wyniki, Wtedy system umożliwi mi zapisanie raportu w formacie dokumentu biurowego.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i z oczekiwaną odpowiedzią: wymagania nie precyzują technologii do implementacji analizy porównawczej. Nie ma sprzeczności ani uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 82,
+      "dataset_index": 5361,
+      "question": "Co jest warunkiem koniecznym do aktualizacji kolorów wykresów?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę mieć możliwość definiowania górnej granicy bezpieczeństwa epidemiologicznego, aby wizualizacje były zgodne z zaleceniami.\nKryteria akceptacji:\n- Mając formularz do definiowania górnej granicy bezpieczeństwa, Gdy wprowadzę wartość górnej granicy i zatwierdzę formularz, Wtedy wykresy automatycznie dostosują kolory zgodnie z zdefiniowaną górną granicą.\n- Mając zdefiniowaną górną granicę, Gdy zmienię tę wartość i zatwierdzę zmiany, Wtedy system zaktualizuje kolory wykresów, aby odzwierciedlić nową górną granicę.\n- Mając górną granicę bezpieczeństwa, Gdy system nie przyjmie wartości niższej niż dolna granica, Wtedy wyświetli komunikat ostrzegawczy informujący o błędzie w konfiguracji.",
+      "expected_answer": "Warunkiem koniecznym do aktualizacji kolorów wykresów jest wprowadzenie nowej wartości dolnej granicy przez użytkownika oraz zatwierdzenie zmian.",
+      "generated_answer": "Warunkiem koniecznym do aktualizacji kolorów wykresów jest zdefiniowanie górnej granicy bezpieczeństwa oraz jej zmiana przez użytkownika, co skutkuje zaktualizowaniem kolorów zgodnie z nową wartością.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9615,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź wprost przeczy oczekiwanej odpowiedzi z datasetu, bo zamiast „nowej wartości dolnej granicy” podaje „zdefiniowanie górnej granicy bezpieczeństwa oraz jej zmianę”. To jest przypadek A, więc zgodnie ze skalą poziom musi wynosić 1. Językowo odpowiedź jest poprawna, ale nie ma to wpływu na ocenę przy konflikcie."
+      }
+    },
+    {
+      "question_id": 83,
+      "dataset_index": 5368,
+      "question": "Co się stanie, jeśli wprowadzona wartość górnej granicy będzie niższa niż dolna granica?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik aplikacji, chcę mieć możliwość definiowania górnej granicy bezpieczeństwa epidemiologicznego, aby wizualizacje były zgodne z zaleceniami.\nKryteria akceptacji:\n- Mając formularz do definiowania górnej granicy bezpieczeństwa, Gdy wprowadzę wartość górnej granicy i zatwierdzę formularz, Wtedy wykresy automatycznie dostosują kolory zgodnie z zdefiniowaną górną granicą.\n- Mając zdefiniowaną górną granicę, Gdy zmienię tę wartość i zatwierdzę zmiany, Wtedy system zaktualizuje kolory wykresów, aby odzwierciedlić nową górną granicę.\n- Mając górną granicę bezpieczeństwa, Gdy system nie przyjmie wartości niższej niż dolna granica, Wtedy wyświetli komunikat ostrzegawczy informujący o błędzie w konfiguracji.",
+      "expected_answer": "Jeśli wprowadzona wartość górnej granicy będzie niższa niż dolna granica, system wyświetli komunikat ostrzegawczy informujący o błędzie w konfiguracji.",
+      "generated_answer": "Gdy wprowadzona wartość górnej granicy będzie niższa niż dolna granica, system wyświetli komunikat ostrzegawczy informujący o błędzie w konfiguracji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9994,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i dokładnie realizuje intencję pytania: wskazuje, że system wyświetli komunikat ostrzegawczy o błędzie w konfiguracji, gdy górna granica będzie niższa od dolnej. Nie ma sprzeczności ani uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 84,
+      "dataset_index": 5390,
+      "question": "Kto jest uprawniony do stosowania filtrów w pulpicie analitycznym?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako analityk, chcę mieć możliwość filtrowania hospitalizacji według formy leczenia, aby ocenić efektywność różnych metod.\nKryteria akceptacji:\n- Mając pulpit analizy hospitalizacji, Gdy wybiorę formę leczenia jako filtr i zaznaczę 'szpitalna', Wtedy system wyświetli tylko te hospitalizacje, które spełniają kryterium leczenia szpitalnego.\n- Mając pulpit analizy hospitalizacji, Gdy zastosuję filtr formy leczenia i wybiorę 'alternatywna', Wtedy system pokaże tylko te świadczenia, które mogą być realizowane w formie alternatywnej.\n- Mając wyniki analizy, Gdy dodam dodatkowe kryterium filtrowania według rodzaju świadczenia, Wtedy system przefiltruje dane, by uwzględnić jedynie zachowawcze lub zabiegowe świadczenia.",
+      "expected_answer": "Każdy użytkownik pulpitu analitycznego ma uprawnienia do stosowania filtrów w celu analizy rehospitalizacji według pory przyjęcia.",
+      "generated_answer": "Uprawnionym do stosowania filtrów w pulpicie analitycznym jest analityk, który ma dostęp do narzędzi analizy hospitalizacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9516,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź wprost zawęża uprawnienie do „analityka”, podczas gdy oczekiwana odpowiedź mówi, że każdy użytkownik pulpitu analitycznego ma takie uprawnienia. To jest sprzeczność z autorytetem faktograficznym w tej ocenie (RAG HIT = FAŁSZ, więc liczy się oczekiwana odpowiedź). Językowo odpowiedź jest poprawna, ale merytorycznie nie realizuje poprawnie intencji pytania."
+      }
+    },
+    {
+      "question_id": 85,
+      "dataset_index": 5743,
+      "question": "Jakie są szczegóły dotyczące implementacji przycisku do powiększenia czcionki na stronie?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość powiększenia czcionki na stronie, aby łatwiej odczytać treści.\nKryteria akceptacji:\n- Mając stronę, Gdy kliknę przycisk powiększenia czcionki, Wtedy rozmiar czcionki zwiększy się we wszystkich blokach treści na bieżącej stronie.\n- Mając otwartą stronę, Gdy wcisnę skrót klawiszowy CTRL + B, Wtedy wszystkie teksty na stronie zostaną powiększone w sposób zauważalny i dostosowany do czytelności.\n- Mając różne podstrony, Gdy przejdę do innej sekcji portalu, Wtedy powiększona czcionka zachowa ten sam rozmiar, co na poprzedniej stronie.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź jest zgodna z oczekiwaną odpowiedzią z datasetu i nie przeczy kontekstowi, ale nie realizuje intencji pytania użytkownika, bo kontekst zawiera konkretne szczegóły implementacyjne przycisku powiększenia czcionki. W tej sytuacji model powinien był odpowiedzieć merytorycznie, a nie odmówić; językowo odpowiedź jest poprawna."
+      }
+    },
+    {
+      "question_id": 86,
+      "dataset_index": 5877,
+      "question": "Jak system weryfikuje zmiany w szczegółach zadania?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako wykonawca, chcę wprowadzić zmiany w protokole rozbieżności, aby dostosować prace do wymagań zamawiającego.\nKryteria akceptacji:\n- Mając otrzymany protokół rozbieżności, Gdy dokonam wymaganych poprawek i przekażę zmiany, Wtedy system zarejestruje nowe wersje dokumentów i rozpocznie proces weryfikacji.\n- Mając umówiony termin na dostarczenie poprawek, Gdy dokonam edycji dokumentu i zatwierdzę zmiany, Wtedy system wyśle powiadomienie do zamawiającego o zakończeniu prac.\n- Mając ostateczną wersję dokumentu, Gdy wykonam wysyłkę do zamawiającego, Wtedy system zarejestruje datę dostarczenia oraz umożliwi zamawiającemu przegląd wyników.",
+      "expected_answer": "Gdy szczegóły zadania zostaną zmienione, system aktualizuje czas podpowiedzi, dostosowując go na podstawie wprowadzonych zmian, co zapewnia jego aktualność.",
+      "generated_answer": "System weryfikuje zmiany w szczegółach zadania poprzez porównanie nowej wersji dokumentu z wcześniejszą wersją, a następnie generuje raport potwierdzający wprowadzone modyfikacje.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9082,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie przeczy kontekstowi, ale nie odpowiada na pytanie zgodnie z oczekiwaną treścią. Zamiast informacji o aktualizacji czasu podpowiedzi po zmianie szczegółów zadania, model opisuje porównanie wersji dokumentu i generowanie raportu, czyli dodaje istotny szczegół spoza kontekstu i zmienia sens odpowiedzi."
+      }
+    },
+    {
+      "question_id": 87,
+      "dataset_index": 6203,
+      "question": "Jakie technologie zostały zastosowane w systemie do rejestracji spraw?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość rejestrowania teczek spraw, aby zarządzać dokumentacją spraw administracyjnych.\nKryteria akceptacji:\n- Mając dostęp do formularza tworzenia teczki spraw, Gdy wprowadzę wszystkie wymagane informacje i zapiszę, Wtedy system utworzy nową teczkę spraw i wyświetli komunikat potwierdzający.\n- Mając dostępne teczki spraw, Gdy przeszukam listę teczek, Wtedy system pokaże wszystkie teczki z ich statusami i przypisanymi dokumentami.\n- Mając zarejestrowaną teczkę spraw, Gdy wybiorę ją i dodam nowy dokument, Wtedy system zapisze dokument w teczce i przechowa odpowiednie informacje.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie zgadza się z oczekiwaną odpowiedzią i nie wprowadza żadnych informacji sprzecznych z autorytetem dla RAG HIT = FAŁSZ. Jest poprawna językowo, zwięzła i w pełni realizuje intencję pytania, informując że wymagania nie precyzują zastosowanych technologii."
+      }
+    },
+    {
+      "question_id": 88,
+      "dataset_index": 6257,
+      "question": "W jaki sposób system weryfikuje status każdego punktu skanującego?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość definiowania i równoległej obsługi wielu punktów skanujących, aby zwiększyć efektywność pracy.\nKryteria akceptacji:\n- Mając panel zarządzania punktami skanującymi, Gdy dodam nowy punkt skanujący, Wtedy system zapisze go i wyświetli na liście aktywnych punktów skanujących.\n- Mając kilka punktów skanujących, Gdy rozpocznę równoległe skanowanie w różnych lokalizacjach, Wtedy system umożliwi mi jednoczesne przetwarzanie dokumentów z tych punktów.\n- Mając aktywne punkty skanujące, Gdy chcę zobaczyć status każdego punktu, Wtedy system wyświetli informacje o ich bieżącej działalności oraz ewentualnych problemach.",
+      "expected_answer": "System weryfikuje status każdego punktu skanującego poprzez wyświetlenie na panelu informacji o ich bieżącej działalności oraz ewentualnych problemach, gdy użytkownik zażąda takiej informacji.",
+      "generated_answer": "System weryfikuje status każdego punktu skanującego poprzez monitorowanie ich bieżącej działalności oraz wykrywanie ewentualnych problemów, a następnie prezentuje te informacje użytkownikowi.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9899,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie oddaje sens oczekiwanej odpowiedzi: status punktu skanującego jest weryfikowany przez pokazanie informacji o bieżącej działalności oraz ewentualnych problemach. Dodano jednak element „monitorowanie” i „wykrywanie”, których kontekst wprost nie zawiera, ale nie zmienia to sensu odpowiedzi i nie stanowi sprzeczności."
+      }
+    },
+    {
+      "question_id": 89,
+      "dataset_index": 6329,
+      "question": "Jaki jest oczekiwany rezultat, gdy kliknę na szczegóły wybranej przesyłki?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość rejestracji przesyłek kurierskich przychodzących i wychodzących w osobnym rejestrze, aby móc efektywnie zarządzać korespondencją.\nKryteria akceptacji:\n- Mając dostęp do panelu rejestracji przesyłek, Gdy wprowadzę wszystkie wymagane dane dotyczące przesyłki, Wtedy system zapisze informacje o przesyłce w osobnym rejestrze i potwierdzi operację komunikatem.\n- Mając otwarty rejestr przesyłek, Gdy wybiorę opcję filtrowania według typu przesyłki, Wtedy system wyświetli jedynie przesyłki przychodzące lub wychodzące w zależności od mojego wyboru.\n- Mając listę zarejestrowanych przesyłek, Gdy kliknę na szczegóły wybranej przesyłki, Wtedy system wyświetli pełne informacje o przesyłce w oddzielnym oknie.",
+      "expected_answer": "Gdy użytkownik kliknie na szczegóły wybranej przesyłki z listy zarejestrowanych przesyłek, system wyświetli pełne informacje o tej przesyłce w oddzielnym oknie.",
+      "generated_answer": "Gdy użytkownik kliknie na szczegóły wybranej przesyłki, system wyświetli pełne informacje o tej przesyłce w oddzielnym oknie, umożliwiając ich przeglądanie.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9857,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i z oczekiwaną treścią: wskazuje, że po kliknięciu w szczegóły przesyłki system wyświetli pełne informacje o niej w oddzielnym oknie. Dodatkowe sformułowanie „umożliwiając ich przeglądanie” nie przeczy kontekstowi i jest jedynie dopowiedzeniem pobocznym, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 90,
+      "dataset_index": 6351,
+      "question": "Kto jest uprawniony do deklarowania dodatkowych pól w formularzu rejestracji?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość rozszerzania pól formularza rejestracji o dodatkowe pola, aby spełniać wymagania zamawiającego.\nKryteria akceptacji:\n- Mając formularz rejestracji, Gdy zostaną zadeklarowane dodatkowe pola przez zamawiającego, Wtedy system umożliwi dodanie tych pól do formularza na etapie rejestracji.\n- Mając formularz rejestracji z dodatkowymi polami, Gdy wprowadzę dane we wszystkie pola, Wtedy system pomyślnie zarejestruje użytkownika oraz zapisze wprowadzoną strukturę formularza.\n- Mając formularz rejestracji, Gdy usunę jedno z dodatkowych pól, Wtedy system zaktualizuje formularz, usuwając to pole z procesu rejestracji.",
+      "expected_answer": "Uprawniony do deklarowania dodatkowych pól w formularzu rejestracji jest zamawiający, który może dostarczyć wymagane informacje dotyczące pól.",
+      "generated_answer": "Uprawnionym do deklarowania dodatkowych pól w formularzu rejestracji jest zamawiający, który może określić wymagania dotyczące rozszerzenia formularza.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9907,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje, że uprawnionym do deklarowania dodatkowych pól jest zamawiający. Zachowuje sens oczekiwanej odpowiedzi, bez sprzeczności i bez istotnych braków merytorycznych. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 91,
+      "dataset_index": 6421,
+      "question": "Jak system reaguje, gdy użytkownik wprowadza termin odpowiedzi na formularzu rejestracji pisma?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę definiować terminy odpowiedzi na zarejestrowane pisma, aby mieć kontrolę nad czasem reakcji.\nKryteria akceptacji:\n- Mając formularz rejestracji pisma, Gdy wprowadzę termin odpowiedzi, Wtedy system zapisze go w dokumentacji sprawy.\n- Mając zarejestrowane pismo, Wtedy system wygeneruje przypomnienie dla użytkownika o nadchodzącym terminie odpowiedzi w określonym czasie.\n- Mając zdefiniowany termin odpowiedzi, Wtedy system automatycznie powiadomi mnie o zbliżającym się terminie, jednocześnie przypominając o konieczności działania.",
+      "expected_answer": "System zapisze wprowadzony termin odpowiedzi w dokumentacji sprawy, co pozwoli na późniejsze zarządzanie czasem reakcji użytkownika.",
+      "generated_answer": "Gdy użytkownik wprowadzi termin odpowiedzi na formularzu rejestracji pisma, system zapisze ten termin w dokumentacji sprawy, co umożliwi późniejsze śledzenie postępów.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.954,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem: system zapisuje wprowadzony termin odpowiedzi w dokumentacji sprawy. Zachowuje sens oczekiwanej odpowiedzi, a różnica w sformułowaniu („umożliwi późniejsze śledzenie postępów” zamiast „zarządzanie czasem reakcji”) nie wprowadza sprzeczności ani istotnego dodatku spoza kontekstu."
+      }
+    },
+    {
+      "question_id": 92,
+      "dataset_index": 6536,
+      "question": "W jaki sposób system weryfikuje uprawnienia użytkownika przy wysyłce korespondencji?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik kancelarii, chcę móc weryfikować i edytować korespondencję wychodzącą, aby zapewnić jej poprawność przed wysyłką.\nKryteria akceptacji:\n- Mając listę korespondencji wychodzącej, Gdy wybiorę korespondencję do edycji, Wtedy system umożliwi mi zmianę danych korespondencji oraz zapisanie tych zmian.\n- Mając zarejestrowaną korespondencję, Gdy nie posiadam uprawnień do edytowania, Wtedy system zablokuje możliwość edycji i wyświetli komunikat informujący o braku dostępu.\n- Mając edytowaną korespondencję, Gdy zapiszę zmiany, Wtedy system zaktualizuje dane korespondencji w bazie i wyświetli komunikat potwierdzający zapisanie.",
+      "expected_answer": "System sprawdza rolę użytkownika oraz przypisane do niej uprawnienia przed zrealizowaniem wysyłki korespondencji, zapewniając, że tylko uprawnione osoby mogą nadawać korespondencję.",
+      "generated_answer": "System weryfikuje uprawnienia użytkownika poprzez sprawdzenie, czy posiada on odpowiednie uprawnienia do edytowania korespondencji; jeśli ich nie ma, blokuje możliwość edycji i wyświetla stosowny komunikat.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9447,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z oczekiwaną intencją: opisuje weryfikację uprawnień użytkownika oraz blokadę edycji przy braku dostępu. Nie ma sprzeczności z kontekstem, ale pomija element sprawdzania roli użytkownika i odnosi się do edycji zamiast wysyłki, co obniża ocenę z poziomu 5 do 4."
+      }
+    },
+    {
+      "question_id": 93,
+      "dataset_index": 6595,
+      "question": "Jaki jest oczekiwany rezultat, gdy będę próbował otworzyć teczkę mając wiele teczek sprawy?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę móc tworzyć teczki sprawy, aby efektywnie zarządzać dokumentami i sprawami.\nKryteria akceptacji:\n- Mając dostęp do funkcji tworzenia teczki sprawy, Gdy wprowadzę wymagane informacje, Wtedy system utworzy teczkę sprawy i przekaże mi komunikat potwierdzający jej stworzenie.\n- Mając istniejącą teczkę sprawy, Gdy dodam dokumenty do teczki, Wtedy system zaktualizuje teczkę i wyświetli komunikat potwierdzający dodanie dokumentów.\n- Mając wiele teczek sprawy, Gdy będę próbował otworzyć teczkę, Wtedy system wyświetli listę moich teczek oraz umożliwi wybór konkretnej teczki do przeglądania.",
+      "expected_answer": "Gdy użytkownik będzie próbował otworzyć teczkę sprawy, system wyświetli listę wszystkich teczek oraz umożliwi wybór konkretnej teczki do przeglądania.",
+      "generated_answer": "Gdy użytkownik będzie próbował otworzyć teczkę mając wiele teczek sprawy, system wyświetli listę wszystkich jego teczek oraz umożliwi mu wybór konkretnej teczki do przeglądania.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9919,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie realizuje intencję pytania: przy wielu teczkach sprawy system ma wyświetlić listę teczek i umożliwić wybór konkretnej do przeglądania. Nie ma sprzeczności ani istotnych braków, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 94,
+      "dataset_index": 6626,
+      "question": "Kto jest uprawniony do otwierania teczek niejawnych?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość tworzenia teczek niejawnych oraz jawnych dostępnych dla wszystkich, aby odpowiadać na różne potrzeby zarządzania dokumentami.\nKryteria akceptacji:\n- Mając formularz tworzenia teczki, Gdy zaznaczę opcję 'jawna' lub 'niejawna', Wtedy system odpowiednio ustawi dostępność stworzonej teczki.\n- Mając utworzoną teczkę, Gdy otworzę listę teczek, Wtedy system wyświetli wszystkie teczki z odpowiednimi oznaczeniami ich dostępności.\n- Mając utworzoną teczkę niejawną, Gdy spróbuję ją otworzyć jako inny użytkownik, Wtedy system zablokuje dostęp i wyświetli komunikat o braku uprawnień.",
+      "expected_answer": "Tylko użytkownicy z odpowiednimi uprawnieniami mogą otwierać teczki niejawną, podczas gdy pozostali użytkownicy będą mieli zablokowany dostęp.",
+      "generated_answer": "Uprawnionymi do otwierania teczek niejawnych są jedynie użytkownicy, którzy mają odpowiednie uprawnienia do dostępu do tych dokumentów.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9694,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że tylko użytkownicy z odpowiednimi uprawnieniami mogą otwierać teczki niejawne. Jest nieco bardziej ogólna niż odpowiedź wzorcowa, ale nie wprowadza sprzeczności ani istotnych błędów językowych."
+      }
+    },
+    {
+      "question_id": 95,
+      "dataset_index": 6668,
+      "question": "Jak system weryfikuje, które atrybuty wyświetlić w formularzu rejestracyjnym?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako pracownik biura, chcę dodawać atrybuty opisujące rejestrowany dokument faktury zgodnie z wymaganiami Zamawiającego, aby zapewnić pełen opis dokumentu.\nKryteria akceptacji:\n- Mając formularz rejestracji faktury, Gdy wprowadzę atrybuty zgodnie z wymaganiami, Wtedy system zapisze te informacje jako część dokumentu faktury.\n- Mając formularz rejestracji faktury, Gdy nie dodam wymaganych atrybutów, Wtedy system powiadomi mnie o brakujących danych i zablokuje zapisanie faktury.\n- Mając formularz rejestracji, Gdy dodam atrybuty, Wtedy system wyświetli listę wprowadzonych atrybutów wraz z możliwością edycji przed ostatecznym zapisaniem.",
+      "expected_answer": "System weryfikuje, które atrybuty wyświetlić w formularzu rejestracyjnym, na podstawie wybranego typu faktury, pobierając wszystkie zdefiniowane atrybuty związane z tym typem z bazy danych.",
+      "generated_answer": "System weryfikuje, które atrybuty wyświetlić w formularzu rejestracyjnym, analizując wymagania Zamawiającego oraz aktualny stan dokumentu faktury, a następnie prezentuje odpowiednie pola do uzupełnienia.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9625,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie jest sprzeczna z oczekiwaną odpowiedzią, ale nie trafia w kluczowy mechanizm weryfikacji: zamiast wskazać wybrany typ faktury i pobieranie zdefiniowanych atrybutów z bazy danych, mówi ogólnie o wymaganiach Zamawiającego i stanie dokumentu. To istotne uzupełnienie spoza kontekstu zmienia sens odpowiedzi, więc poziom spada do 2."
+      }
+    },
+    {
+      "question_id": 96,
+      "dataset_index": 6715,
+      "question": "Jakie technologie są wykorzystywane do implementacji systemu rejestracji załączników?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość wyszukiwania danych w rejestrze na podstawie treści załączników, aby odnajdywać potrzebne dokumenty.\nKryteria akceptacji:\n- Mając wbudowany moduł OCR przetwarzający załączniki, Gdy załaduję załącznik z tekstem, Wtedy system zindeksuje zawartość tego załącznika dla przyszłych wyszukiwań.\n- Mając zindeksowane załączniki w rejestrze, Gdy wyszukam słowo zawarte w załączonym dokumencie, Wtedy system wyświetli odpowiednią pozycję z rejestru.\n- Mając aktywną funkcję wyszukiwania po załącznikach, Gdy wprowadzę termin, który nie występuje w treści załączników, Wtedy system zwróci informację o braku wyników wyszukiwania.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej odpowiedzi z datasetu: informuje, że wymagania funkcjonalne nie precyzują użytych technologii. Nie ma sprzeczności z kontekstem ani błędów językowych; odpowiedź jest poprawna, zwięzła i w pełni realizuje intencję pytania."
+      }
+    },
+    {
+      "question_id": 97,
+      "dataset_index": 6820,
+      "question": "Jak system reaguje, gdy wybiorę pola do wydruku i zatwierdzę zmiany?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik systemu, chcę mieć możliwość konfiguracji pól opisu merytorycznego, aby dostosować informacje do wydruku.\nKryteria akceptacji:\n- Mając dostęp do sekcji konfiguracji, Gdy wybiorę pola do wydruku i zatwierdzę zmiany, Wtedy system zapisze moją konfigurację i uwzględni wybrane pola w przyszłym wydruku.\n- Mając zapisane ustawienia, Gdy wygeneruję dokument do druku, Wtedy system wyświetli tylko te pola, które zostały skonfigurowane wcześniej.\n- Mając pominięte pole w konfiguracji, Gdy wygeneruję dokument do druku, Wtedy system nie uwzględni tego pola w przygotowanym wydruku.",
+      "expected_answer": "Gdy użytkownik wybierze pola do wydruku w sekcji konfiguracji i zatwierdzi zmiany, system zapisze tę konfigurację oraz uwzględni wybrane pola w przyszłych wydrukach.",
+      "generated_answer": "Gdy użytkownik wybierze pola do wydruku w sekcji konfiguracji i zatwierdzi zmiany, system zapisze tę konfigurację oraz uwzględni wybrane pola w przyszłym wydruku.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9996,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i realizuje intencję pytania: mówi, że po wyborze pól do wydruku i zatwierdzeniu zmian system zapisze konfigurację oraz uwzględni wybrane pola w przyszłych wydrukach. Nie ma sprzeczności ani istotnych braków, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 98,
+      "dataset_index": 6958,
+      "question": "Jak system reaguje, gdy wskaź dane jednostki organizacyjnej odpowiedzialnej za realizację umowy?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę móc wskazać jednostki organizacyjne odpowiedzialne za realizację umowy, aby poprawić organizację procesu zarządzania umowami.\nKryteria akceptacji:\n- Mając formularz umowy, Gdy wskaź dane jednostki organizacyjnej odpowiedzialnej za realizację, Wtedy system zapisze te informacje i wyświetli je w podsumowaniu umowy.\n- Mając już zapisane umowy, Gdy zaktualizuję jednostkę organizacyjną odpowiedzialną, Wtedy system zaktualizuje te dane we wszystkich związanych umowach.\n- Mając listę umów, Gdy wybiorę konkretną umowę, Wtedy system wyświetli szczegóły dotyczące wskazanych jednostek organizacyjnych.",
+      "expected_answer": "Gdy użytkownik wprowadzi dane jednostki organizacyjnej odpowiedzialnej za realizację umowy w formularzu, system zapisze te informacje w bazie danych i wyświetli je w podsumowaniu umowy.",
+      "generated_answer": "Gdy użytkownik wskaże dane jednostki organizacyjnej odpowiedzialnej za realizację umowy w formularzu umowy, system zapisze te informacje i wyświetli je w podsumowaniu umowy.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.992,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i realizuje intencję pytania: opisuje zapisanie danych jednostki organizacyjnej oraz ich wyświetlenie w podsumowaniu umowy. Nie ma sprzeczności ani istotnych braków względem oczekiwanej treści, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 99,
+      "dataset_index": 7128,
+      "question": "Jak system weryfikuje zakończenie instruktażu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako przedstawiciel Wykonawcy, chcę przeprowadzać instruktaż stanowiskowy w ustalonym miejscu i terminie, aby zapewnić odpowiednie przygotowanie personelu Zamawiającego.\nKryteria akceptacji:\n- Mając ustalony harmonogram, Gdy przekażę informacje o dostępności w określonym miejscu, Wtedy system zarejestruje termin przeprowadzenia instruktażu.\n- Mając potwierdzenie obecności przedstawicieli Wykonawcy, Gdy przeprowadzę instruktaż, Wtedy system będzie śledził jego przebieg oraz efektywność.\n- Mając plan instruktażu, Gdy zakończę przekazywanie instrukcji i materiałów szkoleniowych, Wtedy system zarejestruje zakończenie instruktażu oraz oceni przyswojone informacje przez personel.",
+      "expected_answer": "System weryfikuje zakończenie instruktażu po zakończeniu przekazywania instrukcji i materiałów szkoleniowych przez przedstawiciela Wykonawcy, rejestrując ten fakt oraz oceniając przyswojone informacje przez personel.",
+      "generated_answer": "System rejestruje zakończenie instruktażu po tym, jak przedstawiciel Wykonawcy zakończy przekazywanie instrukcji i materiałów szkoleniowych, a następnie dokonuje oceny przyswojonych informacji przez personel.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9906,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i poprawnie opisuje weryfikację zakończenia instruktażu po zakończeniu przekazywania instrukcji i materiałów szkoleniowych. Zawiera wszystkie kluczowe elementy: rejestrację zakończenia oraz ocenę przyswojonych informacji przez personel, bez sprzeczności i bez istotnych braków."
+      }
+    },
+    {
+      "question_id": 100,
+      "dataset_index": 7202,
+      "question": "Jaki jest oczekiwany rezultat, gdy wykonawca nie otrzyma dostępu do systemu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako zamawiający, chcę zapewnić dostęp do systemu wykonawcy, aby umożliwić mu naprawę błędów zgłoszonych w ramach gwarancji.\nKryteria akceptacji:\n- Mając sytuację, w której wykonawca zgłasza potrzebę zdalnego dostępu do systemu, Gdy potwierdzę możliwość takiego dostępu, Wtedy system odnotuje tę decyzję i umożliwi wykonawcy zalogowanie się do systemu.\n- Mając zgłoszenie o potrzebie dostępu do systemu, Gdy odmówię wykonawcy takiego dostępu, Wtedy system wymusi wprowadzenie pisemnego uzasadnienia oraz prześle je do wykonawcy.\n- Mając aktywne połączenie z systemem przez wykonawcę, Gdy wykonawca rozpocznie prace naprawcze, Wtedy system będzie rejestrować wszystkie jego działania oraz zmiany stanu systemu.",
+      "expected_answer": "Gdy wykonawca nie otrzyma dostępu do systemu, system wymusi wprowadzenie pisemnego uzasadnienia odmowy oraz prześle je do wykonawcy.",
+      "generated_answer": "Gdy wykonawca nie otrzyma dostępu do systemu, system wymusi wprowadzenie pisemnego uzasadnienia, które następnie zostanie przesłane do wykonawcy.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9883,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i realizuje intencję pytania: przy odmowie dostępu system wymusza pisemne uzasadnienie i przesyła je do wykonawcy. Różnica redakcyjna („które następnie zostanie przesłane”) nie zmienia sensu merytorycznego, a język jest poprawny."
+      }
+    }
+  ]
+}
