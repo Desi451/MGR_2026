@@ -1,13 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Sekwencyjne uruchomienie obu procesów fine-tuningu:
-    1. finetune_rynek.py  -> model_rynek_v1
-    2. finetune_opieka.py -> model_opieka_v1
-
-Każdy trening uruchamiany jako osobny podproces — po zakończeniu pierwszego
-automatycznie startuje drugi.
-"""
-
 import subprocess
 import sys
 import os
@@ -21,10 +11,6 @@ FINETUNE_SCRIPTS = [
         "name": "RYNEK",
         "script": os.path.join(SCRIPTS_DIR, "finetune_rynek.py"),
     },
-    # {
-    #     "name": "OPIEKA",
-    #     "script": os.path.join(SCRIPTS_DIR, "finetune_opieka.py"),
-    # },
     {
         "name": "UOKIK",
         "script": os.path.join(SCRIPTS_DIR, "finetune_uokik.py"),
@@ -33,7 +19,6 @@ FINETUNE_SCRIPTS = [
 
 
 def run_finetune(name: str, script: str) -> int:
-    """Uruchamia skrypt fine-tuningu jako podproces i streamuje output na bieżąco."""
     print(f"\n{'='*60}")
     print(f"[{datetime.now().strftime('%H:%M:%S')}] START treningu: {name}")
     print(f"Skrypt: {script}")
@@ -56,9 +41,9 @@ def run_finetune(name: str, script: str) -> int:
 
     print(f"\n{'='*60}")
     if process.returncode == 0:
-        print(f"[{datetime.now().strftime('%H:%M:%S')}] ZAKOŃCZONO: {name} ✓ (kod={process.returncode})")
+        print(f"[{datetime.now().strftime('%H:%M:%S')}] ZAKOŃCZONO: {name} (kod={process.returncode})")
     else:
-        print(f"[{datetime.now().strftime('%H:%M:%S')}] BŁĄD: {name} ✗ (kod={process.returncode})")
+        print(f"[{datetime.now().strftime('%H:%M:%S')}] BŁĄD: {name} (kod={process.returncode})")
     print(f"{'='*60}\n")
 
     return process.returncode
@@ -85,7 +70,7 @@ def main():
     print(f"PODSUMOWANIE — łączny czas: {elapsed}")
     print(f"{'='*60}")
     for name, code in results:
-        status = "✓ OK" if code == 0 else f"✗ BŁĄD (kod={code})"
+        status = "OK" if code == 0 else f"BŁĄD (kod={code})"
         print(f"  {name:10s}: {status}")
     print()
 

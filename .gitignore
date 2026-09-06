@@ -10,6 +10,8 @@ val_rag_records_deepseek/
 val_rag_records_gemini/
 val_rag_records_groq/
 notatki/
+Opus-analyze/
+Opus_analyze/
 
 # Environment variables (secrets)
 .env
@@ -27,16 +29,22 @@ build/
 venv/
 .venv/
 env/
-xxother/
 
-# IDE
+# Foldery robocze i archiwa
+xxother/
+xxxxx/
+
+# IDE & AI Assistant tooling
 .vscode/
 .idea/
 *.swp
 *.swo
+.antigravity/
+.claude/
 
-# Rekordy walidacyjne i skrypt ekstrakcji
+# Rekordy walidacyjne i indeksy
 Dastaset_pipeline/5.dataset_check/val_records/
 Dastaset_pipeline/5.dataset_check/extract_val_records.py
 analytics/evaluation_results/
 analytics/Other/
+RAG_NEW/opieka/

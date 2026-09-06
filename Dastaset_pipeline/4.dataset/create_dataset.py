@@ -4,9 +4,7 @@ import os
 import sys
 import logging
 import argparse
-from tqdm import tqdm 
-
-# run: python D:\MGR_2026\Dastaset_pipeline\4.dataset\create_dataset.py uokik
+from tqdm import tqdm
 
 KATALOG_BAZOWY = os.path.dirname(__file__)
 KATALOG_WEJSCIOWY = os.path.join(KATALOG_BAZOWY, '..', '3.Qa', 'output')
@@ -14,8 +12,6 @@ KATALOG_WYNIKOWY = os.path.join(KATALOG_BAZOWY, 'output')
 
 DOMENY = {
     "opieka_v2": {"input": "dataset_opieka_v2.txt", "output_prefix": "dataset_opieka_v2"},
-    #"rynek":  {"input": "dataset_rynek.txt",  "output_prefix": "dataset_rynek"},
-    #"uokik": {"input": "dataset_uokik.txt",  "output_prefix": "dataset_uokik"},
 }
 
 SYSTEM_PROMPTS = {
@@ -117,7 +113,6 @@ def zapisz_jsonl_chatml(pary, sciezka, system_prompt, z_kontekstem=False):
 
     with open(sciezka, 'w', encoding='utf-8') as f:
         for para in pary:
-            # Treść wiadomości użytkownika
             if z_kontekstem and para["context"]:
                 user_content = (
                     f"Na podstawie poniższego kontekstu, odpowiedz na pytanie.\n\n"

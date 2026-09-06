@@ -60,7 +60,6 @@ if torch.cuda.is_available():
         pass
 
 def format_instruction(example: dict) -> dict:
-    """ChatML — format treningowy Bielika, dynamicznie czytający system prompt z datasetu."""
     messages = example["messages"]
     system_content = ""
     user_content = ""
@@ -87,7 +86,6 @@ def format_instruction(example: dict) -> dict:
     return {"prompt": prompt, "response": response}
 
 def load_model_and_tokenizer():
-    """Wczytuje model i tokenizer z konfiguracją QLoRA"""
     quant_config = BitsAndBytesConfig(
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
@@ -125,7 +123,6 @@ def load_model_and_tokenizer():
     return model, tokenizer
 
 class LossMonitorCallback(TrainerCallback):
-    """Callback do monitorowania i logowania straty podczas treningu."""
     def __init__(self):
         self.best_valid_loss = float("inf")
         self.logged_metrics = []
@@ -148,7 +145,6 @@ class LossMonitorCallback(TrainerCallback):
                 print(f"Nowa najlepsza strata walidacyjna: {val_loss:.4f}")
 
 def save_training_results(metrics, config, model_name, loss_monitor: LossMonitorCallback, trainer_state, trainable_params, all_params):
-    """Zapisuje podsumowanie i wyniki treningu do pliku tekstowego."""
     system_prompt_used = ""
     try:
         with open(config["dataset_path"], "r", encoding="utf-8") as f:
@@ -278,7 +274,6 @@ Katalog wyjściowy: {config["output_dir"]}
 import ctypes
 
 def prevent_windows_sleep():
-    """Zapobiega przejściu systemu Windows w tryb uśpienia podczas działania skryptu."""
     try:
         ES_CONTINUOUS = 0x80000000
         ES_SYSTEM_REQUIRED = 0x00000001
@@ -287,7 +282,6 @@ def prevent_windows_sleep():
         print(f"\n[Windows API] Nie udało się zablokować uśpienia systemu: {e}")
 
 def restore_windows_sleep():
-    """Przywraca standardowe ustawienia uśpienia systemu Windows."""
     try:
         ES_CONTINUOUS = 0x80000000
         ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS)
@@ -295,7 +289,6 @@ def restore_windows_sleep():
         print(f"\n[Windows API] Nie udało się przywrócić uśpienia systemu: {e}")
 
 def train(config: dict, dry_run: bool = False):
-    """Główna funkcja uruchamiająca proces treningu."""
     if not dry_run:
         prevent_windows_sleep()
 
@@ -327,7 +320,6 @@ def train(config: dict, dry_run: bool = False):
     print(f"Wszystkich parametrów:     {all_params:,}")
 
     def preprocess_function(examples):
-        """Buduje input_ids/attention_mask/labels z maską na prefiksie (system+user)."""
         input_ids_list = []
         attention_mask_list = []
         labels_list = []

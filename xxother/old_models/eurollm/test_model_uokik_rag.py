@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from datetime import datetime
 import json
 import random
@@ -10,8 +9,6 @@ from sentence_transformers import SentenceTransformer
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, StoppingCriteria, StoppingCriteriaList
 from peft import PeftModel
 import faiss
-
-# --- KONFIGURACJA ---
 
 BASE_MODEL_NAME = os.getenv(
     "EUROLLM_BASE_MODEL",

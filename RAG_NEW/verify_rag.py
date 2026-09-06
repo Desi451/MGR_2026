@@ -1,12 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Weryfikacja konfiguracji RAG_NEW (uokik) — nowy model e5-large, IndexFlatIP.
-
-Uruchomienie:
-  python RAG_NEW/verify_rag.py
-  python RAG_NEW/verify_rag.py --domain opieka
-"""
-
 import argparse
 import json
 import re
@@ -16,7 +7,6 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-# --- Konfiguracja ---
 BASE_NEW         = Path("d:/MGR_2026/RAG_NEW")
 EMBED_MODEL_NAME = "intfloat/multilingual-e5-large"
 TOP_K            = 5
@@ -85,7 +75,6 @@ def verify_domain(domain: str, cfg: dict, embed_model, top_k: int, n_samples: in
     print(f"  DOMENA: {domain.upper()}")
     print(f"{'='*60}")
 
-    # 1. Chunki
     print(f"\n[1] Chunki: {cfg['chunks']}")
     chunks = load_chunks(cfg["chunks"])
     lengths = [len(c) for c in chunks]
@@ -94,7 +83,6 @@ def verify_domain(domain: str, cfg: dict, embed_model, top_k: int, n_samples: in
     dupes = len(chunks) - len(set(chunks))
     print(f"    Duplikaty: {dupes}" + ("  [!!]" if dupes else "  [OK]"))
 
-    # 2. FAISS
     print(f"\n[2] Indeks FAISS: {cfg['index']}")
     index = faiss.read_index(str(cfg["index"]))
     print(f"    Typ:      {type(index).__name__}")
@@ -107,7 +95,6 @@ def verify_domain(domain: str, cfg: dict, embed_model, top_k: int, n_samples: in
     dim_match = "[OK]" if dim_model == index.d else f"[ERR] model={dim_model} vs index={index.d}"
     print(f"    Wymiar modelu vs indeksu: {dim_match}")
 
-    # 3. Precision@k
     print(f"\n[3] Weryfikacja Precision@{top_k} na {n_samples} probkach...")
     if not cfg["dataset"].exists():
         print(f"    [WARN] Dataset nie znaleziony: {cfg['dataset']} — pomijam.")
@@ -131,7 +118,6 @@ def verify_domain(domain: str, cfg: dict, embed_model, top_k: int, n_samples: in
         question     = extract_raw_question(user_content)
         expected_ctx = extract_expected_context(user_content)
 
-        # E5 wymaga prefixu 'query:' dla zapytan
         q_emb = embed_model.encode(
             [f"query: {question}"], normalize_embeddings=True
         ).astype(np.float32)

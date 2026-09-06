@@ -5,11 +5,9 @@ import time
 import json
 import logging
 import argparse
-from tqdm import tqdm  # type: ignore
-from openai import OpenAI, APIConnectionError, RateLimitError, APIStatusError, AuthenticationError  # type: ignore
-from dotenv import load_dotenv  # type: ignore
-
-# run: python D:\MGR_2026\Dastaset_pipeline\2.requirements\generate_req.py uokik
+from tqdm import tqdm
+from openai import OpenAI, APIConnectionError, RateLimitError, APIStatusError, AuthenticationError
+from dotenv import load_dotenv
 
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', '..', '.env'))
 
@@ -30,31 +28,24 @@ DOMENY = {
 BLEDY_DO_PONOWIENIA = (APIConnectionError, RateLimitError, APIStatusError)
 
 ZAKAZANE_TERMINY = {
-    # Frameworki / biblioteki
     "react", "angular", "vue", "svelte", "next.js", "nuxt",
     "spring", "spring boot", "django", "flask", "fastapi", "express",
     "laravel", "rails", "ruby on rails", ".net", "asp.net", "blazor",
     "hibernate", "sequelize", "prisma", "typeorm",
-    # Bazy danych
     "sql", "mysql", "postgresql", "postgres", "mongodb", "redis",
     "elasticsearch", "cassandra", "oracle", "sqlite", "nosql",
-    # Języki programowania
     "javascript", "typescript", "python", "java", "c#", "c++",
     "golang", "rust", "kotlin", "swift", "php", "ruby",
-    # Architektura / infrastruktura / integracje
     "microservice", "docker", "kubernetes", "k8s",
     "aws", "azure", "gcp", "lambda",
     "rest api", "graphql", "grpc", "websocket", "rabbitmq", "kafka",
     "ci/cd", "jenkins", "github actions", "terraform",
-    # Ogólne terminy techniczne i standardy implementacyjne
     "backend", "frontend", "full-stack", "fullstack",
     "framework", "library", "sdk",
     "endpoint", "middleware", "load balancer",
-    # Protokoły i technologie zidentyfikowane w testach jako szkodliwe
-    "html", "html5", "css", "css3", "google analytics", "analytics", 
+    "html", "html5", "css", "css3", "google analytics", "analytics",
     "search console", "opengraph", "open graph", "snippets", "google snippets",
     "ldap", "active directory", "jwt", "token jwt",
-    # Wymagania niefunkcjonalne i standardy techniczne (nowe filtry)
     "utf-8", "utf8", "unicode", "markup validation", "validation service",
     "kodowanie znaków", "wysiwyg"
 }
@@ -126,7 +117,6 @@ def pobierz_fragmenty_z_txt(sciezka_pliku):
 
     for czesc in tqdm(czesci, desc="Czyszczenie fragmentów tekstu"):
         oczyszczona_czesc = re.sub(r'=============== STRONA.*===============', '', czesc)
-        # Usunięcie nagłówków "CZĘŚĆ X/Y"
         oczyszczona_czesc = re.sub(r'=============== CZĘŚĆ \d+/\d+ ===============', '', oczyszczona_czesc)
         oczyszczona_czesc = wzorzec_zrodla.sub('', oczyszczona_czesc)
 
@@ -343,7 +333,7 @@ def generuj_wymagania_z_fragmentu(klient, fragment_tekstu, temperatura=1.0, max_
             return None
 
         except BLEDY_DO_PONOWIENIA as e:
-            czas_oczekiwania = 20 * (2 ** proba)  # 20s, 40s, 80s
+            czas_oczekiwania = 20 * (2 ** proba)
             logger.warning(f"Błąd API: {e}")
             if proba < max_prob - 1:
                 logger.info(f"Ponawiam próbę {proba + 2}/{max_prob} za {czas_oczekiwania}s...")
@@ -357,8 +347,6 @@ def generuj_wymagania_z_fragmentu(klient, fragment_tekstu, temperatura=1.0, max_
 
     return None
 
-
-# === GŁÓWNY SKRYPT ===
 
 def main():
     args = parsuj_argumenty()
@@ -450,7 +438,6 @@ def main():
 
         time.sleep(2)
 
-    # Finalny zapis
     with open(plik_wynikowy, 'w', encoding='utf-8') as f_out:
         json.dump(wszystkie_wymagania, f_out, ensure_ascii=False, indent=2)
 

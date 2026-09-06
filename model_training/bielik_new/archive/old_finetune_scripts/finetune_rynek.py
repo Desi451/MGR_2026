@@ -277,11 +277,9 @@ Katalog wyjściowy: {OUTPUT_DIR}
     print(f"\nWyniki treningu zapisano w: {results_file}")
     return results_file
 
-# Unikanie uśpienia systemu Windows podczas treningu
 import ctypes
 
 def prevent_windows_sleep():
-    """Zapobiega przejściu systemu Windows w tryb uśpienia podczas działania skryptu."""
     try:
         ES_CONTINUOUS = 0x80000000
         ES_SYSTEM_REQUIRED = 0x00000001
@@ -291,7 +289,6 @@ def prevent_windows_sleep():
         print(f"\n[Windows API] Nie udało się zablokować uśpienia systemu: {e}")
 
 def restore_windows_sleep():
-    """Przywraca standardowe ustawienia uśpienia systemu Windows."""
     try:
         ES_CONTINUOUS = 0x80000000
         ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS)
@@ -300,7 +297,6 @@ def restore_windows_sleep():
         print(f"\n[Windows API] Nie udało się przywrócić uśpienia systemu: {e}")
 
 def train(dry_run: bool = False):
-    """Główna funkcja uruchamiająca proces treningu."""
     if not dry_run:
         prevent_windows_sleep()
 
@@ -316,7 +312,6 @@ def train(dry_run: bool = False):
     print(f"Wszystkich parametrów:     {all_params:,}")
 
     def preprocess_function(examples):
-        """Buduje input_ids/attention_mask/labels z maską na prefiksie (system+user)."""
         input_ids_list = []
         attention_mask_list = []
         labels_list = []
@@ -474,8 +469,7 @@ def train(dry_run: bool = False):
     )
 
     print("\n--- Rozpoczęcie treningu ---\n")
-    
-    # Automatyczne wznawianie z checkpointu, jeśli istnieje w OUTPUT_DIR i jest kompletny
+
     resume_from_checkpoint = None
     if os.path.exists(OUTPUT_DIR):
         checkpoints = [

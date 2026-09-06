@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 import argparse
 from datetime import datetime
 import json
@@ -14,24 +13,18 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 from peft import PeftModel
 import faiss
 
-# --- KONFIGURACJA ---
-
 BASE_MODEL_NAME = "speakleash/Bielik-11B-v3.0-Instruct"
 MODEL_PATH = "d:/MGR_2026/model_training/bielik/model_rynek_v1"
 
-# Dataset do testowania — BEZ KONTEKSTU (Czyste pytania testowe z jsonl)
 ORIGINAL_TEST_DATASET_PATH = "d:/MGR_2026/requirement_pipeline/datasets/jsonl/dataset_rynek.jsonl"
 
-# Zależności do RAG-a (w bazie wiedzy)
 FAISS_INDEX_PATH = "d:/MGR_2026/RAG/rynek/preprocessing_faiss_index.bin"
 DOC_CHUNKS_PATH = "d:/MGR_2026/RAG/rynek/preprocessing_doc_chunks.json"
 
-TOP_K_RETRIEVER = 2 # POBIERA I łączy 2 NAJLEPSZE ZNALEZIONE KONTEKSTY (bez rygorystycznych filtrów słownych!)
+TOP_K_RETRIEVER = 2
 
-# Liczba pytań do testowania
 NUM_QUESTIONS_TO_TEST = 100
 
-# System prompt — MUSI być identyczny z treningowym (finetune_rynek.py)
 SYSTEM_MESSAGE = (
     "Jesteś asystentem administracyjnym specjalizującym się w obsłudze Aplikacji RYNEK "
     "Urzędu Miasta Krakowa. Twoim zadaniem jest udzielanie precyzyjnych, rzeczowych odpowiedzi "
@@ -41,7 +34,6 @@ SYSTEM_MESSAGE = (
 TEST_OUTPUT_DIR = "d:/MGR_2026/model_training/bielik/test_results"
 SEED = 42
 
-# --- Klasa RAGRetriever (Uproszczona wersja bez inwazyjnego filtrowania do testów) ---
 class RAGRetriever:
     def __init__(self, index_path: str, chunks_path: str, device):
         print("Inicjalizacja RAGRetrievera dla ewaluacji...")
@@ -57,8 +49,7 @@ class RAGRetriever:
         faiss.normalize_L2(query_embedding)
         
         distances, indices = self.index.search(query_embedding, top_k)
-        
-        # Bierzemy i łączymy bezpośrednio najlepsze k wyniki wg miary kosinusowej!
+
         retrieved_contexts = []
         for i, idx in enumerate(indices[0]):
             if idx != -1 and idx < len(self.doc_chunks):
@@ -66,7 +57,6 @@ class RAGRetriever:
         
         return "\n---\n".join(retrieved_contexts)
 
-# --- Funkcje pomocnicze ---
 def load_jsonl(file_path: str) -> list:
     data = []
     with open(file_path, 'r', encoding='utf-8') as f:
@@ -83,7 +73,6 @@ def sample_questions(dataset: list, num_questions: int, seed: int = SEED) -> lis
     return random.sample(dataset, num_questions)
 
 def build_prompt_with_rag(question: str, context: str) -> str:
-    """Buduje prompt dokładając pobrany Kontekst RAG + Pytanie, zgodnie z oczekiwaniami modelu."""
     rag_user_message = f"Kontekst:\n{context}\n\nPytanie: {question}"
     return (
         f"<|im_start|>system\n{SYSTEM_MESSAGE}<|im_end|>\n"
@@ -103,7 +92,6 @@ def generate_response(model, tokenizer, prompt: str, max_new_tokens: int = 256) 
     inputs = {k: v.to(model.device) for k, v in inputs.items()}
     input_length = inputs["input_ids"].shape[1]
 
-    # Bielik (Qwen2/ChatML): <|im_end|> jest jednocześnie eos_token
     im_end_id = tokenizer.convert_tokens_to_ids("<|im_end|>")
     stop_tokens = [tokenizer.eos_token_id]
     if im_end_id is not None and im_end_id != tokenizer.unk_token_id and im_end_id not in stop_tokens:
@@ -114,38 +102,31 @@ def generate_response(model, tokenizer, prompt: str, max_new_tokens: int = 256) 
     with torch.no_grad():
         outputs = model.generate(
             **inputs,
-            max_new_tokens=512,  # Zwiększone do 512, aby model mógł się wypowiedzieć
+            max_new_tokens=512,
             temperature=0.1,
             top_p=1.0,
             do_sample=True,
             pad_token_id=tokenizer.pad_token_id,
             eos_token_id=stop_tokens,
             stopping_criteria=stopping_criteria,
-            # no_repeat_ngram_size=3 - ZAKOMENTOWANE: Niszczy polską gramatykę dla tokenizera Qwen2
-            repetition_penalty=1.05, # ZMNIEJSZONE z 1.2
+            repetition_penalty=1.05,
         )
 
     response_tokens = outputs[0][input_length:]
     raw_response = tokenizer.decode(response_tokens, skip_special_tokens=True).strip()
-    
-    # Wyłączono agresywne obcinanie (funkcję _clean_degenerated_response) 
-    # aby zobaczyć czysty surowy wynik ucinanego tekstu
+
     return raw_response
 
 def _clean_degenerated_response(text: str) -> str:
-    """Wykrywa i obcina zdegenerowane odpowiedzi (buzzword spirals, listy słów bez interpunkcji)."""
     import re
-    
-    # 1. Obetnij przy 5+ kolejnych słowach po angielsku (bez polskich znaków)
-    #    Wzorzec: 5+ słów ASCII z rzędu bez polskich diakrytyków
+
     eng_pattern = re.compile(
         r'(?:\b[a-zA-Z][a-zA-Z-]*\b[\s,/]+){5,}',
     )
     match = eng_pattern.search(text)
-    if match and match.start() > 50:  # nie obcinaj jeśli na samym początku
+    if match and match.start() > 50:
         text = text[:match.start()].rstrip(' ,;:-')
-    
-    # 2. Obetnij przy nadmiernej ilości słów bez interpunkcji (>15 słów bez . , ! ? ; :)
+
     words = text.split()
     no_punct_streak = 0
     cut_idx = None
@@ -155,21 +136,18 @@ def _clean_degenerated_response(text: str) -> str:
         else:
             no_punct_streak += 1
         if no_punct_streak >= 20:
-            # Cofnij do ostatniego zdania
             cut_idx = i - 15
             break
-    
+
     if cut_idx and cut_idx > 5:
         text = ' '.join(words[:cut_idx])
-        # Znajdź ostatnią interpunkcję i obetnij
         last_punct = max(text.rfind('.'), text.rfind('!'), text.rfind('?'))
         if last_punct > len(text) // 3:
             text = text[:last_punct + 1]
-    
-    # 3. Obetnij wyciekające tokeny specjalne
+
     text = re.sub(r'<\|[^|]*\|>', '', text)
-    text = re.sub(r'</?[a-z][^>]*>', '', text)  # HTML tags
-    
+    text = re.sub(r'</?[a-z][^>]*>', '', text)
+
     return text.strip()
 
 def calculate_similarity(text1: str, text2: str, sim_model) -> float:
@@ -180,19 +158,16 @@ def calculate_similarity(text1: str, text2: str, sim_model) -> float:
     return torch.nn.functional.cosine_similarity(emb1, emb2).item()
 
 
-# --- Główna funkcja ---
 def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Używane urządzenie: {device}")
-    
-    # 0. Inicjalizacja komponentu RAG
+
     rag_retriever = RAGRetriever(
         index_path=FAISS_INDEX_PATH,
         chunks_path=DOC_CHUNKS_PATH,
         device=device
     )
 
-    # 1. Wczytaj model i tokenizer
     print(f"\nŁadowanie modelu bazowego: {BASE_MODEL_NAME}...")
     quant_config = BitsAndBytesConfig(
         load_in_4bit=True,
@@ -214,7 +189,6 @@ def main():
         pretraining_tp=1,
     )
 
-    # Obsługa --no-lora: testowanie czystego modelu bazowego (diagnostyka)
     parser = argparse.ArgumentParser()
     parser.add_argument('--no-lora', action='store_true', help='Testuj czysty model bazowy BEZ adaptera LoRA')
     args = parser.parse_args()
@@ -231,7 +205,6 @@ def main():
     print("\nŁadowanie modelu do oceny podobieństwa...")
     similarity_model = SentenceTransformer('intfloat/multilingual-e5-large', device=device)
 
-    # 3. Wczytanie zbioru *czystego*
     print(f"\nWczytywanie oryginalnego datasetu: {ORIGINAL_TEST_DATASET_PATH}")
     dataset = load_jsonl(ORIGINAL_TEST_DATASET_PATH)
     print(f"Łącznie próbek: {len(dataset)}")
@@ -247,17 +220,15 @@ def main():
 
     for i, sample in enumerate(tqdm(test_samples, desc="Testowanie pytań RAG"), 1):
         messages = sample.get("messages", [])
-        
-        # Wyciągamy czyste pytanie z user i złotą odpowiedź
+
         raw_question = next((m["content"] for m in messages if m["role"] == "user"), "").strip()
         expected_answer = next((m["content"] for m in messages if m["role"] == "assistant"), "").strip()
 
         if not raw_question or not expected_answer:
             continue
 
-        # RAG AKCJA: Pobierzemy kontekst na podstawie czystego pytania
         retrieved_context = rag_retriever.retrieve(raw_question)
-        
+
         prompt = build_prompt_with_rag(raw_question, retrieved_context)
         generated = generate_response(model, tokenizer, prompt)
         similarity = calculate_similarity(generated, expected_answer, similarity_model)

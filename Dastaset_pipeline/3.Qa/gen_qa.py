@@ -9,8 +9,6 @@ from tqdm import tqdm
 from openai import OpenAI, APIConnectionError, RateLimitError, APIStatusError, AuthenticationError
 from dotenv import load_dotenv
 
-# run: python D:\MGR_2026\Dastaset_pipeline\3.Qa\gen_qa.py opieka
-
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', '..', '.env'))
 
 API_KEY = os.getenv("OPENAI_API_KEY", "")
@@ -55,7 +53,6 @@ PROMPT_SYSTEMOWY = (
 )
 
 def parsuj_argumenty():
-    """Parsowanie argumentow wiersza polecen - wybor domeny."""
     parser = argparse.ArgumentParser(
         description="Generator par Pytanie-Odpowiedz z wymagan funkcjonalnych"
     )
@@ -80,18 +77,6 @@ def parsuj_argumenty():
 
 
 def pobierz_fragmenty_z_json(sciezka_pliku):
-    """
-    Wczytuje i przetwarza plik JSON zawierający historyjki użytkownika i kryteria akceptacji.
-    Łączy historyjkę użytkownika ze wszystkimi przypisanymi kryteriami akceptacji w jeden fragment.
-    Pozwala to modelowi na pełne zrozumienie historyjki i generowanie bogatszych odpowiedzi.
-
-    Args:
-        sciezka_pliku (str): Ścieżka do pliku JSON.
-
-    Returns:
-        list: Lista fragmentów tekstowych, gdzie każdy fragment to połączona
-              historyjka użytkownika ze wszystkimi kryteriami akceptacji.
-    """
     if not os.path.exists(sciezka_pliku):
         logger.error(f"Plik '{sciezka_pliku}' nie został znaleziony.")
         return []
@@ -122,11 +107,6 @@ def pobierz_fragmenty_z_json(sciezka_pliku):
 
 
 def stworz_prompt_generujacy(fragment_tekstu: str) -> str:
-    """
-    Tworzy prompt instruujący LLM do generowania par QA przeznaczonych
-    do fine-tuningu QLoRA modeli 8-11B z wsparciem RAG.
-    Odpowiedzi oparte na kontekście, z logicznym wnioskowaniem domenowym.
-    """
     return f"""\
 Jesteś wybitnym ekspertem od inżynierii wymagań oraz analizy systemowej. 
 Twoim zadaniem jest stworzenie zestawu wartościowych par Pytanie-Odpowiedź (QA) na podstawie dostarczonego fragmentu wymagań funkcjonalnych (historyjka użytkownika oraz pełna lista kryteriów akceptacji). 
@@ -215,10 +195,6 @@ POWÓD: Jeśli kontekst mówi o "języku polskim i angielskim", takie pytanie ni
 
 
 def generuj_qa_z_fragmentu(klient, fragment_tekstu, temperatura=1.0, max_prob=3):
-    """
-    Wysyła zapytanie do API OpenAI i zwraca wygenerowane pary Pytanie-Odpowiedź.
-    Implementuje eksponencjalny backoff i rozróżnia typy błędów.
-    """
     for proba in range(max_prob):
         try:
             kwargs = {

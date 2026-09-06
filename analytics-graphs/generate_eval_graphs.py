@@ -1,18 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Wizualizacja wyników ewaluacji LLM-as-a-Judge dla dziewięciu wybranych modeli:
-3 modele (Bielik, PLLuM, EuroLLM) × 3 zbiory (uokik, rynek, opieka_v2).
-
-Wykresy:
-  4. Trafność wyszukiwania kontekstu RAG, pytania merytoryczne
-  5. Średnie podobieństwo semantyczne odpowiedzi
-  7. Średnia ocena jakościowa (skala 1-5) per model × zbiór
-  9. Odsetek odpowiedzi ze sprzecznością faktograficzną
-
-Pary plików — test RAG i odpowiadający mu raport sędziego — są wypisane wprost w PRZEBIEGI.
-Wszystkie cztery wykresy opisują dzięki temu ten sam zestaw wag i te same pytania.
-"""
-
 import json
 import os
 import numpy as np
@@ -22,7 +7,6 @@ import matplotlib.pyplot as plt
 
 from generate_graphs import OUTPUT_DIR, DOMAINS, MODELS
 
-# ─── KONFIGURACJA ───────────────────────────────────────────────────────────
 
 TEST_BASE_DIR = "d:/MGR_2026/model_training"
 EVAL_ROOT_DIR = "d:/MGR_2026/analytics/TestDatasetOpenAi/results"
@@ -61,10 +45,7 @@ MODEL_COLORS = {
 }
 
 
-# ─── WCZYTYWANIE ────────────────────────────────────────────────────────────
-
 def load_evaluation_file(filepath):
-    """Wczytuje raport LLM-as-a-Judge i spłaszcza oceny do list roboczych."""
     with open(filepath, "r", encoding="utf-8") as f:
         data = json.load(f)
 
@@ -73,7 +54,7 @@ def load_evaluation_file(filepath):
         evaluation = item.get("evaluation", {})
         level = evaluation.get("level", 0)
         if level < 1:
-            continue  # ocena nieudana (błąd API / parsowania) — nie zaburza statystyk
+            continue
         entries.append({
             "level": level,
             "conflict": bool(evaluation.get("has_factual_conflict")),
@@ -128,7 +109,6 @@ def conflict_rate(report):
 
 
 def parse_test_file(filepath):
-    """Wczytuje raport testu RAG — metryki retrievera leżą w metadanych."""
     with open(filepath, "r", encoding="utf-8") as f:
         data = json.load(f)
 
@@ -143,7 +123,6 @@ def parse_test_file(filepath):
 
 
 def model_series(discovered, value_fn):
-    """Buduje serie (model, kolor, wartości per domena) dla wykresów pogrupowanych."""
     series = []
     all_values = []
     for model in MODELS:
@@ -157,10 +136,6 @@ def model_series(discovered, value_fn):
 
 
 def draw_grouped_bars(ax, group_labels, series, value_fmt, label_offset):
-    """
-    Rysuje pogrupowane słupki.
-    series: lista (nazwa_serii, kolor, wartości[len(group_labels)] z None dla braków).
-    """
     n_series = len(series)
     x = np.arange(len(group_labels))
     width = 0.8 / n_series
@@ -184,27 +159,11 @@ def draw_grouped_bars(ax, group_labels, series, value_fmt, label_offset):
     ax.grid(axis="y", alpha=0.3)
 
 
-# ─── GENERATORY WYKRESÓW ────────────────────────────────────────────────────
-
 def as_percent(values):
-    """Ułamki na procenty, z zachowaniem braków."""
     return [None if v is None else 100.0 * v for v in values]
 
 
 def precision_split(test):
-    """
-    Rozbija trafność wyszukiwania na dwie rozłączne pule pytań.
-
-    Część zbioru ewaluacyjnego to pytania, na które dokumentacja świadomie nie odpowiada —
-    wzorcową odpowiedzią jest odmowa (`expected_is_refusal`). Mają one w zbiorze `expected_context`,
-    ale jest to fragment nominalny: najbliższy tematycznie, z którego pytanie ułożono, z założenia
-    niezawierający odpowiedzi. Trafienie w niego niczego nie zmienia — poprawnym zachowaniem
-    modelu pozostaje odmowa niezależnie od tego, czy retriever go zwrócił.
-
-    Dlatego `rag_context_hit` mierzy dla tych pytań co innego niż dla pytań merytorycznych,
-    a wliczony do jednej średniej zaniża ją tym mocniej, im więcej takich pytań ma zbiór.
-    To zaniżenie mylnie wygląda jak słabszy retriever.
-    """
     results = test.get("results") or []
     if not results:
         return None
@@ -223,21 +182,6 @@ def precision_split(test):
 
 
 def plot_4_rag_precision(tests):
-    """
-    Wykres 4: trafność wyszukiwania na pytaniach merytorycznych — jeden słupek na domenę.
-
-    Wyszukiwanie nie zależy od modelu generującego: przy wspólnym indeksie, wspólnym ziarnie
-    i tym samym zestawie pytań wszystkie modele dostają identyczne fragmenty. Rozbicie na modele
-    dawałoby trzy równe słupki i sugerowało porównanie, którego tu nie ma — wykres opisuje
-    korpus i retriever, nie model.
-
-    Pytania z oczekiwaną odmową są z tego wykresu wyłączone. Dokumentacja nie zawiera na nie
-    odpowiedzi, więc nie istnieje fragment, który wyszukiwarka mogłaby trafić poprawnie;
-    `expected_context` przechowuje dla nich jedynie fragment nominalny, najbliższy tematycznie.
-    Trafienie w niego niczego nie orzeka o jakości retrievera — poprawnym zachowaniem modelu
-    pozostaje odmowa niezależnie od tego, co zostało zwrócone. Wartości dla tej klasy pytań
-    trafiają na konsolę, żeby został po nich ślad, ale nie na wykres.
-    """
     values, labels = [], []
     for domain in DOMAINS:
         per_domain = [precision_split(t) for (_, d), t in tests.items() if d == domain]
@@ -247,7 +191,7 @@ def plot_4_rag_precision(tests):
 
         distinct = {(s["all"], s["content"], s["refusal"]) for s in per_domain}
         if len(distinct) > 1:
-            print(f"  ⚠ {domain}: modele różnią się trafnością wyszukiwania — "
+            print(f"  {domain}: modele różnią się trafnością wyszukiwania — "
                   f"sygnał niespójnej konfiguracji testów, na wykresie pierwszy przebieg")
 
         split = per_domain[0]
@@ -255,7 +199,7 @@ def plot_4_rag_precision(tests):
                     for (_, d), t in tests.items() if d == domain}
         declared.discard(None)
         if declared and abs(min(declared) - split["all"]) > 0.005:
-            print(f"  ⚠ {domain}: metadane podają precision {min(declared):.3f} dla całej próbki, "
+            print(f"  {domain}: metadane podają precision {min(declared):.3f} dla całej próbki, "
                   f"a z odpowiedzi wychodzi {split['all']:.3f}")
 
         refusal = "—" if split["refusal"] is None else f"{100 * split['refusal']:.0f}%"
@@ -267,7 +211,7 @@ def plot_4_rag_precision(tests):
         labels.append(DOMAIN_LABELS.get(domain, domain))
 
     if not values:
-        print("  ⚠ Brak danych do wykresu 4 (RAG precision)")
+        print("  Brak danych do wykresu 4 (RAG precision)")
         return
 
 
@@ -289,21 +233,18 @@ def plot_4_rag_precision(tests):
     plt.tight_layout()
     plt.savefig(os.path.join(OUTPUT_DIR, "04_rag_precision.png"))
     plt.close()
-    print("  ✓ 04_rag_precision.png")
+    print("  04_rag_precision.png")
 
 
 def plot_5_avg_similarity(tests):
-    """Wykres 5: Avg Similarity Score per model × domena."""
     series, all_values = model_series(tests, lambda t: t["metadata"].get("avg_similarity_score"))
     if not all_values:
-        print("  ⚠ Brak danych do wykresu 5 (avg similarity)")
+        print("  Brak danych do wykresu 5 (avg similarity)")
         return
 
     series = [(name, color, as_percent(values)) for name, color, values in series]
     all_values = as_percent(all_values)
 
-    # Oś przycięta do zakresu danych (różnice są rzędu jednego punktu procentowego,
-    # pełne 0–100% byłoby nieczytelne)
     lower = max(0.0, np.floor(min(all_values) - 1.0))
     upper = min(100.0, np.ceil(max(all_values) + 0.5))
 
@@ -317,11 +258,10 @@ def plot_5_avg_similarity(tests):
     plt.tight_layout()
     plt.savefig(os.path.join(OUTPUT_DIR, "05_avg_similarity.png"))
     plt.close()
-    print("  ✓ 05_avg_similarity.png")
+    print("  05_avg_similarity.png")
 
 
 def print_test_summary(tests):
-    """Tabela zbiorcza testów RAG — checkpoint, trafność retrievera, podobieństwo, odmowy."""
     print("\n" + "=" * 96)
     print("PODSUMOWANIE TESTÓW RAG (zwycięzcy siatki ablacji)")
     print("=" * 96)
@@ -345,10 +285,9 @@ def print_test_summary(tests):
 
 
 def plot_7_avg_level(discovered):
-    """Wykres 7: Średnia ocena sędziego (1-5) per model × domena."""
     series, all_values = model_series(discovered, average_level)
     if not all_values:
-        print("  ⚠ Brak danych do wykresu 7 (średnia ocena)")
+        print("  Brak danych do wykresu 7 (średnia ocena)")
         return
 
     fig, ax = plt.subplots(figsize=(10, 5.5))
@@ -360,14 +299,13 @@ def plot_7_avg_level(discovered):
     plt.tight_layout()
     plt.savefig(os.path.join(OUTPUT_DIR, "07_llm_judge_avg_level.png"))
     plt.close()
-    print("  ✓ 07_llm_judge_avg_level.png")
+    print("  07_llm_judge_avg_level.png")
 
 
 def plot_9_factual_conflicts(discovered):
-    """Wykres 9: Odsetek odpowiedzi ze sprzecznością faktograficzną (halucynacje)."""
     series, all_values = model_series(discovered, conflict_rate)
     if not all_values:
-        print("  ⚠ Brak danych do wykresu 9 (sprzeczności faktograficzne)")
+        print("  Brak danych do wykresu 9 (sprzeczności faktograficzne)")
         return
 
     fig, ax = plt.subplots(figsize=(10, 5.5))
@@ -379,11 +317,10 @@ def plot_9_factual_conflicts(discovered):
     plt.tight_layout()
     plt.savefig(os.path.join(OUTPUT_DIR, "09_llm_judge_factual_conflicts.png"))
     plt.close()
-    print("  ✓ 09_llm_judge_factual_conflicts.png")
+    print("  09_llm_judge_factual_conflicts.png")
 
 
 def print_eval_summary(discovered):
-    """Wypisuje tabelę zbiorczą ocen jakościowych."""
     print("\n" + "=" * 104)
     print("PODSUMOWANIE EWALUACJI LLM-AS-A-JUDGE")
     print("=" * 104)
@@ -412,8 +349,6 @@ def print_eval_summary(discovered):
     print("≥4 / ≤2 / Konflikty podane w % odpowiedzi. Ocena@hit i Ocena@miss — średnia w podziale na trafienie RAG.")
 
 
-# ─── MAIN ───────────────────────────────────────────────────────────────────
-
 def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
@@ -428,20 +363,20 @@ def main():
     print("\n[1/3] Wczytywanie testów RAG i raportów sędziego...")
     tests, discovered, warnings = wczytaj_przebiegi()
     for (model, domain), test in tests.items():
-        print(f"  ✓ {model:<12} / {domain:<10} {os.path.basename(test['path'])} "
+        print(f"  {model:<12} / {domain:<10} {os.path.basename(test['path'])} "
               f"[{test['run_tag']}]")
-    print(f"  → {len(tests)}/{expected} testów")
+    print(f"  {len(tests)}/{expected} testów")
 
     print("\n[2/3] Raporty sędziego...")
     for (model, domain), report in discovered.items():
-        print(f"  ✓ {model:<12} / {domain:<10} {os.path.basename(report['path'])} "
+        print(f"  {model:<12} / {domain:<10} {os.path.basename(report['path'])} "
               f"({len(report['entries'])} ocen)")
     for w in warnings:
-        print(f"  ⚠ {w}")
-    print(f"  → {len(discovered)}/{expected} kombinacji model × domena")
+        print(f"  {w}")
+    print(f"  {len(discovered)}/{expected} kombinacji model × domena")
 
     if not tests and not discovered:
-        print("❗️ Brak danych — uruchom testy RAG lub analytics/TestDatasetOpenAi/run_batch_evaluation.py")
+        print("Brak danych — uruchom testy RAG lub analytics/TestDatasetOpenAi/run_batch_evaluation.py")
         return
 
     print(f"\n[3/3] Generowanie wykresów do: {OUTPUT_DIR}")
@@ -455,7 +390,7 @@ def main():
     if discovered:
         print_eval_summary(discovered)
 
-    print(f"\n✅ Wykresy zapisane w: {OUTPUT_DIR}")
+    print(f"\nWykresy zapisane w: {OUTPUT_DIR}")
 
 
 if __name__ == "__main__":

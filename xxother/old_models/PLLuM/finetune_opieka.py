@@ -16,10 +16,8 @@ import argparse
 from typing import Dict
 from datetime import datetime
 
-# --- KONFIGURACJA ---
 BASE_MODEL = "CYFRAGOVPL/Llama-PLLuM-8B-instruct"
 
-# Ścieżki projektu OPIEKA
 DATASET_PATH = os.getenv(
     "FINETUNE_DATASET_PATH",
     "d:/MGR_2026/requirement_pipeline/datasets/jsonl_with_context/dataset_opieka_with_req.jsonl"
@@ -33,7 +31,6 @@ RESULTS_DIR = os.getenv(
     "d:/MGR_2026/model_training/PLLuM/training_results"
 )
 
-# System prompt dopasowany do kontekstu aplikacji OPIEKA
 SYSTEM_PROMPT = os.getenv(
     "FINETUNE_SYSTEM_PROMPT",
     "Jesteś asystentem administracyjnym specjalizującym się w obsłudze systemu Opieka "
@@ -42,21 +39,17 @@ SYSTEM_PROMPT = os.getenv(
 )
 USE_SYSTEM_PROMPT = os.getenv("FINETUNE_USE_SYSTEM_PROMPT", "True").lower() == "true"
 
-# Parametry LoRA
 LORA_R = int(os.getenv("FINETUNE_LORA_R", "16"))
 LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "32"))
 LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.1"))
 
-# Parametry treningu
-# Dataset opieka: 3482 próbek (vs 2454 rynek, +42%), ~98 kroków/epokę przy batch efekt.=32
 BATCH_SIZE = int(os.getenv("FINETUNE_BATCH_SIZE", "2"))
 EVAL_BATCH_SIZE = int(os.getenv("FINETUNE_EVAL_BATCH_SIZE", "2"))
-GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))  # efektywny batch = 32
+GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))
 LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "1e-4"))
-NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "3"))              # 3 epoki OK — większy dataset, mniejszy overfitting
-WARMUP_STEPS = int(os.getenv("FINETUNE_WARMUP_STEPS", "45"))         # skalowane proporcjonalnie: 30*(3482/2454)≈43→45
+NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "3"))
+WARMUP_STEPS = int(os.getenv("FINETUNE_WARMUP_STEPS", "45"))
 
-# Walidacja konfiguracji
 if USE_SYSTEM_PROMPT:
     try:
         if not SYSTEM_PROMPT or not SYSTEM_PROMPT.strip():
@@ -64,20 +57,17 @@ if USE_SYSTEM_PROMPT:
     except NameError:
         raise ValueError("USE_SYSTEM_PROMPT=True ale SYSTEM_PROMPT nie jest zdefiniowany! Ustaw SYSTEM_PROMPT w konfiguracji.")
 
-# Konfiguracja LoRA (dla architektury Qwen2 — PLLuM-4.5B-v3)
 LORA_TARGET_MODULES = [
     "q_proj", "k_proj", "v_proj", "o_proj",
     "gate_proj", "up_proj", "down_proj"
 ]
 
-# Konfiguracja treningu
-MAX_SEQ_LENGTH = 512   # maks. tokenów w zbiorze opieka = 443, 512 daje margines
+MAX_SEQ_LENGTH = 512
 WEIGHT_DECAY = 0.05
 SEED = 42
 
 logging.set_verbosity_info()
 
-# Preferencje wydajności dla GPU RTX (TF32)
 if torch.cuda.is_available():
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
@@ -87,11 +77,6 @@ if torch.cuda.is_available():
         pass
 
 def format_instruction(example: dict) -> dict:
-    """
-    Konwertuje listę wiadomości na parę prompt/response w formacie ChatML
-    wymaganym przez PLLuM-4.5B-v3 (bazuje na Qwen2).
-    Format: <|im_start|>system\n...\n<|im_end|>\n<|im_start|>user\n...\n<|im_end|>\n<|im_start|>assistant\n
-    """
     messages = example["messages"]
     user_content = ""
     response = ""
@@ -120,7 +105,6 @@ def format_instruction(example: dict) -> dict:
     return {"prompt": prompt, "response": response}
 
 def load_model_and_tokenizer():
-    """Wczytuje model i tokenizer z konfiguracją QLoRA"""
     quant_config = BitsAndBytesConfig(
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
@@ -157,7 +141,6 @@ def load_model_and_tokenizer():
     return model, tokenizer
 
 class LossMonitorCallback(TrainerCallback):
-    """Callback do monitorowania i logowania straty podczas treningu."""
     def __init__(self):
         self.best_valid_loss = float("inf")
         self.logged_metrics = []
@@ -180,7 +163,6 @@ class LossMonitorCallback(TrainerCallback):
                 print(f"Nowa najlepsza strata walidacyjna: {val_loss:.4f}")
 
 def save_training_results(metrics, output_dir, model_name, loss_monitor: LossMonitorCallback, trainer_state, trainable_params, all_params):
-    """Zapisuje podsumowanie i wyniki treningu do pliku tekstowego."""
     os.makedirs(RESULTS_DIR, exist_ok=True)
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -280,7 +262,6 @@ Katalog wyjściowy: {output_dir}
     return results_file
 
 def train(dry_run: bool = False):
-    """Główna funkcja uruchamiająca proces treningu."""
     torch.manual_seed(SEED)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(SEED)
@@ -293,7 +274,6 @@ def train(dry_run: bool = False):
     print(f"Wszystkich parametrów:     {all_params:,}")
 
     def preprocess_function(examples):
-        """Buduje input_ids/attention_mask/labels z maską na prefiksie (system+user)."""
         input_ids_list = []
         attention_mask_list = []
         labels_list = []
@@ -359,9 +339,6 @@ def train(dry_run: bool = False):
                             break
                     prefix_len = max(sequence_start, sequence_end - response_len - 1)
 
-            # Maskuj etykiety: -100 dla promptu i paddingu, normalne dla response
-            # WAŻNE: używamy attention_mask (nie tok_id == pad_token_id!), bo pad_token = eos_token,
-            # więc sprawdzenie po tok_id maskowałoby też EOS na końcu odpowiedzi.
             labels = []
             for idx, tok_id in enumerate(input_ids):
                 if idx < prefix_len or attention_mask[idx] == 0:
@@ -393,7 +370,6 @@ def train(dry_run: bool = False):
     val_count = len(split_dataset['test'])
     print(f"\nZbiór treningowy: {train_count} próbek | Walidacyjny: {val_count} próbek")
 
-    # --- TRYB DRY-RUN ---
     if dry_run:
         print("\n=== TRYB DRY-RUN: podgląd 3 sformatowanych próbek ===")
         raw_sample = dataset['train'].select(range(min(3, len(dataset['train']))))
@@ -418,7 +394,7 @@ def train(dry_run: bool = False):
         warmup_steps=WARMUP_STEPS,
         logging_steps=10,
         eval_strategy="steps",
-        eval_steps=30,             # co 30 kroków (~3x/epokę przy ~98 krokach)
+        eval_steps=30,
         save_strategy="steps",
         save_steps=30,
         save_total_limit=3,

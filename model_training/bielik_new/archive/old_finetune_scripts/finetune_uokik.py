@@ -383,7 +383,6 @@ def train(dry_run: bool = False):
     val_count = len(split_dataset['test'])
     print(f"\nZbiór treningowy: {train_count} próbek | Walidacyjny: {val_count} próbek")
 
-    # --- TRYB DRY-RUN ---
     if dry_run:
         print("\n=== TRYB DRY-RUN: podgląd 3 sformatowanych próbek ===")
         raw_sample = dataset['train'].select(range(min(3, len(dataset['train']))))

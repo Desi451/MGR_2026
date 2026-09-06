@@ -16,10 +16,8 @@ import argparse
 from typing import Dict
 from datetime import datetime
 
-# --- KONFIGURACJA ---
 BASE_MODEL = "speakleash/Bielik-11B-v3.0-Instruct"
 
-# Ścieżki projektu RYNEK
 DATASET_PATH = os.getenv(
     "FINETUNE_DATASET_PATH",
     "d:/MGR_2026/requirement_pipeline/datasets/jsonl_with_context/dataset_rynek_with_req.jsonl"
@@ -33,7 +31,6 @@ RESULTS_DIR = os.getenv(
     "d:/MGR_2026/model_training/bielik/training_results"
 )
 
-# System prompt dopasowany do kontekstu aplikacji RYNEK
 SYSTEM_PROMPT = os.getenv(
     "FINETUNE_SYSTEM_PROMPT",
     "Jesteś asystentem administracyjnym specjalizującym się w obsłudze Aplikacji RYNEK "
@@ -42,20 +39,17 @@ SYSTEM_PROMPT = os.getenv(
 )
 USE_SYSTEM_PROMPT = os.getenv("FINETUNE_USE_SYSTEM_PROMPT", "True").lower() == "true"
 
-# Parametry LoRA — bezpieczna konfiguracja (Run #4: jedyny run bez garbled text)
-LORA_R = int(os.getenv("FINETUNE_LORA_R", "8"))                      # r=8: Bielik-11B (Qwen2) nie toleruje r=16 — degeneracja tekstu
-LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "16"))             # alpha/r = 2
+LORA_R = int(os.getenv("FINETUNE_LORA_R", "8"))
+LORA_ALPHA = int(os.getenv("FINETUNE_LORA_ALPHA", "16"))
 LORA_DROPOUT = float(os.getenv("FINETUNE_LORA_DROPOUT", "0.1"))
 
-# Parametry treningu — konserwatywne, sprawdzone dla stabilności Bielika-11B
-BATCH_SIZE = int(os.getenv("FINETUNE_BATCH_SIZE", "2"))              # bez zmian: 11B potrzebuje więcej VRAM
+BATCH_SIZE = int(os.getenv("FINETUNE_BATCH_SIZE", "2"))
 EVAL_BATCH_SIZE = int(os.getenv("FINETUNE_EVAL_BATCH_SIZE", "2"))
-GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))  # efektywny batch = 32 (2*16)
-LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "2e-5"))   # 2e-5: jedyne LR przy którym Bielik nie generuje garbled text
-NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "2"))              # 2 epoki — bezpieczne, unikamy overfittingu
-WARMUP_STEPS = int(os.getenv("FINETUNE_WARMUP_STEPS", "30"))         # 30 kroków warmup dla łagodnego startu
+GRADIENT_ACCUMULATION_STEPS = int(os.getenv("FINETUNE_GRADIENT_ACCUMULATION_STEPS", "16"))
+LEARNING_RATE = float(os.getenv("FINETUNE_LEARNING_RATE", "2e-5"))
+NUM_EPOCHS = int(os.getenv("FINETUNE_NUM_EPOCHS", "2"))
+WARMUP_STEPS = int(os.getenv("FINETUNE_WARMUP_STEPS", "30"))
 
-# Walidacja konfiguracji
 if USE_SYSTEM_PROMPT:
     try:
         if not SYSTEM_PROMPT or not SYSTEM_PROMPT.strip():
@@ -63,20 +57,17 @@ if USE_SYSTEM_PROMPT:
     except NameError:
         raise ValueError("USE_SYSTEM_PROMPT=True ale SYSTEM_PROMPT nie jest zdefiniowany! Ustaw SYSTEM_PROMPT w konfiguracji.")
 
-# Konfiguracja LoRA (dla architektury Llama — Bielik-11B-v3.0-Instruct)
 LORA_TARGET_MODULES = [
     "q_proj", "k_proj", "v_proj", "o_proj",
     "gate_proj", "up_proj", "down_proj"
 ]
 
-# Konfiguracja treningu
-MAX_SEQ_LENGTH = 512   # maks. tokeny w zbiorze = 448, 512 daje margines
+MAX_SEQ_LENGTH = 512
 WEIGHT_DECAY = 0.05
 SEED = 42
 
 logging.set_verbosity_info()
 
-# Preferencje wydajności dla GPU RTX (TF32)
 if torch.cuda.is_available():
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
@@ -86,11 +77,6 @@ if torch.cuda.is_available():
         pass
 
 def format_instruction(example: dict) -> dict:
-    """
-    Konwertuje listę wiadomości na parę prompt/response w formacie ChatML
-    wymaganym przez Bielik-11B-v3.0-Instruct (architektura Llama, format ChatML).
-    Format: <|im_start|>system\n...\n<|im_end|>\n<|im_start|>user\n...\n<|im_end|>\n<|im_start|>assistant\n
-    """
     messages = example["messages"]
     user_content = ""
     response = ""
@@ -104,7 +90,6 @@ def format_instruction(example: dict) -> dict:
             response = content
             break
 
-    # Budowanie promptu ChatML
     if USE_SYSTEM_PROMPT:
         prompt = (
             f"<|im_start|>system\n{SYSTEM_PROMPT}<|im_end|>\n"
@@ -120,7 +105,6 @@ def format_instruction(example: dict) -> dict:
     return {"prompt": prompt, "response": response}
 
 def load_model_and_tokenizer():
-    """Wczytuje model i tokenizer z konfiguracją QLoRA"""
     quant_config = BitsAndBytesConfig(
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
@@ -139,12 +123,9 @@ def load_model_and_tokenizer():
     model.config.use_cache = False
 
     tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
-    # Bielik-11B-v3.0-Instruct ma natywny pad_token=</s> (id=2), osobny od eos_token=<|im_end|> (id=4).
-    # NIE nadpisuj pad_token — używamy natywnego ustawienia z tokenizer_config.json.
-    # Dzięki temu padding nie koliduje z tokenem końca tury.
     if tokenizer.pad_token is None:
-        tokenizer.pad_token = tokenizer.eos_token  # fallback, jeśli brak natywnego
-    tokenizer.padding_side = "right"  # Ważne dla uniknięcia problemów z paddingiem
+        tokenizer.pad_token = tokenizer.eos_token
+    tokenizer.padding_side = "right"
 
     model = prepare_model_for_kbit_training(model)
 
@@ -161,7 +142,6 @@ def load_model_and_tokenizer():
     return model, tokenizer
 
 class LossMonitorCallback(TrainerCallback):
-    """Callback do monitorowania i logowania straty podczas treningu."""
     def __init__(self):
         self.best_valid_loss = float("inf")
         self.logged_metrics = []
@@ -184,7 +164,6 @@ class LossMonitorCallback(TrainerCallback):
                 print(f"Nowa najlepsza strata walidacyjna: {val_loss:.4f}")
 
 def save_training_results(metrics, output_dir, model_name, loss_monitor: LossMonitorCallback, trainer_state, trainable_params, all_params):
-    """Zapisuje podsumowanie i wyniki treningu do pliku tekstowego."""
     os.makedirs(RESULTS_DIR, exist_ok=True)
     
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -284,21 +263,18 @@ Katalog wyjściowy: {output_dir}
     return results_file
 
 def train(dry_run: bool = False):
-    """Główna funkcja uruchamiająca proces treningu."""
     torch.manual_seed(SEED)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(SEED)
 
     model, tokenizer = load_model_and_tokenizer()
-    
-    # Wypisujemy trainowalne parametry
+
     trainable_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
     all_params = sum(p.numel() for p in model.parameters())
     print(f"\nTrainowalnych parametrów: {trainable_params:,} ({100 * trainable_params / all_params:.2f}%)")
     print(f"Wszystkich parametrów:     {all_params:,}")
 
     def preprocess_function(examples):
-        """Buduje input_ids/attention_mask/labels z maską na prefiksie (system+user)."""
         input_ids_list = []
         attention_mask_list = []
         labels_list = []
@@ -307,7 +283,6 @@ def train(dry_run: bool = False):
             prompt_text = examples["prompt"][i]
             response_text = examples["response"][i] + tokenizer.eos_token
 
-            # Tokenizuj pełny ciąg (prompt + response)
             full_text = prompt_text + response_text
             tokenized = tokenizer(
                 full_text,
@@ -320,63 +295,51 @@ def train(dry_run: bool = False):
             input_ids = tokenized["input_ids"]
             attention_mask = tokenized["attention_mask"]
             offsets = tokenized.get("offset_mapping", None)
-            
-            # Znajdź gdzie zaczyna się rzeczywista sekwencja (pomijając padding na początku)
+
             sequence_start = 0
             if offsets:
                 for idx, (start, end) in enumerate(offsets):
                     if start is not None and end is not None:
                         sequence_start = idx
                         break
-            
-            # Znajdź gdzie kończy się prompt w oryginalnym tekście
+
             prompt_end_pos = len(prompt_text)
-            prefix_len = len(input_ids)  # Domyślnie maskuj wszystko (błąd bezpieczeństwa)
-            
+            prefix_len = len(input_ids)
+
             if offsets:
-                # Znajdź pierwszy token po sekwencji start, który zaczyna się po końcu promptu
                 for idx in range(sequence_start, len(offsets)):
                     start, end = offsets[idx]
                     if start is not None and end is not None and start >= prompt_end_pos:
                         prefix_len = idx
                         break
             else:
-                # Fallback: użyj tokenizacji promptu i znajdź ją w pełnej sekwencji
                 prompt_tokenized = tokenizer(prompt_text, add_special_tokens=False, truncation=False)
                 prompt_ids = prompt_tokenized["input_ids"]
-                
-                # Znajdź gdzie zaczyna się rzeczywista sekwencja (pomijając padding)
+
                 pad_token_id = tokenizer.pad_token_id
                 sequence_start = 0
                 for idx, tok_id in enumerate(input_ids):
                     if tok_id != pad_token_id:
                         sequence_start = idx
                         break
-                
-                # Szukaj prompt_ids w input_ids zaczynając od sequence_start
+
                 found = False
                 for start_idx in range(sequence_start, len(input_ids) - len(prompt_ids) + 1):
                     if input_ids[start_idx:start_idx + len(prompt_ids)] == prompt_ids:
                         prefix_len = start_idx + len(prompt_ids)
                         found = True
                         break
-                
+
                 if not found:
-                    # Ostatnia deska ratunku: użyj długości response jako wskazówki
                     response_tokenized = tokenizer(response_text, add_special_tokens=False, truncation=False)
                     response_len = len(response_tokenized["input_ids"])
-                    # Znajdź gdzie kończy się rzeczywista sekwencja (pomijając padding na końcu)
                     sequence_end = len(input_ids)
                     for idx in range(len(input_ids) - 1, -1, -1):
                         if input_ids[idx] != pad_token_id:
                             sequence_end = idx + 1
                             break
-                    # Zakładamy że response jest na końcu rzeczywistej sekwencji
                     prefix_len = max(sequence_start, sequence_end - response_len - 1)
-            
-            # Maskuj etykiety: -100 dla promptu i paddingu, normalne dla response
-            # Używamy attention_mask do identyfikacji paddingu (pad_token=</s>, id=2)
-            # zamiast porównania tok_id == pad_token_id, które jest mniej niezawodne.
+
             labels = []
             for idx, tok_id in enumerate(input_ids):
                 if idx < prefix_len or attention_mask[idx] == 0:
@@ -395,10 +358,8 @@ def train(dry_run: bool = False):
         }
 
     dataset = load_dataset('json', data_files={'train': DATASET_PATH}, download_mode="force_redownload")
-    # Zastosowanie formatowania ChatML (Bielik / Llama + ChatML)
     dataset = dataset.map(format_instruction, remove_columns=["messages"])
-    
-    # Tokenizacja danych (z przygotowaniem labels z maskowaniem)
+
     tokenized_datasets = dataset.map(
         preprocess_function,
         batched=True,
@@ -410,7 +371,6 @@ def train(dry_run: bool = False):
     val_count = len(split_dataset['test'])
     print(f"\nZbiór treningowy: {train_count} próbek | Walidacyjny: {val_count} próbek")
 
-    # --- TRYB DRY-RUN ---
     if dry_run:
         print("\n=== TRYB DRY-RUN: podgląd 3 sformatowanych próbek ===")
         raw_sample = dataset['train'].select(range(min(3, len(dataset['train']))))
@@ -435,10 +395,10 @@ def train(dry_run: bool = False):
         warmup_steps=WARMUP_STEPS,
         logging_steps=10,
         eval_strategy="steps",
-        eval_steps=30,             # co 30 kroków (~9 ewaluacji przy ~276 krokach)
+        eval_steps=30,
         save_strategy="steps",
         save_steps=30,
-        save_total_limit=3,        # zachowaj 3 ostatnie checkpointy (oszczędność miejsca)
+        save_total_limit=3,
         weight_decay=WEIGHT_DECAY,
         report_to="tensorboard",
         fp16=True,
@@ -448,8 +408,8 @@ def train(dry_run: bool = False):
         optim="adamw_8bit",
         lr_scheduler_type="cosine",
         seed=SEED,
-        max_grad_norm=1.0,         # zwiększone z 0.5→1.0: mniej agresywny clipping, lepsze uczenie EOS
-        dataloader_num_workers=0, # Ustawienie na 0 dla lepszej kompatybilności
+        max_grad_norm=1.0,
+        dataloader_num_workers=0,
         load_best_model_at_end=True,
         metric_for_best_model="eval_loss",
         greater_is_better=False,
@@ -463,8 +423,8 @@ def train(dry_run: bool = False):
         callbacks=[
             loss_monitor,
             EarlyStoppingCallback(
-                early_stopping_patience=3,  # Stop jeśli brak poprawy przez 3 eval
-                early_stopping_threshold=0.0001,  # Minimalna poprawa wymagana
+                early_stopping_patience=3,
+                early_stopping_threshold=0.0001,
             ),
         ],
     )
@@ -473,8 +433,7 @@ def train(dry_run: bool = False):
     train_result = trainer.train()
     print("\n--- Trening zakończony ---\n")
     print(f"Najlepsza strata walidacyjna: {loss_monitor.best_valid_loss:.4f}")
-    
-    # Zapisanie finalnego modelu
+
     trainer.save_model(OUTPUT_DIR)
     print(f"Model zapisany w katalogu: {OUTPUT_DIR}")
 

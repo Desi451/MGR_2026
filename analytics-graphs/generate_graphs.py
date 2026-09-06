@@ -1,19 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Krzywe strat dla ablacji learning rate: 3 modele × 3 domeny × 3 wartości LR (§3 STATUS_SIATKA_LR.md).
-
-Pliki nie są wpisane na sztywno — skrypt czyta training_results każdego modelu i przypisuje raport
-do komórki po jego treści: domena ze ścieżki datasetu, LR z konfiguracji. W katalogach roboczych
-leżą jeszcze przebiegi ze starszych generacji sweepu (wd=0.08/0.10/0.15), które wpadłyby do siatki
-jako fałszywe komórki — odsiewa je filtr protokołu (§2), nie ręczna lista plików.
-
-Same krzywe pochodzą z `trainer_state.json`, nie z raportu .txt: raport przepróbkowuje przebieg
-do 10 punktów na pełnych dziesiątkach procent, przez co wartości walidacyjne trafiają na kroki,
-na których żadnej ewaluacji nie było.
-
-Wyjście: output/01_loss_curves/{model}/{domena}.png — panel na każdy LR.
-"""
-
 import json
 import os
 import re
@@ -22,28 +6,20 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-# ─── KONFIGURACJA ───────────────────────────────────────────────────────────
-
 TRAIN_BASE_DIR = "d:/MGR_2026/model_training"
 OUTPUT_DIR = "d:/MGR_2026/analytics-graphs/output"
 LOSS_CURVES_DIR = "01_loss_curves"
 
-# Etykieta modelu → katalog roboczy w model_training
 MODELS = {
     "Bielik": "bielik_new",
     "PLLuM": "pllum_new",
     "EuroLLM": "eurollm_new",
 }
 
-# Komplet domen bez opieki v1 (zastąpiona przez opieka_v2)
 DOMAINS = ["uokik", "rynek", "opieka_v2"]
 
-# Siatka LR z §3. EuroLLM ma dodatkowo dwa punkty 5e-5 poza siatką (§6.5) —
-# dopisanie tu "5e-5" włącza je do wykresów i tabeli.
 LEARNING_RATES = ["2e-5", "3e-5", "4e-5"]
 
-# Zamrożony protokół (§2). Raport niezgodny w którymkolwiek punkcie nie należy do siatki,
-# choćby leżał w aktywnym katalogu roboczym.
 PROTOCOL = {
     "lora_r": 32,
     "lora_alpha": 32,
@@ -74,10 +50,7 @@ plt.rcParams.update({
 })
 
 
-# ─── WCZYTYWANIE ────────────────────────────────────────────────────────────
-
 def parse_training_file(filepath):
-    """Wyciąga z raportu .txt to, co przypisuje przebieg do komórki siatki, i hiperparametry."""
     with open(filepath, "r", encoding="utf-8") as f:
         content = f.read()
 
@@ -97,13 +70,10 @@ def parse_training_file(filepath):
         m = re.search(pattern, content)
         result[name] = cast(m.group(1)) if m else None
 
-    # Domena — nazwy plików PLLuM nie zawierają domeny, ale ścieżka datasetu zawsze
     m = re.search(r"dataset_(.+?)_with_ctx\.jsonl", content)
     if m:
         result["domain"] = m.group(1)
 
-    # Katalog wyjściowy prowadzi do checkpointów; dla komórek odzyskanych z archiwum (§3.1)
-    # wskazuje starą nazwę katalogu, więc nie służy do przypisania komórki.
     m = re.search(r"Katalog wyjściowy:\s*(.+)", content)
     if m:
         result["output_dir"] = m.group(1).strip().replace("\\", "/")
@@ -113,7 +83,6 @@ def parse_training_file(filepath):
 
 
 def load_trainer_state(output_dir):
-    """Pełna historia przebiegu z `trainer_state.json` najdalszego checkpointu."""
     if not output_dir:
         return None
 
@@ -137,19 +106,16 @@ def load_trainer_state(output_dir):
 
 
 def lr_label(raw):
-    """'3e-05' z raportu → '3e-5' z siatki w §3."""
     return f"{float(raw) * 1e5:g}e-5" if raw else None
 
 
 def discover_trainings():
-    """Buduje siatkę (model, domena, LR) → przebieg treningowy pod protokołem z §2."""
     grid = {}
     warnings = []
 
     for model_label, model_dir in MODELS.items():
         pattern = os.path.join(TRAIN_BASE_DIR, model_dir, "training_results", "*.txt")
 
-        # Sortowanie po nazwie = chronologicznie, bo nazwa pliku kończy się datą i godziną
         for path in sorted(glob.glob(pattern)):
             training = parse_training_file(path)
             lr = lr_label(training["lr"])
@@ -178,27 +144,15 @@ def discover_trainings():
     return grid, warnings
 
 
-# ─── WYKRESY ────────────────────────────────────────────────────────────────
-
 def draw_loss_panel(ax, lr, curve):
-    """
-    Panel jednego treningu — oś X w krokach optymalizatora.
-
-    Kroki, nie procent postępu: domeny różnią się długością (117 / 300 / 618) i częstotliwością
-    ewaluacji (15 / 20 / 30), więc wspólna oś procentowa zacierała i długość przebiegu,
-    i rozdzielczość pomiaru.
-    """
     color = LR_COLORS.get(lr, "#333")
 
-    # Krzywa walidacyjna prowadzi wykres: to ona rozstrzyga o wyborze LR i to jej kształt
-    # opisuje przebieg. Trening idzie w tle — służy tylko do odczytania rozjazdu obu krzywych.
     ax.plot([s for s, _ in curve["train"]], [v for _, v in curve["train"]],
             "o--", color=color, linewidth=1.3, markersize=4, alpha=0.4,
             label="trening", zorder=2)
     ax.plot([s for s, _ in curve["eval"]], [v for _, v in curve["eval"]],
             "o-", color=color, linewidth=2.6, markersize=7, label="walidacja", zorder=3)
 
-    # Minimum walidacji — punkt, w którym `load_best_model_at_end` zatrzymuje wagi
     if curve["eval"]:
         best_step, best_value = min(curve["eval"], key=lambda point: point[1])
         ax.plot(best_step, best_value, "*", color=color, markersize=17,
@@ -214,10 +168,6 @@ def draw_loss_panel(ax, lr, curve):
 
 
 def make_panel_axes(fig, count):
-    """
-    Rozkłada panele w figurze. Trzy przebiegi idą w trójkąt — dwa u góry, trzeci wyśrodkowany
-    pod nimi. Siatka ma cztery kolumny, więc dolny panel zajmuje dwie środkowe.
-    """
     if count == 3:
         gs = fig.add_gridspec(2, 4)
         return [fig.add_subplot(gs[0, 0:2]), fig.add_subplot(gs[0, 2:4]),
@@ -228,7 +178,6 @@ def make_panel_axes(fig, count):
 
 
 def plot_loss_curves(grid):
-    """Jeden plik na parę model × domena, w nim panel na każdy LR — każdy z własną osią Y."""
     for model in MODELS:
         model_slug = re.sub(r"[^a-z0-9]+", "-", model.lower()).strip("-")
         target_dir = os.path.join(OUTPUT_DIR, LOSS_CURVES_DIR, model_slug)
@@ -238,7 +187,7 @@ def plot_loss_curves(grid):
             runs = [(lr, grid[(model, domain, lr)]) for lr in LEARNING_RATES
                     if (model, domain, lr) in grid]
             if not runs:
-                print(f"  ⚠ {model} / {domain}: brak przebiegów — wykres pominięty")
+                print(f"  {model} / {domain}: brak przebiegów — wykres pominięty")
                 continue
 
             figsize = (10.4, 7.6) if len(runs) == 3 else (5.2 * len(runs), 3.8)
@@ -249,12 +198,11 @@ def plot_loss_curves(grid):
             plt.tight_layout()
             plt.savefig(os.path.join(target_dir, f"{domain}.png"))
             plt.close()
-            print(f"  ✓ {LOSS_CURVES_DIR}/{model_slug}/{domain}.png "
+            print(f"  {LOSS_CURVES_DIR}/{model_slug}/{domain}.png "
                   f"[{', '.join(lr for lr, _ in runs)}]")
 
 
 def print_lr_grid_table(grid):
-    """Siatka ablacji: `best_metric` per LR, wiersz na komórkę."""
     width = 26 + 11 * len(LEARNING_RATES) + 12
     print("\n" + "=" * width)
     print("SIATKA ABLACJI LEARNING RATE — najniższa strata walidacyjna")
@@ -289,7 +237,7 @@ def print_lr_grid_table(grid):
 def main():
     grid, warnings = discover_trainings()
     for w in warnings:
-        print(f"  ⚠ {w}")
+        print(f"  {w}")
     if not grid:
         return
 

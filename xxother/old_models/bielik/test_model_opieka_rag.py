@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 from datetime import datetime
 import json
 import random
@@ -13,24 +12,18 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 from peft import PeftModel
 import faiss
 
-# --- KONFIGURACJA ---
-
 BASE_MODEL_NAME = "speakleash/Bielik-4.5B-v3"
 MODEL_PATH = "d:/MGR_2026/model_training/bielik/model_opieka_v1"
 
-# Dataset do testowania — BEZ KONTEKSTU (Czyste pytania testowe z jsonl)
 ORIGINAL_TEST_DATASET_PATH = "d:/MGR_2026/requirement_pipeline/datasets/jsonl/dataset_opieka.jsonl"
 
-# Zależności do RAG-a (w bazie wiedzy)
 FAISS_INDEX_PATH = "d:/MGR_2026/RAG/opieka/preprocessing_faiss_index.bin"
 DOC_CHUNKS_PATH = "d:/MGR_2026/RAG/opieka/preprocessing_doc_chunks.json"
 
-TOP_K_RETRIEVER = 2 # POBIERA I łączy 2 NAJLEPSZE ZNALEZIONE KONTEKSTY (bez rygorystycznych filtrów słownych!)
+TOP_K_RETRIEVER = 2
 
-# Liczba pytań do testowania
 NUM_QUESTIONS_TO_TEST = 100
 
-# System prompt zgodny z treningiem
 SYSTEM_MESSAGE = (
     "Jesteś asystentem administracyjnym specjalizującym się w obsłudze Aplikacji OPIEKA "
     "Urzędu Miasta Krakowa. Twoim zadaniem jest udzielanie precyzyjnych, rzeczowych odpowiedzi "
@@ -40,7 +33,6 @@ SYSTEM_MESSAGE = (
 TEST_OUTPUT_DIR = "d:/MGR_2026/model_training/bielik/test_results"
 SEED = 42
 
-# --- Klasa RAGRetriever (Uproszczona wersja bez inwazyjnego filtrowania do testów) ---
 class RAGRetriever:
     def __init__(self, index_path: str, chunks_path: str, device):
         print("Inicjalizacja RAGRetrievera dla ewaluacji...")
@@ -56,8 +48,7 @@ class RAGRetriever:
         faiss.normalize_L2(query_embedding)
         
         distances, indices = self.index.search(query_embedding, top_k)
-        
-        # Bierzemy i łączymy bezpośrednio najlepsze k wyniki wg miary kosinusowej!
+
         retrieved_contexts = []
         for i, idx in enumerate(indices[0]):
             if idx != -1 and idx < len(self.doc_chunks):
@@ -65,7 +56,6 @@ class RAGRetriever:
         
         return "\n---\n".join(retrieved_contexts)
 
-# --- Funkcje pomocnicze ---
 def load_jsonl(file_path: str) -> list:
     data = []
     with open(file_path, 'r', encoding='utf-8') as f:
@@ -82,7 +72,6 @@ def sample_questions(dataset: list, num_questions: int, seed: int = SEED) -> lis
     return random.sample(dataset, num_questions)
 
 def build_prompt_with_rag(question: str, context: str) -> str:
-    """Buduje prompt dokładając pobrany Kontekst RAG + Pytanie, zgodnie z oczekiwaniami modelu."""
     rag_user_message = f"Kontekst:\n{context}\n\nPytanie: {question}"
     return (
         f"<|im_start|>system\n{SYSTEM_MESSAGE}<|im_end|>\n"
@@ -130,19 +119,16 @@ def calculate_similarity(text1: str, text2: str, sim_model) -> float:
     return torch.nn.functional.cosine_similarity(emb1, emb2).item()
 
 
-# --- Główna funkcja ---
 def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"Używane urządzenie: {device}")
-    
-    # 0. Inicjalizacja komponentu RAG
+
     rag_retriever = RAGRetriever(
         index_path=FAISS_INDEX_PATH,
         chunks_path=DOC_CHUNKS_PATH,
         device=device
     )
 
-    # 1. Wczytaj model i tokenizer
     print(f"\nŁadowanie modelu bazowego: {BASE_MODEL_NAME}...")
     quant_config = BitsAndBytesConfig(
         load_in_4bit=True,
@@ -172,7 +158,6 @@ def main():
     print("\nŁadowanie modelu do oceny podobieństwa...")
     similarity_model = SentenceTransformer('intfloat/multilingual-e5-large', device=device)
 
-    # 3. Wczytanie zbioru *czystego*
     print(f"\nWczytywanie oryginalnego datasetu: {ORIGINAL_TEST_DATASET_PATH}")
     dataset = load_jsonl(ORIGINAL_TEST_DATASET_PATH)
     print(f"Łącznie próbek: {len(dataset)}")
@@ -187,15 +172,13 @@ def main():
 
     for i, sample in enumerate(tqdm(test_samples, desc="Testowanie pytań RAG"), 1):
         messages = sample.get("messages", [])
-        
-        # Wyciągamy czyste pytanie z user i złotą odpowiedź
+
         raw_question = next((m["content"] for m in messages if m["role"] == "user"), "").strip()
         expected_answer = next((m["content"] for m in messages if m["role"] == "assistant"), "").strip()
 
         if not raw_question or not expected_answer:
             continue
 
-        # RAG AKCJA: Pobierzemy kontekst na podstawie czystego pytania
         retrieved_context = rag_retriever.retrieve(raw_question)
         
         prompt = build_prompt_with_rag(raw_question, retrieved_context)

@@ -4,7 +4,6 @@ from pathlib import Path
 
 HUB_DIR = Path(os.path.expanduser("~/.cache/huggingface/hub"))
 
-# Modele faktycznie uzywane w projekcie (finetune.py, test_model_*_rag.py, rag_common.py)
 KEEP_MODELS = [
     "models--CYFRAGOVPL--Llama-PLLuM-8B-instruct",
     "models--speakleash--Bielik-11B-v3.0-Instruct",
