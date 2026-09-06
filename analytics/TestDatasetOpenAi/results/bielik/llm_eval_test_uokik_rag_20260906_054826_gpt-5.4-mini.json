@@ -1,0 +1,1826 @@
+{
+  "evaluation_metadata": {
+    "source_file": "D:\\MGR_2026\\model_training\\bielik_new\\test_results\\test_uokik_rag_20260906_054826.json",
+    "model_tested": "D:\\MGR_2026\\model_training\\bielik_new\\model_uokik_lr4e5",
+    "evaluation_date": "2026-09-06T14:07:53.305897",
+    "model_used_for_evaluation": "gpt-5.4-mini",
+    "judge_temperature": 0,
+    "judge_seed": 42
+  },
+  "statistics": {
+    "total_evaluated": 100,
+    "valid_evaluations": 100,
+    "failed_evaluations": 0,
+    "average_level": 4.1,
+    "factual_conflicts": {
+      "count": 7,
+      "percentage": 7.0
+    },
+    "useful_answers": {
+      "count": 78,
+      "percentage": 78.0
+    }
+  },
+  "evaluations": [
+    {
+      "question_id": 1,
+      "dataset_index": 12,
+      "question": "Jaki język programowania został użyty do zaimplementowania panelu administracyjnego?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator systemu, chcę mieć możliwość dodawania konfigurowalnych wersji językowych, aby umożliwić korzystanie z systemu przez użytkowników posługujących się różnymi językami.\nKryteria akceptacji:\n- Mając otwarty panel do zarządzania językami, Gdy wprowadzę nową wersję językową i zapiszę zmiany, Wtedy system doda tę wersję do dostępnych opcji językowych.\n- Mając listę wersji językowych, Gdy włączę lub wyłączę konkretna wersję językową, Wtedy system zaktualizuje dostępność języka w interfejsie użytkownika.\n- Mając skonfigurowane wersje językowe, Gdy przełączę język interfejsu na inny, Wtedy system natychmiast przetłumaczy wszystkie teksty interfejsu na wybrany język.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie zgadza się z oczekiwaną odpowiedzią i nie wprowadza żadnych informacji sprzecznych z kontekstem ani spoza niego. Jest też poprawna językowo i w pełni realizuje intencję pytania, odpowiadając, że wymagania nie precyzują użytego języka programowania."
+      }
+    },
+    {
+      "question_id": 2,
+      "dataset_index": 14,
+      "question": "Co jest warunkiem koniecznym do wyświetlenia poprawnego komunikatu o błędzie przy wprowadzaniu danych?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako zamawiający, chcę mieć pewność, że wszystkie pola formularza są poprawnie zwalidowane, aby uniknąć błędów podczas składania zamówienia.\nKryteria akceptacji:\n- Mając formularz zamówienia, Gdy wypełnię niewłaściwe dane w polu, Wtedy system wyświetli szczegółowy komunikat o błędzie wskazujący przyczynę błędu.\n- Mając formularz zamówienia, Gdy nie wypełnię obligatoryjnych pól, Wtedy system zablokuje możliwość przejścia do następnego kroku i poinformuje mnie o tym.\n- Mając formularz zamówienia, Gdy wprowadzę dane w niewłaściwym formacie, Wtedy system zaznaczy te pola na czerwono i wymusi ich poprawienie przed kontynuowaniem.",
+      "expected_answer": "Warunkiem koniecznym jest wprowadzenie niepoprawnych danych w formularzu do modyfikacji strony przed próbą zatwierdzenia zmian.",
+      "generated_answer": "Warunkiem koniecznym do wyświetlenia poprawnego komunikatu o błędzie jest wpisanie przez użytkownika niewłaściwych danych w jedno z pól formularza zamówienia.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9323,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z oczekiwaną treścią i poprawnie wskazuje warunek konieczny: wprowadzenie niewłaściwych danych w formularzu. Jest też językowo poprawna i realizuje intencję pytania, choć sformułowanie „jedno z pól formularza zamówienia” jest nieco bardziej szczegółowe niż odpowiedź wzorcowa."
+      }
+    },
+    {
+      "question_id": 3,
+      "dataset_index": 21,
+      "question": "W jaki sposób system weryfikuje dane podczas zatwierdzania formularza z treścią?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik formularza, chcę aby każdy formularz był zabezpieczony odpowiednim mechanizmem, aby zapobiegać nieautoryzowanemu dostępowi.\nKryteria akceptacji:\n- Mając formularz, Gdy go otworzę, Wtedy system wyświetli mechanizm zabezpieczający, taki jak Captcha.\n- Mając formularz z zastosowanym mechanizmem zabezpieczającym, Gdy wprowadzę dane i wyślę formularz, Wtedy system zweryfikuje poprawność mechanizmu przed przetworzeniem danych.\n- Mając formularz z błędnie rozwiązanym zabezpieczeniem, Gdy ponownie wyślę dane, Wtedy system wyświetli komunikat o błędzie oraz ponownie zażąda rozwiązania mechanizmu zabezpieczającego.",
+      "expected_answer": "System sprawdza poprawność danych w formularzu, a w przypadku wykrycia niepoprawnych danych wyświetla stosowny komunikat o błędzie dla obu wersji językowych.",
+      "generated_answer": "System weryfikuje poprawność mechanizmu zabezpieczającego przed przetworzeniem danych, co gwarantuje, że tylko autoryzowane osoby mogą skutecznie złożyć formularz.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9205,
+      "evaluation": {
+        "level": 3,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem, ale nie odpowiada w pełni na pytanie o weryfikację danych podczas zatwierdzania formularza. Zamiast tego skupia się na sprawdzeniu mechanizmu zabezpieczającego przed przetworzeniem danych, pomijając kluczowy element z oczekiwanej odpowiedzi: walidację danych i komunikat o błędzie dla obu wersji językowych."
+      }
+    },
+    {
+      "question_id": 4,
+      "dataset_index": 23,
+      "question": "Co się stanie, jeśli dane w formularzu są niepoprawne?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako zamawiający, chcę mieć pewność, że wszystkie pola formularza są poprawnie zwalidowane, aby uniknąć błędów podczas składania zamówienia.\nKryteria akceptacji:\n- Mając formularz zamówienia, Gdy wypełnię niewłaściwe dane w polu, Wtedy system wyświetli szczegółowy komunikat o błędzie wskazujący przyczynę błędu.\n- Mając formularz zamówienia, Gdy nie wypełnię obligatoryjnych pól, Wtedy system zablokuje możliwość przejścia do następnego kroku i poinformuje mnie o tym.\n- Mając formularz zamówienia, Gdy wprowadzę dane w niewłaściwym formacie, Wtedy system zaznaczy te pola na czerwono i wymusi ich poprawienie przed kontynuowaniem.",
+      "expected_answer": "System wyświetli komunikat o błędzie, informując administratora o konieczności poprawy błędnych danych w obu wersjach językowych.",
+      "generated_answer": "Jeśli dane w formularzu są niepoprawne, system wyświetli szczegółowy komunikat o błędzie, który wskaże dokładną przyczynę wystąpienia problemu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9167,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź przeczy oczekiwanej odpowiedzi z datasetu, która mówi o komunikacie dla administratora oraz o konieczności poprawy błędnych danych w obu wersjach językowych. Model podał inną treść: ogólny szczegółowy komunikat o błędzie dla formularza, bez wskazania administratora i wersji językowych, więc nie jest zgodny ze źródłem prawdy w tej gałęzi oceny."
+      }
+    },
+    {
+      "question_id": 5,
+      "dataset_index": 30,
+      "question": "Jakie konkretne informacje są przechowywane w historii wersji treści?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę, aby system automatycznie wersjonował wprowadzoną treść, aby mieć możliwość podejrzenia oraz przywrócenia wcześniejszej wersji.\nKryteria akceptacji:\n- Mając wprowadzoną treść, Gdy dokonam kolejnych modyfikacji i zapiszę zmiany, Wtedy system utworzy nową wersję treści oraz zachowa widoczność do wcześniejszych wersji.\n- Mając historię wersji, Gdy wybiorę wcześniejszą wersję treści i wybiorę opcję przywrócenia, Wtedy system przywróci wybraną wersję i zaktualizuje aktualną treść.\n- Mając dostępne wersje, Gdy otworzę szczegóły wersji, Wtedy system wyświetli daty oraz opisy zmian dla każdej wersji, aby umożliwić administratorowi ich ocenę.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "W historii wersji treści przechowywane są daty oraz opisy zmian, które pozwalają administratorowi na przeglądanie i porównywanie poszczególnych wersji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": false,
+      "similarity_score": 0.8179,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź przeczy oczekiwanej odpowiedzi, która mówi, że wymagania funkcjonalne nie precyzują tych informacji. Model twierdzi natomiast, że w historii wersji są przechowywane daty oraz opisy zmian, czyli podaje fakt niezgodny ze źródłem prawdy. Język jest poprawny, ale sprzeczność z kontekstem dyskwalifikuje odpowiedź."
+      }
+    },
+    {
+      "question_id": 6,
+      "dataset_index": 45,
+      "question": "Kto jest uprawniony do zarządzania repozytorium plików?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako uprawniony użytkownik, chcę zarządzać strukturą katalogów repozytorium, aby organizować pliki według potrzeb.\nKryteria akceptacji:\n- Mając dostęp do panelu zarządzania, Gdy wybiorę opcję tworzenia nowego katalogu, Wtedy system utworzy nowy katalog o wskazanej nazwie i wyświetli go na liście katalogów.\n- Mając istniejący katalog, Gdy wybiorę opcję usunięcia katalogu, Wtedy system usunie wskazany katalog i wszystkie znajdujące się w nim pliki, a użytkownik otrzyma potwierdzenie tej operacji.\n- Mając dostęp do katalogów, Gdy zmienię nazwę istniejącego katalogu, Wtedy system zaktualizuje nazwę i wyświetli zaktualizowany katalog na liście.",
+      "expected_answer": "Uprawnionym do zarządzania repozytorium plików jest administrator, który ma dostęp do modułu Budowania stron i podstron.",
+      "generated_answer": "Uprawnionym użytkownikiem do zarządzania repozytorium plików jest osoba posiadająca dostęp do panelu zarządzania, która może tworzyć, edytować i usuwać katalogi.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9491,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie przeczy kontekstowi, ale nie odpowiada na pytanie tak jak oczekiwana odpowiedź: zamiast wskazać administratora z modułem Budowania stron i podstron, podaje ogólną osobę z dostępem do panelu zarządzania. To istotne uzupełnienie spoza kontekstu zmienia sedno odpowiedzi, więc poziom spada do 2. Język jest poprawny."
+      }
+    },
+    {
+      "question_id": 7,
+      "dataset_index": 48,
+      "question": "Co jest warunkiem koniecznym do zaktualizowania wyświetlanego tekstu na stronie?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość formatowania wielkości tekstu na stronie, aby dostosować prezentację treści do potrzeb użytkowników.\nKryteria akceptacji:\n- Mając edytor treści otwarty, Gdy wybiorę opcję zmiany wielkości tekstu, Wtedy system powinien umożliwić mi wybór spośród różnych predefiniowanych rozmiarów tekstu.\n- Mając wybraną opcję powiększenia tekstu, Gdy zatwierdzę zmiany, Wtedy system powinien zaktualizować wyświetlany tekst na stronie zgodnie z wybraną wielkością.\n- Mając edytor treści, Gdy wprowadzę zmiany w rozmiarze tekstu, Wtedy system powinien automatycznie zapisać zmiany, aby były widoczne przy każdym odświeżeniu strony.",
+      "expected_answer": "Warunkiem koniecznym do zaktualizowania wyświetlanego tekstu jest zatwierdzenie przez administratora wybranej opcji powiększenia tekstu.",
+      "generated_answer": "Warunkiem koniecznym do zaktualizowania wyświetlanego tekstu na stronie jest zatwierdzenie przez administratora zmiany wielkości tekstu po jej wyborze.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9764,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje warunek konieczny: zatwierdzenie wybranej zmiany wielkości tekstu przez administratora. Zachowuje sens oczekiwanej odpowiedzi, nie wprowadza sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 8,
+      "dataset_index": 67,
+      "question": "Kto jest uprawniony do tworzenia podstron z tymi samymi nazwami?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako redaktor treści, chcę mieć możliwość tworzenia podstron z tymi samymi nazwami, aby uniknąć problemów z duplikatami.\nKryteria akceptacji:\n- Mając formularz tworzenia podstrony, Gdy wprowadzę tytuł już istniejącej podstrony, Wtedy system automatycznie przypisze unikalny adres URL do nowej podstrony.\n- Mając listę stworzonych podstron, Gdy spróbuję dodać nową podstronę z tą samą nazwą, Wtedy system wyświetli komunikat informujący o konieczności użycia innego adresu URL.\n- Mając podstrony o tych samych tytułach, Gdy przeglądam ich zawartość, Wtedy system pokaże mi odpowiednie adresy URL oraz statusy każdej z podstron.",
+      "expected_answer": "Redaktor treści jest uprawniony do tworzenia podstron, jednak system zabezpiecza go przed wprowadzeniem duplikatów poprzez automatyczne przypisanie unikalnych adresów URL.",
+      "generated_answer": "Uprawnionym do tworzenia podstron z tymi samymi nazwami jest redaktor treści, który korzysta z formularza tworzenia podstrony.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9375,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że uprawniony jest redaktor treści. Brakuje jednak kluczowej informacji z oczekiwanej odpowiedzi o zabezpieczeniu przed duplikatami poprzez automatyczne przypisanie unikalnych adresów URL, więc nie jest to poziom 5. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 9,
+      "dataset_index": 82,
+      "question": "Jak system reaguje, gdy administrator wybierze obszar struktury portalu do edycji?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator treści, chcę mieć możliwość zarządzania treścią w podziale na wcześniej zdefiniowane obszary struktury portalu, aby ułatwić użytkownikom nawigację i znajdowanie potrzebnych informacji.\nKryteria akceptacji:\n- Mając otwarty panel zarządzania treścią, Gdy wybiorę obszar struktury portalu do edycji, Wtedy system wyświetli formularz umożliwiający dodawanie, edytowanie lub usuwanie treści w tym obszarze.\n- Mając istniejącą treść w zdefiniowanym obszarze, Gdy wprowadzę zmiany w treści i zapiszę zmiany, Wtedy system zaktualizuje wyświetlaną treść w obszarze na portalu.\n- Mając różne obszary struktury portalu, Gdy przejdę do widoku podziału treści, Wtedy system wyświetli listę obszarów z informacją o liczbie dodanych wpisów w każdym z nich.",
+      "expected_answer": "System wyświetli formularz, który umożliwia dodawanie, edytowanie lub usuwanie treści w tym obszarze.",
+      "generated_answer": "Gdy administrator ma otwarty panel zarządzania treścią i wybierze obszar struktury portalu do edycji, system wyświetli formularz umożliwiający dodawanie, edytowanie lub usuwanie treści w tym obszarze.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9499,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź w pełni zgadza się z kontekstem i z oczekiwaną treścią: system po wyborze obszaru wyświetla formularz do dodawania, edytowania lub usuwania treści. Nie ma sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 10,
+      "dataset_index": 83,
+      "question": "Co jest warunkiem koniecznym do zaktualizowania treści w obszarze portalu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator treści, chcę mieć możliwość zarządzania treścią w podziale na wcześniej zdefiniowane obszary struktury portalu, aby ułatwić użytkownikom nawigację i znajdowanie potrzebnych informacji.\nKryteria akceptacji:\n- Mając otwarty panel zarządzania treścią, Gdy wybiorę obszar struktury portalu do edycji, Wtedy system wyświetli formularz umożliwiający dodawanie, edytowanie lub usuwanie treści w tym obszarze.\n- Mając istniejącą treść w zdefiniowanym obszarze, Gdy wprowadzę zmiany w treści i zapiszę zmiany, Wtedy system zaktualizuje wyświetlaną treść w obszarze na portalu.\n- Mając różne obszary struktury portalu, Gdy przejdę do widoku podziału treści, Wtedy system wyświetli listę obszarów z informacją o liczbie dodanych wpisów w każdym z nich.",
+      "expected_answer": "Wprowadzenie zmian w treści oraz zapisanie tych zmian w formularzu, co powoduje aktualizację wyświetlanej treści na portalu.",
+      "generated_answer": "Warunkiem koniecznym do zaktualizowania treści w obszarze portalu jest posiadanie istniejącej treści w danym obszarze oraz dokonanie zmian przez administratora przed ich zapisaniem.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9207,
+      "evaluation": {
+        "level": 3,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafia w sedno: wskazuje, że potrzebne są zmiany w istniejącej treści oraz ich zapis, co prowadzi do aktualizacji treści na portalu. Dodaje jednak warunek posiadania istniejącej treści jako element konieczny, którego nie ma wprost w kontekście jako warunku koniecznego, więc nie jest to odpowiedź idealnie pełna. Język jest poprawny i zrozumiały."
+      }
+    },
+    {
+      "question_id": 11,
+      "dataset_index": 86,
+      "question": "Kto jest uprawniony do zarządzania treścią w obszarach struktury portalu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator treści, chcę mieć możliwość zarządzania treścią w podziale na wcześniej zdefiniowane obszary struktury portalu, aby ułatwić użytkownikom nawigację i znajdowanie potrzebnych informacji.\nKryteria akceptacji:\n- Mając otwarty panel zarządzania treścią, Gdy wybiorę obszar struktury portalu do edycji, Wtedy system wyświetli formularz umożliwiający dodawanie, edytowanie lub usuwanie treści w tym obszarze.\n- Mając istniejącą treść w zdefiniowanym obszarze, Gdy wprowadzę zmiany w treści i zapiszę zmiany, Wtedy system zaktualizuje wyświetlaną treść w obszarze na portalu.\n- Mając różne obszary struktury portalu, Gdy przejdę do widoku podziału treści, Wtedy system wyświetli listę obszarów z informacją o liczbie dodanych wpisów w każdym z nich.",
+      "expected_answer": "Uprawnienie do zarządzania treścią w obszarach struktury portalu posiada administrator treści.",
+      "generated_answer": "Uprawnionym do zarządzania treścią w obszarach struktury portalu jest administrator treści, który ma dostęp do panelu zarządzania.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.986,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że uprawniony jest administrator treści. Dodatkowe sformułowanie o dostępie do panelu zarządzania jest niesprzeczne z kontekstem, ale nie wynika wprost z oczekiwanej odpowiedzi; język jest poprawny."
+      }
+    },
+    {
+      "question_id": 12,
+      "dataset_index": 125,
+      "question": "Jakie systemy baz danych są używane w aplikacji?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako Wykonawca, chcę dostosowywać system do nowszych wersji silnika bazy danych, aby zapewnić zgodność z infrastrukturą techniczną Zamawiającego.\nKryteria akceptacji:\n- Mając aktualną wersję silnika bazy danych, Gdy Zamawiający złoży żądanie o aktualizację, Wtedy system zostanie dostosowany do nowszej wersji silnika bazy danych i potwierdzenie zostanie wysłane do Zamawiającego.\n- Mając wcześniejszą wersję silnika bazy danych, Gdy nastąpi weryfikacja kompatybilności z nowym systemem, Wtedy system zaktualizuje się do nowszej wersji w przypadku wykrycia niekompatybilności.\n- Mając wymagania dotyczące infrastruktury, Gdy nastąpi dostosowanie do nowszej wersji silnika, Wtedy Wykonawca przedstawi Zamawiającemu raport o zakończeniu procesu aktualizacji.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej treści dla RAG HIT = FAŁSZ: poprawnie odmawia podania informacji, których dostarczony fragment nie precyzuje. Nie ma sprzeczności z oczekiwaną odpowiedzią, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 13,
+      "dataset_index": 127,
+      "question": "Co jest warunkiem koniecznym do przeniesienia kategorii do innego poziomu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość zarządzania hierarchią kategorii, aby dostosować organizację treści w portalu.\nKryteria akceptacji:\n- Mając istniejące kategorie, Gdy dodam nową kategorię na określonym poziomie zagłębienia, Wtedy system uwzględni to w strukturze i wyświetli nową hierarchię.\n- Mając kategorię umieszczoną w konkretnym poziomie, Gdy przeniosę tę kategorię do innego poziomu, Wtedy system zaktualizuje jej położenie w hierarchii.\n- Mając kategorię z maksymalną głębokością, Gdy spróbuję dodać kolejny poziom, Wtedy system pozwoli na dodanie nowego poziomu, nie ograniczając liczby poziomów.",
+      "expected_answer": "Warunkiem koniecznym do przeniesienia kategorii do innego poziomu jest posiadanie tej kategorii umieszczonej na konkretnym poziomie w hierarchii.",
+      "generated_answer": "Warunkiem koniecznym do przeniesienia kategorii jest posiadanie tej kategorii umieszczonej w konkretnym poziomie hierarchii przed dokonaniem zmiany.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9799,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i wiernie oddaje warunek konieczny: kategoria musi być umieszczona na konkretnym poziomie hierarchii przed przeniesieniem. Nie ma sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 14,
+      "dataset_index": 129,
+      "question": "Jaki jest oczekiwany rezultat, gdy spróbuję dodać nowy poziom do kategorii z maksymalną głębokością?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość zarządzania hierarchią kategorii, aby dostosować organizację treści w portalu.\nKryteria akceptacji:\n- Mając istniejące kategorie, Gdy dodam nową kategorię na określonym poziomie zagłębienia, Wtedy system uwzględni to w strukturze i wyświetli nową hierarchię.\n- Mając kategorię umieszczoną w konkretnym poziomie, Gdy przeniosę tę kategorię do innego poziomu, Wtedy system zaktualizuje jej położenie w hierarchii.\n- Mając kategorię z maksymalną głębokością, Gdy spróbuję dodać kolejny poziom, Wtedy system pozwoli na dodanie nowego poziomu, nie ograniczając liczby poziomów.",
+      "expected_answer": "Oczekiwanym rezultatem jest to, że system pozwoli na dodanie nowego poziomu, nie wprowadzając ograniczeń co do liczby poziomów w hierarchii.",
+      "generated_answer": "System pozwoli na dodanie nowego poziomu bez ograniczenia liczby poziomów, co umożliwi rozbudowę hierarchii.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9798,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i trafnie odpowiada na pytanie o rezultat dodania nowego poziomu przy maksymalnej głębokości. Zawiera kluczową informację, że system pozwoli na dodanie nowego poziomu bez ograniczania liczby poziomów, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 15,
+      "dataset_index": 130,
+      "question": "Kto jest uprawniony do zarządzania hierarchią kategorii?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość zarządzania hierarchią kategorii, aby dostosować organizację treści w portalu.\nKryteria akceptacji:\n- Mając istniejące kategorie, Gdy dodam nową kategorię na określonym poziomie zagłębienia, Wtedy system uwzględni to w strukturze i wyświetli nową hierarchię.\n- Mając kategorię umieszczoną w konkretnym poziomie, Gdy przeniosę tę kategorię do innego poziomu, Wtedy system zaktualizuje jej położenie w hierarchii.\n- Mając kategorię z maksymalną głębokością, Gdy spróbuję dodać kolejny poziom, Wtedy system pozwoli na dodanie nowego poziomu, nie ograniczając liczby poziomów.",
+      "expected_answer": "Uprawnionym do zarządzania hierarchią kategorii jest administrator systemu, który ma odpowiednie uprawnienia do dodawania i przenoszenia kategorii.",
+      "generated_answer": "Uprawnionym do zarządzania hierarchią kategorii jest administrator, który ma dostęp do narzędzi umożliwiających edycję struktury kategorii w portalu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9655,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje administratora jako osobę uprawnioną do zarządzania hierarchią kategorii. Jest jednak nieco mniej precyzyjna niż oczekiwana odpowiedź, bo nie wspomina wprost o „administratorze systemu” ani o dodawaniu i przenoszeniu kategorii, ale sens merytoryczny pozostaje zachowany."
+      }
+    },
+    {
+      "question_id": 16,
+      "dataset_index": 131,
+      "question": "Jakim językiem programowania został zbudowany rozwój systemu hierarchii kategorii?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość zarządzania hierarchią kategorii, aby dostosować organizację treści w portalu.\nKryteria akceptacji:\n- Mając istniejące kategorie, Gdy dodam nową kategorię na określonym poziomie zagłębienia, Wtedy system uwzględni to w strukturze i wyświetli nową hierarchię.\n- Mając kategorię umieszczoną w konkretnym poziomie, Gdy przeniosę tę kategorię do innego poziomu, Wtedy system zaktualizuje jej położenie w hierarchii.\n- Mając kategorię z maksymalną głębokością, Gdy spróbuję dodać kolejny poziom, Wtedy system pozwoli na dodanie nowego poziomu, nie ograniczając liczby poziomów.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i z oczekiwaną odpowiedzią: wymagania funkcjonalne nie precyzują języka programowania. Nie ma sprzeczności ani uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 17,
+      "dataset_index": 138,
+      "question": "Jak system reaguje, gdy administrator doda nową wersję językową i zapisze zmiany?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator systemu, chcę mieć możliwość dodawania konfigurowalnych wersji językowych, aby umożliwić korzystanie z systemu przez użytkowników posługujących się różnymi językami.\nKryteria akceptacji:\n- Mając otwarty panel do zarządzania językami, Gdy wprowadzę nową wersję językową i zapiszę zmiany, Wtedy system doda tę wersję do dostępnych opcji językowych.\n- Mając listę wersji językowych, Gdy włączę lub wyłączę konkretna wersję językową, Wtedy system zaktualizuje dostępność języka w interfejsie użytkownika.\n- Mając skonfigurowane wersje językowe, Gdy przełączę język interfejsu na inny, Wtedy system natychmiast przetłumaczy wszystkie teksty interfejsu na wybrany język.",
+      "expected_answer": "System doda nową wersję językową do dostępnych opcji językowych, co umożliwi użytkownikom korzystanie z tego języka w interfejsie.",
+      "generated_answer": "Gdy administrator wprowadzi nową wersję językową w panelu do zarządzania językami i zapisze zmiany, system doda tę wersję do dostępnych opcji językowych, co pozwoli innym użytkownikom na jej wybór.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9488,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie opisuje, że po zapisaniu nowej wersji językowej system doda ją do dostępnych opcji językowych. Zachowuje też intencję pytania użytkownika i nie zawiera sprzeczności ani istotnych braków; język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 18,
+      "dataset_index": 146,
+      "question": "Kto jest uprawniony do usunięcia wpisu ze słownika?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator systemu, chcę mieć możliwość zarządzania słownikami dla wersji językowych, aby utrzymać poprawność treści w różnych językach.\nKryteria akceptacji:\n- Mając otwarty panel do zarządzania słownikami, Gdy dodam nowy wpis do słownika, Wtedy system zaktualizuje zawartość słownika i umożliwi jego późniejsze wykorzystanie.\n- Mając istniejący słownik, Gdy dokonam edycji jakiegoś wpisu, Wtedy system zapisze zmiany i zaktualizuje wszystkie tłumaczenia w interfejsie użytkownika.\n- Mając dostęp do zarządzania słownikami, Gdy usunę wpis, Wtedy system zaktualizuje słownik, aby nie zawierał usuniętych elementów.",
+      "expected_answer": "Uprawniony do usunięcia wpisu ze słownika jest administrator systemu, który ma dostęp do zarządzania słownikami.",
+      "generated_answer": "Uprawnienie do usunięcia wpisu posiada administrator systemu, który ma dostęp do zarządzania słownikami.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9919,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i odpowiada na pytanie o uprawnionego do usunięcia wpisu ze słownika. Zawiera kluczową informację: administrator systemu z dostępem do zarządzania słownikami. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 19,
+      "dataset_index": 150,
+      "question": "Co jest warunkiem koniecznym do aktualizacji istniejących sekcji w Biuletynie Informacji Publicznej?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator systemu BIP, chcę mieć możliwość zarządzania strukturą Biuletynu Informacji Publicznej, aby spełniać wymogi prawne oraz zapewnić dostępność informacji.\nKryteria akceptacji:\n- Mając otwarty moduł BIP, Gdy dodam nową sekcję do Biuletynu Informacji Publicznej, Wtedy system uwzględni tę sekcję w widoku publicznym.\n- Mając strukturę BIP, Gdy wprowadzę zmiany do istniejących sekcji, Wtedy system zaktualizuje wyświetlaną zawartość w Biuletynie Informacji Publicznej.\n- Mając rozpoczętą edycję sekcji BIP, Gdy zakończę edycję i zapiszę zmiany, Wtedy system zatwierdzi wprowadzone zmiany i poprawi widoczność sekcji w BIP.",
+      "expected_answer": "Warunkiem koniecznym do aktualizacji istniejących sekcji jest wprowadzenie zmian przez administratora w strukturze Biuletynu Informacji Publicznej.",
+      "generated_answer": "Warunkiem koniecznym do aktualizacji istniejących sekcji jest posiadanie przez administratora struktury BIP oraz dokonanie zmian w tej strukturze przed ich implementacją.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9615,
+      "evaluation": {
+        "level": 3,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem co do sedna: aktualizacja istniejących sekcji wymaga wprowadzenia zmian w strukturze BIP przez administratora. Zawiera jednak zbędne doprecyzowanie („posiadanie struktury BIP” oraz „przed ich implementacją”), którego nie ma w kontekście, ale nie zmienia ono zasadniczego sensu; język jest poprawny."
+      }
+    },
+    {
+      "question_id": 20,
+      "dataset_index": 184,
+      "question": "Jaki jest oczekiwany rezultat, gdy użytkownik otworzy sekcję kontaktową?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako redaktor BIP, chcę udostępniać dane kontaktowe osób redagujących stronę BIP, aby użytkownicy mogli się z nimi skontaktować.\nKryteria akceptacji:\n- Mając moduł administracyjny, Gdy wprowadzę dane osoby redagującej, Wtedy system zobrazować imię, nazwisko, numer telefonu, telefaks oraz adres poczty elektronicznej.\n- Mając stronę BIP, Gdy użytkownik otworzy sekcję kontaktową, Wtedy system wyświetli dane jednej z osób redagujących stronę BIP.\n- Mając dane kontaktowe, Gdy osoba redagująca zmieni swoje dane, Wtedy system automatycznie zaktualizuje informacje na stronie.",
+      "expected_answer": "Oczekiwanym rezultatem jest, że system wyświetli dane jednej z osób redagujących stronę BIP, umożliwiając kontakt z nią.",
+      "generated_answer": "Gdy użytkownik otworzy sekcję kontaktową, system wyświetli dane jednej z osób redagujących stronę BIP, takie jak imię, nazwisko, numer telefonu, telefaks oraz adres poczty elektronicznej.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.96,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie realizuje intencję pytania: wskazuje, że po otwarciu sekcji kontaktowej system wyświetli dane jednej z osób redagujących stronę BIP. Dodatkowe wyszczególnienie danych kontaktowych jest zgodne z kontekstem i nie wprowadza sprzeczności; język jest poprawny."
+      }
+    },
+    {
+      "question_id": 21,
+      "dataset_index": 185,
+      "question": "Co się stanie, jeśli osoba redagująca nie wprowadzi danych kontaktowych w module administracyjnym?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako redaktor BIP, chcę udostępniać dane kontaktowe osób redagujących stronę BIP, aby użytkownicy mogli się z nimi skontaktować.\nKryteria akceptacji:\n- Mając moduł administracyjny, Gdy wprowadzę dane osoby redagującej, Wtedy system zobrazować imię, nazwisko, numer telefonu, telefaks oraz adres poczty elektronicznej.\n- Mając stronę BIP, Gdy użytkownik otworzy sekcję kontaktową, Wtedy system wyświetli dane jednej z osób redagujących stronę BIP.\n- Mając dane kontaktowe, Gdy osoba redagująca zmieni swoje dane, Wtedy system automatycznie zaktualizuje informacje na stronie.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Jeśli osoba redagująca nie wprowadzi danych kontaktowych w module administracyjnym, system nie będzie mógł ich zobrazować ani aktualizować tych informacji na stronie BIP.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": false,
+      "similarity_score": 0.8374,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie jest sprzeczna z kontekstem, ale dopowiada wniosek, którego w nim nie ma: że brak danych kontaktowych uniemożliwi ich zobrazowanie i aktualizację. Kontekst jedynie mówi, że wymagania nie precyzują tych informacji, więc poprawna odpowiedź powinna raczej wskazać brak doprecyzowania; język jest poprawny."
+      }
+    },
+    {
+      "question_id": 22,
+      "dataset_index": 222,
+      "question": "Co jest warunkiem koniecznym do wyświetlenia aktualnego stanu koszyka?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość dodawania produktów do koszyka, aby móc łatwo zarządzać moimi zamówieniami.\nKryteria akceptacji:\n- Mając ekran produktu, Gdy kliknę przycisk 'Dodaj do koszyka', Wtedy system doda wybrany produkt do koszyka i wyświetli aktualny stan koszyka.\n- Mając koszyk, Gdy dodam kilka produktów, Wtedy system wyświetli wszystkie dodane produkty z ich ilościami oraz łączną wartość zamówienia.\n- Mając koszyk z produktami, Gdy wprowadzę liczbę w polu tekstowym i kliknę przycisk 'plus' lub 'minus', Wtedy system zaktualizuje ilość wybranego produktu w koszyku.",
+      "expected_answer": "Warunkiem koniecznym jest dodanie przynajmniej jednego produktu do koszyka, co aktywuje wyświetlenie stanu koszyka z informacjami o produktach i ich ilościach.",
+      "generated_answer": "Warunkiem koniecznym do wyświetlenia aktualnego stanu koszyka jest posiadanie otwartego ekranu produktu oraz kliknięcie przycisku 'Dodaj do koszyka'.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9618,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź przeczy kontekstowi, ponieważ wskazuje jako warunek konieczny otwarty ekran produktu i kliknięcie „Dodaj do koszyka”, podczas gdy kontekst mówi jedynie o dodaniu produktu do koszyka i wyświetleniu aktualnego stanu koszyka. To przypadek sprzeczności z źródłem prawdy, więc ocena musi wynosić 1. Językowo odpowiedź jest poprawna, ale nie rekompensuje błędu merytorycznego."
+      }
+    },
+    {
+      "question_id": 23,
+      "dataset_index": 230,
+      "question": "Co jest warunkiem koniecznym do wyświetlenia komunikatu o brakujących danych?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako zamawiający, chcę mieć możliwość wypełnienia formularza zamówienia, aby złożyć zamówienie na publikacje.\nKryteria akceptacji:\n- Mając formularz zamówienia, Gdy wypełnię wszystkie wymagane pola, Wtedy system umożliwi przejście do ekranu podsumowania zamówienia.\n- Mając formularz zamówienia, Gdy nie wypełnię wszystkich wymaganych pól, Wtedy system wyświetli komunikat o błędzie wskazujący, które pola są niewypełnione.\n- Mając formularz zamówienia, Gdy wypełnię pola z niewłaściwymi danymi, Wtedy system zakończy proces i wyświetli komunikat o niepoprawnych danych.",
+      "expected_answer": "Warunkiem koniecznym do wyświetlenia komunikatu o brakujących danych jest wprowadzenie niewystarczających informacji przez użytkownika w formularzu zamówienia przed złożeniem zamówienia.",
+      "generated_answer": "Warunkiem koniecznym do wyświetlenia komunikatu o brakujących danych jest sytuacja, gdy zamawiający nie wypełni wszystkich wymaganych pól w formularzu zamówienia.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.977,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z oczekiwaną treścią i poprawnie wskazuje warunek konieczny: niewypełnienie wszystkich wymaganych pól w formularzu zamówienia. Nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 24,
+      "dataset_index": 248,
+      "question": "Jakie techniki szyfrowania danych osobowych zostały użyte w systemie?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę, aby hasła użytkowników były przechowywane w systemie w postaci zaszyfrowanej, aby zapewnić bezpieczeństwo danych logowania.\nKryteria akceptacji:\n- Mając ustawienia bezpieczeństwa, Gdy dodam nowego użytkownika, Wtedy system zaszyfruje hasło użytkownika przy użyciu akceptowalnych algorytmów i zastosuje unikalną sól.\n- Mając istniejące konto użytkownika, Gdy dokonam zmiany hasła, Wtedy system przetworzy nowe hasło i zaszyfruje je w sposób opisany w wymaganiach.\n- Mając dostęp do bazy danych, Gdy sprawdzę rekordy użytkowników, Wtedy hasła będą miały postać zaszyfrowaną i nie będą widoczne w postaci tekstu jawnego.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej odpowiedzi z datasetu i nie wprowadza żadnych dodatkowych informacji. Jest zgodna z autorytetem dla RAG HIT = FAŁSZ, czyli z oczekiwaną odpowiedzią, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 25,
+      "dataset_index": 278,
+      "question": "Jak system reaguje, gdy administrator wybiera opcję edycji komunikatu zamówienia?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę móc edytować treść wyświetlanego komunikatu po złożeniu zamówienia, aby dostosować go do potrzeb użytkowników.\nKryteria akceptacji:\n- Mając dostęp do panelu administracyjnego, Gdy wybiorę opcję edycji komunikatu zamówienia, Wtedy system pozwoli mi na modyfikację treści komunikatu oraz zapis tej zmiany.\n- Mając zmienioną treść komunikatu, Gdy użytkownik złoży zamówienie, Wtedy system wyświetli zaktualizowany komunikat zgodnie z przeprowadzoną edycją.\n- Mając możliwość edytowania komunikatu, Gdy wprowadzę niepoprawny format tekstu, Wtedy system wyświetli stosowny komunikat o błędzie, uniemożliwiając zapis treści.",
+      "expected_answer": "System umożliwia administratorowi modyfikację treści komunikatu oraz zapis zmian w panelu administracyjnym, co pozwala na dostosowanie wyświetlanej informacji do potrzeb użytkowników.",
+      "generated_answer": "Gdy administrator ma dostęp do panelu administracyjnego i wybierze opcję edycji komunikatu zamówienia, system umożliwi mu modyfikację treści komunikatu oraz jego zapis.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.953,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie realizuje intencję pytania: opisuje, że po wyborze opcji edycji system umożliwia modyfikację treści komunikatu oraz jego zapis. Nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 26,
+      "dataset_index": 283,
+      "question": "Jakie technologie backendowe są używane w systemie?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako wykonawca, chcę przywrócić infrastrukturę techniczną do prawidłowego działania, aby zminimalizować przestoje w działaniu systemu.\nKryteria akceptacji:\n- Mając zgłoszenie o awarii infrastruktury, Gdy przystąpię do działań naprawczych, Wtedy system zostanie przywrócony do prawidłowego działania w czasie nieprzekraczającym ustalonego SLA.\n- Mając dostęp do lokalizacji awarii, Gdy wykonam niezbędne czynności naprawcze, Wtedy infrastruktura techniczna będzie zweryfikowana pod kątem jej pełnej sprawności.\n- Mając dokumentacja awarii, Gdy zakończę proces przywracania, Wtedy sporządzę raport z podjętych działań oraz ich efektywności.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie zgadza się z oczekiwaną odpowiedzią dla RAG HIT = FAŁSZ i poprawnie odmawia podania technologii backendowych, których nie ma w autorytatywnym źródle. Nie zawiera sprzeczności ani dodatkowych informacji, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 27,
+      "dataset_index": 302,
+      "question": "Jaki język programowania jest użyty do implementacji systemu edycji produktów?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator modułu, chcę mieć możliwość edytowania istniejących produktów, aby aktualizować informacje o ofercie.\nKryteria akceptacji:\n- Mając formularz edycji produktu, Gdy zmienię tytuł oraz obrazek produktu i potwierdzę zmiany, Wtedy system zaktualizuje informacje o produkcie w bazie danych.\n- Mając formularz edycji produktu, Gdy wprowadzę nieprawidłowy rok wydania, Wtedy system wyświetli komunikat o błędzie informujący o błędnym formacie roku.\n- Mając formularz edycji produktu, Gdy wprowadzę liczbę mniejszą niż zero dla stanu magazynowego, Wtedy system zablokuje możliwość zapisania produktu.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź jest w pełni zgodna z oczekiwaną odpowiedzią i nie wprowadza żadnych informacji sprzecznych z kontekstem. Kontekst nie podaje języka implementacji, więc poprawna odmowa/komunikat o braku precyzji jest właściwy; językowo odpowiedź jest poprawna."
+      }
+    },
+    {
+      "question_id": 28,
+      "dataset_index": 306,
+      "question": "W jaki sposób system weryfikuje informację o usunięciu produktu w powiązanych procesach?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator modułu, chcę mieć możliwość usuwania produktów, aby zarządzać ofertą.\nKryteria akceptacji:\n- Mając listę produktów, Gdy wybiorę produkt do usunięcia i potwierdzę akcję, Wtedy system usunie produkt z bazy danych oraz wyświetli potwierdzenie o pomyślnym usunięciu.\n- Mając listę produktów, Gdy wybiorę produkt, który jest aktualnie zamówiony, Wtedy system zablokuje możliwość jego usunięcia i wyświetli komunikat informujący o tym.\n- Mając komunikat o usunięciu produktu, Gdy produkt został usunięty, Wtedy system przekaże informację o usunięciu do wszystkich powiązanych procesów.",
+      "expected_answer": "System weryfikuje informację o usunięciu produktu poprzez przekazanie komunikatu do wszystkich powiązanych procesów, w momencie gdy produkt został usunięty z bazy danych.",
+      "generated_answer": "System po usunięciu produktu generuje komunikat o usunięciu, a następnie przekazuje tę informację do wszystkich procesów, które są powiązane z danym produktem, co umożliwia ich synchronizację ze stanem bazy danych.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9768,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafia w sedno pytania: opisuje przekazanie informacji o usunięciu produktu do powiązanych procesów po jego usunięciu. Zawiera jednak dodatkowe sformułowanie o „generowaniu komunikatu” i synchronizacji ze stanem bazy danych, którego kontekst wprost nie wymaga, ale nie przeczy on źródłu."
+      }
+    },
+    {
+      "question_id": 29,
+      "dataset_index": 322,
+      "question": "Co jest warunkiem koniecznym do aktualizacji limitu maksymalnej liczby publikacji dla nowych zamówień?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator modułu, chcę ustawiać maksymalną liczbę publikacji, które mogą być dodane do koszyka, aby ograniczać zakupy.\nKryteria akceptacji:\n- Mając formularz dodawania lub edycji produktu, Gdy wprowadzę maksymalną liczbę publikacji dla danego produktu, Wtedy system zapisze tę wartość i uwzględni ją w dostępie do koszyka.\n- Mając produkt w koszyku, Gdy liczba jego sztuk przekroczy ustaloną maksymalną liczbę, Wtedy system wyświetli komunikat informujący o przekroczeniu limitu.\n- Mając produkt związaną z zamówieniem, Gdy zmienię maksymalną liczbę publikacji, Wtedy system aktualizuje limit tylko dla nowych zamówień.",
+      "expected_answer": "Aby system mógł zaktualizować limit maksymalnej liczby publikacji dla nowych zamówień, administrator musi zmienić tę wartość dla produktu związane z zamówieniem.",
+      "generated_answer": "Warunkiem koniecznym do aktualizacji limitu jest dokonanie przez administratora zmiany maksymalnej liczby publikacji dla produktu związanego z zamówieniem.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9788,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje warunek konieczny: administrator musi zmienić maksymalną liczbę publikacji dla produktu związanego z zamówieniem. Nie ma sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 30,
+      "dataset_index": 343,
+      "question": "Jak system reaguje, gdy wybiorę opcję złożenia zamówienia w trybie przyśpieszonym?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator modułu, chcę mieć możliwość złożenia zamówienia w trybie przyśpieszonym, aby przyspieszyć proces zamówień wewnętrznych.\nKryteria akceptacji:\n- Mając otwarty moduł zamówień, Gdy wybiorę opcję złożenia zamówienia w trybie przyśpieszonym, Wtedy system pozwoli mi na złożenie zamówienia bez podawania adresu.\n- Mając formularz do składania zamówień, Gdy wypełnię wszystkie wymagane informacje i zatwierdzę zamówienie, Wtedy system zarejestruje zamówienie i wyświetli komunikat potwierdzający jego złożenie.\n- Mając złożone zamówienie, Gdy sprawdzę status zamówienia w systemie, Wtedy system wyświetli szczegóły dotyczące tego zamówienia.",
+      "expected_answer": "Gdy administrator modułu wybierze opcję złożenia zamówienia w trybie przyśpieszonym, system pozwoli na złożenie zamówienia bez konieczności podawania adresu.",
+      "generated_answer": "Gdy administrator ma otwarty moduł zamówień i wybiera opcję złożenia zamówienia w trybie przyśpieszonym, system umożliwi mu złożenie zamówienia bez konieczności wprowadzenia adresu dostawy.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9871,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i realizuje intencję pytania: wskazuje, że w trybie przyśpieszonym system pozwala złożyć zamówienie bez podawania adresu. Różnica „adres dostawy” zamiast „adres” jest dopuszczalną parafrazą, bez sprzeczności z kontekstem; język jest poprawny."
+      }
+    },
+    {
+      "question_id": 31,
+      "dataset_index": 389,
+      "question": "Jakie technologie są używane do implementacji modułu statystyk?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako analityk, chcę mieć dostęp do modułu statystyk, aby uzyskiwać informacje o ruchu na portalu.\nKryteria akceptacji:\n- Mając otwarty moduł statystyk, Gdy wybiorę interesujący mnie obszar oraz wersję językową, Wtedy system wyświetli zestawienie dotyczące wybranego obszaru i wersji językowej.\n- Mając dostęp do interfejsu modułu, Gdy zaktualizuję dane, Wtedy system przedstawi najnowsze statystyki w czasie rzeczywistym.\n- Mając wykres przedstawiający dane statystyczne, Gdy wybiorę okres od-do, Wtedy system dostosuje wykres do wybranego zakresu czasu i umożliwi jego pobranie.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i z oczekiwaną odpowiedzią: wskazuje, że wymagania nie precyzują użytych technologii. Nie zawiera sprzeczności ani uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 32,
+      "dataset_index": 394,
+      "question": "Jaki jest oczekiwany rezultat, gdy wybiorę interesujące mnie dane oraz format raportu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość generowania raportów ze statystyk, aby analizować efektywność działania portalu.\nKryteria akceptacji:\n- Mając otwarty moduł raportów, Gdy wybiorę format raportu oraz zakres dat, Wtedy system wygeneruje raport zawierający szczegółowe dane w wybranym formacie.\n- Mając formularz wyboru statystyk, Gdy wskażę interesujące mnie dane oraz format (pdf, xls, csv), Wtedy system wygeneruje raport i umożliwi jego pobranie.\n- Mając dane statystyczne, Gdy wybiorę widok dotyczący unikalnych użytkowników, Wtedy system przedstawi te dane w formie wykresu.",
+      "expected_answer": "Oczekiwanym rezultatem, gdy administrator wskaże interesujące dane oraz wybrany format raportu, jest wygenerowanie raportu, który następnie będzie można pobrać.",
+      "generated_answer": "Gdy administrator wskaże interesujące go dane oraz format (pdf, xls, csv) w formularzu wyboru statystyk, system wygeneruje raport i umożliwi jego pobranie.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9534,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafia w sedno pytania: wskazuje, że po wyborze interesujących danych oraz formatu system wygeneruje raport i umożliwi jego pobranie. Nie zawiera sprzeczności ani istotnych braków, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 33,
+      "dataset_index": 395,
+      "question": "Co się stanie, jeśli wybiorę niepoprawny zakres dat?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako analityk, chcę mieć dostęp do statystyk w różnych okresach, aby lepiej analizować dane.\nKryteria akceptacji:\n- Mając sekcję statystyk, Gdy wybiorę okres dzienny, Wtedy system zaprezentuje dane z ostatnich 24 godzin.\n- Mając sekcję statystyk, Gdy wybiorę okres miesięczny, Wtedy system zaprezentuje dane z ostatnich 30 dni.\n- Mając formularz wyboru okresu dat, Gdy wprowadzę daty 'od' i 'do', Wtedy system wyświetli statystyki dotyczące tego zakresu dat.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie zgadza się z oczekiwaną odpowiedzią i nie przeczy żadnemu elementowi kontekstu. Przy RAG HIT = FAŁSZ rozstrzyga wyłącznie oczekiwana odpowiedź, a model udzielił odpowiedzi zgodnej co do sensu i językowo poprawnej."
+      }
+    },
+    {
+      "question_id": 34,
+      "dataset_index": 406,
+      "question": "Jakie informacje są rejestrowane w dzienniku zdarzeń w przypadku nieautoryzowanej próby dostępu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć dostęp do modułu zgodnie z przyznanymi uprawnieniami, aby móc korzystać z dostępnych funkcji.\nKryteria akceptacji:\n- Mając otwarty moduł, Gdy system sprawdzi moje uprawnienia, Wtedy otrzymuję dostęp do modułu, jeśli posiadam odpowiednie uprawnienia.\n- Mając otwarty moduł, Gdy system stwierdzi brak uprawnień, Wtedy system wyświetli komunikat informujący o braku dostępu.\n- Mając rolę użytkownika bez uprawnień, Gdy spróbuję uzyskać dostęp do zamkniętego modułu, Wtedy system zarejestruje próbę dostępu w dzienniku zdarzeń.",
+      "expected_answer": "System zarejestruje próbę dostępu, w tym dane o użytkowniku i czas próby, co umożliwia monitoring nieautoryzowanych działań.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": true,
+      "similarity_score": 0.8135,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie przeczy kontekstowi, ale jest odmową mimo że kontekst w pełni pokrywa pytanie i zawiera potrzebną informację o rejestracji próby dostępu w dzienniku zdarzeń. Model nie wykorzystał dostępnych danych i nie odpowiedział na pytanie użytkownika. Językowo odpowiedź jest poprawna."
+      }
+    },
+    {
+      "question_id": 35,
+      "dataset_index": 429,
+      "question": "W jaki sposób system weryfikuje poprawność wprowadzonych wartości dla daty wyświetlania banera?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator modułu banerów, chcę mieć możliwość parametryzowania okresu wyświetlania banerów, aby precyzyjnie zarządzać ich dostępnością.\nKryteria akceptacji:\n- Mając formularz ustawień banera, Gdy wprowadzę daty i czas z dokładnością do minut, Wtedy system zapisze te ustawienia i zastosuje je do wyświetlania banera.\n- Mając otwartą konfigurację banera, Gdy wybiorę datę rozpoczęcia i zakończenia wyświetlania, Wtedy system zweryfikuje poprawność wprowadzonych wartości i umożliwi zapis, jeśli wszystkie dane są zgodne.\n- Mając ustawiony okres wyświetlania banera, Gdy nastąpi jego zakończenie, Wtedy system automatycznie przestanie prezentować ten baner na portalu.",
+      "expected_answer": "System sprawdza, czy data rozpoczęcia jest wcześniejsza niż data zakończenia oraz czy obie daty mają prawidłowy format przed umożliwieniem zapisania ustawień.",
+      "generated_answer": "System sprawdza, czy data rozpoczęcia nie jest późniejsza niż data zakończenia oraz czy obie daty mieszczą się w dopuszczalnym przedziale czasowym, a także potwierdza format daty jako poprawny.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9749,
+      "evaluation": {
+        "level": 3,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem co do sensu: system weryfikuje poprawność dat rozpoczęcia i zakończenia oraz poprawność formatu przed zapisem. Zawiera jednak uzupełnienie spoza kontekstu („dopuszczalny przedział czasowy”), którego nie ma w dostarczonym fragmencie, więc nie zasługuje na poziom 4–5. Język jest poprawny i odpowiedź realizuje intencję pytania."
+      }
+    },
+    {
+      "question_id": 36,
+      "dataset_index": 431,
+      "question": "Jak system reaguje, gdy zaznaczę określone podstrony w panelu konfiguracyjnym banerów?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator modułu banerów, chcę mieć możliwość konfigurowania wyświetlania banerów na wybranych podstronach, aby dostosować zawartość do potrzeb użytkowników.\nKryteria akceptacji:\n- Mając panel konfiguracyjny banerów, Gdy zaznaczę określone podstrony, Wtedy system przypisze te podstrony do wybranego banera i pozwoli na ich wizualizację podczas przeglądania portalu.\n- Mając skonfigurowany baner, Gdy usunę jedną z przypisanych podstron, Wtedy system zaktualizuje dane tak, aby baner nie był wyświetlany na tej podstronie.\n- Mając możliwość wyboru podstron, Gdy wybiorę więcej niż jedną podstronę dla jednego banera, Wtedy system pozwoli na zapis tych ustawień i potwierdzi ich poprawność.",
+      "expected_answer": "System przypisze wskazane podstrony do wybranego banera oraz umożliwi ich wizualizację podczas przeglądania portalu, co pozwoli dostosować treści do potrzeb użytkowników.",
+      "generated_answer": "Gdy administrator zaznaczy określone podstrony w panelu konfiguracyjnym, system przypisze te podstrony do wybranego banera, co umożliwi jego wizualizację podczas przeglądania portalu przez użytkowników.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9593,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i realizuje intencję pytania: opisuje przypisanie zaznaczonych podstron do banera oraz ich wizualizację podczas przeglądania portalu. Pomija jednak końcowy element z oczekiwanej odpowiedzi o dostosowaniu treści do potrzeb użytkowników, więc nie jest w pełni kompletna. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 37,
+      "dataset_index": 457,
+      "question": "Kto jest uprawniony do usunięcia istniejącego pola w formularzu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę móc konfigurować pola formularza kontaktowego, aby dostosować je do potrzeb użytkowników.\nKryteria akceptacji:\n- Mając formularz kontaktowy, Gdy dodam nowe pole do formularza, Wtedy system umożliwi mi określenie jego rodzaju, etykiety oraz tego, czy jest ono wymagane.\n- Mając formularz kontaktowy z istniejącymi polami, Gdy wybiorę opcję edytowania jednego z pól, Wtedy system pozwoli mi na zmianę etykiety oraz rodzaju pola.\n- Mając formularz kontaktowy, Gdy usunę istniejące pole, Wtedy system zaktualizuje formularz i nie wyświetli usuniętego pola podczas wypełniania formularza przez użytkowników.",
+      "expected_answer": "Uprawnionym do usunięcia istniejącego pola w formularzu kontaktowym jest administrator, który ma możliwość modyfikacji formularzy.",
+      "generated_answer": "Uprawnionym do usunięcia istniejącego pola w formularzu jest administrator, który ma dostęp do panelu zarządzania formularzem kontaktowym.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9945,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje administratora jako osobę uprawnioną do usunięcia pola. Dodatkowe sformułowanie o „dostępie do panelu zarządzania formularzem kontaktowym” nie przeczy kontekstowi, ale nie wynika z niego wprost, więc obniża ocenę z poziomu 5 do 4. Językowo odpowiedź jest poprawna i zrozumiała."
+      }
+    },
+    {
+      "question_id": 38,
+      "dataset_index": 461,
+      "question": "Co jest warunkiem koniecznym do dezaktywacji formularza?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość aktywacji i dezaktywacji formularzy kontaktowych, aby zarządzać ich dostępnością.\nKryteria akceptacji:\n- Mając listę formularzy, Gdy wybiorę formularz do aktywacji, Wtedy system zaktualizuje status formularza na aktywny, co będzie widoczne na liście formularzy.\n- Mając aktywny formularz, Gdy wybiorę opcję dezaktywacji, Wtedy system zmieni jego status na nieaktywny i formularz nie będzie dostępny dla użytkowników.\n- Mając formularz w stanie nieaktywnym, Gdy wybiorę opcję aktywacji, Wtedy system przywróci formularz do stanu aktywnego i zaktualizuje jego status.",
+      "expected_answer": "Warunkiem koniecznym do dezaktywacji formularza jest jego wcześniejsze aktywowanie, co pozwala administratorowi na wybór opcji dezaktywacji w systemie.",
+      "generated_answer": "Warunkiem koniecznym do dezaktywacji formularza jest posiadanie go w stanie aktywnym przed rozpoczęciem procesu dezaktywacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9673,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje warunek konieczny do dezaktywacji formularza: formularz musi być aktywny. Sens merytoryczny pokrywa się z oczekiwaną odpowiedzią, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 39,
+      "dataset_index": 473,
+      "question": "Jaki jest oczekiwany rezultat, gdy administrator przetestuje formularz po wprowadzeniu nowego adresu e-mail?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość wyboru adresu e-mail, na który będą wysyłane zgłoszenia z formularza kontaktowego, aby mieć kontrolę nad odbiorcami.\nKryteria akceptacji:\n- Mając formularz kontaktowy, Gdy wybiorę opcję zmiany adresu e-mail, Wtedy system umożliwi mi wprowadzenie nowego adresu e-mail dla zgłoszeń.\n- Mając ustawiony adres e-mail, Gdy przeprowadzę test formularza, Wtedy system wyśle próbne zgłoszenie na wskazany adres e-mail.\n- Mając formularz z przypisanym adresem e-mail, Gdy zdecyduję się na usunięcie tego adresu, Wtedy system zaktualizuje formularz i usunie zapisany adres e-mail z ustawień, wymagając jego ponownego przypisania do wysyłania zgłoszeń.",
+      "expected_answer": "Gdy administrator przeprowadzi test formularza kontaktowego, system wyśle próbne zgłoszenie na wskazany adres e-mail, weryfikując poprawność adresu oraz działanie formularza.",
+      "generated_answer": "System powinien wysłać próbne zgłoszenie na nowo wprowadzony adres e-mail, co potwierdzi poprawność dokonanych zmian.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9351,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem: przy teście formularza system ma wysłać próbne zgłoszenie na wskazany adres e-mail. Model trafnie oddaje sens oczekiwanego rezultatu, choć pomija wprost element weryfikacji poprawności adresu i działania formularza, co obniża ocenę z 5 do 4."
+      }
+    },
+    {
+      "question_id": 40,
+      "dataset_index": 477,
+      "question": "Jakie technologie backendowe są wykorzystywane do obsługi formularza kontaktowego?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość tworzenia formularzy kontaktowych, aby umożliwić użytkownikom zgłaszanie problemów on-line.\nKryteria akceptacji:\n- Mając otwarty panel zarządzania formularzami, Gdy wybiorę opcję dodania nowego formularza, Wtedy system umożliwi mi wprowadzenie danych formularza, takich jak etykieta, rodzaj pól oraz adres e-mail do powiadomień.\n- Mając formularz kontaktowy, Gdy wybiorę opcję edytowania jego parametrów, Wtedy system pozwoli mi na zmianę etykiety, rodzaju pól oraz ustawienie pól jako wymagane lub opcjonalne.\n- Mając istniejący formularz, Gdy wybiorę opcję usunięcia formularza, Wtedy system wyświetli komunikat potwierdzający i po potwierdzeniu usunięcia, zaktualizuje listę formularzy, nie wyświetlając usuniętego formularza.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej treści: informuje, że wymagania funkcjonalne nie precyzują technologii backendowych dla formularza kontaktowego. Nie ma sprzeczności z oczekiwaną odpowiedzią ani problemów językowych; jest zwięzła i poprawna."
+      }
+    },
+    {
+      "question_id": 41,
+      "dataset_index": 484,
+      "question": "Jaki jest oczekiwany rezultat, gdy wypełnię wszystkie pola poprawnie i nacisnę przycisk 'Wyślij'?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik formularza, chcę mieć możliwość wypełnienia pól z etykietami i określoną walidacją, aby zgłaszane informacje były zgodne z wymaganiami.\nKryteria akceptacji:\n- Mając formularz z polem 'email', Gdy wprowadzę niepoprawny adres email i spróbuję wysłać zgłoszenie, Wtedy system wyświetli komunikat o błędzie, informujący o nieprawidłowym formacie adresu email.\n- Mając formularz z polem 'imię' ustawionym jako obowiązkowe, Gdy spróbuję wysłać zgłoszenie bez wypełnienia tego pola, Wtedy system wyświetli komunikat o wymaganym polu 'imię'.\n- Mając formularz z różnymi typami pól, Gdy wypełnię wszystkie pola poprawnie i nacisnę przycisk 'Wyślij', Wtedy system zaakceptuje zgłoszenie i wyświetli potwierdzenie jego przesłania.",
+      "expected_answer": "Gdy użytkownik wypełni wszystkie pola poprawnie i naciśnie przycisk 'Wyślij', system zaakceptuje zgłoszenie i wyświetli potwierdzenie jego przesłania.",
+      "generated_answer": "Gdy użytkownik wypełni wszystkie pola poprawnie i naciśnie przycisk 'Wyślij', system zaakceptuje zgłoszenie oraz wyświetli potwierdzenie jego przesłania.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9998,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i oczekiwaną odpowiedzią: zachowuje ten sam sens, że system zaakceptuje zgłoszenie i wyświetli potwierdzenie przesłania. Różnica „oraz” zamiast „i” jest wyłącznie redakcyjna i nie wprowadza żadnej sprzeczności ani braków."
+      }
+    },
+    {
+      "question_id": 42,
+      "dataset_index": 492,
+      "question": "Co jest warunkiem koniecznym do przetworzenia danych w formularzu?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik formularza, chcę mieć możliwość wypełnienia pól z etykietami i określoną walidacją, aby zgłaszane informacje były zgodne z wymaganiami.\nKryteria akceptacji:\n- Mając formularz z polem 'email', Gdy wprowadzę niepoprawny adres email i spróbuję wysłać zgłoszenie, Wtedy system wyświetli komunikat o błędzie, informujący o nieprawidłowym formacie adresu email.\n- Mając formularz z polem 'imię' ustawionym jako obowiązkowe, Gdy spróbuję wysłać zgłoszenie bez wypełnienia tego pola, Wtedy system wyświetli komunikat o wymaganym polu 'imię'.\n- Mając formularz z różnymi typami pól, Gdy wypełnię wszystkie pola poprawnie i nacisnę przycisk 'Wyślij', Wtedy system zaakceptuje zgłoszenie i wyświetli potwierdzenie jego przesłania.",
+      "expected_answer": "System zweryfikuje poprawność mechanizmu zabezpieczającego, takiego jak Captcha, przed przetworzeniem danych wprowadzonych przez użytkownika.",
+      "generated_answer": "Warunkiem koniecznym do przetworzenia danych w formularzu jest wypełnienie wszystkich pól poprawnie, co umożliwia ich walidację przez system przed wysłaniem zgłoszenia.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.8993,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie jest sprzeczna z oczekiwaną odpowiedzią, ale pomija kluczowy element: mechanizm zabezpieczający typu Captcha przed przetworzeniem danych. Zamiast tego podaje ogólną walidację wszystkich pól, co zmienia sens odpowiedzi i nie realizuje w pełni intencji pytania. Język jest poprawny."
+      }
+    },
+    {
+      "question_id": 43,
+      "dataset_index": 505,
+      "question": "W jaki sposób system weryfikuje, czy treść komunikatu błędu jest pusta przed zapisaniem?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość ustawienia treści i grafik dla komunikatów błędów, aby informować użytkowników o problemach.\nKryteria akceptacji:\n- Mając edytor treści, Gdy wybiorę konkretny kod błędu, Wtedy system umożliwi mi wprowadzenie indywidualnej treści oraz załadowanie grafik.\n- Mając zapisane ustawienia komunikatu błędu, Gdy użytkownik natrafi na dany błąd, Wtedy system wyświetli ustawioną treść oraz grafikę zamiast domyślnej wiadomości.\n- Mając edytor treści, Gdy spróbuję zapisać pustą treść komunikatu błędu, Wtedy system wyświetli komunikat o błędzie, informujący o konieczności wprowadzenia tekstu.",
+      "expected_answer": "System sprawdza zawartość treści komunikatu błędu, a jeśli jest ona pusta, wyświetla komunikat o błędzie, informując administratora o konieczności wprowadzenia tekstu.",
+      "generated_answer": "System sprawdza zawartość pola tekstowego; jeśli pole pozostaje puste po próbie zapisu, generowany jest komunikat o błędzie, który informuje administratora o konieczności wprowadzenia tekstu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9805,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i wiernie oddaje sens oczekiwanej odpowiedzi: system sprawdza, czy treść jest pusta, a następnie wyświetla komunikat o błędzie z informacją o konieczności wprowadzenia tekstu. Nie ma sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 44,
+      "dataset_index": 520,
+      "question": "Jaki jest oczekiwany rezultat, gdy administrator wybierze dostępne filtry w module 'Logi systemowe'?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość przeglądania logów systemowych, aby monitorować zdarzenia i błędy w systemie.\nKryteria akceptacji:\n- Mając moduł 'Logi systemowe', Gdy wystąpi jakiekolwiek zdarzenie lub błąd w systemie, Wtedy system rejestruje szczegóły tego zdarzenia w dziennikach.\n- Mając dostęp do logów systemowych, Gdy wybiorę dostępne filtry, Wtedy system umożliwia mi przeszukiwanie logów według daty oraz rodzaju zdarzenia.\n- Mając zapisane logi, Gdy nastąpi integracja z rozwiązaniami zewnętrznymi, Wtedy system umożliwia przesyłanie zarejestrowanych logów do wybranych rozwiązań w celu dalszej analizy.",
+      "expected_answer": "Oczekiwanym rezultatem, gdy administrator wybierze dostępne filtry, jest uzyskanie przeszukanej listy logów, która odpowiada ustalonym kryteriom filtrowania, takim jak data i rodzaj zdarzenia.",
+      "generated_answer": "Gdy administrator wybierze dostępne filtry, system umożliwia mu przeszukiwanie logów według daty oraz rodzaju zdarzenia, co pozwala na dokładniejszą analizę zarejestrowanych danych.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9703,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie realizuje intencję pytania: wskazuje, że po wyborze filtrów system umożliwia przeszukiwanie logów według daty oraz rodzaju zdarzenia. Nie ma sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 45,
+      "dataset_index": 537,
+      "question": "Co się stanie, jeśli użytkownik nie ma dostępu do repozytorium?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość ustawiania dostępu do repozytorium dla poszczególnych użytkowników, aby kontrolować, kto może przeglądać i edytować dane.\nKryteria akceptacji:\n- Mając panel zarządzania dostępem, Gdy wybiorę użytkownika i przypiszę mu konkretne uprawnienia, Wtedy system zaktualizuje ustawienia dostępu tego użytkownika do repozytorium.\n- Mając listę użytkowników, Gdy zorganizuję ich według grup, Wtedy system wyświetli odpowiednie grupy wraz z listą użytkowników w każdej z nich.\n- Mając aktywne ustawienia dostępu, Gdy użytkownik spróbuje uzyskać dostęp do pliku, Wtedy system sprawdzi przyznane mu uprawnienia i w zależności od nich pozwoli lub odmówi dostępu.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Jeśli użytkownik nie ma dostępu do repozytorium, system odmówi mu dostępu do pliku, co uniemożliwi jego przeglądanie lub edycję.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": false,
+      "similarity_score": 0.8398,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź wykracza poza dostarczony kontekst, bo kontekst jedynie mówi, że system sprawdzi uprawnienia i w zależności od nich pozwoli lub odmówi dostępu, ale nie precyzuje skutku braku dostępu do repozytorium. Ponieważ przy RAG HIT = FAŁSZ rozstrzyga wyłącznie oczekiwana odpowiedź, a ta brzmi „Dostarczone wymagania funkcjonalne nie precyzują tych informacji”, model podał treść sprzeczną z oczekiwaniem."
+      }
+    },
+    {
+      "question_id": 46,
+      "dataset_index": 538,
+      "question": "Jak system reaguje, gdy wykorzystam miniaturę zdjęcia w treści portalu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość użycia miniatury zdjęcia z repozytorium do ilustracji treści, aby optymalizować ładowanie strony.\nKryteria akceptacji:\n- Mając zdjęcie w repozytorium, Gdy wykorzystam miniaturę tego zdjęcia w treści portalu, Wtedy system przechowa tę miniaturę niezależnie od oryginalnego pliku graficznego.\n- Mając wykorzystaną miniaturę zdjęcia, Gdy sprawdzę właściwości tej miniatury, Wtedy system pokaże powiązanie z oryginalnym plikiem graficznym.\n- Mając ostateczną wersję treści z miniaturą, Gdy przekażę tę treść do publikacji, Wtedy system opublikuje treść poprawnie z miniaturą.",
+      "expected_answer": "Gdy użytkownik wykorzysta miniaturę zdjęcia w treści portalu, system przechowa tę miniaturę niezależnie od oryginalnego pliku graficznego, zapewniając wydajniejsze ładowanie strony.",
+      "generated_answer": "Gdy użytkownik wykorzysta miniaturę zdjęcia w treści portalu, system przechowa tę miniaturę niezależnie od oryginalnego pliku graficznego, co pozwoli na szybsze ładowanie strony.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9964,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i oczekiwaną treścią: poprawnie wskazuje, że system przechowa miniaturę niezależnie od oryginalnego pliku graficznego. Dodatkowe sformułowanie „co pozwoli na szybsze ładowanie strony” jest zgodne z sensem kontekstu i nie wprowadza sprzeczności; język jest poprawny."
+      }
+    },
+    {
+      "question_id": 47,
+      "dataset_index": 544,
+      "question": "Jak system reaguje, gdy oryginalny plik graficzny zostanie usunięty z repozytorium?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć pewność, że miniatury zdjęć nie zostaną usunięte po usunięciu oryginalnego pliku graficznego, aby zachować dostęp do ich użycia.\nKryteria akceptacji:\n- Mając oryginalny plik graficzny oraz miniaturę, Gdy usunę oryginalny plik graficzny z repozytorium, Wtedy system pozostawi miniaturę zdjęcia dostępna na portalu, jeśli była wykorzystana w treści.\n- Mając miniaturę zdjęcia, Gdy sprawdzę, czy oryginalny plik graficzny został usunięty, Wtedy system nie usunie miniatury, informując mnie o jej dalszym istnieniu.\n- Mając usunięty oryginalny plik graficzny, Gdy spróbuję odszukać miniaturę na portalu, Wtedy system potwierdzi jej obecność i dostępność.",
+      "expected_answer": "Gdy użytkownik usunie oryginalny plik graficzny z repozytorium, system pozostawi miniaturę zdjęcia dostępną na portalu, jeśli była wykorzystana w treści.",
+      "generated_answer": "Gdy oryginalny plik graficzny zostanie usunięty z repozytorium, system pozostawi miniaturę zdjęcia dostępną na portalu, umożliwiając jej dalsze użycie.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9884,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie odpowiada na pytanie: po usunięciu oryginalnego pliku graficznego system pozostawia miniaturę dostępną na portalu. Nie ma sprzeczności ani istotnych braków, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 48,
+      "dataset_index": 558,
+      "question": "Jak system weryfikuje wybór zdjęcia w galerii?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość tworzenia galerii zdjęć z dowolnych zdjęć z repozytorium, aby móc je prezentować w estetyczny sposób.\nKryteria akceptacji:\n- Mając dostęp do modułu galerii zdjęć, Gdy wybiorę opcję tworzenia nowej galerii, Wtedy system umożliwi mi wybór zdjęć z repozytorium.\n- Mając wybrane zdjęcia do galerii, Gdy określę kolejność zdjęć oraz liczbę kolumn, Wtedy system zapisze te ustawienia i utworzy galerię z podanymi parametrami.\n- Mając utworzoną galerię zdjęć, Gdy sprawdzę jej zawartość na portalu, Wtedy system wyświetli zdjęcia w ustalonej kolejności i odpowiedniej liczbie kolumn.",
+      "expected_answer": "System weryfikuje wybór zdjęcia po tym, jak użytkownik je kliknie, co następnie powoduje powiększenie wybranego zdjęcia, umożliwiając dokładniejsze oglądanie.",
+      "generated_answer": "System weryfikuje wybór zdjęcia poprzez analizę pliku graficznego dodanego przez użytkownika, a następnie przypisuje go do odpowiednich metadanych w bazie danych.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9332,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź jest sprzeczna z oczekiwaną odpowiedzią z datasetu: zamiast opisu kliknięcia zdjęcia i jego powiększenia podaje analizę pliku graficznego oraz metadanych w bazie danych. To nie realizuje intencji pytania i w świetle RAG HIT = FAŁSZ stanowi błąd krytyczny."
+      }
+    },
+    {
+      "question_id": 49,
+      "dataset_index": 591,
+      "question": "W jaki sposób system weryfikuje uprawnienia użytkownika, gdy próbuje uzyskać dostęp do pliku?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość ustawiania dostępu do repozytorium dla poszczególnych użytkowników, aby kontrolować, kto może przeglądać i edytować dane.\nKryteria akceptacji:\n- Mając panel zarządzania dostępem, Gdy wybiorę użytkownika i przypiszę mu konkretne uprawnienia, Wtedy system zaktualizuje ustawienia dostępu tego użytkownika do repozytorium.\n- Mając listę użytkowników, Gdy zorganizuję ich według grup, Wtedy system wyświetli odpowiednie grupy wraz z listą użytkowników w każdej z nich.\n- Mając aktywne ustawienia dostępu, Gdy użytkownik spróbuje uzyskać dostęp do pliku, Wtedy system sprawdzi przyznane mu uprawnienia i w zależności od nich pozwoli lub odmówi dostępu.",
+      "expected_answer": "Gdy użytkownik spróbuje uzyskać dostęp do pliku, system sprawdzi przyznane mu uprawnienia i na tej podstawie pozwoli lub odmówi dostępu, zapewniając bezpieczeństwo danych.",
+      "generated_answer": "System sprawdza przyznane uprawnienia użytkownika w oparciu o aktualne ustawienia dostępu; jeśli uprawnienia są wystarczające, umożliwia dostęp do pliku, w przeciwnym razie blokuje dostęp.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9639,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie opisuje mechanizm weryfikacji uprawnień przy próbie dostępu do pliku: system sprawdza przyznane uprawnienia i na tej podstawie pozwala lub odmawia dostępu. Zachowuje sens oczekiwanej odpowiedzi, nie wprowadza sprzeczności ani istotnych dodatków spoza kontekstu, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 50,
+      "dataset_index": 593,
+      "question": "Jak system reaguje, gdy wybiorę opcję przeglądania plików?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość korzystania z interfejsu użytkownika repozytorium, aby łatwo operować na danych.\nKryteria akceptacji:\n- Mając otwarty interfejs użytkownika repozytorium, Gdy wybiorę opcję przeglądania plików, Wtedy system wyświetli strukturę danych oraz zawartość repozytorium w przejrzysty sposób.\n- Mając dostęp do interfejsu repozytorium, Gdy wybiorę opcję dodawania pliku, Wtedy system umożliwi mi wybór pliku z lokalnego urządzenia i wprowadzenie dodatkowych informacji o nim.\n- Mając interfejs użytkownika repozytorium, Gdy dokonam zmian w zawartości repozytorium, Wtedy system zaktualizuje te zmiany i potwierdzi ich zapis w repozytorium.",
+      "expected_answer": "Gdy użytkownik wybierze opcję przeglądania plików w interfejsie użytkownika repozytorium, system wyświetli strukturę danych oraz zawartość repozytorium w przejrzysty sposób, umożliwiając łatwe poruszanie się po dostępnych plikach.",
+      "generated_answer": "Gdy użytkownik ma otwarty interfejs użytkownika repozytorium i wybiera opcję przeglądania plików, system wyświetli strukturę danych oraz zawartość repozytorium w przejrzysty sposób, co pozwoli na szybkie zrozumienie organizacji plików.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9913,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i z oczekiwaną treścią: po wybraniu opcji przeglądania plików system wyświetla strukturę danych oraz zawartość repozytorium w przejrzysty sposób. Zachowuje sens merytoryczny, nie wprowadza sprzeczności ani istotnych dodatków spoza kontekstu, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 51,
+      "dataset_index": 610,
+      "question": "Jak system reaguje, gdy załaduję plik i wypełnię wszystkie wymagane pola?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako uprawniony użytkownik, chcę móc dodawać pliki do repozytorium, aby wzbogacać je o nowe zasoby.\nKryteria akceptacji:\n- Mając formularz dodawania pliku, Gdy załaduję plik i wypełnię wszystkie wymagane pola, Wtedy system zapisze plik w repozytorium i wyświetli komunikat o pomyślnym dodaniu.\n- Mając formularz dodawania pliku, Gdy załaduję plik o nieprawidłowym formacie, Wtedy system wyświetli błąd i nie pozwoli na dodanie pliku.\n- Mając repozytorium, Gdy dodam plik, Wtedy system zaktualizuje liczbę plików w repozytorium oraz wyświetli zaktualizowaną listę plików.",
+      "expected_answer": "Gdy użytkownik załadował plik i wypełnił wszystkie wymagane pola w formularzu, system zapisze plik w repozytorium oraz wyświetli komunikat o pomyślnym dodaniu, potwierdzając zakończenie operacji.",
+      "generated_answer": "System zapisze plik w repozytorium oraz wyświetli komunikat potwierdzający pomyślne dodanie pliku.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9599,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafia w sedno pytania: system zapisze plik w repozytorium oraz wyświetli komunikat o pomyślnym dodaniu. To poprawne, wierne streszczenie bez sprzeczności i bez istotnych braków; język jest naturalny i poprawny."
+      }
+    },
+    {
+      "question_id": 52,
+      "dataset_index": 614,
+      "question": "Jakie typy baz danych są użyte w systemie do przechowywania plików?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator portalu, chcę mieć możliwość gromadzenia danych dotyczących liczby pobrań plików, aby ocenić zainteresowanie użytkowników zasobami.\nKryteria akceptacji:\n- Mając moduł do zarządzania plikami, Gdy użytkownik pobiera plik, Wtedy system zwiększa licznik pobrań dla tego pliku w bazie danych.\n- Mając dane o pobraniach, Gdy administrator przegląda raport, Wtedy system wyświetli listę plików wraz z liczbą pobrań dla każdego z nich.\n- Mając zebrane informacje o pobraniach, Gdy administrator ustawi filtr na konkretne pliki, Wtedy system wygeneruje szczegółowy raport tylko dla wybranych plików.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie pokrywa oczekiwaną treść: informuje, że wymagania funkcjonalne nie precyzują typów baz danych użytych do przechowywania plików. Nie ma sprzeczności z kontekstem ani błędów językowych; jest poprawna, zwięzła i zgodna z odpowiedzią wzorcową."
+      }
+    },
+    {
+      "question_id": 53,
+      "dataset_index": 619,
+      "question": "Jak system reaguje, gdy zmienię nazwę, opis lub tagi pliku i zatwierdzę zmiany?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako uprawniony użytkownik, chcę móc edytować szczegółowe informacje o plikach, aby aktualizować ich opis i metadane.\nKryteria akceptacji:\n- Mając plik w repozytorium, Gdy zmienię jego nazwę, opis lub tagi i zatwierdzę zmiany, Wtedy system zaktualizuje te dane i wyświetli komunikat potwierdzający zmiany.\n- Mając plik, Gdy wprowadzę nieprawidłowe dane do edycji, Wtedy system wyświetli odpowiedni komunikat o błędzie, wskazując przyczynę problemu.\n- Mając plik graficzny, Gdy zmienię parametr „alt”, Wtedy system zaktualizuje ten parametr w metadanych pliku.",
+      "expected_answer": "Gdy użytkownik zmieni nazwę, opis lub tagi pliku w repozytorium i zatwierdzi zmiany, system zaktualizuje te dane w systemie oraz wyświetli komunikat potwierdzający, informujący o pomyślnym wprowadzeniu zmian.",
+      "generated_answer": "System zaktualizuje dane pliku, a następnie wyświetli komunikat potwierdzający dokonane zmiany, informując użytkownika o sukcesie operacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9508,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafia w sedno pytania: system aktualizuje nazwę, opis lub tagi po zatwierdzeniu zmian oraz wyświetla komunikat potwierdzający sukces. Nie ma sprzeczności ani istotnych braków merytorycznych, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 54,
+      "dataset_index": 671,
+      "question": "Jakie są szczegóły dotyczące używanej bazy danych w systemie?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako Wykonawca, chcę dostosowywać system do nowszych wersji silnika bazy danych, aby zapewnić zgodność z infrastrukturą techniczną Zamawiającego.\nKryteria akceptacji:\n- Mając aktualną wersję silnika bazy danych, Gdy Zamawiający złoży żądanie o aktualizację, Wtedy system zostanie dostosowany do nowszej wersji silnika bazy danych i potwierdzenie zostanie wysłane do Zamawiającego.\n- Mając wcześniejszą wersję silnika bazy danych, Gdy nastąpi weryfikacja kompatybilności z nowym systemem, Wtedy system zaktualizuje się do nowszej wersji w przypadku wykrycia niekompatybilności.\n- Mając wymagania dotyczące infrastruktury, Gdy nastąpi dostosowanie do nowszej wersji silnika, Wtedy Wykonawca przedstawi Zamawiającemu raport o zakończeniu procesu aktualizacji.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej odpowiedzi z datasetu i nie wprowadza żadnych informacji sprzecznych ani spoza źródła prawdy. Jest zgodna merytorycznie, realizuje intencję pytania w trybie odmowy i jest poprawna językowo."
+      }
+    },
+    {
+      "question_id": 55,
+      "dataset_index": 688,
+      "question": "Co się stanie, jeśli użytkownik odwiedzi stronę ponownie po odrzuceniu plików cookies?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość odrzucenia wszystkich plików cookies, aby moja prywatność była chroniona.\nKryteria akceptacji:\n- Mając stronę z komunikatem o plikach cookies, Gdy kliknę przycisk „Odrzuć wszystkie”, Wtedy system usunie wszystkie pliki cookies oprócz tych niezbędnych do działania strony.\n- Mając odrzucone wszystkie pliki cookies, Gdy odwiedzę stronę ponownie, Wtedy system potwierdzi, że żadne pliki cookies, poza niezbędnymi, nie zostały zapisane.\n- Mając przycisk „Odrzuć wszystkie”, Gdy kliknę go, Wtedy system wyświetli komunikat informujący o odrzuceniu wszystkich plików cookies.",
+      "expected_answer": "Jeśli użytkownik odwiedzi stronę ponownie po odrzuceniu plików cookies, system potwierdzi, że nie zostały zapisane żadne pliki cookies poza tymi, które są niezbędne do funkcjonowania strony.",
+      "generated_answer": "System potwierdzi, że żadne pliki cookies, poza tymi niezbędnymi do działania strony, nie zostały zapisane, co będzie widoczne dla użytkownika.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9596,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie odpowiada na pytanie: po ponownej wizycie system potwierdzi brak zapisanych plików cookies poza niezbędnymi. Nie ma sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 56,
+      "dataset_index": 694,
+      "question": "Co się stanie, jeśli użytkownik kliknie przycisk odtwarzania przed zatrzymaniem przewijania?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę móc zatrzymać przewijające się wiadomości na stronie, aby móc dokładnie przeczytać interesujące mnie treści.\nKryteria akceptacji:\n- Mając otwartą stronę z przewijającym się paskiem informacyjnym, Gdy kliknę przycisk pauzy, Wtedy przewijanie treści zostanie zatrzymane, a przycisk zmieni się na przycisk odtwarzania.\n- Mając zatrzymane przewijanie treści, Gdy ponownie kliknę przycisk odtwarzania, Wtedy przewijanie wznowi się od miejsca, w którym zostało zatrzymane.\n- Mając przewijający się pasek informacyjny, Gdy kliknę na miniaturkę konkretnej wiadomości, Wtedy system przeniesie mnie do pełnego artykułu tej wiadomości.",
+      "expected_answer": "W przypadku kliknięcia przycisku odtwarzania przed zatrzymaniem przewijania, nie zajdzie żadna zmiana w działaniu systemu, ponieważ przewijanie treści będzie kontynuowane bez przerwy.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": true,
+      "similarity_score": 0.81,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie przeczy kontekstowi, ale nie realizuje intencji pytania i nie podaje oczekiwanej informacji o skutku kliknięcia przycisku odtwarzania przed zatrzymaniem przewijania. Jest zbyt ogólna i stanowi odmowę bez uzasadnienia wynikającego z kontekstu, który pozwalał odpowiedzieć merytorycznie. Językowo jest poprawna."
+      }
+    },
+    {
+      "question_id": 57,
+      "dataset_index": 771,
+      "question": "Co się stanie, jeśli wprowadzę niekompletne lub niepoprawne dane obszaru?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość dodawania nowych obszarów, aby rozbudować funkcjonalności systemu.\nKryteria akceptacji:\n- Mając formularz dodawania obszaru, Gdy wprowadzę poprawne dane nowego obszaru oraz potwierdzę dodanie, Wtedy system doda nowy obszar do listy i wyświetli komunikat o sukcesie.\n- Mając formularz dodawania obszaru, Gdy wprowadzę niekompletne lub niepoprawne dane obszaru, Wtedy system wyświetli odpowiedni komunikat o błędzie oraz wskazówki dotyczące poprawek.\n- Mając formularz dodawania obszaru, Gdy wycofam się z procesu tworzenia nowego obszaru, Wtedy system wyczyści dane z formularza i powróci do poprzedniego widoku.",
+      "expected_answer": "Jeśli administrator wprowadzi niekompletne lub niepoprawne dane obszaru, system wyświetli odpowiedni komunikat o błędzie, informując o konieczności wprowadzenia poprawek.",
+      "generated_answer": "System wyświetli odpowiedni komunikat o błędzie oraz wskazówki dotyczące poprawek, które należy dokonać przed ponownym próbą zapisu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9284,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafia w sedno pytania: wskazuje, że przy niekompletnych lub niepoprawnych danych system pokaże komunikat o błędzie oraz wskazówki dotyczące poprawek. Jest nieco bardziej rozbudowana niż oczekiwana odpowiedź, ale nie wprowadza sprzeczności ani istotnych informacji spoza kontekstu; język jest poprawny."
+      }
+    },
+    {
+      "question_id": 58,
+      "dataset_index": 777,
+      "question": "Co się stanie, jeśli administrator wybierze opcję anulowania w formularzu edytowania obszaru, gdy nie wprowadził żadnych zmian?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość modyfikacji istniejących obszarów, aby aktualizować i dostosowywać dane do bieżących potrzeb.\nKryteria akceptacji:\n- Mając listę obszarów, Gdy wybiorę obszar do edytowania, Wtedy system otworzy formularz wypełniony danymi wybranego obszaru.\n- Mając formularz edytowania obszaru, Gdy wprowadzę zmiany i potwierdzę zapisywanie, Wtedy system zaktualizuje dane obszaru i wyświetli komunikat o pomyślnym zapisaniu.\n- Mając formularz edytowania obszaru, Gdy jeszcze nie wprowadzę żadnych zmian i wybiorę opcję anulowania, Wtedy system zamknie formularz i powróci do listy obszarów bez wprowadzania zmian.",
+      "expected_answer": "Jeśli administrator wybierze opcję anulowania w formularzu edytowania obszaru i nie wprowadził żadnych zmian, system zamknie formularz i powróci do listy obszarów bez wprowadzania zmian.",
+      "generated_answer": "System zamknie formularz edytowania obszaru i powróci do listy obszarów, co pozwoli administratorowi kontynuować pracę nad innymi obszarami lub rozpocząć nowe działania.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9575,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje zamknięcie formularza oraz powrót do listy obszarów bez zmian. Brakuje jednak kluczowego doprecyzowania, że chodzi o sytuację, gdy administrator nie wprowadził żadnych zmian i wybiera anulowanie, a dodany fragment o „kontynuowaniu pracy” nie wynika z kontekstu."
+      }
+    },
+    {
+      "question_id": 59,
+      "dataset_index": 823,
+      "question": "Co się stanie, jeśli redaktor spróbuje usunąć swoją edytowaną treść bez odpowiednich uprawnień?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako redaktor, chcę mieć możliwość edytowania treści w ramach przydzielonych uprawnień, aby aktualizować informacje na wybranych podstronach.\nKryteria akceptacji:\n- Mając otwartą sekcję edycji treści, Gdy wprowadzę zmiany w treści podstrony i zapiszę, Wtedy system zapisze zmiany i wyświetli komunikat potwierdzający pomyślne zapisanie.\n- Mając dostęp do mediów, Gdy dodam nowe pliki i załączam je do treści, Wtedy system zaktualizuje listę dostępnych plików do wykorzystania w treści.\n- Mając edytowaną treść, Gdy próbuję usunąć swoją edytowaną treść, Wtedy system wyświetli komunikat o błędzie, informując, że nie posiadam wystarczających uprawnień do tej operacji.",
+      "expected_answer": "W takim przypadku system wyświetli komunikat o błędzie, informując, że redaktor nie posiada wystarczających uprawnień do dokonania tej operacji.",
+      "generated_answer": "System wyświetli komunikat o błędzie, informując redaktora, że nie posiada wystarczających uprawnień do przeprowadzenia tej operacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9938,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i trafnie odpowiada na pytanie: system ma wyświetlić komunikat o błędzie z informacją o braku wystarczających uprawnień. Nie ma sprzeczności ani istotnych braków, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 60,
+      "dataset_index": 826,
+      "question": "Co jest warunkiem koniecznym do wprowadzenia zmian w module obsługującym treści?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako redaktor, chcę mieć wąskie uprawnienia do modułów obsługujących strukturę i treści, aby ograniczyć możliwości nieautoryzowanych zmian.\nKryteria akceptacji:\n- Mając konto redaktora, Gdy spróbuję uzyskać dostęp do innych modułów systemu, Wtedy system zablokuje moje żądanie i wyświetli komunikat o braku uprawnień.\n- Mając odpowiednie uprawnienia, Gdy otworzę moduł obsługujący treści, Wtedy będę miał możliwość wprowadzenia zmian tylko w zakresie dozwolonym przez system.\n- Mając wąskie uprawnienia, Gdy dodam nową treść w zatwierdzonym obszarze, Wtedy system zapisze zmiany w systemie i zaktualizuje odpowiednią sekcję portalu.",
+      "expected_answer": "Warunkiem koniecznym do wprowadzenia zmian w module obsługującym treści jest posiadanie odpowiednich uprawnień, które umożliwiają dostęp do tego modułu.",
+      "generated_answer": "Warunkiem koniecznym do wprowadzenia zmian w module obsługującym treści jest posiadanie odpowiednich uprawnień, które umożliwiają edycję w określonym zakresie.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9884,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że warunkiem są odpowiednie uprawnienia do wprowadzania zmian w module treści. Różnica względem oczekiwanej odpowiedzi jest redakcyjna: model doprecyzował „edycję w określonym zakresie”, co nie przeczy kontekstowi i nie zmienia sensu."
+      }
+    },
+    {
+      "question_id": 61,
+      "dataset_index": 857,
+      "question": "W jaki sposób system weryfikuje usunięcie klikalnego elementu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość tworzenia klikalnych elementów, aby móc linkować do innych stron internetowych Urzędu.\nKryteria akceptacji:\n- Mając formularz do tworzenia klikalnego elementu, Gdy wprowadzę nazwę, wybiorę ikonę i wprowadzę odnośnik URL, Wtedy system utworzy nowy klikalny element i wyświetli go na odpowiedniej stronie.\n- Mając istniejący klikalny element, Gdy dokonam zmiany w nazwie, zmienię ikonę lub odnośnik URL, Wtedy system zaktualizuje dane tego klikalnego elementu i potwierdzi dokonanie zmian.\n- Mając listę klikalnych elementów, Gdy wybiorę element do usunięcia, Wtedy system usunie ten element i wyświetli komunikat potwierdzający, że usunięcie zakończyło się sukcesem.",
+      "expected_answer": "System potwierdza usunięcie klikalnego elementu, wyświetlając komunikat informujący o zakończeniu operacji sukcesem po dokonaniu wyboru elementu do usunięcia.",
+      "generated_answer": "System weryfikuje usunięcie klikalnego elementu poprzez sprawdzenie jego obecności w liście przed operacją, a następnie po jej wykonaniu, co skutkuje wyświetleniem komunikatu potwierdzającego sukces operacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.971,
+      "evaluation": {
+        "level": 3,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem co do skutku usunięcia: po wyborze elementu system usuwa go i wyświetla komunikat potwierdzający sukces. Zawiera jednak uzupełnienie spoza kontekstu o sprawdzaniu obecności na liście przed i po operacji, które dotyczy sedna odpowiedzi, więc obniża to ocenę do poziomu 3."
+      }
+    },
+    {
+      "question_id": 62,
+      "dataset_index": 872,
+      "question": "Kto jest uprawniony do wydania polecenia drukowania?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość wydrukowania dowolnej strony z opublikowaną treścią, aby uzyskać papierową wersję materiału.\nKryteria akceptacji:\n- Mając otwartą stronę z opublikowaną treścią, Gdy wybiorę opcję 'Drukuj', Wtedy system wygeneruje podgląd wydruku oraz umożliwi mi potwierdzenie akcji wydruku.\n- Mając otwartą stronę z opublikowaną treścią, Gdy wydam polecenie wydruku, Wtedy system przeprowadzi proces drukowania zgodnie z ustawieniami domyślnymi drukarki użytkownika.\n- Mając otwartą stronę z opublikowaną treścią, Gdy proces wydruku zakończy się sukcesem, Wtedy system wyświetli komunikat potwierdzający dokonanie akcji.",
+      "expected_answer": "Uprawnionym do wydania polecenia drukowania jest każdy użytkownik portalu, który ma dostęp do strony z opublikowaną treścią.",
+      "generated_answer": "Uprawnionym do wydania polecenia drukowania jest każdy użytkownik portalu, który ma dostęp do otwartej strony z opublikowaną treścią.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9966,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i zachowuje sens oczekiwanej odpowiedzi: wskazuje, że uprawniony jest każdy użytkownik portalu mający dostęp do strony z opublikowaną treścią. Nie ma sprzeczności ani istotnych braków merytorycznych, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 63,
+      "dataset_index": 879,
+      "question": "Co jest warunkiem koniecznym do wysłania e-maila z treścią podstrony?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość podzielenia się opublikowaną treścią za pomocą e-maila, aby łatwo przekazywać informacje innym.\nKryteria akceptacji:\n- Mając otwartą stronę z opublikowaną treścią, Gdy wybiorę opcję 'Podziel się', Wtedy system umożliwi mi wprowadzenie adresu e-mail odbiorcy.\n- Mając otwartą stronę z opublikowaną treścią, Gdy wprowadzę poprawny adres e-mail i wyślę treść, Wtedy system wyśle wiadomość e-mail zawierającą link do podstrony.\n- Mając otwartą stronę z opublikowaną treścią, Gdy wysyłam e-mail, Wtedy system wyświetli komunikat potwierdzający wysłanie wiadomości.",
+      "expected_answer": "Warunkiem koniecznym jest wprowadzenie poprawnego adresu e-mail odbiorcy przed wysłaniem treści.",
+      "generated_answer": "Warunkiem koniecznym do wysłania e-maila jest posiadanie otwartej strony z opublikowaną treścią oraz wprowadzenie poprawnego adresu e-mail odbiorcy przed wysłaniem treści.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9692,
+      "evaluation": {
+        "level": 3,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i zawiera poprawny warunek konieczny, czyli wprowadzenie poprawnego adresu e-mail odbiorcy. Dodaje jednak dodatkowy warunek „posiadania otwartej strony z opublikowaną treścią”, którego nie ma w oczekiwanej odpowiedzi i który dotyczy sedna, więc obniża to ocenę do poziomu 3."
+      }
+    },
+    {
+      "question_id": 64,
+      "dataset_index": 881,
+      "question": "Jaki jest oczekiwany rezultat, gdy użytkownik wprowadzi poprawny adres e-mail i wyśle treść?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość podzielenia się opublikowaną treścią za pomocą e-maila, aby łatwo przekazywać informacje innym.\nKryteria akceptacji:\n- Mając otwartą stronę z opublikowaną treścią, Gdy wybiorę opcję 'Podziel się', Wtedy system umożliwi mi wprowadzenie adresu e-mail odbiorcy.\n- Mając otwartą stronę z opublikowaną treścią, Gdy wprowadzę poprawny adres e-mail i wyślę treść, Wtedy system wyśle wiadomość e-mail zawierającą link do podstrony.\n- Mając otwartą stronę z opublikowaną treścią, Gdy wysyłam e-mail, Wtedy system wyświetli komunikat potwierdzający wysłanie wiadomości.",
+      "expected_answer": "System wyśle wiadomość e-mail zawierającą link do podstrony z opublikowaną treścią oraz zarejestruje tę akcję w historii operacji.",
+      "generated_answer": "System powinien wysłać wiadomość e-mail zawierającą link do podstrony z opublikowaną treścią, co pozwoli odbiorcy na dostęp do tej samej treści.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9454,
+      "evaluation": {
+        "level": 3,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje wysłanie e-maila z linkiem do podstrony z opublikowaną treścią. Pomija jednak istotny element oczekiwanej odpowiedzi, czyli zarejestrowanie tej akcji w historii operacji, dlatego nie w pełni realizuje wymaganie. Językowo odpowiedź jest poprawna."
+      }
+    },
+    {
+      "question_id": 65,
+      "dataset_index": 896,
+      "question": "Kto jest uprawniony do włączenia modułu 'Mapa strony'?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator portalu, chcę mieć moduł 'Mapa strony', aby użytkownicy mogli łatwiej nawigować po portalu.\nKryteria akceptacji:\n- Mając widok portalu, Gdy włączę moduł 'Mapa strony', Wtedy system automatycznie wygeneruje mapę z wszystkimi podstronami w wersjach językowych.\n- Mając moduł 'Mapa strony', Gdy wybiorę wersję językową, Wtedy system wyświetli mapę strony dostosowaną do wybranej wersji językowej.\n- Mając dostęp do modułu 'Mapa strony', Gdy dodam nową podstronę do portalu, Wtedy system automatycznie zaktualizuje mapę strony, aby zawierała nową podstronę.",
+      "expected_answer": "Uprawnionym do włączenia modułu 'Mapa strony' jest administrator portalu, który ma pełen dostęp do ustawień systemowych.",
+      "generated_answer": "Uprawnionym do włączenia modułu 'Mapa strony' jest administrator portalu, który ma dostęp do panelu zarządzania.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9909,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafia w intencję pytania: wskazuje administratora portalu jako osobę uprawnioną do włączenia modułu „Mapa strony”. Drobna różnica względem oczekiwanej odpowiedzi dotyczy sformułowania „panel zarządzania” zamiast „pełen dostęp do ustawień systemowych”, ale nie zmienia sensu merytorycznego."
+      }
+    },
+    {
+      "question_id": 66,
+      "dataset_index": 900,
+      "question": "Co się stanie, jeśli kliknę na nieaktywny odnośnik w mapie strony?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik strony, chcę mieć możliwość kliknięcia na odnośnik w mapie strony, aby szybko przejść do wybranego miejsca.\nKryteria akceptacji:\n- Mając otwartą mapę strony, Gdy kliknę na odnośnik, Wtedy system przeniesie mnie bezpośrednio do wskazanego miejsca na stronie.\n- Mając otwartą mapę strony, Gdy kliknę na odnośnik, Wtedy system załaduje odpowiednią zawartość wybranej sekcji bez błędów.\n- Mając otwartą mapę strony, Gdy kliknę na nieaktywny odnośnik, Wtedy system wyświetli komunikat informujący o tym, że odnośnik jest niedostępny.",
+      "expected_answer": "System wyświetli komunikat informujący użytkownika, że odnośnik jest niedostępny, co zapobiegnie dezorientacji.",
+      "generated_answer": "System wyświetli komunikat informujący, że dany odnośnik jest niedostępny, co pozwoli użytkownikowi zrozumieć przyczynę braku reakcji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9708,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafia w sedno pytania: dla nieaktywnego odnośnika system ma wyświetlić komunikat o niedostępności. Zachowuje też sens oczekiwanej odpowiedzi, jedynie inaczej ją formułując, bez sprzeczności i bez istotnych błędów językowych."
+      }
+    },
+    {
+      "question_id": 67,
+      "dataset_index": 920,
+      "question": "Co jest warunkiem koniecznym do aktualizacji podpowiedzi w systemie?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę otrzymywać podpowiedzi podczas wprowadzania zapytania, aby ułatwić sobie wyszukiwanie.\nKryteria akceptacji:\n- Mając otwartą stronę wyszukiwania, Gdy wprowadzam co najmniej trzy znaki w pole wyszukiwania, Wtedy system zacznie wyświetlać podpowiedzi dotyczące wyników wyszukiwania.\n- Mając wprowadzoną frazę składającą się z trzech znaków, Gdy wprowadzę dodatkowe znaki, Wtedy system zaktualizuje podpowiedzi na podstawie wprowadzonej frazy.\n- Mając otwartą stronę wyszukiwania, Gdy nie wprowadzę żadnych znaków, Wtedy system nie wyświetli żadnych podpowiedzi.",
+      "expected_answer": "Warunkiem koniecznym do aktualizacji podpowiedzi w systemie jest wprowadzenie dodatkowych znaków przez użytkownika po wpisaniu co najmniej trzech znaków w frazie wyszukiwania.",
+      "generated_answer": "Warunkiem koniecznym do aktualizacji podpowiedzi jest wprowadzenie przez użytkownika dodatkowych znaków po już istniejącej frazie składającej się z trzech znaków.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9813,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i wiernie oddaje warunek konieczny: dodatkowe znaki po wpisaniu co najmniej trzech znaków. Nie ma sprzeczności ani istotnych braków, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 68,
+      "dataset_index": 925,
+      "question": "Jak system reaguje, gdy wprowadzę kryteria wyszukiwania takie jak obszar portalu, rodzaj treści oraz daty?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość korzystania z wyszukiwarki zaawansowanej, aby znaleźć treści zgodne z dodatkowymi kryteriami wyszukiwania.\nKryteria akceptacji:\n- Mając otwartą funkcję wyszukiwania zaawansowanego, Gdy wprowadzę kryteria wyszukiwania takie jak obszar portalu, rodzaj treści oraz daty, Wtedy system wyświetli wyniki odpowiadające moim kryteriom.\n- Mając wprowadzone dodatkowe kryteria, Gdy użyję wyszukiwania, Wtedy system przeszuka bazę danych i zwróci wyniki, które w jak największym stopniu spełniają te kryteria.\n- Mając równą jakość spełnienia kryteriów, Gdy wyniki będą wyświetlane, Wtedy system uporządkuje je według daty, prezentując najnowsze treści jako pierwsze.",
+      "expected_answer": "Gdy użytkownik wprowadzi kryteria wyszukiwania zaawansowanego, system przeszuka bazę danych i wyświetli wyniki, które odpowiadają wprowadzonym kryteriom, zapewniając zgodność z oczekiwaniami użytkownika.",
+      "generated_answer": "Gdy użytkownik wprowadzi kryteria wyszukiwania, system przeszukuje bazę danych i zwraca wyniki, które są zgodne z tymi kryteriami, a następnie sortuje je według daty, pokazując najnowsze treści jako pierwsze.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9542,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie opisuje reakcję systemu na wprowadzenie kryteriów wyszukiwania: przeszukanie bazy danych, zwrócenie wyników zgodnych z kryteriami oraz sortowanie po dacie z najnowszymi treściami na pierwszym miejscu. Nie ma sprzeczności ani istotnych braków względem oczekiwanej treści, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 69,
+      "dataset_index": 935,
+      "question": "W jaki sposób system weryfikuje brak wyników wyszukiwania dla wprowadzonej frazy?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę mieć możliwość wyszukiwania plików w repozytorium, aby szybko znaleźć potrzebne zasoby.\nKryteria akceptacji:\n- Mając formularz wyszukiwania, Gdy wpiszę nazwę pliku i zatwierdzę, Wtedy system wyświetli listę plików pasujących do wprowadzonej frazy.\n- Mając formularz wyszukiwania, Gdy wpiszę frazę, która nie pasuje do żadnego pliku, Wtedy system wyświetli komunikat informujący o braku rezultatów.\n- Mając wyniki wyszukiwania, Gdy wypróbuję różne filtry, Wtedy system odpowiednio zaktualizuje wyniki zgodnie z zastosowanymi filtrami.",
+      "expected_answer": "Gdy użytkownik wprowadzi frazę do wyszukiwania i system nie znajdzie odpowiadającego artykułu, wyświetli komunikat „Brak wyników dla poszukiwanej frazy.”.",
+      "generated_answer": "System sprawdza bazę danych plików; jeśli nie znajdzie dopasowań, wyświetla komunikat informujący użytkownika o braku rezultatów.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.8941,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z oczekiwaną treścią: mówi, że system sprawdza bazę i przy braku dopasowań wyświetla komunikat o braku rezultatów. Nie zawiera sprzeczności ani istotnych błędów merytorycznych; różni się jedynie redakcyjnie od wzorca i jest poprawna językowo."
+      }
+    },
+    {
+      "question_id": 70,
+      "dataset_index": 981,
+      "question": "Jakie technologie zostały użyte w implementacji systemu do zarządzania kanałami?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator treści, chcę zdefiniować nazwę kanału oraz ilość wyświetlanych treści, aby skutecznie zarządzać prezentacją informacji.\nKryteria akceptacji:\n- Mając formularz tworzenia kanału, Gdy wprowadzę nazwę kanału oraz określę ilość wyświetlanych treści, Wtedy system zapisze te informacje i potwierdzi ich dodanie.\n- Mając istniejący kanał, Gdy zmienię ilość wyświetlanych treści, Wtedy system zaktualizuje konfigurację kanału i wyświetli nową ilość treści w interfejsie.\n- Mając formularz definiowania sposobu udostępniania treści, Gdy wybiorę opcję dla całej treści lub dla tytułu wpisu, leadu oraz linku, Wtedy system zaktualizuje sposób wyświetlania treści zgodnie z moim wyborem.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i z oczekiwaną odpowiedzią: poprawnie stwierdza, że wymagania nie precyzują użytych technologii. Nie zawiera sprzeczności ani uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 71,
+      "dataset_index": 982,
+      "question": "Jak system reaguje, gdy wybiorę kategorie do filtrowania obiektów?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę przeglądać dane dotyczące kontroli stacji i hurtowni paliw na interaktywnej mapie, aby łatwo lokalizować obiekty.\nKryteria akceptacji:\n- Mając otwartą interaktywną mapę, Gdy wybiorę kategorie do filtrowania obiektów, Wtedy system zaktualizuje widok mapy, pokazując tylko obiekty odpowiadające wybranym kategoriom.\n- Mając włączone opcje wyszukiwania, Gdy wprowadzę nazwę obiektu w polu wyszukiwania, Wtedy system wyświetli jedynie obiekty spełniające kryteria określone w zapytaniu.\n- Mając aktywne filtry na mapie, Gdy zaznaczę suwak dla daty kontroli, Wtedy system wyświetli jedynie obiekty, które zostały skontrolowane w wybranym zakresie dat.",
+      "expected_answer": "Gdy użytkownik wybierze kategorie do filtrowania obiektów na otwartej interaktywnej mapie, system zaktualizuje widok mapy, wyświetlając jedynie obiekty, które odpowiadają wybranym kategoriom.",
+      "generated_answer": "Gdy użytkownik ma otwartą interaktywną mapę i dokona selekcji kategorii do filtrowania obiektów, system zaktualizuje widok mapy, ukazując jedynie te obiekty, które pasują do wybranych kategorii.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9928,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i realizuje intencję pytania: system aktualizuje widok mapy po wyborze kategorii, pokazując tylko obiekty odpowiadające wybranym kategoriom. Nie ma sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 72,
+      "dataset_index": 992,
+      "question": "Co jest warunkiem koniecznym do usunięcia obiektu z mapy?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość zarządzania obiektami na mapie, aby efektywnie monitorować lokalizacje stacji i hurtowni paliw.\nKryteria akceptacji:\n- Mając otwartą mapę z oznaczonymi obiektami, Gdy kliknę na jeden z obiektów, Wtedy system wyświetli szczegółowe informacje o tym obiekcie.\n- Mając listę obiektów na mapie, Gdy usunę jeden z nich, Wtedy system usunie obiekt i zaktualizuje mapę, aby odzwierciedlała zmiany.\n- Mając mapę obiektów, Gdy dodam nowy obiekt, Wtedy system zaktualizuje mapę o nową lokalizację oraz wyświetli odpowiedni komunikat potwierdzający dodanie.",
+      "expected_answer": "Warunkiem koniecznym do usunięcia obiektu z mapy jest posiadanie otwartej listy obiektów, na której administrator może wybierać i usuwać obiekty.",
+      "generated_answer": "Warunkiem koniecznym do usunięcia obiektu z mapy jest posiadanie przez administratora listy obiektów na mapie oraz dokonanie operacji usunięcia wybranego obiektu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9856,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafia w sens pytania: usunięcie obiektu odbywa się na podstawie listy obiektów na mapie oraz operacji usunięcia wybranego obiektu. Nie ma sprzeczności z kontekstem ani rażących błędów językowych; różni się jedynie redakcyjnie od odpowiedzi wzorcowej."
+      }
+    },
+    {
+      "question_id": 73,
+      "dataset_index": 1006,
+      "question": "Jaki jest oczekiwany rezultat, gdy wprowadzam nieprawidłowy kod pocztowy?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako zamawiający, chcę mieć pewność, że wszystkie pola formularza są poprawnie zwalidowane, aby uniknąć błędów podczas składania zamówienia.\nKryteria akceptacji:\n- Mając formularz zamówienia, Gdy wypełnię niewłaściwe dane w polu, Wtedy system wyświetli szczegółowy komunikat o błędzie wskazujący przyczynę błędu.\n- Mając formularz zamówienia, Gdy nie wypełnię obligatoryjnych pól, Wtedy system zablokuje możliwość przejścia do następnego kroku i poinformuje mnie o tym.\n- Mając formularz zamówienia, Gdy wprowadzę dane w niewłaściwym formacie, Wtedy system zaznaczy te pola na czerwono i wymusi ich poprawienie przed kontynuowaniem.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Gdy użytkownik wprowadzi nieprawidłowy kod pocztowy, system zaznaczy to pole na czerwono i wymusi jego poprawienie przed kontynuowaniem procesu zamówienia.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": false,
+      "similarity_score": 0.8425,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": true,
+        "justification": "Odpowiedź wprost wykracza poza dostarczony kontekst, podając konkretny rezultat dla nieprawidłowego kodu pocztowego, którego kontekst nie precyzuje. Ponieważ przy RAG HIT = FAŁSZ rozstrzyga wyłącznie oczekiwana odpowiedź, a ta mówi, że wymagania nie precyzują tych informacji, odpowiedź jest sprzeczna z prawdą i otrzymuje poziom 1."
+      }
+    },
+    {
+      "question_id": 74,
+      "dataset_index": 1017,
+      "question": "Jak system weryfikuje wprowadzone informacje w formularzu edycji instytucji?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość edytowania istniejących instytucji w bazie danych, aby móc aktualizować informacje.\nKryteria akceptacji:\n- Mając dostęp do sekcji edytowania instytucji w panelu administracyjnym, Gdy wprowadzę zmiany w formularzu edycji, Wtedy system zaktualizuje dane instytucji w bazie oraz zapisze nową datę edycji.\n- Mając formularz edycji instytucji, Gdy wprowadzę błędne informacje, Wtedy system poinformuje mnie o błędach na formularzu.\n- Mając formularz edycji instytucji, Gdy dokonam zmian, Wtedy system automatycznie uzupełni pole 'historia zmian'.",
+      "expected_answer": "System weryfikuje wprowadzone informacje w formularzu edycji instytucji poprzez sprawdzenie zgodności danych z wymaganiami walidacyjnymi, a w przypadku błędów generuje komunikaty informujące o konieczności korekty.",
+      "generated_answer": "System sprawdza poprawność wprowadzonych informacji przed ich zapisaniem; jeśli wystąpią błędy, wyświetli komunikaty o błędach na formularzu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9396,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie oddaje sens kryterium akceptacji: system weryfikuje błędne informacje i pokazuje komunikaty o błędach na formularzu. Jest nieco bardziej ogólna niż oczekiwana odpowiedź, bo nie wspomina wprost o zgodności z wymaganiami walidacyjnymi, ale nie wprowadza sprzeczności ani istotnego dodatku spoza kontekstu."
+      }
+    },
+    {
+      "question_id": 75,
+      "dataset_index": 1031,
+      "question": "Jak system reaguje, gdy powiększę czcionkę maksymalnie do 200%?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość powiększania czcionki, aby mogłem dostosować wyświetlanie do moich potrzeb.\nKryteria akceptacji:\n- Mając otwartą stronę portalu, Gdy powiększę czcionkę maksymalnie do 200%, Wtedy cały interfejs zostanie poprawnie wyświetlony bez utraty zawartości.\n- Mając różne urządzenia, Gdy przetestuję stronę na różnych przeglądarkach po powiększeniu, Wtedy system zachowa pełną funkcjonalność na wszystkich testowanych urządzeniach.\n- Mając dostęp do oceny dostępności, Gdy ocenię zmiany po powiększeniu, Wtedy wszystkie elementy interfejsu będą czytelne i dostępne w niezmienionej formie.",
+      "expected_answer": "Gdy użytkownik powiększy czcionkę do 200%, system poprawnie wyświetli cały interfejs bez utraty jakiejkolwiek zawartości, zapewniając, że wszystkie elementy są widoczne i funkcjonalne.",
+      "generated_answer": "Gdy użytkownik powiększy czcionkę maksymalnie do 200%, system zapewni, że cały interfejs pozostanie poprawnie wyświetlony bez utraty jakiejkolwiek zawartości.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9926,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie odpowiada na pytanie o reakcję systemu przy powiększeniu czcionki do 200%. Zawiera kluczową informację o poprawnym wyświetleniu całego interfejsu bez utraty zawartości, ale pomija dodatkowy element z oczekiwanej odpowiedzi o pełnej widoczności i funkcjonalności wszystkich elementów. Język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 76,
+      "dataset_index": 1036,
+      "question": "Jakie technologie są używane do implementacji powiększania czcionki na stronie?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik portalu, chcę mieć możliwość powiększania czcionki, aby mogłem dostosować wyświetlanie do moich potrzeb.\nKryteria akceptacji:\n- Mając otwartą stronę portalu, Gdy powiększę czcionkę maksymalnie do 200%, Wtedy cały interfejs zostanie poprawnie wyświetlony bez utraty zawartości.\n- Mając różne urządzenia, Gdy przetestuję stronę na różnych przeglądarkach po powiększeniu, Wtedy system zachowa pełną funkcjonalność na wszystkich testowanych urządzeniach.\n- Mając dostęp do oceny dostępności, Gdy ocenię zmiany po powiększeniu, Wtedy wszystkie elementy interfejsu będą czytelne i dostępne w niezmienionej formie.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z oczekiwaną odpowiedzią i nie wprowadza żadnych informacji sprzecznych z kontekstem. Trafnie realizuje intencję pytania, wskazując, że wymagania nie precyzują użytych technologii, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 77,
+      "dataset_index": 1057,
+      "question": "Kto jest uprawniony do sprawdzenia źródła strony portalu?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator portalu, chcę mieć pewność, że system przechodzi testy walidacyjne, aby zapewnić poprawność struktury interfejsu.\nKryteria akceptacji:\n- Mając dokumentację techniczną systemu, Gdy uruchomię test walidacji struktury, Wtedy system wykaże brak błędów i ostrzeżeń w komunikatach zwrotnych.\n- Mając wszystkie elementy interfejsu, Gdy przeprowadzę test walidacji arkuszy stylów, Wtedy system wykaże brak błędów i ostrzeżeń w wynikach testu.\n- Mając listę zainstalowanych przeglądarek, Gdy sprawdzę dostępność w wersjach starszych, Wtedy system wyświetli komunikat o możliwości nieprawidłowego wyświetlania strony.",
+      "expected_answer": "Użytkownik portalu jest uprawniony do sprawdzenia źródła strony, co pozwala mu na potwierdzenie, że nie ma potrzeby instalacji apletów ani pluginów.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": true,
+      "similarity_score": 0.8296,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie przeczy oczekiwanemu wynikowi, ale nie realizuje intencji pytania: zamiast wskazać, kto jest uprawniony do sprawdzenia źródła strony portalu, odmawia i stwierdza brak precyzji w wymaganiach. Przy RAG HIT = FAŁSZ rozstrzyga wyłącznie oczekiwana odpowiedź, a poprawna odpowiedź powinna wskazać użytkownika portalu; język jest poprawny."
+      }
+    },
+    {
+      "question_id": 78,
+      "dataset_index": 1095,
+      "question": "Co jest warunkiem koniecznym do automatycznego rozpoczęcia kopiowania danych przez system?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator portalu, chcę mieć możliwość kopiowania informacji zgromadzonych w Biuletynie Informacji Publicznej na odrębne nośniki, aby zapewnić regularny dostęp do danych.\nKryteria akceptacji:\n- Mając zdefiniowany harmonogram kopiowania danych, Gdy system rozpocznie proces kopiowania, Wtedy informacje z bazy danych BIP zostaną skopiowane na odrębne nośniki.\n- Mając skonfigurowane ustawienia, Gdy minie 24 godziny od ostatniego kopiowania, Wtedy system automatycznie rozpocznie kolejne kopiowanie danych na odrębne nośniki.\n- Mając dostęp do logów systemowych, Gdy sprawdzę logi po procesie kopiowania, Wtedy system zapisze informacje o czasie i statusie każdego kopiowania.",
+      "expected_answer": "Warunkiem koniecznym do automatycznego rozpoczęcia kopiowania danych jest upłynięcie 24 godzin od ostatniego procesu kopiowania.",
+      "generated_answer": "Warunkiem koniecznym do automatycznego rozpoczęcia kopiowania danych jest upływ 24 godzin od ostatniego przeprowadzonego procesu kopiowania.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9993,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i odpowiada na pytanie o warunek konieczny automatycznego rozpoczęcia kopiowania danych. Zachowuje ten sam sens co oczekiwana odpowiedź, jedynie minimalnie inaczej formułując „upłynięcie” jako „upływ”, bez sprzeczności i bez istotnych błędów językowych."
+      }
+    },
+    {
+      "question_id": 79,
+      "dataset_index": 1109,
+      "question": "Co się stanie, jeśli użytkownik nie zmieni hasła w ciągu 90 dni?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako użytkownik, chcę zmieniać hasło co 90 dni, aby zapewnić bezpieczeństwo swojego konta.\nKryteria akceptacji:\n- Mając aktywne konto, Gdy minie 90 dni od ostatniej zmiany hasła, Wtedy system zablokuje konto użytkownika i wyśle powiadomienie o konieczności zmiany hasła.\n- Mając powiadomienie o niezrealizowanej zmianie hasła, Gdy użytkownik zaloguje się na konto, Wtedy system wyświetli komunikat przypominający o obowiązkowej zmianie hasła.\n- Mając zablokowane konto użytkownika, Gdy nastąpi próba logowania, Wtedy system poinformuje o zablokowaniu konta oraz o procedurze odblokowania.",
+      "expected_answer": "Jeśli użytkownik nie zmieni hasła w ciągu 90 dni, jego konto zostanie zablokowane, a on otrzyma powiadomienie o konieczności zmiany hasła.",
+      "generated_answer": "Jeśli użytkownik nie zmieni hasła w ciągu 90 dni, jego konto zostanie zablokowane, a system wyśle powiadomienie o konieczności dokonania tej czynności.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9968,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje dwa kluczowe skutki: blokadę konta po 90 dniach oraz wysłanie powiadomienia o konieczności zmiany hasła. Różnica redakcyjna („dokonania tej czynności” zamiast „zmiany hasła”) nie zmienia sensu, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 80,
+      "dataset_index": 1126,
+      "question": "Jakie są techniczne wymagania do obsługi błędów logowania?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator systemu, chcę mieć możliwość bezpiecznej identyfikacji, uwierzytelnienia i autoryzacji użytkowników, aby chronić dane i zasoby systemu.\nKryteria akceptacji:\n- Mając formularz logowania, Gdy wprowadzę poprawne dane uwierzytelniające, Wtedy system zaloguje mnie na moje konto i wyświetli stronę główną.\n- Mając formularz logowania, Gdy wprowadzę niepoprawne dane uwierzytelniające, Wtedy system zablokuje moją próbę logowania i wyświetli komunikat o błędzie.\n- Mając aktywne konto użytkownika, Gdy jego status zostanie zmieniony na zablokowany, Wtedy system uniemożliwi temu użytkownikowi logowanie się do systemu.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej odpowiedzi z datasetu i nie wprowadza żadnych informacji sprzecznych ani spoza źródła prawdy. Jest zgodna merytorycznie, realizuje intencję pytania i jest poprawna językowo."
+      }
+    },
+    {
+      "question_id": 81,
+      "dataset_index": 1132,
+      "question": "Co jest warunkiem koniecznym do wyświetlenia formularza do wprowadzenia nowego hasła?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako zarejestrowany użytkownik, chcę móc zresetować hasło, aby odzyskać dostęp do mojego konta.\nKryteria akceptacji:\n- Mając formularz logowania, Gdy wybiorę opcję resetowania hasła i podam swój adres email, Wtedy system wyśle na ten adres wiadomość z linkiem do resetowania hasła.\n- Mając otrzymany link do resetowania hasła, Gdy go otworzę, Wtedy system wyświetli formularz do wprowadzenia nowego hasła.\n- Mając formularz do wprowadzenia nowego hasła, Gdy wpiszę dwa identyczne hasła i potwierdzę formularz, Wtedy system zaktualizuje moje hasło i umożliwi mi zalogowanie się przy użyciu nowego hasła.",
+      "expected_answer": "Warunkiem koniecznym jest otwarcie linku do resetowania hasła, który użytkownik otrzymał w wiadomości email.",
+      "generated_answer": "Warunkiem koniecznym do wyświetlenia formularza do wprowadzenia nowego hasła jest otwarcie przez użytkownika otrzymanego linku do resetowania hasła.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9669,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem: formularz do wprowadzenia nowego hasła pojawia się po otwarciu otrzymanego linku do resetowania hasła. Pokrywa kluczową informację z oczekiwanej odpowiedzi, nie zawiera sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 82,
+      "dataset_index": 1140,
+      "question": "Jakie konkretne algorytmy szyfrowania są używane do przechowywania haseł użytkowników?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę, aby hasła użytkowników były przechowywane w systemie w postaci zaszyfrowanej, aby zapewnić bezpieczeństwo danych logowania.\nKryteria akceptacji:\n- Mając ustawienia bezpieczeństwa, Gdy dodam nowego użytkownika, Wtedy system zaszyfruje hasło użytkownika przy użyciu akceptowalnych algorytmów i zastosuje unikalną sól.\n- Mając istniejące konto użytkownika, Gdy dokonam zmiany hasła, Wtedy system przetworzy nowe hasło i zaszyfruje je w sposób opisany w wymaganiach.\n- Mając dostęp do bazy danych, Gdy sprawdzę rekordy użytkowników, Wtedy hasła będą miały postać zaszyfrowaną i nie będą widoczne w postaci tekstu jawnego.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest w pełni zgodna z kontekstem i z oczekiwaną odpowiedzią: kontekst nie podaje konkretnych algorytmów szyfrowania, więc stwierdzenie, że wymagania ich nie precyzują, jest poprawne. Nie ma sprzeczności ani uzupełnień spoza kontekstu, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 83,
+      "dataset_index": 1144,
+      "question": "Jaki jest oczekiwany rezultat, gdy administrator wybierze opcję eksportu logów?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć dostęp do logów aktywności w systemie, aby monitorować działania użytkowników na portalu.\nKryteria akceptacji:\n- Mając system logowania, Gdy użytkownik dokona jakiejkolwiek akcji na portalu, Wtedy system zapisze tę czynność w logu z datą, godziną, adresem IP oraz loginem użytkownika.\n- Mając dostęp do logów, Gdy przeanalizuję logi aktywności, Wtedy będę mógł zobaczyć szczegóły wszystkich wykonanych operacji, takich jak dodanie, edycja lub usunięcie elementów.\n- Mając logi aktywności, Gdy wybiorę opcję ich eksportu, Wtedy system pozwoli mi na zapisanie ich w formacie umożliwiającym ich późniejsze przesyłanie lub integrację z systemami zewnętrznymi.",
+      "expected_answer": "Gdy administrator wybierze opcję eksportu logów aktywności, system pozwoli mu na zapisanie logów w formacie, który ułatwia ich późniejsze przesyłanie lub integrację z systemami zewnętrznymi.",
+      "generated_answer": "Gdy administrator wybierze opcję eksportu logów, system umożliwi mu zapisanie logów aktywności w formacie, który wspiera ich późniejsze przesyłanie lub integrację z innymi systemami zewnętrznymi.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9976,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i zachowuje sens oczekiwanego rezultatu: po eksporcie logów system pozwala na ich zapisanie w formacie umożliwiającym późniejsze przesyłanie lub integrację z systemami zewnętrznymi. Różnice redakcyjne („wspiera” zamiast „ułatwia”, „innymi systemami” zamiast „systemami zewnętrznymi”) nie zmieniają znaczenia i nie stanowią sprzeczności."
+      }
+    },
+    {
+      "question_id": 84,
+      "dataset_index": 1145,
+      "question": "Co się stanie, jeśli logi aktywności nie zawierają żadnych zapisów?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć dostęp do logów aktywności w systemie, aby monitorować działania użytkowników na portalu.\nKryteria akceptacji:\n- Mając system logowania, Gdy użytkownik dokona jakiejkolwiek akcji na portalu, Wtedy system zapisze tę czynność w logu z datą, godziną, adresem IP oraz loginem użytkownika.\n- Mając dostęp do logów, Gdy przeanalizuję logi aktywności, Wtedy będę mógł zobaczyć szczegóły wszystkich wykonanych operacji, takich jak dodanie, edycja lub usunięcie elementów.\n- Mając logi aktywności, Gdy wybiorę opcję ich eksportu, Wtedy system pozwoli mi na zapisanie ich w formacie umożliwiającym ich późniejsze przesyłanie lub integrację z systemami zewnętrznymi.",
+      "expected_answer": "W przypadku braku zapisów w logach aktywności, administrator nie będzie miał dostępu do szczegółów żadnych wykonanych operacji, co ograniczy jego możliwość monitorowania działań użytkowników.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": true,
+      "similarity_score": 0.8481,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie zawiera sprzeczności z kontekstem, ale nie realizuje intencji pytania i pomija kluczową informację z oczekiwanej odpowiedzi. Zamiast wyjaśnić skutek braku zapisów w logach, model odmawia merytorycznej odpowiedzi, mimo że kontekst pozwala na odpowiedź częściową lub pełną. Językowo odpowiedź jest poprawna."
+      }
+    },
+    {
+      "question_id": 85,
+      "dataset_index": 1154,
+      "question": "W jaki sposób system weryfikuje usunięcie wad krytycznych?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako zamawiający, chcę mieć pewność, że wszystkie wady krytyczne zostały usunięte przed wznowieniem testów, aby uniknąć problemów z jakością systemu.\nKryteria akceptacji:\n- Mając listę stwierdzonych wad, Gdy w systemie będą widoczne tylko wady istotne, Wtedy zamawiający uzna, że testy mogą być wznowione.\n- Mając informację o usunięciu wad krytycznych, Gdy zamawiający przeprowadzi kontrolę, Wtedy podejmie decyzję o wznowieniu testów.\n- Mając raport z testów, Gdy wykonawca przedstawi dowody usunięcia wszystkich wad krytycznych, Wtedy zamawiający zaakceptuje wznowienie procesu testowania.",
+      "expected_answer": "System weryfikuje usunięcie wad krytycznych poprzez analizę raportu z testów, w którym wykonawca przedstawia dowody usunięcia tych wad.",
+      "generated_answer": "System weryfikuje usunięcie wad krytycznych poprzez analizę dostarczonego przez wykonawcę raportu z testów, który zawiera dowody potwierdzające eliminację wszystkich wad.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9924,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i wiernie oddaje sens oczekiwanej odpowiedzi: weryfikacja odbywa się przez analizę raportu z testów oraz dowodów usunięcia wad krytycznych. Nie ma sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 86,
+      "dataset_index": 1156,
+      "question": "Co się stanie, jeśli wykonawca nie przedstawi dowodów usunięcia wszystkich wad krytycznych?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako zamawiający, chcę mieć pewność, że wszystkie wady krytyczne zostały usunięte przed wznowieniem testów, aby uniknąć problemów z jakością systemu.\nKryteria akceptacji:\n- Mając listę stwierdzonych wad, Gdy w systemie będą widoczne tylko wady istotne, Wtedy zamawiający uzna, że testy mogą być wznowione.\n- Mając informację o usunięciu wad krytycznych, Gdy zamawiający przeprowadzi kontrolę, Wtedy podejmie decyzję o wznowieniu testów.\n- Mając raport z testów, Gdy wykonawca przedstawi dowody usunięcia wszystkich wad krytycznych, Wtedy zamawiający zaakceptuje wznowienie procesu testowania.",
+      "expected_answer": "Jeżeli wykonawca nie przedstawi dowodów usunięcia wszystkich wad krytycznych, zamawiający nie zaakceptuje wznowienia procesu testowania.",
+      "generated_answer": "Jeśli wykonawca nie dostarczy dowodów usunięcia wszystkich wad krytycznych, zamawiający nie zaakceptuje wznowienia procesu testowania, co opóźni postęp prac nad projektem.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.985,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie odpowiada na pytanie: brak dowodów usunięcia wszystkich wad krytycznych oznacza brak akceptacji wznowienia testów. Dodatkowe zdanie o opóźnieniu prac jest uzupełnieniem spoza kontekstu, ale pobocznym i nie zmienia sensu odpowiedzi; język jest poprawny."
+      }
+    },
+    {
+      "question_id": 87,
+      "dataset_index": 1162,
+      "question": "Co się stanie, jeśli wykonawca nie spisze wszystkich wyników testowych?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako wykonawca, chcę sporządzić raport z przeprowadzonych testów, aby zamawiający miał pełną informację o wynikach.\nKryteria akceptacji:\n- Mając zakończone testy, Gdy wykonawca spisze wszystkie wyniki testowe, Wtedy każdy wynik zostanie dołączony do raportu.\n- Mając raport z testów, Gdy zamawiający go otrzyma, Wtedy raport będzie zawierał listę wszystkich stwierdzonych wad oraz rekomendacje co do dalszych działań.\n- Mając wymagania dotyczące raportu, Gdy wykonawca zakończy dokumentację wyników, Wtedy raport będzie spełniał wszystkie formalne oczekiwania zamawiającego.",
+      "expected_answer": "Jeśli wykonawca nie spisze wszystkich wyników testowych, raport będzie niekompletny, co może skutkować brakiem informacji o przeprowadzonych testach i niewłaściwą dokumentacją dla zamawiającego.",
+      "generated_answer": "Jeśli wykonawca nie spisze wszystkich wyników testowych, raport nie będzie kompletny, a tym samym nie zostanie dołączona lista wszystkich wyników testowych do końcowego dokumentu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9824,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że brak spisania wszystkich wyników testowych skutkuje niekompletnym raportem. Jest jednak nieco uboższa od oczekiwanej odpowiedzi, bo nie mówi wprost o możliwym braku informacji o przeprowadzonych testach i niewłaściwej dokumentacji dla zamawiającego. Językowo odpowiedź jest poprawna."
+      }
+    },
+    {
+      "question_id": 88,
+      "dataset_index": 1163,
+      "question": "Jakie technologie zostały użyte do generacji raportu?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator, chcę mieć możliwość generowania raportów ze statystyk, aby analizować efektywność działania portalu.\nKryteria akceptacji:\n- Mając otwarty moduł raportów, Gdy wybiorę format raportu oraz zakres dat, Wtedy system wygeneruje raport zawierający szczegółowe dane w wybranym formacie.\n- Mając formularz wyboru statystyk, Gdy wskażę interesujące mnie dane oraz format (pdf, xls, csv), Wtedy system wygeneruje raport i umożliwi jego pobranie.\n- Mając dane statystyczne, Gdy wybiorę widok dotyczący unikalnych użytkowników, Wtedy system przedstawi te dane w formie wykresu.",
+      "expected_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": true,
+      "generated_is_refusal": true,
+      "similarity_score": 1.0,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź dokładnie odpowiada oczekiwanej treści: informuje, że wymagania funkcjonalne nie precyzują użytych technologii. Nie ma sprzeczności z kontekstem ani błędów językowych, a odpowiedź w pełni realizuje intencję pytania w ramach dostępnych danych."
+      }
+    },
+    {
+      "question_id": 89,
+      "dataset_index": 1196,
+      "question": "Jaki jest oczekiwany rezultat, gdy potwierdzę instalację aktualizacji?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator lokalny, chcę mieć możliwość instalowania aktualizacji systemu, aby zapewnić jego prawidłowe działanie.\nKryteria akceptacji:\n- Mając dostęp do panelu aktualizacji, Gdy wybiorę opcję 'Zainstaluj aktualizacje', Wtedy system sprawdzi dostępność aktualizacji.\n- Mając dostęp do listy dostępnych aktualizacji, Gdy potwierdzę instalację, Wtedy system wykona aktualizację i wyświetli postęp operacji.\n- Mając zakończoną instalację aktualizacji, Gdy sprawdzę wersję systemu, Wtedy system wyświetli nową wersję oraz datę instalacji aktualizacji.",
+      "expected_answer": "Gdy potwierdzę instalację aktualizacji, system wykona proces aktualizacji i wyświetli postęp operacji na ekranie.",
+      "generated_answer": "Gdy administrator potwierdzi instalację, system przeprowadzi proces aktualizacji i jednocześnie będzie wyświetlał postęp tej operacji dla użytkownika.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9727,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafia w sedno pytania: po potwierdzeniu instalacji system wykonuje aktualizację i wyświetla postęp operacji. Nie ma sprzeczności ani istotnych uzupełnień spoza kontekstu, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 90,
+      "dataset_index": 1200,
+      "question": "Jak system reaguje, gdy administrator wybiera opcję 'Zapisz nową wersję'?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako administrator lokalny, chcę mieć możliwość wersjonowania zmian systemu, aby móc śledzić historię modyfikacji.\nKryteria akceptacji:\n- Mając otwarty panel wersjonowania, Gdy wybiorę opcję 'Zapisz nową wersję', Wtedy system zapisze aktualny stan systemu jako nową wersję.\n- Mając zapisane zmiany, Gdy wprowadzę nowe modyfikacje i zapiszę je, Wtedy system utworzy nową wersję uwzględniającą wszystkie zmiany.\n- Mając historyczne wersje systemu, Gdy wybiorę konkretną wersję do porównania, Wtedy system wyświetli różnice w stosunku do bieżącej wersji.",
+      "expected_answer": "Gdy administrator wybiera opcję 'Zapisz nową wersję' w otwartym panelu wersjonowania, system zapisuje aktualny stan systemu jako nową wersję, co umożliwia późniejsze śledzenie modyfikacji.",
+      "generated_answer": "Gdy administrator ma otwarty panel wersjonowania i wybierze opcję 'Zapisz nową wersję', system zapisze aktualny stan systemu jako nową wersję, co umożliwi dalsze śledzenie historii modyfikacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9931,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i realizuje intencję pytania: opisuje, że po wybraniu opcji „Zapisz nową wersję” system zapisuje aktualny stan jako nową wersję. Zachowuje też sens oczekiwanej odpowiedzi, jedynie minimalnie parafrazuje końcówkę („dalsze śledzenie historii modyfikacji”), co nie stanowi uzupełnienia spoza kontekstu ani błędu językowego."
+      }
+    },
+    {
+      "question_id": 91,
+      "dataset_index": 1222,
+      "question": "Co jest warunkiem koniecznym do zwrócenia statusu zakończenia procesu aktualizacji?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako operator systemu, chcę przeprowadzić wprowadzenie poprawek i aktualizacji do systemu, aby zapewnić jego prawidłowe funkcjonowanie.\nKryteria akceptacji:\n- Mając zatwierdzony plan implementacji, Gdy wdrażam poprawki, Wtedy system aktualizuje swoje komponenty według zaakceptowanego planu.\n- Mając dostęp do systemu, Gdy wykonam aktualizację, Wtedy system zwraca status zakończenia procesu aktualizacji.\n- Mając informacje o przeprowadzonych poprawkach, Gdy zakończę aktualizację, Wtedy dokumentacja systemu jest aktualizowana o nowe wersje oraz daty wprowadzenia zmian.",
+      "expected_answer": "Warunkiem koniecznym do zwrócenia statusu zakończenia procesu aktualizacji jest posiadanie dostępu do systemu przez operatora, który wykonuje aktualizację.",
+      "generated_answer": "Warunkiem koniecznym do zwrócenia statusu zakończenia procesu aktualizacji jest posiadanie przez operatora dostępu do systemu oraz wykonanie aktualizacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9958,
+      "evaluation": {
+        "level": 3,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem tylko częściowo: poprawnie wskazuje, że potrzebny jest dostęp do systemu, ale dodaje też warunek wykonania aktualizacji, którego kontekst nie formułuje jako koniecznego. Nie ma sprzeczności z kontekstem, ale jest to uzupełnienie dotyczące sedna odpowiedzi, więc poziom spada do 3."
+      }
+    },
+    {
+      "question_id": 92,
+      "dataset_index": 1228,
+      "question": "Co jest warunkiem koniecznym do wygenerowania raportu testów?",
+      "rag_context_hit": false,
+      "retrieved_context": "Historyjka użytkownika: Jako wykonawca, chcę sporządzić raport z przeprowadzonych testów, aby zamawiający miał pełną informację o wynikach.\nKryteria akceptacji:\n- Mając zakończone testy, Gdy wykonawca spisze wszystkie wyniki testowe, Wtedy każdy wynik zostanie dołączony do raportu.\n- Mając raport z testów, Gdy zamawiający go otrzyma, Wtedy raport będzie zawierał listę wszystkich stwierdzonych wad oraz rekomendacje co do dalszych działań.\n- Mając wymagania dotyczące raportu, Gdy wykonawca zakończy dokumentację wyników, Wtedy raport będzie spełniał wszystkie formalne oczekiwania zamawiającego.",
+      "expected_answer": "Warunkiem koniecznym do wygenerowania raportu testów jest zakończenie procesu testowego, po którym system generuje dokument zawierający wyniki testów oraz rekomendacje działań naprawczych.",
+      "generated_answer": "Warunkiem koniecznym do wygenerowania raportu testów jest zakończenie przez wykonawcę procesu spisywania wszystkich wyników testowych.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9517,
+      "evaluation": {
+        "level": 3,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź jest zgodna z kontekstem tylko częściowo: poprawnie wskazuje na zakończenie spisywania wyników testowych, ale pomija istotne elementy oczekiwanej odpowiedzi, takie jak zakończenie procesu testowego oraz rekomendacje działań naprawczych. Nie ma sprzeczności z kontekstem, jednak odpowiedź jest niepełna względem pytania i nie zaspokaja w pełni potrzeby informacyjnej użytkownika."
+      }
+    },
+    {
+      "question_id": 93,
+      "dataset_index": 1229,
+      "question": "W jaki sposób system weryfikuje czas wysłania raportu do Zamawiającego?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako tester systemu, chcę przeprowadzić testy na podatności zgłoszone przez Zamawiającego, aby zidentyfikować i naprawić potencjalne zagrożenia.\nKryteria akceptacji:\n- Mając zgłoszenie od Zamawiającego, Gdy przystępuję do wykonania testów, Wtedy system uruchamia wszystkie procedury testowe związane z danym zgłoszeniem.\n- Mając zakończony proces testowy, Gdy opracowuję raport, Wtedy system generuje dokument zawierający wyniki testów oraz rekomendacje działań naprawczych.\n- Mając wyniki testów, Gdy przekazuję raport Zamawiającemu, Wtedy system wysyła raport w ciągu 8 godzin od zakończenia testów.",
+      "expected_answer": "System weryfikuje czas wysłania raportu do Zamawiającego poprzez monitorowanie, że raport jest wysyłany w ciągu 8 godzin od zakończenia testów, zgodnie z ustalonym standardem.",
+      "generated_answer": "System monitoruje moment zakończenia testów i rozpoczyna licznik czasu, który musi być mniejszy niż 8 godzin przed wysłaniem raportu.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9603,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że raport ma być wysłany w ciągu 8 godzin od zakończenia testów. Jest to parafraza oczekiwanej treści, bez sprzeczności i bez istotnych braków merytorycznych; język jest poprawny."
+      }
+    },
+    {
+      "question_id": 94,
+      "dataset_index": 1269,
+      "question": "Jak system reaguje, gdy zamawiający zgłosi problem?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako wykonawca, chcę przyjmować zgłoszenia wad przez udostępnione narzędzie, aby efektywnie zarządzać problemami zgłaszanymi przez zamawiającego.\nKryteria akceptacji:\n- Mając dostęp do narzędzia do zgłoszeń, Gdy zamawiający zgłosi problem, Wtedy system dodaje nowe zgłoszenie do listy zarejestrowanych problemów.\n- Mając awarię narzędzia do zgłoszeń, Gdy zamawiający skorzysta z poczty elektronicznej, Wtedy system odnotowuje zgłoszenie w formie wiadomości e-mail oraz przypisuje mu status oczekujący na obsługę.\n- Mając zgłoszenie w systemie, Gdy wykonam czynności naprawcze, Wtedy system zaktualizuje status zgłoszenia na 'rozwiązany' oraz powiadomi zamawiającego o zakończeniu działań.",
+      "expected_answer": "Gdy zamawiający zgłosi problem, system dodaje nowe zgłoszenie do listy zarejestrowanych problemów, co pozwala wykonawcy efektywnie zarządzać zgłoszeniami.",
+      "generated_answer": "Gdy zamawiający zgłosi problem za pomocą narzędzia do zgłoszeń, system dodaje nowe zgłoszenie do listy zarejestrowanych problemów, co umożliwia jego dalsze śledzenie i zarządzanie.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9818,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem: system dodaje nowe zgłoszenie do listy zarejestrowanych problemów, gdy zamawiający zgłosi problem. Dodatkowe sformułowanie o dalszym śledzeniu i zarządzaniu jest zgodne z sensem kontekstu i nie wprowadza sprzeczności; język jest poprawny."
+      }
+    },
+    {
+      "question_id": 95,
+      "dataset_index": 1272,
+      "question": "Kto jest uprawniony do zgłaszania wad przez narzędzie do zgłoszeń?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako wykonawca, chcę przyjmować zgłoszenia wad przez udostępnione narzędzie, aby efektywnie zarządzać problemami zgłaszanymi przez zamawiającego.\nKryteria akceptacji:\n- Mając dostęp do narzędzia do zgłoszeń, Gdy zamawiający zgłosi problem, Wtedy system dodaje nowe zgłoszenie do listy zarejestrowanych problemów.\n- Mając awarię narzędzia do zgłoszeń, Gdy zamawiający skorzysta z poczty elektronicznej, Wtedy system odnotowuje zgłoszenie w formie wiadomości e-mail oraz przypisuje mu status oczekujący na obsługę.\n- Mając zgłoszenie w systemie, Gdy wykonam czynności naprawcze, Wtedy system zaktualizuje status zgłoszenia na 'rozwiązany' oraz powiadomi zamawiającego o zakończeniu działań.",
+      "expected_answer": "Uprawniony do zgłaszania wad przez narzędzie do zgłoszeń jest zamawiający, który korzysta z tego narzędzia do zgłaszania problemów.",
+      "generated_answer": "Uprawnionym do zgłaszania wad przez narzędzie do zgłoszeń jest zamawiający, który ma dostęp do tego narzędzia.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9915,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie wskazuje, że uprawniony jest zamawiający korzystający z narzędzia do zgłaszania problemów. Nie ma sprzeczności ani istotnych braków merytorycznych, a język jest poprawny i naturalny."
+      }
+    },
+    {
+      "question_id": 96,
+      "dataset_index": 1292,
+      "question": "Co jest warunkiem koniecznym do dostosowania systemu do nowszej wersji silnika bazy danych?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako Wykonawca, chcę dostosowywać system do nowszych wersji silnika bazy danych, aby zapewnić zgodność z infrastrukturą techniczną Zamawiającego.\nKryteria akceptacji:\n- Mając aktualną wersję silnika bazy danych, Gdy Zamawiający złoży żądanie o aktualizację, Wtedy system zostanie dostosowany do nowszej wersji silnika bazy danych i potwierdzenie zostanie wysłane do Zamawiającego.\n- Mając wcześniejszą wersję silnika bazy danych, Gdy nastąpi weryfikacja kompatybilności z nowym systemem, Wtedy system zaktualizuje się do nowszej wersji w przypadku wykrycia niekompatybilności.\n- Mając wymagania dotyczące infrastruktury, Gdy nastąpi dostosowanie do nowszej wersji silnika, Wtedy Wykonawca przedstawi Zamawiającemu raport o zakończeniu procesu aktualizacji.",
+      "expected_answer": "Warunkiem koniecznym do dostosowania systemu do nowszej wersji silnika bazy danych jest posiadanie aktualnej wersji silnika bazy danych w systemie.",
+      "generated_answer": "Warunkiem koniecznym do dostosowania systemu do nowszej wersji silnika bazy danych jest posiadanie przez system wcześniejszej wersji silnika oraz dokonanie weryfikacji kompatybilności z nowym systemem.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9773,
+      "evaluation": {
+        "level": 1,
+        "has_factual_conflict": true,
+        "is_useful": false,
+        "justification": "Odpowiedź wprost przeczy kontekstowi: kontekst wskazuje jako warunek konieczny posiadanie aktualnej wersji silnika bazy danych, a model podał wcześniejszą wersję oraz weryfikację kompatybilności. To przypadek sprzeczności ze źródłem prawdy, więc poziom musi wynosić 1. Językowo odpowiedź jest poprawna, ale merytorycznie błędna i nie zaspokaja potrzeby użytkownika."
+      }
+    },
+    {
+      "question_id": 97,
+      "dataset_index": 1329,
+      "question": "Jaki jest oczekiwany rezultat, gdy wykonawca sporządzi aktualną dokumentację do końca roku kalendarzowego?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako wykonawca, chcę przekazywać aktualną dokumentację na żądanie zamawiającego, aby zapewnić mu dostęp do najnowszej wersji systemu.\nKryteria akceptacji:\n- Mając żądanie zamawiającego o przekazanie dokumentacji, Gdy zrealizuję to żądanie, Wtedy przekażę aktualne dokumenty oraz nośniki instalacyjne w ciągu 14 dni roboczych.\n- Mając obowiązek aktualizacji dokumentacji, Gdy zakończę realizację prac konserwacyjnych, Wtedy dostarczę zaktualizowane nośniki instalacyjne zgodnie z określonym harmonogramem.\n- Mając na koniec roku kalendarzowego, Gdy sporządzę aktualną dokumentację oraz nośniki instalacyjne, Wtedy zapewnię ich przekaźnictwo w terminie do 31 grudnia każdego roku.",
+      "expected_answer": "Gdy wykonawca sporządzi aktualną dokumentację oraz nośniki instalacyjne do końca roku kalendarzowego, oczekiwanym rezultatem jest ich przekazanie w terminie do 31 grudnia każdego roku.",
+      "generated_answer": "Oczekiwanym rezultatem jest zapewnienie przekaźnictwa aktualnej dokumentacji oraz nośników instalacyjnych przed upływem 31 grudnia każdego roku.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9661,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafia w sedno pytania: wskazuje, że rezultatem jest przekazanie aktualnej dokumentacji oraz nośników instalacyjnych do 31 grudnia każdego roku. Różnica „przed upływem” zamiast „w terminie do” nie zmienia sensu merytorycznego, a język jest poprawny."
+      }
+    },
+    {
+      "question_id": 98,
+      "dataset_index": 1333,
+      "question": "Jak system reaguje, gdy upłynie czas 5 dni roboczych od podpisania umowy?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako Wykonawca, chcę dostarczyć harmonogram realizacji zamówienia w terminie do 5 dni roboczych, aby ścisłe przestrzegać ustaleń umowy.\nKryteria akceptacji:\n- Mając podpisaną umowę, Gdy upłynie czas 5 dni roboczych, Wtedy system generuje harmonogram i wysyła go do Zamawiającego.\n- Mając harmonogram, Gdy zawiera on co najmniej wszystkie wymagane punkty, Wtedy system potwierdza jego poprawność i umożliwia wysłanie do Zamawiającego.\n- Mając harmonogram w wersji roboczej, Gdy Wykonawca wprowadzi zmiany na prośbę Zamawiającego, Wtedy system aktualizuje wersję harmonogramu i rejestruje nowe ustalenia.",
+      "expected_answer": "Gdy upłynie czas 5 dni roboczych od podpisania umowy, system generuje harmonogram realizacji zamówienia i wysyła go do Zamawiającego, dokumentując tę operację.",
+      "generated_answer": "Gdy upłynie czas 5 dni roboczych od momentu podpisania umowy, system automatycznie generuje harmonogram realizacji zamówienia i wysyła go do Zamawiającego.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.9886,
+      "evaluation": {
+        "level": 4,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i poprawnie opisuje reakcję systemu po upływie 5 dni roboczych od podpisania umowy: generowanie harmonogramu i wysłanie go do Zamawiającego. Brakuje jedynie elementu z oczekiwanej odpowiedzi o dokumentowaniu operacji, ale to pominięcie nie wprowadza sprzeczności i nie zmienia sensu odpowiedzi."
+      }
+    },
+    {
+      "question_id": 99,
+      "dataset_index": 1334,
+      "question": "Co jest warunkiem koniecznym do potwierdzenia poprawności harmonogramu?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako Wykonawca, chcę dostarczyć harmonogram realizacji zamówienia w terminie do 5 dni roboczych, aby ścisłe przestrzegać ustaleń umowy.\nKryteria akceptacji:\n- Mając podpisaną umowę, Gdy upłynie czas 5 dni roboczych, Wtedy system generuje harmonogram i wysyła go do Zamawiającego.\n- Mając harmonogram, Gdy zawiera on co najmniej wszystkie wymagane punkty, Wtedy system potwierdza jego poprawność i umożliwia wysłanie do Zamawiającego.\n- Mając harmonogram w wersji roboczej, Gdy Wykonawca wprowadzi zmiany na prośbę Zamawiającego, Wtedy system aktualizuje wersję harmonogramu i rejestruje nowe ustalenia.",
+      "expected_answer": "Warunkiem koniecznym do potwierdzenia poprawności harmonogramu jest to, że harmonogram musi zawierać wszystkie wymagane punkty, co system weryfikuje przed wysłaniem go do Zamawiającego.",
+      "generated_answer": "Warunkiem koniecznym do potwierdzenia poprawności harmonogramu jest to, że musi on zawierać co najmniej wszystkie wymagane punkty określone w dokumentacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": false,
+      "similarity_score": 0.97,
+      "evaluation": {
+        "level": 5,
+        "has_factual_conflict": false,
+        "is_useful": true,
+        "justification": "Odpowiedź jest zgodna z kontekstem i trafnie wskazuje kluczowy warunek: harmonogram musi zawierać co najmniej wszystkie wymagane punkty. Zachowuje sens oczekiwanej odpowiedzi, a różnica redakcyjna („określone w dokumentacji”) nie wprowadza sprzeczności ani istotnego dodatku."
+      }
+    },
+    {
+      "question_id": 100,
+      "dataset_index": 1371,
+      "question": "Co się stanie, jeśli dane konfiguracyjne nie przejdą walidacji podczas uruchamiania?",
+      "rag_context_hit": true,
+      "retrieved_context": "Historyjka użytkownika: Jako Wykonawca, chcę uruchomić system na serwerze produkcyjnym Zamawiającego, aby zapewnić jego dostępność dla użytkowników.\nKryteria akceptacji:\n- Mając ukończone testy i dokumentację, Gdy Wykonawca rozpocznie proces uruchamiania systemu, Wtedy system przeprowadza walidację wszystkich danych konfiguracyjnych.\n- Mając zrealizowaną konfigurację, Gdy system uruchomi się na serwerze produkcyjnym, Wtedy system loguje czas uruchomienia oraz generuje raport z działania.\n- Mając uruchomiony system, Gdy Zamawiający przeprowadzi testy użytkowników, Wtedy system rejestruje ich wyniki oraz zwraca na bieżąco status działania.",
+      "expected_answer": "Jeśli dane konfiguracyjne nie przejdą walidacji podczas uruchamiania, system nie rozpocznie procesu uruchomienia, a Wykonawca otrzyma komunikat o błędzie wskazujący, które dane są niepoprawne.",
+      "generated_answer": "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+      "expected_is_refusal": false,
+      "generated_is_refusal": true,
+      "similarity_score": 0.8621,
+      "evaluation": {
+        "level": 2,
+        "has_factual_conflict": false,
+        "is_useful": false,
+        "justification": "Odpowiedź nie przeczy kontekstowi, ale jest odmową mimo że kontekst częściowo pokrywa pytanie i zawiera informację potrzebną do odpowiedzi. Nie realizuje intencji użytkownika ani nie podaje kluczowej treści oczekiwanej odpowiedzi; język jest poprawny."
+      }
+    }
+  ]
+}

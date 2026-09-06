@@ -24,10 +24,10 @@ graph TD
     C -->|"bielik_new/finetune_{domena}.py"| D1["Adapter LoRA Bielik-11B"]
     C -->|"eurollm_new/finetune.py --domain"| D2["Adapter LoRA EuroLLM-9B"]
     C -->|"pllum_new/finetune_{domena}.py"| D3["Adapter LoRA PLLuM-8B"]
-    D1 & D2 & D3 -->|"test_model*_rag.py → rag_common.run_evaluation()"| E["Testy RAG: hybryda FAISS+BM25+RRF<br/>+ reranker cross-encoder, top_k=1<br/>(ujednolicone dla wszystkich 3 modeli)"]
+    D1 & D2 & D3 -->|"test_model*_rag.py → rag_common.run_evaluation()"| E["Testy RAG: FAISS + reranker cross-encoder, top_k=1<br/>(ujednolicone dla wszystkich 3 modeli)"]
     B --> E
     E -->|"test_{domena}_rag_{timestamp}.json"| F["analytics/TestDatasetOpenAi/<br/>evaluate_with_scale_openai.py"]
-    F -->|"LLM-as-a-Judge gpt-5.4-mini, skala 1-5"| G["analytics/evaluation_results/{model}/"]
+    F -->|"LLM-as-a-Judge gpt-5.4-mini, skala 1-5"| G["analytics/TestDatasetOpenAi/results/{model}/"]
     G -->|generate_eval_graphs.py| H["Wykresy 07-11: ocena LLM-judge,<br/>korelacja similarity↔ocena, wpływ RAG-HIT"]
     D1 & D2 & D3 -->|generate_graphs.py| H2["Wykresy 01-06: loss curves,<br/>eval loss cross-model/domain, P@k, similarity"]
 ```
@@ -39,7 +39,7 @@ graph TD
 * **Cel:** Zbudowanie bazy wiedzy do wyszukiwania kontekstowego (retrieval), niezależnej od treningu, używanej identycznie przez wszystkie 3 modele podczas testów.
 * **[build_index.py](file:///d:/MGR_2026/RAG_NEW/build_index.py):** dla każdej domeny (`--domain {uokik|opieka|opieka_v2|rynek}`, domyślnie wszystkie) wczytuje `req_*.json` z Etapu 2, grupuje chunki na poziomie pojedynczej historyjki użytkownika (historyjka + kryteria akceptacji = jeden chunk, prefiks `passage:`), enkoduje embeddingiem `intfloat/multilingual-e5-large` (1024d) i zapisuje `preprocessing_faiss_index.bin` (FAISS `IndexFlatIP`) oraz `preprocessing_doc_chunks.json` do `RAG_NEW/{domena}/`. Liczy też Precision@5 na próbce (domyślnie 50) i zapisuje zbiorczy raport do [build_report.json](file:///d:/MGR_2026/RAG_NEW/build_report.json).
 * **[verify_rag.py](file:///d:/MGR_2026/RAG_NEW/verify_rag.py):** czysto diagnostyczny — sprawdza spójność indeksu (liczba chunków vs wektorów, duplikaty, zgodność wymiaru), liczy Precision@5 na 100 losowych próbkach. Obsługuje tylko `{uokik|opieka|rynek}` — brak wpisu dla `opieka_v2`.
-* **[cross_encoder/reranker.py](file:///d:/MGR_2026/RAG_NEW/cross_encoder/reranker.py):** klasa `CrossEncoderReranker` (domyślnie `sdadas/polish-reranker-roberta-v3`, konfigurowalna zmienną `RAG_RERANKER_MODEL`), używana w rdzeniu ewaluacji ([sekcja 4](#4-testowanie-rag-rdzeń-model_trainingrag_commonpy)).
+* **[cross_encoder/reranker.py](file:///d:/MGR_2026/RAG_NEW/cross_encoder/reranker.py):** klasa `CrossEncoderReranker` (`sdadas/polish-reranker-large-ranknet`, stała `RERANKER_MODEL` w rag_common.py), używana w rdzeniu ewaluacji ([sekcja 4](#4-testowanie-rag-rdzeń-model_trainingrag_commonpy)).
 
 ---
 
@@ -80,13 +80,12 @@ Jedyny współdzielony moduł retrievalu/promptowania/metryk dla wszystkich 3 mo
 
 ```
 1. SETUP: model bazowy (4-bit) + adapter LoRA (PeftModel); embeddingi intfloat/multilingual-e5-large;
-   FAISS IndexFlatIP + własny BM25 (polskie stop-words) per domena; opcjonalny cross-encoder reranker;
+   FAISS IndexFlatIP per domena; cross-encoder reranker;
    dataset *_with_ctx.jsonl.
 
-2. PER PYTANIE (domyślnie 100 próbek, seed=42, tylko pytania merytoryczne — syntetyczne
-   odmowy odfiltrowane wg _REFUSAL_PATTERNS):
+2. PER PYTANIE (100 próbek, seed=42, losowanie warstwowe: 80 merytorycznych + 20 odmów):
    A. Ekstrakcja: raw_question + expected_context (regex "Kontekst:\n...\n\nPytanie:").
-   B. Retrieval hybrydowy: FAISS top-20 ("query: {pytanie}") + BM25 top-20 → fuzja RRF (1/(60+rank)).
+   B. Retrieval: FAISS top-5 ("query: {pytanie}"), podobieństwo kosinusowe.
    C. Reranking (cross-encoder) → top_k=1 — DZIŚ UJEDNOLICONE dla Bielik, EuroLLM i PLLuM
       (wrappery PLLuM wprost deklarują: "ujednolicony retriever, tak samo jak Bielik/EuroLLM").
    D. Prompt: system (z datasetu) + "Kontekst:\n{retrieved}\n\nPytanie: {pytanie}"
@@ -103,9 +102,7 @@ Domena, jeśli nie podana jawnie, jest wykrywana z nazwy ścieżki adaptera: `_d
 
 ## 5. Ewaluacja końcowa (analytics/)
 
-* **LLM-as-a-Judge:** [evaluate_with_scale_openai.py](file:///d:/MGR_2026/analytics/TestDatasetOpenAi/evaluate_with_scale_openai.py) — sędzia OpenAI (domyślnie `gpt-5.4-mini`), auto-wykrywa najnowszy `test_{domena}_rag_*.json`, ocenia każdą odpowiedź wg [evalutaion_scale.md](file:///d:/MGR_2026/analytics/evalutaion_scale.md) (skala 1-5, z semantyką RAG-HIT: poprawna odmowa przy braku kontekstu = ocena wysoka, halucynacja = ocena niska; similarity **nie** wpływa na ocenę). Wynik: `analytics/evaluation_results/{model}/llm_eval_..._report.txt` + `.json`.
-* **Batch runner:** [run_batch_evaluation.py](file:///d:/MGR_2026/analytics/TestDatasetOpenAi/run_batch_evaluation.py) — uruchamia ewaluator dla wielu modeli sekwencyjnie, pomija istniejące raporty (chyba że `--force`).
-* **Diagnostyka retrievalu:** `analytics/Other/diagnostic_reranker.py`, `diagnostic_hybrid.py` — analiza wkładu rerankera/BM25 (Recall@5, Precision@1) poza głównym pipeline'em.
+* **LLM-as-a-Judge:** [evaluate_with_scale_openai.py](file:///d:/MGR_2026/analytics/TestDatasetOpenAi/evaluate_with_scale_openai.py) — sędzia OpenAI (`gpt-5.4-mini`, `temperature=0`, `seed=42`), plik wejściowy wskazywany przez `-i`, opcjonalny `--max-cost` przerywa przebieg po przekroczeniu limitu w USD. Skala 1-5 jest wpisana bezpośrednio w skrypt (stała `EVALUATION_SCALE`), z semantyką RAG-HIT: poprawna odmowa przy braku kontekstu = ocena wysoka, halucynacja = ocena niska; similarity **nie** wpływa na ocenę. Wynik: `analytics/TestDatasetOpenAi/results/{model}/llm_eval_....json`.
 * **Wizualizacja:** [generate_graphs.py](file:///d:/MGR_2026/analytics-graphs/generate_graphs.py) → wykresy 01-06 (loss, eval loss cross-model/domain, RAG Precision@k, similarity); [generate_eval_graphs.py](file:///d:/MGR_2026/analytics-graphs/generate_eval_graphs.py) → wykresy 07-11 (ocena LLM-judge, rozkład ocen, konflikty faktograficzne, korelacja similarity↔ocena, wpływ RAG-HIT na ocenę).
 
 ---
@@ -116,7 +113,7 @@ Pełna lista w [Opus-analyze/05_niezbedne_poprawki.md](file:///d:/MGR_2026/Opus-
 
 | Usterka | Status | Szczegóły |
 |---|---|---|
-| Niespójny protokół RAG (PLLuM: FAISS-only/P@5 vs Bielik/EuroLLM: hybryda+reranker/P@1) | ✅ **Naprawione** | Wszystkie 3 modele używają dziś identycznego retrievera (hybryda FAISS+BM25+RRF) i rerankera przy `top_k=1` — dawne zastrzeżenie o nieporównywalności P@1/P@5 już nie obowiązuje. |
+| Niespójny protokół RAG (PLLuM: FAISS-only/P@5 vs Bielik/EuroLLM: inny retriever/P@1) | ✅ **Naprawione** | Wszystkie 3 modele używają dziś identycznego retrievera (FAISS top-5) i rerankera przy `top_k=1` — dawne zastrzeżenie o nieporównywalności P@1/P@5 już nie obowiązuje. |
 | Brak walidacji istnienia indeksu FAISS/chunków w `rag_common.py` | 🔴 Nadal otwarte | `RAGRetriever.__init__` woła `faiss.read_index()` / `open()` bez `os.path.exists` — brak indeksu kończy się surowym wyjątkiem bez wskazania domeny. |
 | Cichy fallback domeny do `"uokik"` w `rag_common._detect_domain` | 🟠 Częściowo naprawione | Regex rozszerzono o `opieka_v2`, ale mechanizm cichego fallbacku pozostał — nadal osiągalny przez `bielik_new/test_model_rag.py` i `eurollm_new/test_model_rag.py` (domyślne `--domain=None`). |
 | `orchestrator.py` nie obsługuje domeny `opieka` (v1) | 🟡 Luka funkcjonalna | `--domain` akceptuje tylko `{opieka_v2, rynek, uokik}`, mimo że `finetune_opieka.py` i indeks `RAG_NEW/opieka/` istnieją dla wszystkich 3 modeli — trening/test dla `opieka` (v1) wymaga ręcznego obejścia orkiestratora. |
