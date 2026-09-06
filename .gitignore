@@ -9,9 +9,6 @@ val_rag_records_anthropic/
 val_rag_records_deepseek/
 val_rag_records_gemini/
 val_rag_records_groq/
-notatki/
-Opus-analyze/
-Opus_analyze/
 
 # Environment variables (secrets)
 .env
@@ -33,10 +30,6 @@ env/
 # Foldery robocze i archiwa
 xxother/
 xxxxx/
-model_training/*/archive/
-model_training/formatted_results/
-model_training/*/test_results_quota/
-model_training/*/test_results_reranker_v3/
 
 # IDE & AI Assistant tooling
 .vscode/
@@ -47,8 +40,4 @@ model_training/*/test_results_reranker_v3/
 .claude/
 
 # Rekordy walidacyjne i indeksy
-Dastaset_pipeline/5.dataset_check/val_records/
-Dastaset_pipeline/5.dataset_check/extract_val_records.py
 analytics/evaluation_results/
-analytics/Other/
-RAG_NEW/opieka/
