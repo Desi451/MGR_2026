@@ -84,7 +84,7 @@ def parsuj_argumenty():
     parser.add_argument(
         "domena",
         choices=DOMENY.keys(),
-        help="Domena dokumentacji do przetworzenia (opieka / rynek / uokik)"
+        help="Domena dokumentacji do przetworzenia (opieka_v2 / rynek / uokik)"
     )
     parser.add_argument(
         "--temperatura",
@@ -191,36 +191,36 @@ Twoje zadanie: Na podstawie poniższego fragmentu dokumentacji stwórz listę pr
 
 ### Przykład poprawnej odpowiedzi:
 [
-  {
+  {{
     "historia_uzytkownika": "Jako administrator portalu, chcę mieć możliwość zarządzania kontami użytkowników, aby kontrolować ich dostęp do modułów redakcyjnych.",
     "kryteria_akceptacji": [
       "Mając otwarty panel administracyjny, Gdy przejdę do listy kont, Wtedy system wyświetli pełną listę zarejestrowanych osób zawierającą nazwę użytkownika, przypisane role oraz status konta.",
       "Mając formularz tworzenia użytkownika, Gdy wprowadzę poprawne dane, przypiszę rolę redaktora i zatwierdzę formularz, Wtedy system utworzy nowe konto w stanie nieaktywnym i wyśle automatyczną wiadomość z odnośnikiem aktywacyjnym.",
       "Mając aktywne konto redaktora, Gdy zmienię jego status na zablokowany, Wtedy system natychmiast uniemożliwi temu użytkownikowi uwierzytelnienie i zakończy wszystkie jego aktywne sesje robocze."
     ]
-  }
+  }}
 ]
 
 ### PRZYKŁADY ZAKAZANYCH WYMAGAŃ (anty-wzorce — NIGDY nie generuj takich wymagań):
 ZAKAZANE — zapis kontraktowy, nie wymaganie systemu:
-  {
+  {{
     "historia_uzytkownika": "Jako Zamawiający, chcę określić czas realizacji etapu I i II umowy, aby zapewnić terminowość.",
     "kryteria_akceptacji": ["Mając podpisaną umowę, Gdy rozpocznie się etap I, Wtedy czas realizacji wynosi 90 dni."]
-  }
+  }}
   POWÓD ODRZUCENIA: To jest warunek kontraktowy/harmonogramowy, nie przepływ funkcjonalny systemu. Nie opisuje żadnej akcji użytkownika w interfejsie.
 
 ZAKAZANE — subiektywna ocena estetyczna:
-  {
+  {{
     "historia_uzytkownika": "Jako użytkownik portalu, chcę aby strona miała estetyczny układ elementów, aby korzystanie było przyjemne.",
     "kryteria_akceptacji": ["Mając stronę główną, Gdy ją otworze, Wtedy układ elementów jest estetyczny i przejrzysty."]
-  }
+  }}
   POWÓD ODRZUCENIA: "Estetyczny" to ocena subiektywna. Kryterium nie opisuje żadnego mierzalnego zachowania systemu, walidacji ani zmiany stanu.
 
 ZAKAZANE — deklaratywny slogan o jakości:
-  {
+  {{
     "historia_uzytkownika": "Jako kierownik projektu, chcę aby dokumentacja była klarowna i kompletna, aby zapewnić wysoką jakość.",
     "kryteria_akceptacji": ["Mając dokumentację, Gdy ją sprawdzę, Wtedy jest zgodna ze standardami i kompletna."]
-  }
+  }}
   POWÓD ODRZUCENIA: "Klarowna", "kompletna", "zgodna ze standardami" to hasła marketingowe (wishful thinking). Brak konkretnego przepływu: co użytkownik klika, co system waliduje, jaki komunikat wyświetla.
 
 ### Fragment do analizy:
@@ -301,7 +301,20 @@ def waliduj_wymaganie(wymaganie):
     return True
 
 
-def generuj_wymagania_z_fragmentu(klient, fragment_tekstu, temperatura=1.0, max_prob=3):
+def zapisz_surowa_odpowiedz(sciezka, fragment, odpowiedz):
+    os.makedirs(os.path.dirname(sciezka), exist_ok=True)
+    wybor = odpowiedz.choices[0]
+    rekord = {
+        "fragment": fragment,
+        "odpowiedz": wybor.message.content,
+        "finish_reason": wybor.finish_reason,
+        "model": odpowiedz.model,
+    }
+    with open(sciezka, 'a', encoding='utf-8') as f:
+        f.write(json.dumps(rekord, ensure_ascii=False) + '\n')
+
+
+def generuj_wymagania_z_fragmentu(klient, fragment_tekstu, plik_surowych, temperatura=1.0, max_prob=3):
     for proba in range(max_prob):
         try:
             kwargs = {
@@ -321,6 +334,7 @@ def generuj_wymagania_z_fragmentu(klient, fragment_tekstu, temperatura=1.0, max_
                 logger.warning("API zwróciło pustą listę 'choices'.")
                 return None
 
+            zapisz_surowa_odpowiedz(plik_surowych, fragment_tekstu, odpowiedz)
             tresc = odpowiedz.choices[0].message.content
 
             if odpowiedz.choices[0].finish_reason == "length":
@@ -362,6 +376,7 @@ def main():
     konfiguracja = DOMENY[args.domena]
     plik_wejsciowy = os.path.join(KATALOG_WEJSCIOWY, konfiguracja["input"])
     plik_wynikowy = os.path.join(KATALOG_WYNIKOWY, konfiguracja["output"])
+    plik_surowych = os.path.join(KATALOG_WYNIKOWY, "surowe", f"req_{args.domena}_{time.strftime('%Y%m%d_%H%M%S')}.jsonl")
 
     logger.info(f"=== Pipeline wymagań: domena '{args.domena}' ===")
     logger.info(f"Model generacji: {NAZWA_MODELU_GENERACJI} | Temperatura: {args.temperatura}")
@@ -389,7 +404,7 @@ def main():
 
     for i, fragment in enumerate(tqdm(fragmenty, desc="Generowanie wymagań z fragmentów")):
         surowy_wynik = generuj_wymagania_z_fragmentu(
-            klient, fragment,
+            klient, fragment, plik_surowych,
             temperatura=args.temperatura,
             max_prob=args.max_prob
         )

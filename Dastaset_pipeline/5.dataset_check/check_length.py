@@ -4,76 +4,21 @@ import numpy as np
 from transformers import AutoTokenizer
 import argparse
 
-def format_chatml(messages, tokenizer):
-    system_content = ""
-    user_content = ""
-    response_content = ""
-
-    for msg in messages:
-        if msg["role"] == "system":
-            system_content = msg["content"]
-        elif msg["role"] == "user":
-            user_content = msg["content"]
-        elif msg["role"] == "assistant":
-            response_content = msg["content"]
-
-    full_text = ""
-    if system_content:
-        full_text += f"<|im_start|>system\n{system_content}<|im_end|>\n"
-
-    full_text += f"<|im_start|>user\n{user_content}<|im_end|>\n"
-    full_text += f"<|im_start|>assistant\n{response_content}"
-
-    if tokenizer.eos_token:
-        full_text += tokenizer.eos_token
-
-    return full_text
-
-def format_llama3(messages, tokenizer):
-    system_content = ""
-    user_content = ""
-    response_content = ""
-
-    for msg in messages:
-        if msg["role"] == "system":
-            system_content = msg["content"]
-        elif msg["role"] == "user":
-            user_content = msg["content"]
-        elif msg["role"] == "assistant":
-            response_content = msg["content"]
-
-    full_text = "<|begin_of_text|>"
-    if system_content:
-        full_text += f"<|start_header_id|>system<|end_header_id|>\n\n{system_content}<|eot_id|>\n"
-
-    full_text += f"<|start_header_id|>user<|end_header_id|>\n\n{user_content}<|eot_id|>\n"
-    full_text += f"<|start_header_id|>assistant<|end_header_id|>\n\n{response_content}"
-
-    if tokenizer.eos_token:
-        full_text += tokenizer.eos_token
-
-    return full_text
+def format_example(messages, tokenizer):
+    messages = [{**msg, "content": msg["content"].strip()} for msg in messages]
+    prompt = tokenizer.apply_chat_template(messages[:-1], tokenize=False, add_generation_prompt=True)
+    return prompt + messages[-1]["content"] + tokenizer.eos_token
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--dataset", type=str, default=r"d:/MGR_2026/Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_rynek_with_ctx.jsonl")
+    parser.add_argument("--dataset", type=str, default=r"d:/MGR_2026/Dastaset_pipeline/4.dataset/output/splits/train/dataset_rynek_with_ctx.jsonl")
     parser.add_argument("--model", type=str, default="speakleash/Bielik-11B-v3.0-Instruct")
-    parser.add_argument("--prompt-style", type=str, choices=["auto", "chatml", "llama3"], default="auto",
-                         help="Format promptu do liczenia tokenów: 'chatml' (Bielik/EuroLLM), 'llama3' (PLLuM), "
-                              "'auto' wykrywa PLLuM po nazwie modelu (domyślnie)")
     parser.add_argument("--target-length", type=int, default=800,
                          help="Docelowa długość MAX_SEQ_LENGTH do sprawdzenia obcięcia (domyślnie 800)")
     args = parser.parse_args()
 
-    if args.prompt_style == "auto":
-        prompt_style = "llama3" if "pllum" in args.model.lower() else "chatml"
-    else:
-        prompt_style = args.prompt_style
-    format_fn = format_llama3 if prompt_style == "llama3" else format_chatml
-
     print(f"Ładowanie tokenizera dla modelu: {args.model}")
     tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)
-    print(f"Format promptu: {prompt_style}")
 
     lengths = []
     print(f"Analiza pliku: {args.dataset}")
@@ -85,7 +30,7 @@ def main():
                 continue
             data = json.loads(line)
 
-            full_text = format_fn(data.get("messages", []), tokenizer)
+            full_text = format_example(data["messages"], tokenizer)
             tokens = tokenizer.encode(full_text, add_special_tokens=False)
             lengths.append(len(tokens))
 

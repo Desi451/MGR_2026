@@ -1,5 +1,6 @@
 from datetime import datetime
 import argparse
+import glob
 import json
 import os
 import random
@@ -12,11 +13,12 @@ from sentence_transformers import SentenceTransformer
 from transformers import (
     AutoModelForCausalLM,
     AutoTokenizer,
-    BitsAndBytesConfig,
     StoppingCriteria,
     StoppingCriteriaList,
 )
 from peft import PeftModel
+
+from model_common import COMPUTE_DTYPE, build_quantization_config, render_prompt
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -24,7 +26,6 @@ EMBEDDING_MODEL = "intfloat/multilingual-e5-large"
 RERANKER_MODEL = "sdadas/polish-reranker-large-ranknet"
 
 SEED = 42
-VAL_SIZE = 0.1
 NUM_QUESTIONS = 100
 REFUSAL_QUOTA = 0.20
 CANDIDATES_K = 5
@@ -55,6 +56,10 @@ class RAGRetriever:
         self.index = faiss.read_index(index_path)
         with open(chunks_path, "r", encoding="utf-8") as f:
             self.doc_chunks = json.load(f)
+        if self.index.ntotal != len(self.doc_chunks):
+            raise ValueError(
+                f"Indeks ({self.index.ntotal} wektorów) niezgodny z chunkami ({len(self.doc_chunks)}): {index_path}"
+            )
         print(f"Retriever: {len(self.doc_chunks)} chunków, indeks {self.index.ntotal} wektorów")
 
     def retrieve(self, query: str) -> list:
@@ -85,10 +90,7 @@ def extract_expected_context(user_content: str) -> str:
 
 
 def context_hit(expected_context: str, chunks: list) -> bool:
-    if not expected_context or not chunks:
-        return False
-    prefix = expected_context[:120].strip()
-    return any(prefix in chunk or chunk[:120] in expected_context for chunk in chunks)
+    return bool(expected_context) and expected_context in chunks
 
 
 def is_refusal(text: str) -> bool:
@@ -96,40 +98,27 @@ def is_refusal(text: str) -> bool:
     return any(p in t for p in _REFUSAL_PATTERNS)
 
 
-def get_split_indices(n_rows: int) -> dict:
-    from datasets import Dataset
-
-    probe = Dataset.from_dict({"idx": list(range(n_rows))})
-    parts = probe.train_test_split(test_size=VAL_SIZE, seed=SEED)
-    return {"train": set(parts["train"]["idx"]), "val": set(parts["test"]["idx"])}
-
-
 def sample_questions(dataset: list, num_questions: int = NUM_QUESTIONS) -> list:
     random.seed(SEED)
-    val = get_split_indices(len(dataset))["val"]
 
     answerable, refusals = [], []
     for i, item in enumerate(dataset):
-        if i not in val:
-            continue
         item = dict(item)
         item["dataset_index"] = i
-        target = refusals if any(
-            is_refusal(m["content"]) for m in item["messages"] if m["role"] == "assistant"
-        ) else answerable
+        target = refusals if item["rodzaj"] == "odmowa" else answerable
         target.append(item)
 
     n_refusal = round(num_questions * REFUSAL_QUOTA)
     n_answerable = num_questions - n_refusal
     if len(refusals) < n_refusal or len(answerable) < n_answerable:
         raise ValueError(
-            f"Pula walidacyjna nie utrzyma kwoty {REFUSAL_QUOTA:.0%}: potrzeba {n_refusal} "
+            f"Zbiór testowy nie utrzyma kwoty {REFUSAL_QUOTA:.0%}: potrzeba {n_refusal} "
             f"odmów i {n_answerable} merytorycznych, dostępne {len(refusals)} i {len(answerable)}."
         )
 
     sampled = random.sample(refusals, n_refusal) + random.sample(answerable, n_answerable)
     sampled.sort(key=lambda x: x["dataset_index"])
-    print(f"Pula walidacyjna: {len(answerable)} merytorycznych, {len(refusals)} odmów")
+    print(f"Zbiór testowy: {len(answerable)} merytorycznych, {len(refusals)} odmów")
     print(f"Wylosowano warstwowo: {n_answerable} + {n_refusal} = {num_questions} pytań (seed={SEED})")
     return sampled
 
@@ -143,20 +132,9 @@ def read_prompt_parts(dataset_path: str) -> tuple:
     return system_message, (user[:i] if i >= 0 else "")
 
 
-def build_prompt(question: str, context: str, system_message: str,
-                 style: str, user_prefix: str) -> str:
-    user_content = f"{user_prefix}Kontekst:\n{context}\n\nPytanie: {question}"
-
-    if style == "llama3":
-        sys_part = (
-            f"<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\n{system_message}<|eot_id|>\n"
-            if system_message else "<|begin_of_text|>"
-        )
-        return (f"{sys_part}<|start_header_id|>user<|end_header_id|>\n\n{user_content}<|eot_id|>\n"
-                f"<|start_header_id|>assistant<|end_header_id|>\n\n")
-
-    sys_part = f"<|im_start|>system\n{system_message}<|im_end|>\n" if system_message else ""
-    return f"{sys_part}<|im_start|>user\n{user_content}<|im_end|>\n<|im_start|>assistant\n"
+def build_prompt(tokenizer, question: str, context: str, system_message: str, user_prefix: str) -> str:
+    return render_prompt(tokenizer, system_message.strip(),
+                         f"{user_prefix}Kontekst:\n{context}\n\nPytanie: {question}")
 
 
 class StopOnTokens(StoppingCriteria):
@@ -168,7 +146,8 @@ class StopOnTokens(StoppingCriteria):
 
 
 def generate_response(model, tokenizer, prompt: str) -> str:
-    inputs = {k: v.to(model.device) for k, v in tokenizer(prompt, return_tensors="pt").items()}
+    encoded = tokenizer(prompt, add_special_tokens=False, return_tensors="pt")
+    inputs = {k: v.to(model.device) for k, v in encoded.items()}
     input_length = inputs["input_ids"].shape[1]
 
     vocab = tokenizer.get_vocab()
@@ -199,11 +178,10 @@ def calculate_similarity(text1: str, text2: str, sim_model) -> float:
 
 
 def run_evaluation(base_model_name: str, adapter_path: str, output_dir: str, domain: str,
-                   prompt_style: str, set_pad_to_eos: bool = True,
-                   extra_model_kwargs: dict = None) -> str:
+                   set_pad_to_eos: bool = True, extra_model_kwargs: dict = None) -> str:
     dataset_path = os.path.join(
         PROJECT_ROOT, "Dastaset_pipeline", "4.dataset", "output",
-        "jsonl_with_context", f"dataset_{domain}_with_ctx.jsonl",
+        "splits", "test", f"dataset_{domain}_with_ctx.jsonl",
     )
     faiss_index_path = os.path.join(PROJECT_ROOT, "RAG_NEW", domain, "preprocessing_faiss_index.bin")
     doc_chunks_path = os.path.join(PROJECT_ROOT, "RAG_NEW", domain, "preprocessing_doc_chunks.json")
@@ -225,15 +203,10 @@ def run_evaluation(base_model_name: str, adapter_path: str, output_dir: str, dom
         tokenizer.pad_token = tokenizer.eos_token
 
     model_kwargs = dict(
-        quantization_config=BitsAndBytesConfig(
-            load_in_4bit=True,
-            bnb_4bit_quant_type="nf4",
-            bnb_4bit_compute_dtype=torch.float16,
-            bnb_4bit_use_double_quant=True,
-        ),
+        quantization_config=build_quantization_config(),
         device_map="auto",
         trust_remote_code=True,
-        torch_dtype=torch.float16,
+        torch_dtype=COMPUTE_DTYPE,
     )
     if extra_model_kwargs:
         model_kwargs.update(extra_model_kwargs)
@@ -260,8 +233,7 @@ def run_evaluation(base_model_name: str, adapter_path: str, output_dir: str, dom
         chunks = reranker.rerank(raw_question, retriever.retrieve(raw_question), top_k=TOP_K)
         retrieved_context = "\n---\n".join(chunks)
 
-        prompt = build_prompt(raw_question, retrieved_context, system_message,
-                              prompt_style, user_prefix)
+        prompt = build_prompt(tokenizer, raw_question, retrieved_context, system_message, user_prefix)
         generated = generate_response(model, tokenizer, prompt)
         similarity = calculate_similarity(generated, expected_answer, retriever.embedding_model)
 
@@ -274,7 +246,7 @@ def run_evaluation(base_model_name: str, adapter_path: str, output_dir: str, dom
             "rag_context_hit": context_hit(expected_context, chunks),
             "expected_answer": expected_answer,
             "generated_answer": generated,
-            "expected_is_refusal": is_refusal(expected_answer),
+            "expected_is_refusal": sample["rodzaj"] == "odmowa",
             "generated_is_refusal": is_refusal(generated),
             "similarity_score": round(similarity, 4),
         })
@@ -317,8 +289,20 @@ def run_evaluation(base_model_name: str, adapter_path: str, output_dir: str, dom
     return output_file
 
 
-def run_cli(description: str, base_model: str, model_dir: str, prompt_style: str,
-            domain: str = None, set_pad_to_eos: bool = True,
+def select_adapter(model_dir: str, domain: str) -> str:
+    states = {}
+    for path in glob.glob(os.path.join(model_dir, f"model_{domain}_lr*", "trainer_state.json")):
+        with open(path, "r", encoding="utf-8") as f:
+            states[os.path.dirname(path)] = json.load(f)["best_metric"]
+    if not states:
+        return ""
+    for adapter, loss in sorted(states.items(), key=lambda item: item[1]):
+        print(f"{os.path.basename(adapter)}: strata walidacyjna {loss:.4f}")
+    return min(states, key=states.get)
+
+
+def run_cli(description: str, base_model: str, model_dir: str, domain: str = None,
+            set_pad_to_eos: bool = True,
             extra_model_kwargs: dict = None) -> None:
     parser = argparse.ArgumentParser(description=description)
     if domain is None:
@@ -326,16 +310,15 @@ def run_cli(description: str, base_model: str, model_dir: str, prompt_style: str
     args = parser.parse_args()
 
     domain = domain or args.domain
-    adapter_path = os.path.join(model_dir, f"model_{domain}_lr4e5")
-    if not os.path.isdir(adapter_path):
-        parser.error(f"Adapter LoRA nie istnieje: {adapter_path}")
+    adapter_path = select_adapter(model_dir, domain)
+    if not adapter_path:
+        parser.error(f"Brak ukończonych adapterów model_{domain}_lr* w {model_dir}")
 
     run_evaluation(
         base_model_name=base_model,
         adapter_path=adapter_path,
         output_dir=os.path.join(model_dir, "test_results"),
         domain=domain,
-        prompt_style=prompt_style,
         set_pad_to_eos=set_pad_to_eos,
         extra_model_kwargs=extra_model_kwargs,
     )

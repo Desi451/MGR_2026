@@ -89,7 +89,7 @@ def analyze_file(path, tokenizer, n_extremes):
 def main():
     parser = argparse.ArgumentParser(description="Sprawdza dlugosc odpowiedzi asystenta w datasetach JSONL.")
     parser.add_argument("--dir", type=str,
-                         default=r"d:/MGR_2026/Dastaset_pipeline/4.dataset/output/jsonl_with_context",
+                         default=r"d:/MGR_2026/Dastaset_pipeline/4.dataset/output/splits",
                          help="Katalog przeszukiwany rekurencyjnie w poszukiwaniu plikow *.jsonl")
     parser.add_argument("--model", type=str, default="speakleash/Bielik-11B-v3.0-Instruct",
                          help="Model tokenizera uzywany do liczenia dlugosci w tokenach")

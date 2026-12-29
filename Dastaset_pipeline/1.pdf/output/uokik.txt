@@ -60,7 +60,7 @@ Moduł ten specyfikują co najmniej następujące wymagania: MBSP- 01 System mus
 
 =============== CZĘŚĆ 11/117 ===============
 
-moduł „Galeria zdjęć”, moduł „FAQ” lub moduł „Repozytorium plików”, który wyświetli pliki w formie listy tylko załączone do tej strony. MBSP- 05 Tworzenie treści powinien umożliwiać edytor WYSIWYG – niewymagający od redaktorów znajomości języka html. MBSP- 06 Edytor WYSIWYG powinien zapewnić administratorom wygodny mechanizm przenoszenia treści ze sformatowanych 6 z 41 w popularnych formatach biurowych plików tekstowych (. doc,. docx,. rft,. ods,. odt). MBSP- 07 Edytor WYSIWYG powinien umożliwiać edycję wstawianych treści w formacie html z numeracją wierszy i kolorowaniem składni. MBSP- 08 Edytor WYSIWYG powinien mieć opcję dodawania tj. wlania obrazków w tekst oraz opcję wyrównania obrazka (tzw.
+moduł „Galeria zdjęć”, moduł „FAQ” lub moduł „Repozytorium plików”, który wyświetli pliki w formie listy tylko załączone do tej strony. MBSP- 05 Tworzenie treści powinien umożliwiać edytor WYSIWYG – niewymagający od redaktorów znajomości języka html. MBSP- 06 Edytor WYSIWYG powinien zapewnić administratorom wygodny mechanizm przenoszenia treści ze sformatowanych 6 z 41 w popularnych formatach biurowych plików tekstowych (.doc,.docx,.rft,.ods,.odt). MBSP- 07 Edytor WYSIWYG powinien umożliwiać edycję wstawianych treści w formacie html z numeracją wierszy i kolorowaniem składni. MBSP- 08 Edytor WYSIWYG powinien mieć opcję dodawania tj. wlania obrazków w tekst oraz opcję wyrównania obrazka (tzw.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -114,7 +114,7 @@ Jeżeli podmiot posiada własną stronę internetową, BIP należy wydzielić z 
 
 =============== CZĘŚĆ 20/117 ===============
 
-MBIP- 06 Wizualizacja części frontend dla modułu „BIP”: Załącznik nr 21 - Wizualizacja www - BIP. png 4.1.6. Moduł „Zamawianie publikacji” Portal powinien posiadać wbudowany/zintegrowany moduł, służący użytkownikom do składania zamówień on-line publikacji oraz administratorom do zarządzania stanem magazynowym publikacji zawartych w bazie.
+MBIP- 06 Wizualizacja części frontend dla modułu „BIP”: Załącznik nr 21 - Wizualizacja www - BIP.png 4.1.6. Moduł „Zamawianie publikacji” Portal powinien posiadać wbudowany/zintegrowany moduł, służący użytkownikom do składania zamówień on-line publikacji oraz administratorom do zarządzania stanem magazynowym publikacji zawartych w bazie.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -138,13 +138,13 @@ MZAM- 04 System w momencie dokonywania zamówień powinien weryfikować liczbę 
 
 =============== CZĘŚĆ 24/117 ===============
 
-konferencje, szybki termin realizacji inny nakład itp.), h) nazwy i liczby zamawianych publikacji, i) wyrażenie zgody (poprzez checkbox) na przetwarzanie danych osobowych dla potrzeb niezbędnych dla realizacji procesu obsługi zamówienia, 10 z 41 j) wyrażenie zgody (poprzez checkbox) na przetwarzanie danych osobowych dla potrzeb dot. otrzymywania powiadomień o nowych publikacjach. MZAM- 06 Moduł powinien uwzględniać walidację formularza pod kątem wypełnienia wszystkich niezbędnych pól, a także poprawności treści wpisanych przez użytkownika. MZAM- 07 Ekran podsumowania powinien zawierać m. in.: • wykaz zamówionych publikacji, • wprowadzone dane zamawiającego, • przycisk powrotu do poprzedniego ekranu w celu edycji danych lub zawartości koszyka, • przycisk zatwierdzenia zamówienia.
+konferencje, szybki termin realizacji inny nakład itp.), h) nazwy i liczby zamawianych publikacji, i) wyrażenie zgody (poprzez checkbox) na przetwarzanie danych osobowych dla potrzeb niezbędnych dla realizacji procesu obsługi zamówienia, 10 z 41 j) wyrażenie zgody (poprzez checkbox) na przetwarzanie danych osobowych dla potrzeb dot. otrzymywania powiadomień o nowych publikacjach. MZAM- 06 Moduł powinien uwzględniać walidację formularza pod kątem wypełnienia wszystkich niezbędnych pól, a także poprawności treści wpisanych przez użytkownika. MZAM- 07 Ekran podsumowania powinien zawierać m.in.: • wykaz zamówionych publikacji, • wprowadzone dane zamawiającego, • przycisk powrotu do poprzedniego ekranu w celu edycji danych lub zawartości koszyka, • przycisk zatwierdzenia zamówienia.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 25/117 ===============
 
-MZAM- 08 Po poprawnym wypełnieniu formularza i złożeniu zamówienia (przycisk zatwierdzenia zamówienia) użytkownikowi powinien wyświetlić się ekran z komunikatem, że ww. zamówienie zostało przekazane do realizacji. Informacje o zamówieniu zapisywane są w bazie danych oraz wysyłane do administratorów na adres dk@uokik. gov. pl (oczywiście adres powinien być do edycji). Administrator modułu powinien móc edytować treść wyświetlanego komunikatu. MZAM- 09 Moduł musi posiadać możliwość zarządzania publikacjami dla administratorów systemu.
+MZAM- 08 Po poprawnym wypełnieniu formularza i złożeniu zamówienia (przycisk zatwierdzenia zamówienia) użytkownikowi powinien wyświetlić się ekran z komunikatem, że ww. zamówienie zostało przekazane do realizacji. Informacje o zamówieniu zapisywane są w bazie danych oraz wysyłane do administratorów na adres dk@uokik.gov.pl (oczywiście adres powinien być do edycji). Administrator modułu powinien móc edytować treść wyświetlanego komunikatu. MZAM- 09 Moduł musi posiadać możliwość zarządzania publikacjami dla administratorów systemu.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -240,7 +240,7 @@ MGAL- 02 System musi umożliwiać umieszczenie galerii z możliwością przewija
 
 =============== CZĘŚĆ 41/117 ===============
 
-MGAL- 05 Wizualizacja części frontend dla modułu „Galeria zdjęć”: Załącznik nr 17 - Wizualizacja www - podstrona - przykladowe elementy. png 4.1.15. Moduł „Repozytorium plików” System musi mieć możliwość uploadowania plików i późniejszego ich wstawiania w treść oraz na dowolnej stronie portalu przez administratorów. Moduł repozytorium plików ma za zadanie zarządzanie wszelkimi plikami portalu z jednego miejsca. 16 z 41 Moduł ten specyfikują co najmniej następujące wymagania: MREP- 01 Pliki muszą być katalogowane w konfigurowalne kategorie takie jak: • pliki do pobrania, • biblioteka plików graficznych, • biblioteka multimediów, • galerie zdjęć (np. z wydarzeń, konferencji, pod komunikatami prasowymi lub pod wybranymi podstronami).
+MGAL- 05 Wizualizacja części frontend dla modułu „Galeria zdjęć”: Załącznik nr 17 - Wizualizacja www - podstrona - przykladowe elementy.png 4.1.15. Moduł „Repozytorium plików” System musi mieć możliwość uploadowania plików i późniejszego ich wstawiania w treść oraz na dowolnej stronie portalu przez administratorów. Moduł repozytorium plików ma za zadanie zarządzanie wszelkimi plikami portalu z jednego miejsca. 16 z 41 Moduł ten specyfikują co najmniej następujące wymagania: MREP- 01 Pliki muszą być katalogowane w konfigurowalne kategorie takie jak: • pliki do pobrania, • biblioteka plików graficznych, • biblioteka multimediów, • galerie zdjęć (np. z wydarzeń, konferencji, pod komunikatami prasowymi lub pod wybranymi podstronami).
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -258,7 +258,7 @@ Pliki gromadzone będą w sposób umożliwiający ich swobodne przeglądanie, ka
 
 =============== CZĘŚĆ 44/117 ===============
 
-MREP- 08 System musi umożliwiać dodawanie do repozytorium wielu plików na raz. MREP- 09 Wizualizacja części frontend dla plików zaciąganych z repozytorium przedstawiona jest jako sekcja „Pliki do pobrania” w wizualizacji: Załącznik nr 16 - Wizualizacja www - jeden komunikat prasowy. png 17 z 41 4.1.16. Moduł „Minimal POPUP” Moduł ten specyfikują co najmniej następujące wymagania: MPOP- 01 Moduł prezentacji dodatkowych informacji, wyświetlanych w nowej warstwie jako pasek z notyfikacjami, do zamknięcia przyciskiem „X”.
+MREP- 08 System musi umożliwiać dodawanie do repozytorium wielu plików na raz. MREP- 09 Wizualizacja części frontend dla plików zaciąganych z repozytorium przedstawiona jest jako sekcja „Pliki do pobrania” w wizualizacji: Załącznik nr 16 - Wizualizacja www - jeden komunikat prasowy.png 17 z 41 4.1.16. Moduł „Minimal POPUP” Moduł ten specyfikują co najmniej następujące wymagania: MPOP- 01 Moduł prezentacji dodatkowych informacji, wyświetlanych w nowej warstwie jako pasek z notyfikacjami, do zamknięcia przyciskiem „X”.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -282,13 +282,13 @@ MCIAS- 02 Moduł powinien zawierać co najmniej następujące elementy: 1. Infor
 
 =============== CZĘŚĆ 48/117 ===============
 
-MNEWS- 03 Wizualizacja części frontend dla modułu „Pływające newsy/ruchomy pasek informacyjny” przedstawiona jest m. in. w: Załącznik nr 11 - Wizualizacja www - strona główna. png, Załącznik nr 17 - Wizualizacja www - podstrona - przykladowe elementy. png 4.1.19. Moduł „FAQ” Moduł ten specyfikują co najmniej następujące wymagania: MFAQ- 01 Moduł do prezentacji treści rozwijanych. Każdy element jako osobny wpis w bazie. Na wpis typu faq składa się: tytuł, treść, kategoria/tag, status, data utworzenia, data modyfikacji, rejestr zmian (w przypadku BIP). MFAQ- 02 Moduł powinien pozwalać na aktywację/dezaktywację elementów, a także na ich sortowanie. MFAQ- 03 Treści rozwijane edytowane będą za pomocą edytora WYSIWYG.
+MNEWS- 03 Wizualizacja części frontend dla modułu „Pływające newsy/ruchomy pasek informacyjny” przedstawiona jest m.in. w: Załącznik nr 11 - Wizualizacja www - strona główna.png, Załącznik nr 17 - Wizualizacja www - podstrona - przykladowe elementy.png 4.1.19. Moduł „FAQ” Moduł ten specyfikują co najmniej następujące wymagania: MFAQ- 01 Moduł do prezentacji treści rozwijanych. Każdy element jako osobny wpis w bazie. Na wpis typu faq składa się: tytuł, treść, kategoria/tag, status, data utworzenia, data modyfikacji, rejestr zmian (w przypadku BIP). MFAQ- 02 Moduł powinien pozwalać na aktywację/dezaktywację elementów, a także na ich sortowanie.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 49/117 ===============
 
-MFAQ- 04 Wizualizacja części frontend dla modułu „FAQ”: Załącznik nr 17 - Wizualizacja www - podstrona - przykladowe elementy. png 4.1.20. Moduł „Newsletter” System musi umożliwiać co najmniej integrację z zewnętrznym systemem do wysyłek mailowych kompatybilnym z aktualnie używanym przez Zamawiającego systemem GetResponse lub innym o podobnych możliwościach integracji. Wizualizacja części frontend dla modułu „Newsletter”: Załącznik nr 19 - Wizualizacja www - podstrona zapis do newslettera. png 4.1.21. Moduł „Zarządzanie użytkownikami” Moduł ten musi umożliwić rejestrację kont użytkowników portalu, zagwarantować bezpieczną identyfikację, uwierzytelnienie i autoryzację poszczególnych użytkowników.
+MFAQ- 03 Treści rozwijane edytowane będą za pomocą edytora WYSIWYG. MFAQ- 04 Wizualizacja części frontend dla modułu „FAQ”: Załącznik nr 17 - Wizualizacja www - podstrona - przykladowe elementy.png 4.1.20. Moduł „Newsletter” System musi umożliwiać co najmniej integrację z zewnętrznym systemem do wysyłek mailowych kompatybilnym z aktualnie używanym przez Zamawiającego systemem GetResponse lub innym o podobnych możliwościach integracji. Wizualizacja części frontend dla modułu „Newsletter”: Załącznik nr 19 - Wizualizacja www - podstrona zapis do newslettera.png 4.1.21. Moduł „Zarządzanie użytkownikami” Moduł ten musi umożliwić rejestrację kont użytkowników portalu, zagwarantować bezpieczną identyfikację, uwierzytelnienie i autoryzację poszczególnych użytkowników.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -300,13 +300,13 @@ Moduł ten specyfikują co najmniej następujące wymagania: 19 z 41 MZUŻ- 01 U
 
 =============== CZĘŚĆ 51/117 ===============
 
-MZUŻ- 04 Zarządzanie obszarami musi posiadać funkcjonalności takie jak: • przeglądanie listy obszarów wraz z filtrowaniem, • dodanie, modyfikacja, usunięcie obszaru, • powiązanie użytkownika lub grup użytkowników z obszarami. MZUŻ- 05 Portal musi wspierać proces rejestracji użytkowników, który obejmuje: 1. zarejestrowanie danych użytkownika konta (login, hasło, email, rola) przez administratora portalu i wysłanie przez system linku aktywacyjnego na adres mailowy. Podczas zakładania nowych kont administrator nadaje jednorazowe hasła startowe; 2. aktywację pełnego konta będzie się odbywała z wykorzystaniem komunikacji mailowej; 3.
+MZUŻ- 04 Zarządzanie obszarami musi posiadać funkcjonalności takie jak: • przeglądanie listy obszarów wraz z filtrowaniem, • dodanie, modyfikacja, usunięcie obszaru, • powiązanie użytkownika lub grup użytkowników z obszarami. MZUŻ- 05 Portal musi wspierać proces rejestracji użytkowników, który obejmuje: 1. zarejestrowanie danych użytkownika konta (login, hasło, email, rola) przez administratora portalu i wysłanie przez system linku aktywacyjnego na adres mailowy. Podczas zakładania nowych kont administrator nadaje jednorazowe hasła startowe; 2.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 52/117 ===============
 
-po kliknięciu w link aktywacyjny użytkownik aktywuje konto i może zalogować się pierwszy raz do systemu. Po pierwszym logowaniu system wymusza modyfikację hasła na docelowe. MZUŻ- 06 Każdy z użytkowników będzie posiadał dedykowaną grupę uprawnień. Uprawnienia muszą odzwierciedlać budowę modułową oraz funkcjonalną całego portalu w podziale na wydzielone i zdefiniowane obszary (struktura hierarchiczna). Obszary te będą wydzielone do odrębnej administracji przez wyznaczonych użytkowników. MZUŻ- 07 Struktura ról prezentuje się w sposób następujący: • główny ROOT, konto używane sporadycznie, jako zabezpieczenie do zarządzania dostępem i kontami użytkowników poziomu niższego (1-2 konto u Wykonawcy, 1-2 konta u Zamawiającego); • główny administrator systemu – grupa uprawnień odpowiadająca za zarządzanie całą platformą.
+aktywację pełnego konta będzie się odbywała z wykorzystaniem komunikacji mailowej; 3. po kliknięciu w link aktywacyjny użytkownik aktywuje konto i może zalogować się pierwszy raz do systemu. Po pierwszym logowaniu system wymusza modyfikację hasła na docelowe. MZUŻ- 06 Każdy z użytkowników będzie posiadał dedykowaną grupę uprawnień. Uprawnienia muszą odzwierciedlać budowę modułową oraz funkcjonalną całego portalu w podziale na wydzielone i zdefiniowane obszary (struktura hierarchiczna). Obszary te będą wydzielone do odrębnej administracji przez wyznaczonych użytkowników. MZUŻ- 07 Struktura ról prezentuje się w sposób następujący: • główny ROOT, konto używane sporadycznie, jako zabezpieczenie do zarządzania dostępem i kontami użytkowników poziomu niższego (1-2 konto u Wykonawcy, 1-2 konta u Zamawiającego); • główny administrator systemu – grupa uprawnień odpowiadająca za zarządzanie całą platformą.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -324,25 +324,25 @@ Redaktorzy będą mieli bardzo wąskie uprawnienia jedynie dla modułów obsług
 
 =============== CZĘŚĆ 55/117 ===============
 
-Elementy menu będą generowane automatycznie po każdej zmianie struktury w module „Zarządzanie strukturą”. Wizualizacja części frontend: Załącznik nr 16 - Wizualizacja www - jeden komunikat prasowy. png 4.1.24. Moduł „Jednostka w liczbach” Moduł ten specyfikują co najmniej następujące wymagania: Moduł prezentujący działania Urzędu w ujęciu statystycznym. Możliwość wpisania projektów i wartości liczbowych. Wizualizacja części frontend: Załącznik nr 11 - Wizualizacja www - strona główna. png 21 z 41 4.1.25. Moduł „Serwisy Urzędu” i „Działania Urzędu” Moduł prezentujący tzw.
+Elementy menu będą generowane automatycznie po każdej zmianie struktury w module „Zarządzanie strukturą”. Wizualizacja części frontend: Załącznik nr 16 - Wizualizacja www - jeden komunikat prasowy.png 4.1.24. Moduł „Jednostka w liczbach” Moduł ten specyfikują co najmniej następujące wymagania: Moduł prezentujący działania Urzędu w ujęciu statystycznym. Możliwość wpisania projektów i wartości liczbowych. Wizualizacja części frontend: Załącznik nr 11 - Wizualizacja www - strona główna.png 21 z 41 4.1.25. Moduł „Serwisy Urzędu” i „Działania Urzędu” Moduł prezentujący tzw.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 56/117 ===============
 
-„klikalne” elementy (przyciski/kafelki) odsyłające do innych stron internetowych Urzędu lub podstron Urzędu (w ramach systemu). Moduł pozwala na utworzenie, modyfikację, usunięcie takich elementów jak: • nazwa, • ikonka, • odnośnik URL. Wizualizacja części frontend: Załącznik nr 11 - Wizualizacja www - strona główna. png 4.1.26. Moduł „Stopka” Moduł stopka będzie pozwalał na dodawanie, edycję, usuwanie, sortowanie znajdujących się w nim elementów, tj. teksty, linki, obrazki, adresy URL. Data przy elemencie „Copyright” będzie zmieniana automatycznie wraz ze zmianą roku na kolejny – data pobierana z serwera. Wizualizacja części frontend: Załącznik nr 11 - Wizualizacja www - strona główna.
+„klikalne” elementy (przyciski/kafelki) odsyłające do innych stron internetowych Urzędu lub podstron Urzędu (w ramach systemu). Moduł pozwala na utworzenie, modyfikację, usunięcie takich elementów jak: • nazwa, • ikonka, • odnośnik URL. Wizualizacja części frontend: Załącznik nr 11 - Wizualizacja www - strona główna.png 4.1.26. Moduł „Stopka” Moduł stopka będzie pozwalał na dodawanie, edycję, usuwanie, sortowanie znajdujących się w nim elementów, tj. teksty, linki, obrazki, adresy URL. Data przy elemencie „Copyright” będzie zmieniana automatycznie wraz ze zmianą roku na kolejny – data pobierana z serwera. Wizualizacja części frontend: Załącznik nr 11 - Wizualizacja www - strona główna.png 4.1.27.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 57/117 ===============
 
-png 4.1.27. Moduł „Drukuj i podziel się” System musi umożliwiać wydruk oraz możliwość wygenerowania PDF dowolnej strony z poziomu opublikowanej treści, z uwzględnieniem odpowiednio przygotowanych arkuszy stylów na potrzeby wydruku/PDF z możliwością zapisania na dysku komputera, ściągnięcia pliku do pobrania, wysyłki treści mailem w formie funkcji „Podziel się”. System powinien zliczać akcje: • drukuj, • generuj pdf. Oprócz możliwości wydruku, funkcja podziel się umożliwia generowanie linku lub innych stałych elementów (URL, TITLE, Description) dla serwisów społecznościowych (Facebook, Twitter, LinkedIn, Wykop itp. z możliwością dodania kolejnych wraz z ikonkami) do podstrony, na której znajduje się użytkownik.
+Moduł „Drukuj i podziel się” System musi umożliwiać wydruk oraz możliwość wygenerowania PDF dowolnej strony z poziomu opublikowanej treści, z uwzględnieniem odpowiednio przygotowanych arkuszy stylów na potrzeby wydruku/PDF z możliwością zapisania na dysku komputera, ściągnięcia pliku do pobrania, wysyłki treści mailem w formie funkcji „Podziel się”. System powinien zliczać akcje: • drukuj, • generuj pdf. Oprócz możliwości wydruku, funkcja podziel się umożliwia generowanie linku lub innych stałych elementów (URL, TITLE, Description) dla serwisów społecznościowych (Facebook, Twitter, LinkedIn, Wykop itp. z możliwością dodania kolejnych wraz z ikonkami) do podstrony, na której znajduje się użytkownik.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 58/117 ===============
 
-System musi umożliwiać wsparcie dla tagów OpenGraph. Moduł pozwala na utworzenie, modyfikację, usunięcie takich elementów jak: • tytuł strony lub podstrony internetowej, • ikonka, • dedykowany URL z atrybutami do dzielenia (Share). 22 z 41 Moduł musi umożliwić prezentację statystyk w układzie dziennym, tygodniowym, miesięcznym, rocznym oraz posiadać możliwość dowolnego wyboru okresu dat (od-do). Wizualizacja części frontend dotycząca elementu podziel się: Załącznik nr 16 - Wizualizacja www - jeden komunikat prasowy. png 4.1.28. Moduł „Mapa strony” System powinien być wyposażony w moduł „Mapa strony” generowany automatycznie w obrębie całego portalu z podziałem na wersje językowe.
+System musi umożliwiać wsparcie dla tagów OpenGraph. Moduł pozwala na utworzenie, modyfikację, usunięcie takich elementów jak: • tytuł strony lub podstrony internetowej, • ikonka, • dedykowany URL z atrybutami do dzielenia (Share). 22 z 41 Moduł musi umożliwić prezentację statystyk w układzie dziennym, tygodniowym, miesięcznym, rocznym oraz posiadać możliwość dowolnego wyboru okresu dat (od-do). Wizualizacja części frontend dotycząca elementu podziel się: Załącznik nr 16 - Wizualizacja www - jeden komunikat prasowy.png 4.1.28. Moduł „Mapa strony” System powinien być wyposażony w moduł „Mapa strony” generowany automatycznie w obrębie całego portalu z podziałem na wersje językowe.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -372,7 +372,7 @@ Wynikiem wyszukiwania powinno być wyświetlenie następujących informacji o ar
 
 =============== CZĘŚĆ 63/117 ===============
 
-Prosimy zmienić słowa kluczowe i spróbować ponownie.” MWYS- 08 Mechanizm wyszukiwarki powinien być odporny na różnego rodzaju ataki. Jedna próba wyszukiwania na 5 s. MWYS- 09 Wizualizacja części frontend dla wyszukiwarki: Załącznik nr 12 - Wizualizacja www - wyniki wyszukiwania wszystkie. png Załącznik nr 13 - Wizualizacja www - wyniki wyszukiwania komunikaty. png Załącznik nr 14 - Wizualizacja www - wyniki wyszukiwania zalaczniki. png 4.1.30. Moduł „Zarządzanie rejestrami” System musi mieć możliwość wprowadzenia na portal dowolnego rejestru z możliwością ich konfiguracji oraz masowego wgrania danych. Moduł ten specyfikują co najmniej następujące wymagania: MZRE- 01 Dedykowany użytkownik będzie mógł zarządzać każdym rejestrem z możliwością ingerencji w strukturę rejestru.
+Prosimy zmienić słowa kluczowe i spróbować ponownie.” MWYS- 08 Mechanizm wyszukiwarki powinien być odporny na różnego rodzaju ataki. Jedna próba wyszukiwania na 5 s. MWYS- 09 Wizualizacja części frontend dla wyszukiwarki: Załącznik nr 12 - Wizualizacja www - wyniki wyszukiwania wszystkie.png Załącznik nr 13 - Wizualizacja www - wyniki wyszukiwania komunikaty.png Załącznik nr 14 - Wizualizacja www - wyniki wyszukiwania zalaczniki.png 4.1.30. Moduł „Zarządzanie rejestrami” System musi mieć możliwość wprowadzenia na portal dowolnego rejestru z możliwością ich konfiguracji oraz masowego wgrania danych. Moduł ten specyfikują co najmniej następujące wymagania: MZRE- 01 Dedykowany użytkownik będzie mógł zarządzać każdym rejestrem z możliwością ingerencji w strukturę rejestru.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -390,19 +390,19 @@ MZRE- 06 Każdy z rejestrów będzie można osadzić na dowolnej stronie portalu
 
 =============== CZĘŚĆ 66/117 ===============
 
-wybranej kategorii treści (sekcji). System musi pozwalać na zdefiniowanie nazwy kanału, określenie ilości wyświetlanych treści oraz sposobu, w jaki treści będą udostępniane (cała treść lub tytuł wpisu, lead, oraz link do wpisu). Wizualizacja odesłania do strony informującej o kanałach RSS: Załącznik nr 11 - Wizualizacja www - strona główna. png 4.1.33. Moduł „Interaktywna mapa” System powinien posiadać moduł do prezentacji danych dotyczących kontroli stacji i hurtowni pali ciekłych i LPG na interaktywnej mapie. Wyszukiwanie/filtrowanie obiektów na mapie powinno odbywać się w oparciu o różne kategorie: nazwa, województwo, rodzaj paliwa, rodzaj obiektu, data kontroli (zakres – suwak tj.
+wybranej kategorii treści (sekcji). System musi pozwalać na zdefiniowanie nazwy kanału, określenie ilości wyświetlanych treści oraz sposobu, w jaki treści będą udostępniane (cała treść lub tytuł wpisu, lead, oraz link do wpisu). Wizualizacja odesłania do strony informującej o kanałach RSS: Załącznik nr 11 - Wizualizacja www - strona główna.png 4.1.33. Moduł „Interaktywna mapa” System powinien posiadać moduł do prezentacji danych dotyczących kontroli stacji i hurtowni pali ciekłych i LPG na interaktywnej mapie. Wyszukiwanie/filtrowanie obiektów na mapie powinno odbywać się w oparciu o różne kategorie: nazwa, województwo, rodzaj paliwa, rodzaj obiektu, data kontroli (zakres – suwak tj.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 67/117 ===============
 
-ostatnie 3 miesiące, ostatnie 6 miesięcy oraz poprzez wybór dat z kalendarza). Zarządzanie obiektami na mapie odbywać się będzie z poziomu administracyjnego. Moduł powinien posiadać możliwość importu danych o skontrolowanych stacjach i hurtowniach paliw z pliku xls, csv. Plik xls z danymi do importu: https://www. uokik. gov. pl/download. php?id=19498 25 z 41 Moduł powinien umożliwiać dzielenie się danymi poprzez API z podmiotami zewnętrznymi – do ustalenia na etapie wdrożenia. Podstawowa wizualizacja części frontend (bez filtrowania): Załącznik nr 18 - Wizualizacja www - mapa paliw.
+ostatnie 3 miesiące, ostatnie 6 miesięcy oraz poprzez wybór dat z kalendarza). Zarządzanie obiektami na mapie odbywać się będzie z poziomu administracyjnego. Moduł powinien posiadać możliwość importu danych o skontrolowanych stacjach i hurtowniach paliw z pliku xls, csv. Plik xls z danymi do importu: https://www.uokik.gov.pl/download.php?id=19498 25 z 41 Moduł powinien umożliwiać dzielenie się danymi poprzez API z podmiotami zewnętrznymi – do ustalenia na etapie wdrożenia. Podstawowa wizualizacja części frontend (bez filtrowania): Załącznik nr 18 - Wizualizacja www - mapa paliw.png 4.1.34.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 68/117 ===============
 
-png 4.1.34. Moduł „Dedykowana wyszukiwarka oraz widget” System powinien posiadać moduł do tworzenia dedykowanych wyszukiwarek. Poprzez dedykowaną wyszukiwarkę będzie można wyszukać pomocną instytucję konsumencką, m. in. rzecznika konsumentów, Wojewódzki Inspektorat Inspekcji Handlowej, polubowny sąd konsumencki w określonym województwie lub inną instytucję. Wyszukiwarka będzie powiązana ze zdefiniowaną bazą zawierającą wszystkie instytucje. Użytkownicy będą mogli wprowadzić miasto lub kod pocztowy, w ramach którego ma odbywać się wyszukiwanie oraz określić zakres problemu, jaki chcą rozwiązać lub określić, do jakiej instytucji będą chcieli się zgłosić.
+Moduł „Dedykowana wyszukiwarka oraz widget” System powinien posiadać moduł do tworzenia dedykowanych wyszukiwarek. Poprzez dedykowaną wyszukiwarkę będzie można wyszukać pomocną instytucję konsumencką, m.in. rzecznika konsumentów, Wojewódzki Inspektorat Inspekcji Handlowej, polubowny sąd konsumencki w określonym województwie lub inną instytucję. Wyszukiwarka będzie powiązana ze zdefiniowaną bazą zawierającą wszystkie instytucje. Użytkownicy będą mogli wprowadzić miasto lub kod pocztowy, w ramach którego ma odbywać się wyszukiwanie oraz określić zakres problemu, jaki chcą rozwiązać lub określić, do jakiej instytucji będą chcieli się zgłosić.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -486,7 +486,7 @@ Dostęp do panelu administracyjnego będzie wymagał co najmniej podania identyf
 
 =============== CZĘŚĆ 82/117 ===============
 
-Dodatkowe wymagania, które co najmniej powinny być zapewnione to: Ogólne dotyczące bezpieczeństwa BEZP- 01 Strona musi być zabezpieczona przed typowymi atakami zgodnie z wytycznymi OWASP (https://github. com/OWASP/DevGuide/wiki), w szczególności przed: SQL Injection, Cross-Site Scripting, Cross-Site Request Forgery, Server-Side Request Forgery), Session hijacking, Command Injection, Cookie/Session Poisoning, Parameter/Form Tampering, Forceful Browsing, Brute Force Login, Web Scraping, Cookie manipulation/poisoning, Dynamic Parameter tampering, Buffer Overflow, Stealth Commanding, Unused HTTP Methods, Malicious File Uploads, Hidden Field Manipulation, 30 z 41 Slow Loris, co Wykonawca potwierdzi za pomocą raportu z przeprowadzonych testów.
+Dodatkowe wymagania, które co najmniej powinny być zapewnione to: Ogólne dotyczące bezpieczeństwa BEZP- 01 Strona musi być zabezpieczona przed typowymi atakami zgodnie z wytycznymi OWASP (https://github.com/OWASP/DevGuide/wiki), w szczególności przed: SQL Injection, Cross-Site Scripting, Cross-Site Request Forgery, Server-Side Request Forgery), Session hijacking, Command Injection, Cookie/Session Poisoning, Parameter/Form Tampering, Forceful Browsing, Brute Force Login, Web Scraping, Cookie manipulation/poisoning, Dynamic Parameter tampering, Buffer Overflow, Stealth Commanding, Unused HTTP Methods, Malicious File Uploads, Hidden Field Manipulation, 30 z 41 Slow Loris, co Wykonawca potwierdzi za pomocą raportu z przeprowadzonych testów.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -528,13 +528,13 @@ systemu klasy SIEM). 4.5. Wydajność Platforma powinna szybko reagować na akcj
 
 =============== CZĘŚĆ 89/117 ===============
 
-Wydajność ma zostać potwierdzona raportem, spełniającym powyższe wymagania. Poniższa tabela przedstawia liczby publikacji artykułów i informacji w ostatnich latach: Liczba informacji 2018 r. 2019 r. 2020 r. 2021 r. Opublikowane wpisy/treści (moduł news) 1145 971 964 1028 Dodane dokumenty w formie plików (tabela1) 1661 1103 1017 861 32 z 41 BIP 1464 1252 1457 1377 Oszacowany wolumen w [MB] Październik 2020 r. Luty 2021 r. Kwiecień 2021 r. Grudzień 2021 r. Wielkość backupu konta 30,6GB 31,1 GB 33,1GB 34,1 GB 4.6. Testy W ramach budowy i implementacji poszczególnych modułów portalu przewidziane są m.
+Wydajność ma zostać potwierdzona raportem, spełniającym powyższe wymagania. Poniższa tabela przedstawia liczby publikacji artykułów i informacji w ostatnich latach: Liczba informacji 2018 r. 2019 r. 2020 r. 2021 r. Opublikowane wpisy/treści (moduł news) 1145 971 964 1028 Dodane dokumenty w formie plików (tabela1) 1661 1103 1017 861 32 z 41 BIP 1464 1252 1457 1377 Oszacowany wolumen w [MB] Październik 2020 r. Luty 2021 r. Kwiecień 2021 r. Grudzień 2021 r. Wielkość backupu konta 30,6GB 31,1 GB 33,1GB 34,1 GB 4.6. Testy W ramach budowy i implementacji poszczególnych modułów portalu przewidziane są m.in.: • testy funkcjonalne/akceptacyjne, • testy wydajnościowe, • testy bezpieczeństwa.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 90/117 ===============
 
-in.: • testy funkcjonalne/akceptacyjne, • testy wydajnościowe, • testy bezpieczeństwa. Testy powinny być realizowane zgodnie z IEEE 829- 2008 Standard for Software and System Test Documentation lub ISO / IEC / IEEE 29119 Software Testing Standard. 4.6.1. Testy funkcjonalne/akceptacyjne Testy funkcjonalne/akceptacyjne będą stanowiły podstawę do wydania opinii o ewentualnym odbiorze systemu dostarczonego przez Wykonawcę i muszą spełniać co najmniej następujące wymagania: TEST- 01 Wykonawca opracuje plan testów, który musi zawierać co najmniej: scenariusze testowe i przypadki testowe, opracowane na podstawie przeprowadzonej przez Wykonawcę analizy, terminy przeprowadzenia testów, warunki zaliczenia testów (kryteria odbioru).
+Testy powinny być realizowane zgodnie z IEEE 829- 2008 Standard for Software and System Test Documentation lub ISO / IEC / IEEE 29119 Software Testing Standard. 4.6.1. Testy funkcjonalne/akceptacyjne Testy funkcjonalne/akceptacyjne będą stanowiły podstawę do wydania opinii o ewentualnym odbiorze systemu dostarczonego przez Wykonawcę i muszą spełniać co najmniej następujące wymagania: TEST- 01 Wykonawca opracuje plan testów, który musi zawierać co najmniej: scenariusze testowe i przypadki testowe, opracowane na podstawie przeprowadzonej przez Wykonawcę analizy, terminy przeprowadzenia testów, warunki zaliczenia testów (kryteria odbioru).
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -552,7 +552,7 @@ Wada może mieć postać awarii, błędu systemu lub problemu. TEST- 05 W przypa
 
 =============== CZĘŚĆ 93/117 ===============
 
-4.6.3. Testy bezpieczeństwa System ma spełniać wymagania opisane w pkt. 4.4, co ma zostać potwierdzone raportem z wykonanych testów. 5. Migracja danych Wykonawca po podpisaniu umowy zobowiązany będzie do przedstawienia procedury migracji danych (treści i plików) zgodnie z harmonogramem realizacji zamówienia, o którym jest mowa w pkt. 10. Po zaakceptowaniu procedury przez Zamawiającego, Wykonawca dokona przeniesienia wskazanych przez Zamawiającego danych z obecnego portalu uokik. gov. pl i jego anglojęzycznej wersji oraz BIP do nowo utworzonego w ramach przedmiotu zamówienia.
+4.6.3. Testy bezpieczeństwa System ma spełniać wymagania opisane w pkt. 4.4, co ma zostać potwierdzone raportem z wykonanych testów. 5. Migracja danych Wykonawca po podpisaniu umowy zobowiązany będzie do przedstawienia procedury migracji danych (treści i plików) zgodnie z harmonogramem realizacji zamówienia, o którym jest mowa w pkt. 10. Po zaakceptowaniu procedury przez Zamawiającego, Wykonawca dokona przeniesienia wskazanych przez Zamawiającego danych z obecnego portalu uokik.gov.pl i jego anglojęzycznej wersji oraz BIP do nowo utworzonego w ramach przedmiotu zamówienia.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -564,7 +564,7 @@ Po wykonaniu całkowitej migracji danych jednego Wykonawca przygotuje raport w c
 
 =============== CZĘŚĆ 95/117 ===============
 
-Dostarczone materiały mają umożliwić Zamawiającemu samodzielne kształcenie użytkowników systemu, a w szczególności samodzielną administrację, parametryzację, konfigurację, integrację oraz rozbudowę systemu w oparciu o jego dostarczone, wbudowane mechanizmy. Wymagania dotyczące dostarczonej dokumentacji: DOK-01 Dokumentacja wytworzona w ramach realizacji przedmiotu zamówienia powinna charakteryzować się wysoką jakością wykonania, powinna zostać sporządzona w języku polskim i przekazana Zamawiającemu w formie papierowej oraz elektronicznej w formacie pliku. pdf,. docx lub innym. DOK-02 Wykonawca dostarczy Zamawiającemu następującą dokumentację: • dokumentację techniczną, na którą składają się: o ogólny i szczegółowy opis architektury oraz całego rozwiązania, w tym: ▪ opis parametrów, które są wymagane do poprawnej pracy wdrażanego systemu, ▪ opis aspektów bezpieczeństwa systemu w zakresie dostępu i ochrony danych, ▪ dokumentację kodu źródłowego do już gotowego produktu; o dokumentację kodu źródłowego pozwalającą na łatwe jego utrzymanie (dla części systemu wytworzonego na potrzeby niniejszego zamówienia); o instrukcje techniczno-instalacyjne w zakresie obsługi oprogramowania do zarządzania treścią z podziałem na: ▪ część dot.
+Dostarczone materiały mają umożliwić Zamawiającemu samodzielne kształcenie użytkowników systemu, a w szczególności samodzielną administrację, parametryzację, konfigurację, integrację oraz rozbudowę systemu w oparciu o jego dostarczone, wbudowane mechanizmy. Wymagania dotyczące dostarczonej dokumentacji: DOK-01 Dokumentacja wytworzona w ramach realizacji przedmiotu zamówienia powinna charakteryzować się wysoką jakością wykonania, powinna zostać sporządzona w języku polskim i przekazana Zamawiającemu w formie papierowej oraz elektronicznej w formacie pliku.pdf,.docx lub innym. DOK-02 Wykonawca dostarczy Zamawiającemu następującą dokumentację: • dokumentację techniczną, na którą składają się: o ogólny i szczegółowy opis architektury oraz całego rozwiązania, w tym: ▪ opis parametrów, które są wymagane do poprawnej pracy wdrażanego systemu, ▪ opis aspektów bezpieczeństwa systemu w zakresie dostępu i ochrony danych, ▪ dokumentację kodu źródłowego do już gotowego produktu; o dokumentację kodu źródłowego pozwalającą na łatwe jego utrzymanie (dla części systemu wytworzonego na potrzeby niniejszego zamówienia); o instrukcje techniczno-instalacyjne w zakresie obsługi oprogramowania do zarządzania treścią z podziałem na: ▪ część dot.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -600,7 +600,7 @@ DOK-10 Wykonawca musi zapewnić spójność i niesprzeczność dokumentu, rozumi
 
 =============== CZĘŚĆ 101/117 ===============
 
-szkolenie dla administratorów lokalnych będzie obejmować instruktaż z konfiguracji systemu (m. in. konfiguracja techniczna systemu na serwerze, konfiguracja zabezpieczeń), 2. szkolenie dla administratorów systemu oraz administratorów obszarów będzie obejmować podstawowy instruktaż z obsługi systemu (m. in. nadawanie uprawnień, zarządzanie wszystkimi modułami), 3. szkolenie dla redaktorów będzie obejmować podstawowy instruktaż z obsługi systemu (m. in. zarządzanie wybranymi modułami). Szkolenia dla redaktorów i administratorów lokalnych Zamawiającego w zakresie posługiwania się systemem oraz jego konfiguracji będą udzielane przez Wykonawcę na miejscu lub zdalnie za pomocą środków komunikacji elektronicznej.
+szkolenie dla administratorów lokalnych będzie obejmować instruktaż z konfiguracji systemu (m.in. konfiguracja techniczna systemu na serwerze, konfiguracja zabezpieczeń), 2. szkolenie dla administratorów systemu oraz administratorów obszarów będzie obejmować podstawowy instruktaż z obsługi systemu (m.in. nadawanie uprawnień, zarządzanie wszystkimi modułami), 3. szkolenie dla redaktorów będzie obejmować podstawowy instruktaż z obsługi systemu (m.in. zarządzanie wybranymi modułami). Szkolenia dla redaktorów i administratorów lokalnych Zamawiającego w zakresie posługiwania się systemem oraz jego konfiguracji będą udzielane przez Wykonawcę na miejscu lub zdalnie za pomocą środków komunikacji elektronicznej.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -618,7 +618,7 @@ Wykonawca przystąpi do przygotowania poprawki niezwłocznie po opublikowaniu in
 
 =============== CZĘŚĆ 104/117 ===============
 
-3.11.3 dokumentu „Common Vulnerability Scoring System version 3.1: User Guide” (https://www. first. org/cvss/user- guide). NADZ- 02 Monitorowanie dostępności aktualizacji oprogramowania, modułów, komponentów użytych do realizacji przedmiotu zamówienia. Wykonawca zobowiązany jest do informowania Zamawiającego o dostępnych aktualizacjach/poprawkach oprogramowania, sterowników, bibliotek oraz innych elementów 37 z 41 istotnych dla bezpieczeństwa i właściwego funkcjonowania portalu. NADZ- 03 Testowanie poprawek i aktualizacji, o których mowa w poprzednich punktach: Wykonawca każdorazowo sprawdzi we własnym zakresie czy dana aktualizacja/poprawka nie wpływa negatywnie na działanie systemu, co potwierdzi stosownym raportem do akceptacji przez Zamawiającego.
+3.11.3 dokumentu „Common Vulnerability Scoring System version 3.1: User Guide” (https://www.first.org/cvss/user- guide). NADZ- 02 Monitorowanie dostępności aktualizacji oprogramowania, modułów, komponentów użytych do realizacji przedmiotu zamówienia. Wykonawca zobowiązany jest do informowania Zamawiającego o dostępnych aktualizacjach/poprawkach oprogramowania, sterowników, bibliotek oraz innych elementów 37 z 41 istotnych dla bezpieczeństwa i właściwego funkcjonowania portalu. NADZ- 03 Testowanie poprawek i aktualizacji, o których mowa w poprzednich punktach: Wykonawca każdorazowo sprawdzi we własnym zakresie czy dana aktualizacja/poprawka nie wpływa negatywnie na działanie systemu, co potwierdzi stosownym raportem do akceptacji przez Zamawiającego.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -648,7 +648,7 @@ Weryfikacja aktualności systemu oraz jego komponentów będzie odbywać się ni
 
 =============== CZĘŚĆ 109/117 ===============
 
-3.11.3 dokumentu „Common Vulnerability Scoring System version 3.1: User Guide” (https://www. first. org/cvss/user-guide). Pozostałe wymagania dotyczące usługi utrzymania, które powinny zostać zapewnione to: UTRZ-1 Wykonawca będzie zobowiązany do usuwania wad, w szczególności zgłoszonych awarii i błędów oraz problemów, w tym usuwania przyczyn ich wystąpienia. UTRZ-2 Awaria musi zostać usunięta w terminie jednego dnia roboczego od zgłoszenia, przy czym Zamawiający dopuszcza zastosowanie przez Wykonawcę rozwiązania zastępczego (tzw. obejścia) umożliwiającego prawidłowe działanie systemu. W przypadku zastosowania rozwiązania zastępczego Wykonawca zobowiązuje się usunąć awarię w terminie uzgodnionym z Zamawiającym, nie później jednak niż w ciągu 5 dni roboczych od zgłoszenia awarii.
+3.11.3 dokumentu „Common Vulnerability Scoring System version 3.1: User Guide” (https://www.first.org/cvss/user-guide). Pozostałe wymagania dotyczące usługi utrzymania, które powinny zostać zapewnione to: UTRZ-1 Wykonawca będzie zobowiązany do usuwania wad, w szczególności zgłoszonych awarii i błędów oraz problemów, w tym usuwania przyczyn ich wystąpienia. UTRZ-2 Awaria musi zostać usunięta w terminie jednego dnia roboczego od zgłoszenia, przy czym Zamawiający dopuszcza zastosowanie przez Wykonawcę rozwiązania zastępczego (tzw. obejścia) umożliwiającego prawidłowe działanie systemu. W przypadku zastosowania rozwiązania zastępczego Wykonawca zobowiązuje się usunąć awarię w terminie uzgodnionym z Zamawiającym, nie później jednak niż w ciągu 5 dni roboczych od zgłoszenia awarii.
 
 =============== KONIEC CZĘŚCI ===============
 

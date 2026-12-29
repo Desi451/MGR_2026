@@ -20,7 +20,6 @@ KATALOG_WEJSCIOWY = os.path.join(KATALOG_BAZOWY, '..', '2.requirements', 'output
 KATALOG_WYNIKOWY = os.path.join(KATALOG_BAZOWY, 'output')
 
 DOMENY = {
-    "opieka": {"input": "req_opieka.json", "output": "dataset_opieka.txt"},
     "opieka_v2": {"input": "req_opieka_v2.json", "output": "dataset_opieka_v2.txt"},
     "rynek":  {"input": "req_rynek.json",  "output": "dataset_rynek.txt"},
     "uokik": {"input": "req_uokik.json",  "output": "dataset_uokik.txt"},
@@ -75,7 +74,7 @@ def parsuj_argumenty():
     parser.add_argument(
         "domena",
         choices=DOMENY.keys(),
-        help="Domena do przetworzenia (opieka / rynek / uokik)"
+        help="Domena do przetworzenia (opieka_v2 / rynek / uokik)"
     )
     parser.add_argument(
         "--temperatura",
@@ -210,7 +209,20 @@ POWÓD: Jeśli kontekst mówi o "języku polskim i angielskim", takie pytanie ni
 """
 
 
-def generuj_qa_z_fragmentu(klient, fragment_tekstu, temperatura=1.0, max_prob=3):
+def zapisz_surowa_odpowiedz(sciezka, fragment, odpowiedz):
+    os.makedirs(os.path.dirname(sciezka), exist_ok=True)
+    wybor = odpowiedz.choices[0]
+    rekord = {
+        "fragment": fragment,
+        "odpowiedz": wybor.message.content,
+        "finish_reason": wybor.finish_reason,
+        "model": odpowiedz.model,
+    }
+    with open(sciezka, 'a', encoding='utf-8') as f:
+        f.write(json.dumps(rekord, ensure_ascii=False) + '\n')
+
+
+def generuj_qa_z_fragmentu(klient, fragment_tekstu, plik_surowych, temperatura=1.0, max_prob=3):
     for proba in range(max_prob):
         try:
             kwargs = {
@@ -230,6 +242,7 @@ def generuj_qa_z_fragmentu(klient, fragment_tekstu, temperatura=1.0, max_prob=3)
                 logger.warning("API zwróciło pustą listę 'choices'.")
                 return None
 
+            zapisz_surowa_odpowiedz(plik_surowych, fragment_tekstu, odpowiedz)
             tresc = odpowiedz.choices[0].message.content
 
             if odpowiedz.choices[0].finish_reason == "length":
@@ -344,6 +357,7 @@ def main():
     konfiguracja = DOMENY[args.domena]
     plik_wejsciowy = os.path.join(KATALOG_WEJSCIOWY, konfiguracja["input"])
     plik_wynikowy = os.path.join(KATALOG_WYNIKOWY, konfiguracja["output"])
+    plik_surowych = os.path.join(KATALOG_WYNIKOWY, "surowe", f"qa_{args.domena}_{time.strftime('%Y%m%d_%H%M%S')}.jsonl")
 
     logger.info(f"=== Pipeline QA: domena '{args.domena}' ===")
     logger.info(f"Model generacji: {NAZWA_MODELU_GENERACJI} | Temperatura: {args.temperatura}")
@@ -368,7 +382,7 @@ def main():
 
     for i, fragment in enumerate(tqdm(fragmenty, desc="Generowanie par Pytanie-Odpowiedź")):
         wynik_generacji = generuj_qa_z_fragmentu(
-            klient, fragment,
+            klient, fragment, plik_surowych,
             temperatura=args.temperatura,
             max_prob=args.max_prob
         )

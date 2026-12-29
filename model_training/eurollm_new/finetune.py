@@ -3,7 +3,6 @@ from datasets import load_dataset
 from transformers import (
     AutoModelForCausalLM,
     AutoTokenizer,
-    BitsAndBytesConfig,
     TrainingArguments,
     Trainer,
     logging,
@@ -12,9 +11,13 @@ from transformers import (
 )
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 import os
+import sys
 import argparse
 from typing import Dict
 from datetime import datetime
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from model_common import COMPUTE_DTYPE, build_quantization_config, render_prompt, tokenize_example
 
 BASE_MODEL = os.getenv(
     "FINETUNE_BASE_MODEL",
@@ -43,7 +46,6 @@ WEIGHT_DECAY = float(os.getenv("FINETUNE_WEIGHT_DECAY", "0.08"))
 SEED = 42
 
 USE_BF16 = os.getenv("FINETUNE_USE_BF16", "True").lower() == "true"
-COMPUTE_DTYPE = torch.bfloat16 if os.getenv("FINETUNE_COMPUTE_BF16", "False").lower() == "true" else torch.float16
 MAX_GRAD_NORM = float(os.getenv("FINETUNE_MAX_GRAD_NORM", "1.0"))
 EVAL_STEPS = int(os.getenv("FINETUNE_EVAL_STEPS", "15"))
 EARLY_STOPPING_THRESHOLD = float(os.getenv("FINETUNE_EARLY_STOPPING_THRESHOLD", "0.001"))
@@ -58,7 +60,7 @@ if torch.cuda.is_available():
     except Exception:
         pass
 
-def format_instruction(example: dict) -> dict:
+def format_instruction(example: dict, tokenizer) -> dict:
     messages = example["messages"]
     system_content = ""
     user_content = ""
@@ -75,36 +77,24 @@ def format_instruction(example: dict) -> dict:
             response = content
             break
 
-    prompt = ""
-    if system_content:
-        prompt += f"<|im_start|>system\n{system_content}<|im_end|>\n"
-    
-    prompt += f"<|im_start|>user\n{user_content}<|im_end|>\n"
-    prompt += f"<|im_start|>assistant\n"
+    return {"prompt": render_prompt(tokenizer, system_content, user_content), "response": response}
 
-    return {"prompt": prompt, "response": response}
+def load_tokenizer():
+    tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
+    tokenizer.pad_token = tokenizer.eos_token
+    tokenizer.padding_side = "right"
+    return tokenizer
 
-def load_model_and_tokenizer():
-    quant_config = BitsAndBytesConfig(
-        load_in_4bit=True,
-        bnb_4bit_quant_type="nf4",
-        bnb_4bit_compute_dtype=COMPUTE_DTYPE,
-        bnb_4bit_use_double_quant=True,
-    )
-
+def load_model():
     model = AutoModelForCausalLM.from_pretrained(
         BASE_MODEL,
-        quantization_config=quant_config,
+        quantization_config=build_quantization_config(),
         device_map="auto",
         trust_remote_code=True,
         torch_dtype=COMPUTE_DTYPE,
         attn_implementation="sdpa",
     )
     model.config.use_cache = False
-
-    tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL, trust_remote_code=True)
-    tokenizer.pad_token = tokenizer.eos_token
-    tokenizer.padding_side = "right"
 
     model = prepare_model_for_kbit_training(model)
 
@@ -118,7 +108,7 @@ def load_model_and_tokenizer():
     )
     model = get_peft_model(model, lora_config)
 
-    return model, tokenizer
+    return model
 
 class LossMonitorCallback(TrainerCallback):
     def __init__(self):
@@ -295,8 +285,9 @@ def train(config: dict, dry_run: bool = False):
         torch.cuda.manual_seed_all(SEED)
 
     print(f"\nŁadowanie datasetu: {config['dataset_path']}")
-    dataset = load_dataset('json', data_files={'train': config["dataset_path"]}, download_mode="force_redownload")
-    dataset = dataset.map(format_instruction, remove_columns=["messages"])
+    dataset = load_dataset('json', data_files={'train': config["dataset_path"], 'val': config["val_path"]}, download_mode="force_redownload")
+    tokenizer = load_tokenizer()
+    dataset = dataset.map(format_instruction, fn_kwargs={"tokenizer": tokenizer}, remove_columns=dataset["train"].column_names)
 
     if dry_run:
         print("\n=== TRYB DRY-RUN: podgląd 3 sformatowanych próbek ===")
@@ -310,105 +301,20 @@ def train(config: dict, dry_run: bool = False):
         print("\n=== KONIEC DRY-RUN. Po weryfikacji uruchom bez flagi --dry-run ===")
         return
 
-    model, tokenizer = load_model_and_tokenizer()
+    model = load_model()
 
     trainable_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
     all_params = sum(p.numel() for p in model.parameters())
     print(f"\nTrainowalnych parametrów: {trainable_params:,} ({100 * trainable_params / all_params:.2f}%)")
     print(f"Wszystkich parametrów:     {all_params:,}")
 
-    def preprocess_function(examples):
-        input_ids_list = []
-        attention_mask_list = []
-        labels_list = []
-
-        for i in range(len(examples["prompt"])):
-            prompt_text = examples["prompt"][i]
-            response_text = examples["response"][i] + tokenizer.eos_token
-
-            full_text = prompt_text + response_text
-            tokenized = tokenizer(
-                full_text,
-                truncation=True,
-                max_length=MAX_SEQ_LENGTH,
-                padding=False,
-                return_offsets_mapping=True,
-            )
-
-            input_ids = tokenized["input_ids"]
-            attention_mask = tokenized["attention_mask"]
-            offsets = tokenized.get("offset_mapping", None)
-
-            sequence_start = 0
-            if offsets:
-                for idx, (start, end) in enumerate(offsets):
-                    if start is not None and end is not None and end > 0:
-                        sequence_start = idx
-                        break
-
-            prompt_end_pos = len(prompt_text)
-            prefix_len = len(input_ids)
-
-            if offsets:
-                for idx in range(sequence_start, len(offsets)):
-                    start, end = offsets[idx]
-                    if start is not None and end is not None and end > 0 and start >= prompt_end_pos:
-                        prefix_len = idx
-                        break
-            else:
-                prompt_tokenized = tokenizer(prompt_text, add_special_tokens=False, truncation=False)
-                prompt_ids = prompt_tokenized["input_ids"]
-
-                pad_token_id = tokenizer.pad_token_id
-                sequence_start = 0
-                for idx, tok_id in enumerate(input_ids):
-                    if tok_id != pad_token_id:
-                        sequence_start = idx
-                        break
-
-                found = False
-                for start_idx in range(sequence_start, len(input_ids) - len(prompt_ids) + 1):
-                    if input_ids[start_idx:start_idx + len(prompt_ids)] == prompt_ids:
-                        prefix_len = start_idx + len(prompt_ids)
-                        found = True
-                        break
-
-                if not found:
-                    response_tokenized = tokenizer(response_text, add_special_tokens=False, truncation=False)
-                    response_len = len(response_tokenized["input_ids"])
-                    sequence_end = len(input_ids)
-                    for idx in range(len(input_ids) - 1, -1, -1):
-                        if input_ids[idx] != pad_token_id:
-                            sequence_end = idx + 1
-                            break
-                    prefix_len = max(sequence_start, sequence_end - response_len - 1)
-
-            labels = []
-            for idx, tok_id in enumerate(input_ids):
-                if idx < prefix_len or attention_mask[idx] == 0:
-                    labels.append(-100)
-                else:
-                    labels.append(tok_id)
-
-            input_ids_list.append(input_ids)
-            attention_mask_list.append(attention_mask)
-            labels_list.append(labels)
-
-        return {
-            "input_ids": input_ids_list,
-            "attention_mask": attention_mask_list,
-            "labels": labels_list,
-        }
-
     tokenized_datasets = dataset.map(
-        preprocess_function,
-        batched=True,
+        lambda example: tokenize_example(tokenizer, example["prompt"], example["response"], MAX_SEQ_LENGTH),
         remove_columns=['prompt', 'response']
     )
 
-    split_dataset = tokenized_datasets['train'].train_test_split(test_size=0.1, seed=SEED)
-    train_count = len(split_dataset['train'])
-    val_count = len(split_dataset['test'])
+    train_count = len(tokenized_datasets['train'])
+    val_count = len(tokenized_datasets['val'])
     print(f"\nZbiór treningowy: {train_count} próbek | Walidacyjny: {val_count} próbek")
 
     loss_monitor = LossMonitorCallback()
@@ -459,8 +365,8 @@ def train(config: dict, dry_run: bool = False):
     trainer = Trainer(
         model=model,
         args=training_args,
-        train_dataset=split_dataset["train"],
-        eval_dataset=split_dataset["test"],
+        train_dataset=tokenized_datasets["train"],
+        eval_dataset=tokenized_datasets["val"],
         data_collator=data_collator,
         callbacks=[
             loss_monitor,
@@ -503,6 +409,7 @@ def train(config: dict, dry_run: bool = False):
         print(f"Najlepsza strata walidacyjna: {loss_monitor.best_valid_loss:.4f}")
 
         trainer.save_model(config["output_dir"])
+        trainer.save_state()
         tokenizer.save_pretrained(config["output_dir"])
         print(f"Model zapisany w katalogu: {config['output_dir']}")
 
@@ -522,10 +429,12 @@ if __name__ == "__main__":
 
     SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
     PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
+    splits_dir = os.path.join(PROJECT_ROOT, "Dastaset_pipeline", "4.dataset", "output", "splits")
     
     config = {
         "domain": args.domain,
-        "dataset_path": os.path.join(PROJECT_ROOT, "Dastaset_pipeline", "4.dataset", "output", "jsonl_with_context", f"dataset_{args.domain}_with_ctx.jsonl"),
+        "dataset_path": os.path.join(splits_dir, "train", f"dataset_{args.domain}_with_ctx.jsonl"),
+        "val_path": os.path.join(splits_dir, "val", f"dataset_{args.domain}_with_ctx.jsonl"),
         "output_dir": os.getenv("FINETUNE_OUTPUT_DIR", os.path.join(SCRIPT_DIR, f"model_{args.domain}_v5")),
         "results_dir": os.getenv("FINETUNE_RESULTS_DIR", os.path.join(SCRIPT_DIR, "training_results"))
     }

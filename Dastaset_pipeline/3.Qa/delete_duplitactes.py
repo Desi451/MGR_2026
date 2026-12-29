@@ -9,7 +9,6 @@ KATALOG_BAZOWY = os.path.dirname(__file__)
 KATALOG_QA = os.path.join(KATALOG_BAZOWY, 'output')
 
 DOMENY = {
-    "opieka": "dataset_opieka.txt",
     "opieka_v2": "dataset_opieka_v2.txt",
     "rynek":  "dataset_rynek.txt",
     "uokik": "dataset_uokik.txt",
@@ -38,7 +37,7 @@ def parsuj_argumenty():
     parser.add_argument(
         "domena",
         choices=DOMENY.keys(),
-        help="Domena do przetworzenia (opieka / rynek / uokik)"
+        help="Domena do przetworzenia (opieka_v2 / rynek / uokik)"
     )
     parser.add_argument(
         "--prog",

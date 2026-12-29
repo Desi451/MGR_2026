@@ -9,6 +9,5 @@ if __name__ == "__main__":
         description="Test RAG dla Llama-PLLuM-8B-instruct (uokik)",
         base_model="CYFRAGOVPL/Llama-PLLuM-8B-instruct",
         model_dir=os.path.dirname(os.path.abspath(__file__)),
-        prompt_style="llama3",
         domain="uokik",
     )

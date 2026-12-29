@@ -1,44 +1,41 @@
 import argparse
 import json
+import os
+import sys
 import time
 from pathlib import Path
 
 import numpy as np
 
-BASE_NEW   = Path("d:/MGR_2026/RAG_NEW")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+BASE_NEW     = PROJECT_ROOT / "RAG_NEW"
+REQ_DIR      = PROJECT_ROOT / "Dastaset_pipeline" / "2.requirements" / "output"
+DATASET_DIR  = PROJECT_ROOT / "Dastaset_pipeline" / "4.dataset" / "output" / "splits" / "val"
 
 EMBED_MODEL = "intfloat/multilingual-e5-large"
 
 DOMAINS = {
     "uokik": {
-        "req_src":     Path("d:/MGR_2026/Dastaset_pipeline/2.requirements/output/req_uokik.json"),
-        "chunks_dst":  BASE_NEW  / "uokik" / "preprocessing_doc_chunks.json",
-        "index_dst":   BASE_NEW  / "uokik" / "preprocessing_faiss_index.bin",
-        "dataset":     Path("d:/MGR_2026/Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_uokik_with_ctx.jsonl"),
-        "verify_k":    5,
-        "verify_n":    50,
-    },
-    "opieka": {
-        "req_src":     Path("d:/MGR_2026/Dastaset_pipeline/2.requirements/output/req_opieka.json"),
-        "chunks_dst":  BASE_NEW  / "opieka" / "preprocessing_doc_chunks.json",
-        "index_dst":   BASE_NEW  / "opieka" / "preprocessing_faiss_index.bin",
-        "dataset":     Path("d:/MGR_2026/Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_opieka_with_ctx.jsonl"),
+        "req_src":     REQ_DIR / "req_uokik.json",
+        "chunks_dst":  BASE_NEW / "uokik" / "preprocessing_doc_chunks.json",
+        "index_dst":   BASE_NEW / "uokik" / "preprocessing_faiss_index.bin",
+        "dataset":     DATASET_DIR / "dataset_uokik_with_ctx.jsonl",
         "verify_k":    5,
         "verify_n":    50,
     },
     "opieka_v2": {
-        "req_src":     Path("d:/MGR_2026/Dastaset_pipeline/2.requirements/output/req_req_opieka_v2.json" if not Path("d:/MGR_2026/Dastaset_pipeline/2.requirements/output/req_opieka_v2.json").exists() else "d:/MGR_2026/Dastaset_pipeline/2.requirements/output/req_opieka_v2.json"),
-        "chunks_dst":  BASE_NEW  / "opieka_v2" / "preprocessing_doc_chunks.json",
-        "index_dst":   BASE_NEW  / "opieka_v2" / "preprocessing_faiss_index.bin",
-        "dataset":     Path("d:/MGR_2026/Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_opieka_v2_with_ctx.jsonl"),
+        "req_src":     REQ_DIR / "req_opieka_v2.json",
+        "chunks_dst":  BASE_NEW / "opieka_v2" / "preprocessing_doc_chunks.json",
+        "index_dst":   BASE_NEW / "opieka_v2" / "preprocessing_faiss_index.bin",
+        "dataset":     DATASET_DIR / "dataset_opieka_v2_with_ctx.jsonl",
         "verify_k":    5,
         "verify_n":    50,
     },
     "rynek": {
-        "req_src":     Path("d:/MGR_2026/Dastaset_pipeline/2.requirements/output/req_rynek.json"),
-        "chunks_dst":  BASE_NEW  / "rynek" / "preprocessing_doc_chunks.json",
-        "index_dst":   BASE_NEW  / "rynek" / "preprocessing_faiss_index.bin",
-        "dataset":     Path("d:/MGR_2026/Dastaset_pipeline/4.dataset/output/jsonl_with_context/dataset_rynek_with_ctx.jsonl"),
+        "req_src":     REQ_DIR / "req_rynek.json",
+        "chunks_dst":  BASE_NEW / "rynek" / "preprocessing_doc_chunks.json",
+        "index_dst":   BASE_NEW / "rynek" / "preprocessing_faiss_index.bin",
+        "dataset":     DATASET_DIR / "dataset_rynek_with_ctx.jsonl",
         "verify_k":    5,
         "verify_n":    50,
     },
@@ -76,6 +73,7 @@ def load_dataset_sample(path: Path, n: int, seed: int = 42) -> list[dict]:
             line = line.strip()
             if line:
                 data.append(json.loads(line))
+    data = [r for r in data if r["rodzaj"] != "zly_kontekst"]
     rng = np.random.default_rng(seed)
     idx = rng.choice(len(data), size=min(n, len(data)), replace=False)
     return [data[i] for i in idx]
@@ -112,7 +110,7 @@ def build_faiss_index(embeddings: np.ndarray):
     return index
 
 
-def verify_precision(model, index, chunks: list[str], samples: list[dict], top_k: int) -> float:
+def verify_hit_rate(model, index, chunks: list[str], samples: list[dict], top_k: int) -> float:
     import re
     hits = 0
     total = 0
@@ -131,15 +129,7 @@ def verify_precision(model, index, chunks: list[str], samples: list[dict], top_k
         q_emb = model.encode([f"query: {question}"], normalize_embeddings=True).astype(np.float32)
         distances, indices = index.search(q_emb, top_k)
 
-        expected_prefix = expected[:120].strip()
-        hit = False
-        for idx in indices[0]:
-            if idx != -1 and idx < len(chunks):
-                if expected_prefix in chunks[idx] or chunks[idx][:120] in expected:
-                    hit = True
-                    break
-
-        if hit:
+        if any(chunks[idx] == expected for idx in indices[0] if 0 <= idx < len(chunks)):
             hits += 1
         total += 1
 
@@ -151,27 +141,40 @@ def build_domain(domain: str, cfg: dict, model) -> dict:
     chunks = generate_chunks_from_req(cfg["req_src"])
 
     cfg["chunks_dst"].parent.mkdir(parents=True, exist_ok=True)
-    with open(cfg["chunks_dst"], "w", encoding="utf-8") as f:
-        json.dump(chunks, f, ensure_ascii=False, indent=4)
-
     embeddings = encode_chunks(model, chunks)
 
     index = build_faiss_index(embeddings)
 
-    faiss.write_index(index, str(cfg["index_dst"]))
+    chunks_tmp = cfg["chunks_dst"].with_suffix(".json.tmp")
+    index_tmp = cfg["index_dst"].with_suffix(".bin.tmp")
+    with open(chunks_tmp, "w", encoding="utf-8") as f:
+        json.dump(chunks, f, ensure_ascii=False, indent=4)
+    faiss.write_index(index, str(index_tmp))
+    os.replace(chunks_tmp, cfg["chunks_dst"])
+    os.replace(index_tmp, cfg["index_dst"])
 
     result = {"domain": domain, "chunks": len(chunks), "dim": index.d}
 
     samples = load_dataset_sample(cfg["dataset"], cfg["verify_n"])
     if samples:
-        precision = verify_precision(model, index, chunks, samples, cfg["verify_k"])
-        result["precision_at_k"] = round(precision, 4)
+        hit_rate = verify_hit_rate(model, index, chunks, samples, cfg["verify_k"])
+        result["hit_rate_at_k"] = round(hit_rate, 4)
         result["top_k"] = cfg["verify_k"]
     else:
-        result["precision_at_k"] = None
+        result["hit_rate_at_k"] = None
         result["top_k"] = cfg["verify_k"]
 
     return result
+
+
+def load_report_entries(path: Path) -> dict:
+    if not path.exists():
+        return {}
+    with open(path, "r", encoding="utf-8") as f:
+        report = json.load(f)
+    if report.get("model") != EMBED_MODEL:
+        return {}
+    return {entry["domain"]: entry for entry in report["domains"] if entry["domain"] in DOMAINS}
 
 
 def main():
@@ -184,19 +187,23 @@ def main():
     from sentence_transformers import SentenceTransformer
     model = SentenceTransformer(EMBED_MODEL)
 
-    report = []
+    report_path = BASE_NEW / "build_report.json"
+    report = load_report_entries(report_path)
+    failed = []
     for domain, cfg in domains_to_build.items():
         try:
-            result = build_domain(domain, cfg, model)
-            report.append(result)
+            report[domain] = build_domain(domain, cfg, model)
         except Exception:
             import traceback
             traceback.print_exc()
+            failed.append(domain)
 
-    report_path = BASE_NEW / "build_report.json"
     with open(report_path, "w", encoding="utf-8") as f:
-        json.dump({"model": EMBED_MODEL, "index_type": "IndexFlatIP", "domains": report}, f,
+        json.dump({"model": EMBED_MODEL, "index_type": "IndexFlatIP", "domains": list(report.values())}, f,
                   ensure_ascii=False, indent=2)
+
+    if failed:
+        sys.exit(f"Nieudane domeny: {', '.join(failed)}")
 
 
 if __name__ == "__main__":

@@ -258,13 +258,13 @@ WF 42 Użytkownik w dowolnym momencie będzie miał możliwość sprawdzenia czy
 
 =============== CZĘŚĆ 44/244 ===============
 
-Bez względu na sposób wprowadzania oznaczeń działki, poprawność semantyczna danych musi być kontrolowana po stronie Aplikacji RYNEK, aby błędne dane nie generowały niepotrzebnych zapytań do systemu ISDP. Jeżeli działka nie istnieje w ISDP, pojawi się komunikat, a wprowadzone dane zostaną wyróżnione w sposób widoczny dla Użytkownika. WF 44 Aplikacja dodatkowo sprawdzi, czy wybrana działka znajduje się na Terenie określonego obszaru. W tym celu Aplikacja może wykorzystać moduł integracyjny Super-warstwa, która zawiera informacje o granicach obszarów, np. takich jak Parki Kulturowe i Obszar UNESCO lub strefy ochrony (otuliny Obszaru UNESCO).
+Bez względu na sposób wprowadzania oznaczeń działki, poprawność semantyczna danych musi być kontrolowana po stronie Aplikacji RYNEK, aby błędne dane nie generowały niepotrzebnych zapytań do systemu ISDP. Jeżeli działka nie istnieje w ISDP, pojawi się komunikat, a wprowadzone dane zostaną wyróżnione w sposób widoczny dla Użytkownika. WF 44 Aplikacja dodatkowo sprawdzi, czy wybrana działka znajduje się na Terenie określonego obszaru. W tym celu Aplikacja może wykorzystać moduł integracyjny Super-warstwa, która zawiera informacje o granicach obszarów, np.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 45/244 ===============
 
-Dzięki super warstwie możliwe jest precyzyjne określenie przynależności działki do określonych wcześniej obszarów na podstawie analizy przestrzennej w systemie ISDP zob. 4.5 ISDP. Wymagania: • Użytkownik w Aplikacji RYNEK wybiera opcję "sprawdź działkę w ISDP" i wprowadza dane dotyczące działki, obligatoryjnie są to: numer działki ewidencyjnej, obręb ewidencyjny oraz jednostka ewidencyjna. • Aplikacja wysyła zapytanie do ISDP w celu sprawdzenia czy działka o takich parametrach istnieje. • Jeżeli działka istnieje, Aplikacja wyświetla komunikat o poprawności danych.
+takich jak Parki Kulturowe i Obszar UNESCO lub strefy ochrony (otuliny Obszaru UNESCO). Dzięki super warstwie możliwe jest precyzyjne określenie przynależności działki do określonych wcześniej obszarów na podstawie analizy przestrzennej w systemie ISDP zob. 4.5 ISDP. Wymagania: • Użytkownik w Aplikacji RYNEK wybiera opcję "sprawdź działkę w ISDP" i wprowadza dane dotyczące działki, obligatoryjnie są to: numer działki ewidencyjnej, obręb ewidencyjny oraz jednostka ewidencyjna. • Aplikacja wysyła zapytanie do ISDP w celu sprawdzenia czy działka o takich parametrach istnieje. • Jeżeli działka istnieje, Aplikacja wyświetla komunikat o poprawności danych.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -288,13 +288,13 @@ i wybrać z listy obszary, dla których chce dokonać sprawdzenia. 5. Jeśli dzi
 
 =============== CZĘŚĆ 49/244 ===============
 
-WF 45 Podgląd sprawdzonej działki na mapie w systemie ISDP w celu weryfikacji ogólnego położenia planowanego Przedsięwzięcia. Aplikacja RYNEK umożliwi przejście do systemu ISDP. Przejście będzie odbywać się za pomocą przycisku "pokaż na mapie". Po kliknięciu przycisku, Użytkownik zostanie przeniesiony do systemu ISDP w nowym oknie przeglądarki. Jeśli Użytkownik wcześniej nie był zalogowany w systemie ISDP, przejście do konkretnej działki będzie poprzedzone procesem logowania. Użytkownik będzie mógł wybrać jedną działkę, która zostanie wyświetlona na mapie ISDP.
+WF 45 Podgląd sprawdzonej działki na mapie w systemie ISDP w celu weryfikacji ogólnego położenia planowanego Przedsięwzięcia. Aplikacja RYNEK umożliwi przejście do systemu ISDP. Przejście będzie odbywać się za pomocą przycisku "pokaż na mapie". Po kliknięciu przycisku, Użytkownik zostanie przeniesiony do systemu ISDP w nowym oknie przeglądarki. Jeśli Użytkownik wcześniej nie był zalogowany w systemie ISDP, przejście do konkretnej działki będzie poprzedzone procesem logowania.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 50/244 ===============
 
-Wymagania: • Użytkownik w Aplikacji RYNEK musi zweryfikować poprawność danych dotyczących działki - "sprawdź działkę w ISDP” bezpośrednio przed wybraniem opcji „pokaż na mapie”. • Użytkownik wybiera opcję "pokaż na mapie". Przykład: 1. Użytkownik w Aplikacji RYNEK wprowadza dane dotyczące działek i weryfikuje ich poprawność. 2. Jeżeli dane są poprawne, Aplikacja wyświetla komunikat o tym, że działki istnieją. 3. Użytkownik wybiera opcję "pokaż na mapie" przy jednej ze sprawdzonych wcześniej działek. 4. Aplikacja RYNEK otwiera system ISDP który prezentuję mapę z zaznaczoną działką.
+Użytkownik będzie mógł wybrać jedną działkę, która zostanie wyświetlona na mapie ISDP. Wymagania: • Użytkownik w Aplikacji RYNEK musi zweryfikować poprawność danych dotyczących działki - "sprawdź działkę w ISDP” bezpośrednio przed wybraniem opcji „pokaż na mapie”. • Użytkownik wybiera opcję "pokaż na mapie". Przykład: 1. Użytkownik w Aplikacji RYNEK wprowadza dane dotyczące działek i weryfikuje ich poprawność. 2. Jeżeli dane są poprawne, Aplikacja wyświetla komunikat o tym, że działki istnieją. 3. Użytkownik wybiera opcję "pokaż na mapie" przy jednej ze sprawdzonych wcześniej działek. 4. Aplikacja RYNEK otwiera system ISDP który prezentuję mapę z zaznaczoną działką.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -378,7 +378,7 @@ WF 47 i WF 48). Wymagania związane z atrybutami są następujące: • na etapi
 
 =============== CZĘŚĆ 64/244 ===============
 
-w sprawie czasowego udostępniania nieruchomości oraz danych wprowadzonych przez Użytkownika. Cennik dostępny jest pod adresem: https://bip. krakow. pl/zarzadzenie/2024/1205/w_sprawie_czasowego_udostepniania_nieruchomosci. ht ml Wymagania dla Cennika opisano w pkt 3.26. WF 52 Przy naliczeniu należności za udostępnienie Terenu, w skład którego wchodzą zarówno nieruchomości GMK oraz Skarbu Państwa naliczenia dla każdych z tych obszarów będą wykonane osobno. Użytkownik będzie mógł wybrać, czy chce dokonać naliczenia dla Terenu GMK lub Terenu Skarbu Państwa lub obu.
+w sprawie czasowego udostępniania nieruchomości oraz danych wprowadzonych przez Użytkownika. Cennik dostępny jest pod adresem: https://bip.krakow.pl/zarzadzenie/2024/1205/w_sprawie_czasowego_udostepniania_nieruchomosci.ht ml Wymagania dla Cennika opisano w pkt 3.26. WF 52 Przy naliczeniu należności za udostępnienie Terenu, w skład którego wchodzą zarówno nieruchomości GMK oraz Skarbu Państwa naliczenia dla każdych z tych obszarów będą wykonane osobno. Użytkownik będzie mógł wybrać, czy chce dokonać naliczenia dla Terenu GMK lub Terenu Skarbu Państwa lub obu.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -414,13 +414,13 @@ x 60,00 zł (wartość netto) = 1200,00 zł podatek VAT 23% = 276,00 zł wartoś
 
 =============== CZĘŚĆ 70/244 ===============
 
-Użytkownik może naliczyć karę umowną wg następującej zasady: 2% x łączna kwota umowy netto, ale nie wyższej niż 200 zł (netto) i nie niższej niż 100 zł (netto) + VAT za każdy dzień opóźnienia w usunięciu nieprawidłowości. UWAGA: Zmienne mogą być wszystkie wskazane parametry/dane do wyliczenia kary (jest to zapis, który się zmienia). Musimy mieć możliwość edycji wartości procentowych oraz podanych kwot. Ponadto niektóre sytuacje wymagają, aby wysokość kar była wyższa, zatem Aplikacja musi umożliwiać także wprowadzenie dowolnej wartości kary.
+Użytkownik może naliczyć karę umowną wg następującej zasady: 2% x łączna kwota umowy netto, ale nie wyższej niż 200 zł (netto) i nie niższej niż 100 zł (netto) + VAT za każdy dzień opóźnienia w usunięciu nieprawidłowości. UWAGA: Zmienne mogą być wszystkie wskazane parametry/dane do wyliczenia kary (jest to zapis, który się zmienia). Musimy mieć możliwość edycji wartości procentowych oraz podanych kwot.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 71/244 ===============
 
-d) Bezumowne zajęcie Terenu - w sytuacji zawartej umowy: Użytkownik naliczy wynagrodzenie za bezumowne zajęcie Terenu zgodnie z odpowiednim paragrafem zawartej umowy w sytuacji, kiedy zostanie stwierdzone bezumowne zajęcie Terenu (większego niż określonego w umowie), wg poniższego sposobu naliczenia: X m2 bezumownie zajętej powierzchni x ilość dni x stawka z Cennika x10-krotność np. POWIERZCHNIA x ILOŚĆ DNI x STAWKA OPŁATY x 10-KROTNOŚĆ 30 m2 x 10 dni x 2,50 zł x 10 (wartość netto) = 7500,00 zł wartość VAT 23% = 1720,50 zł wartość brutto = 9220,50 zł (słownie: dziewięć tysięcy dwieście dwadzieścia złotych 50/100) - w sytuacji, kiedy umowa nie była zawarta: Użytkownik może określić dwa lub jeden okres bezumownego zajęcia Terenu.
+Ponadto niektóre sytuacje wymagają, aby wysokość kar była wyższa, zatem Aplikacja musi umożliwiać także wprowadzenie dowolnej wartości kary. d) Bezumowne zajęcie Terenu - w sytuacji zawartej umowy: Użytkownik naliczy wynagrodzenie za bezumowne zajęcie Terenu zgodnie z odpowiednim paragrafem zawartej umowy w sytuacji, kiedy zostanie stwierdzone bezumowne zajęcie Terenu (większego niż określonego w umowie), wg poniższego sposobu naliczenia: X m2 bezumownie zajętej powierzchni x ilość dni x stawka z Cennika x10-krotność np. POWIERZCHNIA x ILOŚĆ DNI x STAWKA OPŁATY x 10-KROTNOŚĆ 30 m2 x 10 dni x 2,50 zł x 10 (wartość netto) = 7500,00 zł wartość VAT 23% = 1720,50 zł wartość brutto = 9220,50 zł (słownie: dziewięć tysięcy dwieście dwadzieścia złotych 50/100) - w sytuacji, kiedy umowa nie była zawarta: Użytkownik może określić dwa lub jeden okres bezumownego zajęcia Terenu.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -486,7 +486,7 @@ W tym celu Aplikacja zostanie zintegrowana z InfoPunkt skąd pobierze niezbędne
 
 =============== CZĘŚĆ 82/244 ===============
 
-Szablony dokumentów zostały opisane w punkcie 3.21. WF 62 Do umowy będzie możliwość dołączenia załączników (np. wykaz pojazdów itp.). Po zakończeniu edycji umowy Użytkownik powinien umowę oraz załączniki wygenerowane w Aplikacji RYNEK przekazać do EZD PUW, celem ich akceptacji i podpisania. W przypadku załączników zewnętrznych (nie wygenerowanych w Aplikacji (np.. csv,. doc,. docx,. jpg,. pdf,. png,. rtf,. tif,. txt,. xls,. xlsx.)), Użytkownik powinien przekazać je do Sprawy za pomocą EZD PUW. WF 63 Aplikacja RYNEK musi umożliwiać udostępnienie wszystkich danych utworzonej umowy (na przykład: wartości naliczeń i dat), w formie umożliwiającej skopiowanie tych danych poprzez schowek systemowy, na potrzeby wykorzystania w innych aplikacjach niezintegrowanych z Aplikacją.
+Szablony dokumentów zostały opisane w punkcie 3.21. WF 62 Do umowy będzie możliwość dołączenia załączników (np. wykaz pojazdów itp.). Po zakończeniu edycji umowy Użytkownik powinien umowę oraz załączniki wygenerowane w Aplikacji RYNEK przekazać do EZD PUW, celem ich akceptacji i podpisania. W przypadku załączników zewnętrznych (nie wygenerowanych w Aplikacji (np..csv,.doc,.docx,.jpg,.pdf,.png,.rtf,.tif,.txt,.xls,.xlsx.)), Użytkownik powinien przekazać je do Sprawy za pomocą EZD PUW. WF 63 Aplikacja RYNEK musi umożliwiać udostępnienie wszystkich danych utworzonej umowy (na przykład: wartości naliczeń i dat), w formie umożliwiającej skopiowanie tych danych poprzez schowek systemowy, na potrzeby wykorzystania w innych aplikacjach niezintegrowanych z Aplikacją.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -510,13 +510,13 @@ WF 69 Aplikacja ograniczy Użytkownikowi możliwość pracy wyłącznie na jedny
 
 =============== CZĘŚĆ 86/244 ===============
 
-WF 71 Do aneksu będzie możliwość dołączenia załączników (np. wykaz pojazdów itp.). WF 72 Aplikacja umożliwi utworzenie dowolnej ilości aneksów do jednej umowy. WF 73 Aplikacja zapewni możliwość przygotowania aneksu do umowy tylko w statusie Sprawy „W realizacji”. Po zakończeniu edycji aneksu Użytkownik będzie miał możliwość aneks oraz załączniki wygenerowane w Aplikacji RYNEK przekazać do EZD PUW, celem ich akceptacji i podpisania. W przypadku załączników zewnętrznych (nie wygenerowanych w Aplikacji (np.. csv,.
+WF 71 Do aneksu będzie możliwość dołączenia załączników (np. wykaz pojazdów itp.). WF 72 Aplikacja umożliwi utworzenie dowolnej ilości aneksów do jednej umowy. WF 73 Aplikacja zapewni możliwość przygotowania aneksu do umowy tylko w statusie Sprawy „W realizacji”. Po zakończeniu edycji aneksu Użytkownik będzie miał możliwość aneks oraz załączniki wygenerowane w Aplikacji RYNEK przekazać do EZD PUW, celem ich akceptacji i podpisania. W przypadku załączników zewnętrznych (nie wygenerowanych w Aplikacji (np..csv,.doc,.docx,.jpg,.pdf,.png,.rtf,.tif,.txt,.xls,.xlsx.)), Użytkownik powinien przekazać je do Sprawy za pomocą EZD PUW.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 87/244 ===============
 
-doc,. docx,. jpg,. pdf,. png,. rtf,. tif,. txt,. xls,. xlsx.)), Użytkownik powinien przekazać je do Sprawy za pomocą EZD PUW. WF 74 Aplikacja RYNEK musi umożliwiać udostępnienie wszystkich danych utworzonego aneksu (np. wartości zmian naliczeń i dat), w formie umożliwiającej skopiowanie tych danych poprzez schowek systemowy, na potrzeby wykorzystania w innych aplikacjach niezintegrowanych z Aplikacją. 3.9 Tworzenie Pisemnych uzgodnień WF 75 Funkcjonalność udostępni Użytkownikowi możliwość utworzenie Pisemnego uzgodnienia poprzez pobranie odpowiedniego „szablonu Pisemnego uzgodnienia”. Szablony Pisemnego uzgodnienia powinny zawierać pola autouzupełniające się wartościami uzupełnianymi przez Użytkownika na etapie wprowadzania wniosku czy tworzenia Sprawy.
+WF 74 Aplikacja RYNEK musi umożliwiać udostępnienie wszystkich danych utworzonego aneksu (np. wartości zmian naliczeń i dat), w formie umożliwiającej skopiowanie tych danych poprzez schowek systemowy, na potrzeby wykorzystania w innych aplikacjach niezintegrowanych z Aplikacją. 3.9 Tworzenie Pisemnych uzgodnień WF 75 Funkcjonalność udostępni Użytkownikowi możliwość utworzenie Pisemnego uzgodnienia poprzez pobranie odpowiedniego „szablonu Pisemnego uzgodnienia”. Szablony Pisemnego uzgodnienia powinny zawierać pola autouzupełniające się wartościami uzupełnianymi przez Użytkownika na etapie wprowadzania wniosku czy tworzenia Sprawy.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -528,19 +528,19 @@ Na podstawie wcześniej wprowadzonych przez Użytkownika danych z wniosku, do Pi
 
 =============== CZĘŚĆ 89/244 ===============
 
-W przypadku załączników zewnętrznych (nie wygenerowanych w Aplikacji (np.. csv,. doc,. docx,. jpg,. pdf,. png,. rtf,. tif,. txt,. xls,. xlsx.)), Użytkownik powinien przekazać je do Sprawy za pomocą EZD PUW. WF 77 Aplikacja RYNEK musi umożliwiać udostępnienie wszystkich danych utworzonego Pisemnego uzgodnienia (np. wartości naliczeń i dat), w formie umożliwiającej skopiowanie tych danych poprzez schowek systemowy, na potrzeby wykorzystania w innych aplikacjach niezintegrowanych z Aplikacją. 3.10 Dodawanie załączników do Sprawy Do zarejestrowanego w EZD PUW wniosku w danej kategorii i po nadaniu numeru Sprawy (wg JRWA) Użytkownik będzie dołączać w EZD PUW korespondencję i załączniki od Kontrahenta, MJO i Wydziałów UMK itp.
+W przypadku załączników zewnętrznych (nie wygenerowanych w Aplikacji (np..csv,.doc,.docx,.jpg,.pdf,.png,.rtf,.tif,.txt,.xls,.xlsx.)), Użytkownik powinien przekazać je do Sprawy za pomocą EZD PUW. WF 77 Aplikacja RYNEK musi umożliwiać udostępnienie wszystkich danych utworzonego Pisemnego uzgodnienia (np. wartości naliczeń i dat), w formie umożliwiającej skopiowanie tych danych poprzez schowek systemowy, na potrzeby wykorzystania w innych aplikacjach niezintegrowanych z Aplikacją. 3.10 Dodawanie załączników do Sprawy Do zarejestrowanego w EZD PUW wniosku w danej kategorii i po nadaniu numeru Sprawy (wg JRWA) Użytkownik będzie dołączać w EZD PUW korespondencję i załączniki od Kontrahenta, MJO i Wydziałów UMK itp.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 90/244 ===============
 
-(otrzymane w wersji papierowej lub w formie elektronicznej). WF 78 Wszystkie Sprawy będą przez Aplikację RYNEK cyklicznie synchronizowane z EZD PUW. Pozwoli to na odzwierciedlenie w Aplikacji stanu Spraw zgodnego z EZD PUW. WF 79 Dokumenty wytworzone (format generowanych dokumentów pkt 3.20) w Aplikacji RYNEK, Użytkownik będzie miał możliwość przekazywania w ramach procedowanej Sprawy do EZD PUW.
+(otrzymane w wersji papierowej lub w formie elektronicznej). WF 78 Wszystkie Sprawy będą przez Aplikację RYNEK cyklicznie synchronizowane z EZD PUW. Pozwoli to na odzwierciedlenie w Aplikacji stanu Spraw zgodnego z EZD PUW. WF 79 Dokumenty wytworzone (format generowanych dokumentów pkt 3.20) w Aplikacji RYNEK, Użytkownik będzie miał możliwość przekazywania w ramach procedowanej Sprawy do EZD PUW. Użytkownik będzie dołączał dokument do koszulki głównej istniejącej w danej Sprawie.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 91/244 ===============
 
-Użytkownik będzie dołączał dokument do koszulki głównej istniejącej w danej Sprawie. Po skutecznym przekazaniu dokumentu do EZD PUW automatycznie zostanie otwarty EZD PUW z otwartą koszulką, do której został załączony dokument. Dokumenty już przekazane do EZD PUW zostaną oznaczone w Aplikacji w ustalony sposób. WF 80 Czynność dołączania załączników do wybranej Sprawy wytworzonych w Aplikacji RYNEK będzie możliwa na każdym etapie aż do zakończenia Sprawy. 3.11 Dodawanie pism o opinię WF 81 Funkcjonalność będzie umożliwiać Użytkownikowi pobranie odpowiedniego szablonu pisma o uzyskanie opinii/stanowiska, uzupełnienie go oraz przekazanie do EZD PUW celem wysłania do wybranego z listy odbiorców (dot.
+Po skutecznym przekazaniu dokumentu do EZD PUW automatycznie zostanie otwarty EZD PUW z otwartą koszulką, do której został załączony dokument. Dokumenty już przekazane do EZD PUW zostaną oznaczone w Aplikacji w ustalony sposób. WF 80 Czynność dołączania załączników do wybranej Sprawy wytworzonych w Aplikacji RYNEK będzie możliwa na każdym etapie aż do zakończenia Sprawy. 3.11 Dodawanie pism o opinię WF 81 Funkcjonalność będzie umożliwiać Użytkownikowi pobranie odpowiedniego szablonu pisma o uzyskanie opinii/stanowiska, uzupełnienie go oraz przekazanie do EZD PUW celem wysłania do wybranego z listy odbiorców (dot.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -600,13 +600,13 @@ WF 92 Aktualizowanie Sprawy musi odbywać się także w drugą stronę, czyli do
 
 =============== CZĘŚĆ 101/244 ===============
 
-Komunikat powinien zawierać informacje o rodzaju błędu i liczbie Spraw, które nie zostały zsynchronizowane. • W przypadku, gdy synchronizacja nie zakończyła się sukcesem dla jednej lub kilku Spraw, Użytkownikom zostanie wyświetlona informacja o tym, które Sprawy nie zostały zsynchronizowane. Informacje te powinny być prezentowane w widoku Spraw, np. poprzez oznaczenie takich Spraw innym kolorem lub symbolem. • W widoku Spraw będzie prezentowana informacja o ostatniej udanej synchronizacji. WF 94 Informacja o nowych pobranych dokumentach jest prezentowana w widoku listy Spraw.
+Komunikat powinien zawierać informacje o rodzaju błędu i liczbie Spraw, które nie zostały zsynchronizowane. • W przypadku, gdy synchronizacja nie zakończyła się sukcesem dla jednej lub kilku Spraw, Użytkownikom zostanie wyświetlona informacja o tym, które Sprawy nie zostały zsynchronizowane. Informacje te powinny być prezentowane w widoku Spraw, np. poprzez oznaczenie takich Spraw innym kolorem lub symbolem. • W widoku Spraw będzie prezentowana informacja o ostatniej udanej synchronizacji. WF 94 Informacja o nowych pobranych dokumentach jest prezentowana w widoku listy Spraw. Sprawy, w których pojawiły się nowe dokumenty powinny być wyróżnione, dodatkowo przy nazwie Sprawy prezentowana jest ilość nowych dokumentów.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 102/244 ===============
 
-Sprawy, w których pojawiły się nowe dokumenty powinny być wyróżnione, dodatkowo przy nazwie Sprawy prezentowana jest ilość nowych dokumentów. WF 95 Wyróżnienie znika po wejściu Użytkownika w daną Sprawę lub po oznaczeniu przez Użytkownika dokumentów na liście Spraw jako przeczytane (zaznaczenie Sprawy i wybranie akcji „oznacz jako przeczytane”), wówczas zanika wyróżnienie oraz licznik nowych dokumentów. 3.13 Zmiana statusu Sprawy WF 96 Funkcjonalność zmiany statusu Sprawy umożliwia modyfikację stanu Sprawy przez Użytkownika prowadzącego Sprawę na każdym etapie jej rozpatrywania. Do wyboru w Aplikacji będą trzy statusy Sprawy.
+WF 95 Wyróżnienie znika po wejściu Użytkownika w daną Sprawę lub po oznaczeniu przez Użytkownika dokumentów na liście Spraw jako przeczytane (zaznaczenie Sprawy i wybranie akcji „oznacz jako przeczytane”), wówczas zanika wyróżnienie oraz licznik nowych dokumentów. 3.13 Zmiana statusu Sprawy WF 96 Funkcjonalność zmiany statusu Sprawy umożliwia modyfikację stanu Sprawy przez Użytkownika prowadzącego Sprawę na każdym etapie jej rozpatrywania. Do wyboru w Aplikacji będą trzy statusy Sprawy.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -672,19 +672,19 @@ Z czynności kontrolnych sporządza się notatkę. Ustalenia i zalecenia zawarte
 
 =============== CZĘŚĆ 113/244 ===============
 
-Pracownik ustala z Kontrahentem datę i formę zawarcia umowy, aneksu lub Pisemnego uzgodnienia. Umowa, aneks lub Pisemne uzgodnienie może być zawarta w następujących postaciach: 1. Tradycyjna, tj. dokument papierowy. Wydrukowany dokument jest parafowany przez pracownika merytorycznego, w dalszej kolejności trafia do parafowania przez kierownika SA-05. Na końcu Dyrektor podpisuje umowę, aneks lub Pisemne uzgodnienie. Następnie umowa aneks lub Pisemne uzgodnienie w celu podpisania zostaje udostępniona Kontrahentowi.
+Pracownik ustala z Kontrahentem datę i formę zawarcia umowy, aneksu lub Pisemnego uzgodnienia. Umowa, aneks lub Pisemne uzgodnienie może być zawarta w następujących postaciach: 1. Tradycyjna, tj. dokument papierowy. Wydrukowany dokument jest parafowany przez pracownika merytorycznego, w dalszej kolejności trafia do parafowania przez kierownika SA-05. Na końcu Dyrektor podpisuje umowę, aneks lub Pisemne uzgodnienie. Następnie umowa aneks lub Pisemne uzgodnienie w celu podpisania zostaje udostępniona Kontrahentowi. 2. Elektroniczna, tj.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 114/244 ===============
 
-2. Elektroniczna, tj. dokument wysyłany jest do Kontrahenta e-mailem lub z poziomu EZD PUW w postaci PDF, w celu podpisania kwalifikowanym podpisem elektronicznym. Po czym Kontrahent odsyła do nas podpisany dokument. Pracownik merytoryczny dokonuje weryfikacji podpisu pod względem formalnym, tj. weryfikuje czy osoba podpisująca jest osobą/osobami uprawnioną/uprawnionymi do podpisu. Pracownik merytoryczny weryfikuje podpis pod kątem jego poprawności (obecnie szafir). Następnie umowę, aneks lub Pisemne uzgodnienie zostaje przekazana do Dyrektora celem jej podpisania kwalifikowanym podpisem elektronicznym.
+dokument wysyłany jest do Kontrahenta e-mailem lub z poziomu EZD PUW w postaci PDF, w celu podpisania kwalifikowanym podpisem elektronicznym. Po czym Kontrahent odsyła do nas podpisany dokument. Pracownik merytoryczny dokonuje weryfikacji podpisu pod względem formalnym, tj. weryfikuje czy osoba podpisująca jest osobą/osobami uprawnioną/uprawnionymi do podpisu. Pracownik merytoryczny weryfikuje podpis pod kątem jego poprawności (obecnie szafir). Następnie umowę, aneks lub Pisemne uzgodnienie zostaje przekazana do Dyrektora celem jej podpisania kwalifikowanym podpisem elektronicznym. Następnie umowę, aneks lub Pisemne uzgodnienie zostaje wysłana e-mailem lub z poziomu EZD PUW do Kontrahenta.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 115/244 ===============
 
-Następnie umowę, aneks lub Pisemne uzgodnienie zostaje wysłana e-mailem lub z poziomu EZD PUW do Kontrahenta. 3.16 Wysyłanie wybranych dokumentów WF 99 W celu wysłania dokumentu do określonych odbiorców Aplikacja przekaże dokument do EZD PUW i otworzy dla Użytkownika stronę EZD PUW z daną Sprawą, celem uruchomienia wysłania dokumentu z poziomu EZD PUW do odbiorcy końcowego. 3.17 Dostęp do Spraw WF 100 Użytkownik ma domyślnie prezentowaną listę Spraw przez niego prowadzonych, ma również możliwość przełączenia widoku na wszystkie Sprawy. Użytkownik będzie miał możliwość dowolnego filtrowania i sortowania prezentowanej listy Spraw.
+3.16 Wysyłanie wybranych dokumentów WF 99 W celu wysłania dokumentu do określonych odbiorców Aplikacja przekaże dokument do EZD PUW i otworzy dla Użytkownika stronę EZD PUW z daną Sprawą, celem uruchomienia wysłania dokumentu z poziomu EZD PUW do odbiorcy końcowego. 3.17 Dostęp do Spraw WF 100 Użytkownik ma domyślnie prezentowaną listę Spraw przez niego prowadzonych, ma również możliwość przełączenia widoku na wszystkie Sprawy. Użytkownik będzie miał możliwość dowolnego filtrowania i sortowania prezentowanej listy Spraw.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -696,13 +696,13 @@ WF 101 Użytkownik po wejściu w Sprawę prowadzoną przez siebie ma ją od razu
 
 =============== CZĘŚĆ 117/244 ===============
 
-WF 103 Po wejściu na daną Sprawę pojawi się rozwinięta historia zmian, tylko jeżeli Użytkownik nie przeglądał danej Sprawy od czasu, gdy na liście pojawiły się nowe wpisy od ostatniego przeglądu. 3.18 Przejmowanie Spraw WF 104 Aplikacja pozwoli przejmować Sprawy prowadzone przez innego Użytkownika. Przejęcie Sprawy odbywać się będzie z poziomu EZD PUW. Aplikacja RYNEK po przejęciu Sprawy w EZD PUW przypisuje przejętą Sprawę do Użytkownika, który wskazany jest w EZD PUW. Od tego momentu Sprawa „prowadzona” jest przez Użytkownika przejmującego.
+WF 103 Po wejściu na daną Sprawę pojawi się rozwinięta historia zmian, tylko jeżeli Użytkownik nie przeglądał danej Sprawy od czasu, gdy na liście pojawiły się nowe wpisy od ostatniego przeglądu. 3.18 Przejmowanie Spraw WF 104 Aplikacja pozwoli przejmować Sprawy prowadzone przez innego Użytkownika. Przejęcie Sprawy odbywać się będzie z poziomu EZD PUW. Aplikacja RYNEK po przejęciu Sprawy w EZD PUW przypisuje przejętą Sprawę do Użytkownika, który wskazany jest w EZD PUW. Od tego momentu Sprawa „prowadzona” jest przez Użytkownika przejmującego. Każde przejęcie odnotowywane jest w historii Sprawy.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 118/244 ===============
 
-Każde przejęcie odnotowywane jest w historii Sprawy. Aplikacja przechowuje informacje dotyczące wprowadzonych przez poszczególnych Użytkowników działań w danej Sprawie. WF 105 Aplikacja RYNEK będzie mogła otworzyć koszulkę w EZD PUW ze Sprawą, w której Użytkownik chce zmienić osobę prowadzącą. 3.19 Wyszukiwanie Spraw, Kontrahentów WF 106 Wyszukiwanie Spraw i Kontrahentów będzie możliwe na podstawie wielu parametrów (pojedynczych lub łączonych), spośród: • kategoria Sprawy (np. imprezy, reklamy, dorożki) wybór z listy (Słowniki). • termin Sprawy (np. w dniu albo w okresie od dnia … do dnia … lub w latach, np.
+Aplikacja przechowuje informacje dotyczące wprowadzonych przez poszczególnych Użytkowników działań w danej Sprawie. WF 105 Aplikacja RYNEK będzie mogła otworzyć koszulkę w EZD PUW ze Sprawą, w której Użytkownik chce zmienić osobę prowadzącą. 3.19 Wyszukiwanie Spraw, Kontrahentów WF 106 Wyszukiwanie Spraw i Kontrahentów będzie możliwe na podstawie wielu parametrów (pojedynczych lub łączonych), spośród: • kategoria Sprawy (np. imprezy, reklamy, dorożki) wybór z listy (Słowniki). • termin Sprawy (np. w dniu albo w okresie od dnia … do dnia … lub w latach, np.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -726,13 +726,13 @@ szablony umów, pisma, wnioski, • XLSX np. wyniki wyszukiwania, raporty, • P
 
 =============== CZĘŚĆ 122/244 ===============
 
-WF 111 Szablony będą przechowywane w Aplikacji RYNEK. Gospodarz Aplikacji będzie posiadać dostęp do sekcji zarządzania szablonów z poziomu Aplikacji RYNEK. Funkcje zarządzania szablonami będą obejmować: • Przeglądanie listy szablonów. • Wyszukiwanie szablonów po nazwie, opisie lub parametrach. • Otwieranie szablonów w Microsoft Word. • Dodawanie nowych szablonów. • Edycję istniejących szablonów. • Tworzenie kopii na bazie istniejącego szablonu. • Archiwizowanie szablonów.
+WF 111 Szablony będą przechowywane w Aplikacji RYNEK. Gospodarz Aplikacji będzie posiadać dostęp do sekcji zarządzania szablonów z poziomu Aplikacji RYNEK. Funkcje zarządzania szablonami będą obejmować: • Przeglądanie listy szablonów. • Wyszukiwanie szablonów po nazwie, opisie lub parametrach. • Otwieranie szablonów w Microsoft Word. • Dodawanie nowych szablonów. • Edycję istniejących szablonów. • Tworzenie kopii na bazie istniejącego szablonu. • Archiwizowanie szablonów. • Pobieranie szablonów do pliku.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 123/244 ===============
 
-• Pobieranie szablonów do pliku. • Wgrywanie szablonów z pliku. WF 112 Szablony będą opisywane za pomocą metadanych, które nie będą częścią samego szablonu, lecz będą powiązane z nim. Metadane te umożliwią wykonywanie funkcji opisanych w tym rozdziale, takich jak zarządzanie szablonami, przeszukiwanie, archiwizowanie i inne. WF 113 Aplikacja umożliwi przypisywanie szablonów do poszczególnych kategorii Spraw, przy czym jeden szablon może być przypisany do jednej lub kilku kategorii Spraw. WF 114 Użytkownik chcąc wytworzyć nowy dokument w Sprawie, otrzyma zestaw szablonów przypisanych do danej kategorii Sprawy.
+• Wgrywanie szablonów z pliku. WF 112 Szablony będą opisywane za pomocą metadanych, które nie będą częścią samego szablonu, lecz będą powiązane z nim. Metadane te umożliwią wykonywanie funkcji opisanych w tym rozdziale, takich jak zarządzanie szablonami, przeszukiwanie, archiwizowanie i inne. WF 113 Aplikacja umożliwi przypisywanie szablonów do poszczególnych kategorii Spraw, przy czym jeden szablon może być przypisany do jednej lub kilku kategorii Spraw. WF 114 Użytkownik chcąc wytworzyć nowy dokument w Sprawie, otrzyma zestaw szablonów przypisanych do danej kategorii Sprawy.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -936,31 +936,31 @@ WF 161 W Aplikacji obligatoryjne jest odnotowywanie działań związanych z uruc
 
 =============== CZĘŚĆ 157/244 ===============
 
-Konfiguracja po stronie UMK Kraków obejmuje również udostępnienie środowisk testowych i produkcyjnych z ograniczonymi uprawnieniami do testów integracji między aplikacjami zgodnie z porozumieniem z Wykonawcą. Wszystkie systemy, które będą podlegały integracji, będą udostępnione w środowisku testowym oraz produkcyjnym, z wyjątkiem systemów AD i SEZAM (integracja od razu ze środowiskami produkcyjnymi). 4.1 AD Aplikacja RYNEK musi być zintegrowana z AD (Active Directory) w celu i zakresie służącym zapewnieniu funkcji tzw. jednokrotnego logowania SSO (Single Sign-On) zob.
+Konfiguracja po stronie UMK Kraków obejmuje również udostępnienie środowisk testowych i produkcyjnych z ograniczonymi uprawnieniami do testów integracji między aplikacjami zgodnie z porozumieniem z Wykonawcą. Wszystkie systemy, które będą podlegały integracji, będą udostępnione w środowisku testowym oraz produkcyjnym, z wyjątkiem systemów AD i SEZAM (integracja od razu ze środowiskami produkcyjnymi). 4.1 AD Aplikacja RYNEK musi być zintegrowana z AD (Active Directory) w celu i zakresie służącym zapewnieniu funkcji tzw. jednokrotnego logowania SSO (Single Sign-On) zob. pkt 3.1.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 158/244 ===============
 
-pkt 3.1. Integracja będzie obejmować wykorzystanie protokołu Kerberos. Szczegóły zostaną uzgodnione a dokumentacja udostępniona Wykonawcy na etapie Analizy Przedwdrożeniowej. 4.2 EZD PUW Celem integracji z EZD PUW jest umożliwienie Użytkownikom Aplikacji RYNEK wykonywania czynności związanych z obiegiem dokumentów w UMK oraz Aplikacji RYNEK. EZD PUW to System elektronicznego zarządzania dokumentacją autorstwa Podlaskiego Urzędu Wojewódzkiego. W ramach Aplikacji RYNEK zostanie wykonane połączenie z interfejsem integracyjnym EZD. Interfejs integracyjny EZD umożliwia integrację poprzez protokół komunikacyjny REST.
+Integracja będzie obejmować wykorzystanie protokołu Kerberos. Szczegóły zostaną uzgodnione a dokumentacja udostępniona Wykonawcy na etapie Analizy Przedwdrożeniowej. 4.2 EZD PUW Celem integracji z EZD PUW jest umożliwienie Użytkownikom Aplikacji RYNEK wykonywania czynności związanych z obiegiem dokumentów w UMK oraz Aplikacji RYNEK. EZD PUW to System elektronicznego zarządzania dokumentacją autorstwa Podlaskiego Urzędu Wojewódzkiego. W ramach Aplikacji RYNEK zostanie wykonane połączenie z interfejsem integracyjnym EZD. Interfejs integracyjny EZD umożliwia integrację poprzez protokół komunikacyjny REST.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 159/244 ===============
 
-Interfejs integracyjny EZD umieszczony jest na szynie danych WSO2. Dokumentacja interfejsu integracyjnego EZD zostanie dostarczona Wykonawcy po zawarciu umowy. Pełna dokumentacja EZD API znajduje się na stronie: EZD_API. pdf. https://ezd. gov. pl/assets/images/ezdapi/EZD_API. pdf Integracja z EZD PUW jest kluczową integracją w kontekście procedowania wniosków. Szczegóły zostaną omówione i ustalone z Wykonawcą w trakcie Analizy Przedwdrożeniowej. 4.3 RBO System RBO pełni rolę referencyjnej bazy osób (RBO) odpowiedzialnej za przechowywanie, zarządzanie oraz udostępnianie danych osób fizycznych i prawnych dla Aplikacji dziedzinowych działających w ramach SI UMK.
+Interfejs integracyjny EZD umieszczony jest na szynie danych WSO2. Dokumentacja interfejsu integracyjnego EZD zostanie dostarczona Wykonawcy po zawarciu umowy. Pełna dokumentacja EZD API znajduje się na stronie: EZD_API.pdf. https://ezd.gov.pl/assets/images/ezdapi/EZD_API.pdf Integracja z EZD PUW jest kluczową integracją w kontekście procedowania wniosków. Szczegóły zostaną omówione i ustalone z Wykonawcą w trakcie Analizy Przedwdrożeniowej. 4.3 RBO System RBO pełni rolę referencyjnej bazy osób (RBO) odpowiedzialnej za przechowywanie, zarządzanie oraz udostępnianie danych osób fizycznych i prawnych dla Aplikacji dziedzinowych działających w ramach SI UMK.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 160/244 ===============
 
-System RBO zintegrowany jest z innymi systemami za pośrednictwem szyny integracyjnej WSO2. System jest odpowiedzialny za przechowywanie, przetwarzanie oraz udostępnianie danych na potrzeby innych aplikacji dziedzinowych zdefiniowanych w środowisku UMK. System wyposażony jest w logikę biznesową i mechanizmy, która zapewniają kontrolę spójności danych osób oraz danych słownikowych. Celem integracji jest weryfikacja i/lub pozyskanie szczegółowych danych o Kontrahencie. WF 164 Podczas wprowadzania danych Kontrahenta np.
+System RBO zintegrowany jest z innymi systemami za pośrednictwem szyny integracyjnej WSO2. System jest odpowiedzialny za przechowywanie, przetwarzanie oraz udostępnianie danych na potrzeby innych aplikacji dziedzinowych zdefiniowanych w środowisku UMK. System wyposażony jest w logikę biznesową i mechanizmy, która zapewniają kontrolę spójności danych osób oraz danych słownikowych. Celem integracji jest weryfikacja i/lub pozyskanie szczegółowych danych o Kontrahencie. WF 164 Podczas wprowadzania danych Kontrahenta np. przy rejestracji wniosku, Aplikacja na podstawie wprowadzonego identyfikatora pozwalającego określić Kontrahenta (tj.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 161/244 ===============
 
-przy rejestracji wniosku, Aplikacja na podstawie wprowadzonego identyfikatora pozwalającego określić Kontrahenta (tj. np. PESEL, REGON, NIP, KRS) pobierze pozostałe dane z RBO poprzez interfejsy udostępnione na szynie WSO2 UMK. WF 165 Udostępnione interfejsy będą umożliwiały zarówno pobierania danych, jak również weryfikację ich poprawności, aktualności. Każda zmiana danych Kontrahenta (np. wprowadzenie adresu do korespondencji, telefonu, emaila) po stronie Aplikacji RYNEK będzie umożliwiać również przekazania zmian do aplikacji RBO. WF 166 Przy wymianie danych pomiędzy aplikacjami RYNEK i InfoPunkt konieczne jest podanie Identyfikatora KOS.
+np. PESEL, REGON, NIP, KRS) pobierze pozostałe dane z RBO poprzez interfejsy udostępnione na szynie WSO2 UMK. WF 165 Udostępnione interfejsy będą umożliwiały zarówno pobierania danych, jak również weryfikację ich poprawności, aktualności. Każda zmiana danych Kontrahenta (np. wprowadzenie adresu do korespondencji, telefonu, emaila) po stronie Aplikacji RYNEK będzie umożliwiać również przekazania zmian do aplikacji RBO. WF 166 Przy wymianie danych pomiędzy aplikacjami RYNEK i InfoPunkt konieczne jest podanie Identyfikatora KOS.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -1002,7 +1002,7 @@ Wyniki analiz są udostępniane przez tzw. interfejs REST (Representational Stat
 
 =============== CZĘŚĆ 168/244 ===============
 
-4.5.2 Interfejs integracyjny ISDP Interfejs integracyjny ISDP udostępnia m. in. poniższe funkcjonalności do wywołania poprzez SOAP (Simple Object Access Protocol): • Pobranie listy: jednostek ewidencyjnych, obrębów dla wskazanej jednostki ewidencyjnej, działek/budynków/lokali dla wskazanego obrębu • Pobranie szczegółowych informacji dla wybranej działki/budynku (informacji o działce/budynku i właścicielu/władającym) - pobranie listy jednostek ewidencyjnych - pobranie listy obrębów dla wybranej jednostki ewidencyjnej - pobranie dla wybranego obrębu listy działek/budynków -pobranie szczegółowych informacji dla wybranej działki/budynku (informacji o działce/budynku i właścicielu/władającym) • Utworzenie obiektu/aktualizacja danych obiektu i zapisanie danych na wskazanej działce/ na wskazanym punkcie adresowym.
+4.5.2 Interfejs integracyjny ISDP Interfejs integracyjny ISDP udostępnia m.in. poniższe funkcjonalności do wywołania poprzez SOAP (Simple Object Access Protocol): • Pobranie listy: jednostek ewidencyjnych, obrębów dla wskazanej jednostki ewidencyjnej, działek/budynków/lokali dla wskazanego obrębu • Pobranie szczegółowych informacji dla wybranej działki/budynku (informacji o działce/budynku i właścicielu/władającym) - pobranie listy jednostek ewidencyjnych - pobranie listy obrębów dla wybranej jednostki ewidencyjnej - pobranie dla wybranego obrębu listy działek/budynków -pobranie szczegółowych informacji dla wybranej działki/budynku (informacji o działce/budynku i właścicielu/władającym) • Utworzenie obiektu/aktualizacja danych obiektu i zapisanie danych na wskazanej działce/ na wskazanym punkcie adresowym.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -1068,7 +1068,7 @@ System jest odpowiedzialny za przechowywanie, przetwarzanie oraz udostępnianie 
 
 =============== CZĘŚĆ 179/244 ===============
 
-Celem integracji z systemem CSS jest pozyskanie danych które zawiera, m. in. dotyczących lokalizacji np. ulic, placów, osiedli, parków, bulwarów oraz powiązanych z nimi danych geodezyjnych oznaczeń działek, takich jak numer działki ewidencyjnej, obręb ewidencyjny, jednostka ewidencyjna. WF 178 Dane z CSS będą wykorzystywane w postaci Słowników. System CSS zintegrowany jest z innymi systemami za pośrednictwem szyny integracyjnej WSO2. Szczegóły zostaną uzgodnione a dokumentacja udostępniona Wykonawcy na etapie Analizy Przedwdrożeniowej. 4.8 Atmosfera Atmosfera to aplikacja do zgłaszania problemów technicznych wdrożona w UMK.
+Celem integracji z systemem CSS jest pozyskanie danych które zawiera, m.in. dotyczących lokalizacji np. ulic, placów, osiedli, parków, bulwarów oraz powiązanych z nimi danych geodezyjnych oznaczeń działek, takich jak numer działki ewidencyjnej, obręb ewidencyjny, jednostka ewidencyjna. WF 178 Dane z CSS będą wykorzystywane w postaci Słowników. System CSS zintegrowany jest z innymi systemami za pośrednictwem szyny integracyjnej WSO2. Szczegóły zostaną uzgodnione a dokumentacja udostępniona Wykonawcy na etapie Analizy Przedwdrożeniowej. 4.8 Atmosfera Atmosfera to aplikacja do zgłaszania problemów technicznych wdrożona w UMK.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -1104,13 +1104,13 @@ WF 30 Rodzaje Przedsięwzięć definiowane przez Użytkownika. WF 31 Nazwa Przed
 
 =============== CZĘŚĆ 185/244 ===============
 
-WF 40 Komunikaty o nakładających się Sprawach. WF 41 Wyłączanie powiadomień dla konkretnych Terenów. WF 42 Sprawdzenie aktualnych Spraw na danym Terenie. WF 43 Weryfikacja poprawności danych działki w ISDP. WF 44 Sprawdzanie przynależności działki do określonych obszarów. WF 45 Podgląd działki na mapie w systemie ISDP. WF 46 Zapis Terenu Przedsięwzięcia na warstwie mapy w systemie ISDP na dwa sposoby. WF 47 Ręczne rysowanie zakresu Terenu w ISDP. WF 48 Zapisywanie działki na warstwie w przypadku udostępniania całej działki. WF 49 Automatyczna aktualizacja danych w ISDP.
+WF 40 Komunikaty o nakładających się Sprawach. WF 41 Wyłączanie powiadomień dla konkretnych Terenów. WF 42 Sprawdzenie aktualnych Spraw na danym Terenie. WF 43 Weryfikacja poprawności danych działki w ISDP. WF 44 Sprawdzanie przynależności działki do określonych obszarów. WF 45 Podgląd działki na mapie w systemie ISDP. WF 46 Zapis Terenu Przedsięwzięcia na warstwie mapy w systemie ISDP na dwa sposoby. WF 47 Ręczne rysowanie zakresu Terenu w ISDP. WF 48 Zapisywanie działki na warstwie w przypadku udostępniania całej działki. WF 49 Automatyczna aktualizacja danych w ISDP. WF 50 Przekazywanie atrybutów do ISDP.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 186/244 ===============
 
-WF 50 Przekazywanie atrybutów do ISDP. WF 51 Naliczanie opłaty na podstawie aktualnego Cennika. WF 52 Naliczanie opłat osobno dla GMK i Skarbu Państwa z wyborem dla Użytkownika. WF 53 Wybór kombinacji do naliczenia opłaty. WF 54 Obliczanie VAT i kwoty brutto. WF 55 Kwota netto i brutto, podatek VAT – naliczenia na raty w dokumentach. WF 56 Generowanie umowy/aneksu/Pisemnego uzgodnienia bez naliczenia opłaty. WF 57 Opłata - jednorazowa lub ratalna wg preferencji, uwzględniona w dokumentach. WF 58 Naliczanie opłat miesięcznych, wybór terminów wpłat, możliwość łączenia rat. WF 59 Ręczne ustalanie harmonogramu wpłat przez Użytkownika.
+WF 51 Naliczanie opłaty na podstawie aktualnego Cennika. WF 52 Naliczanie opłat osobno dla GMK i Skarbu Państwa z wyborem dla Użytkownika. WF 53 Wybór kombinacji do naliczenia opłaty. WF 54 Obliczanie VAT i kwoty brutto. WF 55 Kwota netto i brutto, podatek VAT – naliczenia na raty w dokumentach. WF 56 Generowanie umowy/aneksu/Pisemnego uzgodnienia bez naliczenia opłaty. WF 57 Opłata - jednorazowa lub ratalna wg preferencji, uwzględniona w dokumentach. WF 58 Naliczanie opłat miesięcznych, wybór terminów wpłat, możliwość łączenia rat. WF 59 Ręczne ustalanie harmonogramu wpłat przez Użytkownika.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -1134,43 +1134,43 @@ WF 81 Pobieranie szablonu pisma o uzyskanie opinii/stanowiska. WF 82 Definiowani
 
 =============== CZĘŚĆ 190/244 ===============
 
-WF 94 Prezentowanie informacji o nowych dokumentach. WF 95 Oznaczanie dokumentów jako przeczytane. WF 96 Zmiana statusu Sprawy. WF 97 Ścieżki postępowania związane z przeprowadzeniem kontroli. WF 98 Kopiowanie informacji po utworzeniu pism związanymi z kontrolą. WF 99 Przejście do EZD PUW i wysyłanie dokumentu do odbiorców. WF 100 Prezentowanie listy Spraw. WF 101 Edycja Spraw prowadzonych przez siebie i innych Użytkowników. WF 102 Prezentowanie historii zmian w Sprawach. WF 103 Prezentowanie rozwiniętej historii zmian. WF 104 Przejmowanie Spraw prowadzonych przez innych Użytkowników.
+WF 94 Prezentowanie informacji o nowych dokumentach. WF 95 Oznaczanie dokumentów jako przeczytane. WF 96 Zmiana statusu Sprawy. WF 97 Ścieżki postępowania związane z przeprowadzeniem kontroli. WF 98 Kopiowanie informacji po utworzeniu pism związanymi z kontrolą. WF 99 Przejście do EZD PUW i wysyłanie dokumentu do odbiorców. WF 100 Prezentowanie listy Spraw. WF 101 Edycja Spraw prowadzonych przez siebie i innych Użytkowników. WF 102 Prezentowanie historii zmian w Sprawach. WF 103 Prezentowanie rozwiniętej historii zmian. WF 104 Przejmowanie Spraw prowadzonych przez innych Użytkowników. WF 105 Otwieranie koszulki w EZD PUW i zmiana osoby prowadzącej.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 191/244 ===============
 
-WF 105 Otwieranie koszulki w EZD PUW i zmiana osoby prowadzącej. WF 106 Wyszukiwanie Spraw i Kontrahentów. WF 107 Eksport raportów do XLSX lub CSV. WF 108 Wyszukiwanie po fragmencie nazwy. WF 109 Format generowanych dokumentów to DOCX, XLSX, PDF i CSV. WF 110 Szablony Word z parametrami Aplikacji RYNEK w formacie XML. WF 111 Dostęp do zarządzania szablonami dla Gospodarza Aplikacji. WF 112 Opis szablonów za pomocą metadanych. WF 113 Przypisywanie szablonów do kategorii Spraw. WF 114 Wybór szablonu. WF 115 Raport powiązań szablonów z dokumentami i Sprawami. WF 116 Dodawanie nowych szablonów dokumentów.
+WF 106 Wyszukiwanie Spraw i Kontrahentów. WF 107 Eksport raportów do XLSX lub CSV. WF 108 Wyszukiwanie po fragmencie nazwy. WF 109 Format generowanych dokumentów to DOCX, XLSX, PDF i CSV. WF 110 Szablony Word z parametrami Aplikacji RYNEK w formacie XML. WF 111 Dostęp do zarządzania szablonami dla Gospodarza Aplikacji. WF 112 Opis szablonów za pomocą metadanych. WF 113 Przypisywanie szablonów do kategorii Spraw. WF 114 Wybór szablonu. WF 115 Raport powiązań szablonów z dokumentami i Sprawami. WF 116 Dodawanie nowych szablonów dokumentów.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 192/244 ===============
 
-WF 117 Dostępność dotychczasowych wersji szablonów do czasu opublikowania nowych. WF 118 Blokowanie fragmentów, Aplikacja przechowuje hasła i informacje o ochronie. WF 119 Dodawanie komentarzy do szablonów i powiadomienia dla Użytkowników. WF 120 Publikowanie nowych szablonów. WF 121 Archiwizowanie poprzednich wersji szablonów. WF 122 Ręczna Archiwizacja szablonów z datą obowiązywania. WF 123 Archiwizacja szablonów bez wpływu na istniejące dokumenty. WF 124 Udostępnianie listy pól do umieszczania w szablonach. WF 125 Kalendarz zajętości Terenu. WF 126 Kalendarz tylko dla wybranych Terenów.
+WF 117 Dostępność dotychczasowych wersji szablonów do czasu opublikowania nowych. WF 118 Blokowanie fragmentów, Aplikacja przechowuje hasła i informacje o ochronie. WF 119 Dodawanie komentarzy do szablonów i powiadomienia dla Użytkowników. WF 120 Publikowanie nowych szablonów. WF 121 Archiwizowanie poprzednich wersji szablonów. WF 122 Ręczna Archiwizacja szablonów z datą obowiązywania. WF 123 Archiwizacja szablonów bez wpływu na istniejące dokumenty. WF 124 Udostępnianie listy pól do umieszczania w szablonach. WF 125 Kalendarz zajętości Terenu. WF 126 Kalendarz tylko dla wybranych Terenów. WF 127 Dostęp do Kalendarza dla każdego Terenu osobno.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 193/244 ===============
 
-WF 127 Dostęp do Kalendarza dla każdego Terenu osobno. WF 128 Przekazywanie danych Przedsięwzięcia do Kalendarza. WF 129 Rodzaje zajętości Terenu. WF 130 Wyróżnianie zajętości Terenu. WF 131 Aktualizacja Kalendarza zajętości Terenu po zmianie terminu umowy. WF 132 Zmiana parametrów zajętości Terenu. WF 133 Automatyczne usuwanie zajętości Terenu z Kalendarza. WF 134 Sprawdzanie zajętości Terenu. WF 135 Prezentacja szczegółów Sprawy. WF 136 Filtrowanie wydarzeń w Kalendarzu. WF 137 Kopiowanie danych z Kalendarza imprez lat wcześniejszych. WF 138 Powiązywanie wniosków z istniejącymi rezerwacjami w Kalendarzu.
+WF 128 Przekazywanie danych Przedsięwzięcia do Kalendarza. WF 129 Rodzaje zajętości Terenu. WF 130 Wyróżnianie zajętości Terenu. WF 131 Aktualizacja Kalendarza zajętości Terenu po zmianie terminu umowy. WF 132 Zmiana parametrów zajętości Terenu. WF 133 Automatyczne usuwanie zajętości Terenu z Kalendarza. WF 134 Sprawdzanie zajętości Terenu. WF 135 Prezentacja szczegółów Sprawy. WF 136 Filtrowanie wydarzeń w Kalendarzu. WF 137 Kopiowanie danych z Kalendarza imprez lat wcześniejszych. WF 138 Powiązywanie wniosków z istniejącymi rezerwacjami w Kalendarzu.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 194/244 ===============
 
-WF 139 Usuwanie rezerwacji. WF 140 Udostępnienie Użytkownikom raportów przygotowanych w Microsoft Power BI. WF 141 Schematy bazy danych niezbędne do przygotowania raportów. WF 142 Usuwanie dokumentów. WF 143 Przywracanie usuniętych dokumentów. WF 144 Podgląd dokumentów w Sprawie. WF 145 Kopiowanie dokumentów do podlinkowanych katalogów. WF 146 Cennik czasowego udostępnienia nieruchomości. WF 147 Edycja pozycji Cennika. WF 148 Zmiana stawki VAT. WF 149 Zarządzanie Cennikiem. WF 150 Aplikacja RYNEK obsługuje symbol waluty z Cennika. WF 151 Słowniki. WF 152 Maski wprowadzania w Słownikach.
+WF 139 Usuwanie rezerwacji. WF 140 Udostępnienie Użytkownikom raportów przygotowanych w Microsoft Power BI. WF 141 Schematy bazy danych niezbędne do przygotowania raportów. WF 142 Usuwanie dokumentów. WF 143 Przywracanie usuniętych dokumentów. WF 144 Podgląd dokumentów w Sprawie. WF 145 Kopiowanie dokumentów do podlinkowanych katalogów. WF 146 Cennik czasowego udostępnienia nieruchomości. WF 147 Edycja pozycji Cennika. WF 148 Zmiana stawki VAT. WF 149 Zarządzanie Cennikiem. WF 150 Aplikacja RYNEK obsługuje symbol waluty z Cennika. WF 151 Słowniki. WF 152 Maski wprowadzania w Słownikach. WF 153 Funkcje dostępne na Słownikach.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 195/244 ===============
 
-WF 153 Funkcje dostępne na Słownikach. WF 154 Logowanie operacji na Słownikach. WF 155 Zarządzanie Słownikami. WF 156 Rejestrowanie zdarzeń w Aplikacji. WF 157 Rejestry i raporty w Aplikacji. WF 158 Logowanie zdarzeń z dokładnością do parametrów. WF 159 Logowanie działań Użytkowników i zdarzeń bezpieczeństwa. WF 160 Mechanizm przeglądania i eksportu logów. WF 161 Logowanie działań interfejsu integracyjnego. WF 162 Eksport generowanych raportów do XLSX i CSV. WF 163 Zgłaszanie problemów technicznych z wykorzystaniem aplikacji Atmosfera. WF 164 Automatyczne pobieranie danych Kontrahenta z RBO.
+WF 154 Logowanie operacji na Słownikach. WF 155 Zarządzanie Słownikami. WF 156 Rejestrowanie zdarzeń w Aplikacji. WF 157 Rejestry i raporty w Aplikacji. WF 158 Logowanie zdarzeń z dokładnością do parametrów. WF 159 Logowanie działań Użytkowników i zdarzeń bezpieczeństwa. WF 160 Mechanizm przeglądania i eksportu logów. WF 161 Logowanie działań interfejsu integracyjnego. WF 162 Eksport generowanych raportów do XLSX i CSV. WF 163 Zgłaszanie problemów technicznych z wykorzystaniem aplikacji Atmosfera. WF 164 Automatyczne pobieranie danych Kontrahenta z RBO. WF 165 Weryfikacja i aktualizacja danych Kontrahenta w RBO.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 196/244 ===============
 
-WF 165 Weryfikacja i aktualizacja danych Kontrahenta w RBO. WF 166 Sprawdzanie i pobieranie identyfikatora KOS z RBO. WF 167 Integracja z SEZAM. WF 168 Wymiana informacji z ISDP. WF 169 Dostęp do logów interfejsu ISDP. WF 170 Potwierdzanie zapisu do ISDP i obsługa błędów. WF 171 Ponawianie błędnych zapytań w ISDP. WF 172 Walidacja numeru TERYT działki ewidencyjnej. WF 173 Synchronizacja danych pomiędzy systemem ISDP i Aplikacją RYNEK. WF 174 Aplikacja RYNEK musi udostępniać listę Spraw. WF 175 Aplikacja RYNEK umożliwi przypisanie obiektów do Sprawy. WF 176 Integracja zgodna z protokołem SOAP i systemem ISDP.
+WF 166 Sprawdzanie i pobieranie identyfikatora KOS z RBO. WF 167 Integracja z SEZAM. WF 168 Wymiana informacji z ISDP. WF 169 Dostęp do logów interfejsu ISDP. WF 170 Potwierdzanie zapisu do ISDP i obsługa błędów. WF 171 Ponawianie błędnych zapytań w ISDP. WF 172 Walidacja numeru TERYT działki ewidencyjnej. WF 173 Synchronizacja danych pomiędzy systemem ISDP i Aplikacją RYNEK. WF 174 Aplikacja RYNEK musi udostępniać listę Spraw. WF 175 Aplikacja RYNEK umożliwi przypisanie obiektów do Sprawy. WF 176 Integracja zgodna z protokołem SOAP i systemem ISDP.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -1350,7 +1350,7 @@ l) instrukcji integracji, w wersji do udostępniania osobom trzecim w celu wła�
 
 =============== CZĘŚĆ 226/244 ===============
 
-Javadoc). p) repozytorium. git zawierające historię zmian kodu. q) kody źródłowe Aplikacji zgodnie z wymaganiem pkt 7.6 niniejszego dokumentu oraz § 8 Umowy. 3) Instrukcja Użytkownika ma zostać przekazana w języku polskim. 7.8 Szkolenia 1) Szkolenia muszą być przeprowadzane przez Wykonawcę i powinny objąć Użytkowników i administratorów. 2) Plan szkoleń jak i materiały szkoleniowe powinny być zaakceptowane przez Zamawiającego. 7.9 Kopia zapasowa 1) Używany w Urzędzie Miasta Krakowa System Centralnego Backupu posiada następujące cechy: • Oprogramowanie: Commvault • Okres przechowywanie kopii zapasowych: 1 tydzień • Obejmuje wszystkie systemy serwerowe SI UMK, w tym bazy danych.
+Javadoc). p) repozytorium.git zawierające historię zmian kodu. q) kody źródłowe Aplikacji zgodnie z wymaganiem pkt 7.6 niniejszego dokumentu oraz § 8 Umowy. 3) Instrukcja Użytkownika ma zostać przekazana w języku polskim. 7.8 Szkolenia 1) Szkolenia muszą być przeprowadzane przez Wykonawcę i powinny objąć Użytkowników i administratorów. 2) Plan szkoleń jak i materiały szkoleniowe powinny być zaakceptowane przez Zamawiającego. 7.9 Kopia zapasowa 1) Używany w Urzędzie Miasta Krakowa System Centralnego Backupu posiada następujące cechy: • Oprogramowanie: Commvault • Okres przechowywanie kopii zapasowych: 1 tydzień • Obejmuje wszystkie systemy serwerowe SI UMK, w tym bazy danych.
 
 =============== KONIEC CZĘŚCI ===============
 
@@ -1380,13 +1380,13 @@ Wyłączenia muszą być zatwierdzone przez Zamawiającego. Brak zgody Zamawiaj�
 
 =============== CZĘŚĆ 231/244 ===============
 
-2) Testy, o których mowa w pkt 1 muszą zostać przeprowadzone zgodnie z metodyką OWASP, a ich wynik musi być wolny od podatności OWASP TOP 10:2021. 3) Zakres ww. testów musi obejmować co najmniej: a) testy uwierzytelniania, autoryzacji oraz mechanizmów zarządzania sesją Aplikacji. b) testy konfiguracji Aplikacji, sprawdzenie błędów generowanych przez Aplikację i jej komponenty oraz wykonanie testów mających na celu wykrycie podatności. c) testy walidacji danych wejściowych d) testy logiki biznesowej Aplikacji e) testy dodatkowe (Web Services, SSL). 4) Po przeprowadzeniu testów bezpieczeństwa Aplikacji, a przed wdrożeniem produkcyjnym, Wykonawca prześle, na adres cyberbezpieczenstwo@um.
+2) Testy, o których mowa w pkt 1 muszą zostać przeprowadzone zgodnie z metodyką OWASP, a ich wynik musi być wolny od podatności OWASP TOP 10:2021. 3) Zakres ww. testów musi obejmować co najmniej: a) testy uwierzytelniania, autoryzacji oraz mechanizmów zarządzania sesją Aplikacji. b) testy konfiguracji Aplikacji, sprawdzenie błędów generowanych przez Aplikację i jej komponenty oraz wykonanie testów mających na celu wykrycie podatności. c) testy walidacji danych wejściowych d) testy logiki biznesowej Aplikacji e) testy dodatkowe (Web Services, SSL). 4) Po przeprowadzeniu testów bezpieczeństwa Aplikacji, a przed wdrożeniem produkcyjnym, Wykonawca prześle, na adres cyberbezpieczenstwo@um.krakow.pl raport z przeprowadzonych testów zawierający co najmniej informacje na temat metod jakimi testy zostały wykonane, zakresu testów, stwierdzonych podatności lub ich braku.
 
 =============== KONIEC CZĘŚCI ===============
 
 =============== CZĘŚĆ 232/244 ===============
 
-krakow. pl raport z przeprowadzonych testów zawierający co najmniej informacje na temat metod jakimi testy zostały wykonane, zakresu testów, stwierdzonych podatności lub ich braku. 5) Wykonawca zezwala na udostępnianie raportu osobom trzecim oraz prawo do osobnego korzystania z każdego z elementów raportu. 6) Wykonawca oświadcza, iż w okresie obowiązywania umowy, w której Wykonawca pozostaje stroną o określonym zakresie odpowiedzialności za Aplikację, poddaje się on dobrowolnie testom bezpieczeństwa informatycznego Aplikacji organizowanym przez Zamawiającego.
+5) Wykonawca zezwala na udostępnianie raportu osobom trzecim oraz prawo do osobnego korzystania z każdego z elementów raportu. 6) Wykonawca oświadcza, iż w okresie obowiązywania umowy, w której Wykonawca pozostaje stroną o określonym zakresie odpowiedzialności za Aplikację, poddaje się on dobrowolnie testom bezpieczeństwa informatycznego Aplikacji organizowanym przez Zamawiającego.
 
 =============== KONIEC CZĘŚCI ===============
 

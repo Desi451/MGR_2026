@@ -6,12 +6,14 @@ import logging
 import argparse
 from tqdm import tqdm
 
+from split_dataset import KATALOG_SPLITOW, zbuduj_splity
+
 KATALOG_BAZOWY = os.path.dirname(__file__)
 KATALOG_WEJSCIOWY = os.path.join(KATALOG_BAZOWY, '..', '3.Qa', 'output')
+KATALOG_WYMAGAN = os.path.join(KATALOG_BAZOWY, '..', '2.requirements', 'output')
 KATALOG_WYNIKOWY = os.path.join(KATALOG_BAZOWY, 'output')
 
 DOMENY = {
-    "opieka": {"input": "dataset_opieka.txt", "output_prefix": "dataset_opieka"},
     "opieka_v2": {"input": "dataset_opieka_v2.txt", "output_prefix": "dataset_opieka_v2"},
     "rynek": {"input": "dataset_rynek.txt", "output_prefix": "dataset_rynek"},
     "uokik": {"input": "dataset_uokik.txt", "output_prefix": "dataset_uokik"},
@@ -27,12 +29,7 @@ SYSTEM_PROMPTS = {
              "2. **Bezpośredniość**: Odpowiedz krótko i wprost, bez zwrotów wprowadzających (np. \"Na podstawie tekstu...\", \"Zgodnie z...\").\n"
              "3. **Obsługa braku danych**: Jeśli w kontekście nie ma odpowiedzi, napisz wyłącznie: 'Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'",
 
-    "opieka": "Jesteś asystentem administracyjnym specjalizującym się w obsłudze systemu Opieka Urzędu Miasta Krakowa. Odpowiadaj na pytania ściśle na podstawie kontekstu. Bezwzględnie przestrzegaj zasad:\n"
-              "1. **Faktyczność**: Nie dodawaj interpretacji ani informacji spoza tekstu.\n"
-              "2. **Bezpośredniość**: Odpowiedz krótko i wprost, bez zwrotów wprowadzających (np. \"Na podstawie tekstu...\", \"Zgodnie z...\").\n"
-              "3. **Obsługa braku danych**: Jeśli w kontekście nie ma odpowiedzi, napisz wyłącznie: 'Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'",
-
-    "opieka_v2": "Jesteś asystentem administracyjnym specjalizującym się w obsłudze systemu Opieka Urzędu Miasta Krakowa. Odpowiadaj na pytania ściśle na podstawie kontekstu. Bezwzględnie przestrzegaj zasad:\n"
+    "opieka_v2": "Jesteś asystentem administracyjnym specjalizującym się w obsłudze Zintegrowanego Systemu Informatycznego (HIS i ERP) Samodzielnego Publicznego Zakładu Opieki Zdrowotnej w Dąbrowie Białostockiej. Odpowiadaj na pytania ściśle na podstawie kontekstu. Bezwzględnie przestrzegaj zasad:\n"
                  "1. **Faktyczność**: Nie dodawaj interpretacji ani informacji spoza tekstu.\n"
                  "2. **Bezpośredniość**: Odpowiedz krótko i wprost, bez zwrotów wprowadzających (np. \"Na podstawie tekstu...\", \"Zgodnie z...\").\n"
                  "3. **Obsługa braku danych**: Jeśli w kontekście nie ma odpowiedzi, napisz wyłącznie: 'Dostarczone wymagania funkcjonalne nie precyzują tych informacji.'",
@@ -59,7 +56,7 @@ def parsuj_argumenty():
     parser.add_argument(
         "domena",
         choices=DOMENY.keys(),
-        help="Domena do przetworzenia (opieka / rynek / uokik)"
+        help="Domena do przetworzenia (opieka_v2 / rynek / uokik)"
     )
     return parser.parse_args()
 
@@ -132,6 +129,8 @@ def zapisz_jsonl_chatml(pary, sciezka, system_prompt, z_kontekstem=False):
                     {"role": "assistant", "content": para["answer"]}
                 ]
             }
+            if "rodzaj" in para:
+                json_obj["rodzaj"] = para["rodzaj"]
             f.write(json.dumps(json_obj, ensure_ascii=False) + '\n')
 
     logger.info(f"  JSONL {'(z kontekstem)' if z_kontekstem else '(bez kontekstu)'}: "
@@ -199,6 +198,12 @@ def main():
     zapisz_txt(pary, sciezka_txt)
 
     raportuj_statystyki(pary)
+
+    logger.info("Podział train/val/test po fragmentach PDF:")
+    splity = zbuduj_splity(pary, os.path.join(KATALOG_WYMAGAN, f"req_{args.domena}.json"))
+    for nazwa, zbior in splity.items():
+        zapisz_jsonl_chatml(zbior, os.path.join(KATALOG_SPLITOW, nazwa, f'{prefix}_with_ctx.jsonl'),
+                            system_prompt, z_kontekstem=True)
 
     logger.info("\nGotowe!")
 

@@ -12,7 +12,7 @@ if sys.platform.startswith('win'):
 KATALOG_BAZOWY = os.path.dirname(__file__)
 REQUIREMENTS_DIR = os.path.join(KATALOG_BAZOWY, 'output')
 
-PLIKI = ['req_opieka.json', 'req_rynek.json', 'req_uokik.json']
+PLIKI = ['req_opieka_v2.json', 'req_rynek.json', 'req_uokik.json']
 
 ZABRONIONE = [
     r"jwt", 
