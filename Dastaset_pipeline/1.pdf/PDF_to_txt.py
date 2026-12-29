@@ -4,22 +4,22 @@ import fitz
 import re
 from tqdm import tqdm
 
-KATALOG_BAZOWY = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 PDF_CONFIGS = [
     {
-        'input': os.path.join(KATALOG_BAZOWY, 'data', 'opieka_v2.pdf'),
-        'output': os.path.join(KATALOG_BAZOWY, 'output', 'opieka_v2.txt'),
+        'input': os.path.join(BASE_DIR, 'data', 'opieka_v2.pdf'),
+        'output': os.path.join(BASE_DIR, 'output', 'opieka_v2.txt'),
         'start_page': 1,
     },
     {
-        'input': os.path.join(KATALOG_BAZOWY, 'data', 'rynek.pdf'),
-        'output': os.path.join(KATALOG_BAZOWY, 'output', 'rynek.txt'),
+        'input': os.path.join(BASE_DIR, 'data', 'rynek.pdf'),
+        'output': os.path.join(BASE_DIR, 'output', 'rynek.txt'),
         'start_page': 5,
     },
     {
-        'input': os.path.join(KATALOG_BAZOWY, 'data', 'uokik.pdf'),
-        'output': os.path.join(KATALOG_BAZOWY, 'output', 'uokik.txt'),
+        'input': os.path.join(BASE_DIR, 'data', 'uokik.pdf'),
+        'output': os.path.join(BASE_DIR, 'output', 'uokik.txt'),
         'start_page': 3,
     },
 ]
@@ -81,7 +81,7 @@ def split_into_sentence_chunks(full_text, num_chunks):
 
 def process_pdf(pdf_path, output_path, start_page=1):
     if not os.path.exists(pdf_path):
-        print(f"BŁĄD: Plik '{pdf_path}' nie został znaleziony.")
+        print(f"ERROR: File '{pdf_path}' not found.")
         return False
 
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
@@ -91,10 +91,10 @@ def process_pdf(pdf_path, output_path, start_page=1):
         total_pages = doc.page_count
         pages_to_process = total_pages - (start_page - 1)
 
-        print(f" {total_pages} stron. przetwarzam {pages_to_process} (od strony {start_page})...")
+        print(f" {total_pages} pages. processing {pages_to_process} (from page {start_page})...")
 
         all_raw_text = []
-        for page_idx in tqdm(range(start_page - 1, total_pages), desc="  ekstrakcja tekstu"):
+        for page_idx in tqdm(range(start_page - 1, total_pages), desc="  extracting text"):
             page = doc[page_idx]
             raw_text = page.get_text()
             if not raw_text.strip():
@@ -113,14 +113,14 @@ def process_pdf(pdf_path, output_path, start_page=1):
         with open(output_path, 'w', encoding='utf-8') as output_file:
             for i, chunk in enumerate(chunks):
                 output_file.write(
-                    f"=============== CZĘŚĆ {i + 1}/{len(chunks)} ===============\n\n"
+                    f"=============== PART {i + 1}/{len(chunks)} ===============\n\n"
                 )
                 output_file.write(chunk)
                 output_file.write(
-                    f"\n\n=============== KONIEC CZĘŚCI ===============\n\n"
+                    f"\n\n=============== END OF PART ===============\n\n"
                 )
 
-        print(f" zapisano {len(chunks)} chunków -> {output_path}")
+        print(f" saved {len(chunks)} chunks -> {output_path}")
         return True
 
     except Exception as e:
@@ -131,7 +131,7 @@ if __name__ == "__main__":
     print("pdf => txt")
     print("=" * 60)
 
-    wyniki = [
+    results = [
         process_pdf(
             pdf_path=config['input'],
             output_path=config['output'],
@@ -140,9 +140,9 @@ if __name__ == "__main__":
         for config in PDF_CONFIGS
     ]
 
-    if not all(wyniki):
-        print("BŁĄD: nie wszystkie pliki txt zostały wygenerowane")
+    if not all(results):
+        print("ERROR: not all txt files were generated")
         sys.exit(1)
 
-    print("txt wygenerowany")
+    print("txt generated")
     print("=" * 60)

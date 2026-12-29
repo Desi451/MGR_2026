@@ -27,7 +27,7 @@ def tokenize_example(tokenizer, prompt: str, response: str, max_length: int) -> 
     prompt_ids = tokenizer(prompt, add_special_tokens=False)["input_ids"]
     input_ids = tokenizer(prompt + response + tokenizer.eos_token, add_special_tokens=False)["input_ids"]
     if input_ids[:len(prompt_ids)] != prompt_ids:
-        raise ValueError("Tokenizacja promptu nie jest prefiksem tokenizacji całego przykładu")
+        raise ValueError("Prompt tokenization is not a prefix of the full example tokenization")
     labels = [-100] * len(prompt_ids) + input_ids[len(prompt_ids):]
     return {
         "input_ids": input_ids[:max_length],

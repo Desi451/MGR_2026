@@ -6,7 +6,7 @@ from rag_common import run_cli
 
 if __name__ == "__main__":
     run_cli(
-        description="Test RAG dla Llama-PLLuM-8B-instruct (opieka_v2)",
+        description="RAG test for Llama-PLLuM-8B-instruct (opieka_v2)",
         base_model="CYFRAGOVPL/Llama-PLLuM-8B-instruct",
         model_dir=os.path.dirname(os.path.abspath(__file__)),
         domain="opieka_v2",

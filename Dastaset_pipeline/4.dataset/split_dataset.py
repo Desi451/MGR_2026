@@ -13,150 +13,150 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT / "RAG_NEW"))
 from build_index import EMBED_MODEL, encode_chunks, generate_chunks_from_req
 
-KATALOG_SPLITOW = Path(__file__).resolve().parent / "output" / "splits"
+SPLITS_DIR = Path(__file__).resolve().parent / "output" / "splits"
 
 SEED = 42
-UDZIAL_TESTU = 0.10
-UDZIAL_WALIDACJI = 0.10
-MIN_ODMOW = 20
-MIN_MERYTORYCZNYCH = 80
+TEST_SHARE = 0.10
+VAL_SHARE = 0.10
+MIN_REFUSALS = 20
+MIN_ANSWERABLE = 80
 
-UDZIAL_ZLYCH_KONTEKSTOW = 0.15
-LICZBA_KANDYDATOW = 10
-MAKS_POKRYCIE = 0.35
+WRONG_CONTEXT_SHARE = 0.15
+CANDIDATE_COUNT = 10
+MAX_COVERAGE = 0.35
 
-MERYTORYCZNE = "merytoryczne"
-ODMOWA = "odmowa"
-ZLY_KONTEKST = "zly_kontekst"
+ANSWERABLE = "merytoryczne"
+REFUSAL = "odmowa"
+WRONG_CONTEXT = "zly_kontekst"
 
-ODPOWIEDZ_ODMOWNA = "Dostarczone wymagania funkcjonalne nie precyzują tych informacji."
-ZDANIA_ODMOWY = {
-    ODPOWIEDZ_ODMOWNA,
+REFUSAL_ANSWER = "Dostarczone wymagania funkcjonalne nie precyzują tych informacji."
+REFUSAL_SENTENCES = {
+    REFUSAL_ANSWER,
     "Dostarczony dokument nie zawiera szczegółów technicznych ani implementacyjnych na ten temat.",
 }
 
 logger = logging.getLogger(__name__)
 
 
-def normalizuj(tekst):
-    return " ".join(tekst.split())
+def normalize(text):
+    return " ".join(text.split())
 
 
-def wczytaj_zrodla(sciezka_req):
-    chunki = generate_chunks_from_req(sciezka_req)
-    with open(sciezka_req, "r", encoding="utf-8") as f:
-        wymagania = json.load(f)
-    if len(chunki) != len(wymagania):
-        raise ValueError(f"{sciezka_req}: {len(wymagania)} wymagań, ale {len(chunki)} chunków")
-    zrodla = {}
-    for chunk, wymaganie in zip(chunki, wymagania):
-        zrodla.setdefault(normalizuj(chunk), wymaganie["kontekst_zrodlowy"])
-    return chunki, zrodla
+def load_sources(req_path):
+    chunks = generate_chunks_from_req(req_path)
+    with open(req_path, "r", encoding="utf-8") as f:
+        requirements = json.load(f)
+    if len(chunks) != len(requirements):
+        raise ValueError(f"{req_path}: {len(requirements)} requirements but {len(chunks)} chunks")
+    sources = {}
+    for chunk, requirement in zip(chunks, requirements):
+        sources.setdefault(normalize(chunk), requirement["kontekst_zrodlowy"])
+    return chunks, sources
 
 
-def przygotuj_pary(pary, zrodla):
-    brakujace = {p["context"] for p in pary if normalizuj(p["context"]) not in zrodla}
-    if brakujace:
-        raise ValueError(f"{len(brakujace)} kontekstów QA nie ma w pliku wymagań (QA i wymagania z różnych przebiegów?)")
+def prepare_pairs(pairs, sources):
+    missing = {p["context"] for p in pairs if normalize(p["context"]) not in sources}
+    if missing:
+        raise ValueError(f"{len(missing)} QA contexts are not in the requirements file (QA and requirements from different runs?)")
     return [
         {
             **p,
-            "source": zrodla[normalizuj(p["context"])],
-            "rodzaj": ODMOWA if p["answer"] in ZDANIA_ODMOWY else MERYTORYCZNE,
+            "source": sources[normalize(p["context"])],
+            "rodzaj": REFUSAL if p["answer"] in REFUSAL_SENTENCES else ANSWERABLE,
         }
-        for p in pary
+        for p in pairs
     ]
 
 
-def podziel_grupowo(pary):
-    grupy = defaultdict(list)
-    for para in pary:
-        grupy[para["source"]].append(para)
+def split_by_group(pairs):
+    groups = defaultdict(list)
+    for pair in pairs:
+        groups[pair["source"]].append(pair)
 
-    kolejnosc = sorted(grupy)
-    random.Random(SEED).shuffle(kolejnosc)
+    order = sorted(groups)
+    random.Random(SEED).shuffle(order)
 
-    splity = {"test": [], "val": [], "train": []}
-    for zrodlo in kolejnosc:
-        odmowy = sum(p["rodzaj"] == ODMOWA for p in splity["test"])
-        if (len(splity["test"]) < UDZIAL_TESTU * len(pary) or odmowy < MIN_ODMOW
-                or len(splity["test"]) - odmowy < MIN_MERYTORYCZNYCH):
-            cel = "test"
-        elif len(splity["val"]) < UDZIAL_WALIDACJI * len(pary):
-            cel = "val"
+    splits = {"test": [], "val": [], "train": []}
+    for source in order:
+        refusals = sum(p["rodzaj"] == REFUSAL for p in splits["test"])
+        if (len(splits["test"]) < TEST_SHARE * len(pairs) or refusals < MIN_REFUSALS
+                or len(splits["test"]) - refusals < MIN_ANSWERABLE):
+            target = "test"
+        elif len(splits["val"]) < VAL_SHARE * len(pairs):
+            target = "val"
         else:
-            cel = "train"
-        splity[cel].extend(grupy[zrodlo])
+            target = "train"
+        splits[target].extend(groups[source])
 
-    if len(splity["train"]) < len(pary) / 2:
-        raise ValueError(f"Za mało danych na podział: train ma {len(splity['train'])} z {len(pary)} par")
-    return splity
-
-
-def rdzenie(tekst):
-    return {s[:6] for s in re.findall(r"\w+", tekst.lower()) if len(s) > 3 or s.isdigit()}
+    if len(splits["train"]) < len(pairs) / 2:
+        raise ValueError(f"Not enough data to split: train has {len(splits['train'])} of {len(pairs)} pairs")
+    return splits
 
 
-def pokrycie(tekst, kontekst):
-    szukane = rdzenie(tekst)
-    return len(szukane & rdzenie(kontekst)) / len(szukane) if szukane else 1.0
+def stems(text):
+    return {s[:6] for s in re.findall(r"\w+", text.lower()) if len(s) > 3 or s.isdigit()}
 
 
-def dodaj_zle_konteksty(pary, chunki, wektory, zrodla, model):
+def coverage(text, context):
+    wanted = stems(text)
+    return len(wanted & stems(context)) / len(wanted) if wanted else 1.0
+
+
+def add_wrong_contexts(pairs, chunks, vectors, sources, model):
     # "Who is authorised" questions are skipped: almost every requirement names a role.
-    kandydaci = [p for p in pary
-                 if p["rodzaj"] == MERYTORYCZNE and not p["question"].lower().startswith("kto")]
-    random.Random(SEED).shuffle(kandydaci)
-    cel = round(UDZIAL_ZLYCH_KONTEKSTOW * len(pary))
+    candidates = [p for p in pairs
+                 if p["rodzaj"] == ANSWERABLE and not p["question"].lower().startswith("kto")]
+    random.Random(SEED).shuffle(candidates)
+    target = round(WRONG_CONTEXT_SHARE * len(pairs))
 
-    pytania = model.encode([f"query: {p['question']}" for p in kandydaci],
+    question_vectors = model.encode([f"query: {p['question']}" for p in candidates],
                            normalize_embeddings=True, show_progress_bar=False)
-    nowe = []
-    for para, wektor in zip(kandydaci, pytania):
-        if len(nowe) == cel:
+    new_pairs = []
+    for pair, vector in zip(candidates, question_vectors):
+        if len(new_pairs) == target:
             break
-        for i in np.argsort(-(wektory @ wektor))[:LICZBA_KANDYDATOW]:
-            chunk = chunki[i]
-            if zrodla[normalizuj(chunk)] == para["source"]:
+        for i in np.argsort(-(vectors @ vector))[:CANDIDATE_COUNT]:
+            chunk = chunks[i]
+            if sources[normalize(chunk)] == pair["source"]:
                 continue
-            if max(pokrycie(para["answer"], chunk), pokrycie(para["question"], chunk)) < MAKS_POKRYCIE:
-                nowe.append({**para, "context": chunk, "answer": ODPOWIEDZ_ODMOWNA, "rodzaj": ZLY_KONTEKST})
+            if max(coverage(pair["answer"], chunk), coverage(pair["question"], chunk)) < MAX_COVERAGE:
+                new_pairs.append({**pair, "context": chunk, "answer": REFUSAL_ANSWER, "rodzaj": WRONG_CONTEXT})
                 break
 
-    if len(nowe) < cel:
-        logger.warning(f"  Złe konteksty: tylko {len(nowe)} z {cel} (reszta kandydatów mogła zawierać odpowiedź)")
-    return pary + nowe
+    if len(new_pairs) < target:
+        logger.warning(f"  Wrong contexts: only {len(new_pairs)} of {target} (other candidates might contain the answer)")
+    return pairs + new_pairs
 
 
-def sprawdz_rozlacznosc(splity):
-    for pole in ("source", "context"):
-        zbiory = {nazwa: {p[pole] for p in pary if p["rodzaj"] != ZLY_KONTEKST} for nazwa, pary in splity.items()}
+def check_disjoint(splits):
+    for field in ("source", "context"):
+        sets = {name: {p[field] for p in pairs if p["rodzaj"] != WRONG_CONTEXT} for name, pairs in splits.items()}
         for a, b in (("train", "val"), ("train", "test"), ("val", "test")):
-            if zbiory[a] & zbiory[b]:
-                raise ValueError(f"Przeciek między {a} i {b}: wspólne pole '{pole}'")
+            if sets[a] & sets[b]:
+                raise ValueError(f"Leak between {a} and {b}: shared field '{field}'")
 
 
-def zbuduj_splity(pary, sciezka_req):
+def build_splits(pairs, req_path):
     import torch
     from sentence_transformers import SentenceTransformer
 
-    chunki, zrodla = wczytaj_zrodla(sciezka_req)
-    splity = podziel_grupowo(przygotuj_pary(pary, zrodla))
-    sprawdz_rozlacznosc(splity)
+    chunks, sources = load_sources(req_path)
+    splits = split_by_group(prepare_pairs(pairs, sources))
+    check_disjoint(splits)
 
-    zrodla_testu = {p["source"] for p in splity["test"]}
-    chunki = [c for c in chunki if zrodla[normalizuj(c)] not in zrodla_testu]
+    test_sources = {p["source"] for p in splits["test"]}
+    chunks = [c for c in chunks if sources[normalize(c)] not in test_sources]
     model = SentenceTransformer(EMBED_MODEL, device="cuda" if torch.cuda.is_available() else "cpu")
-    wektory = encode_chunks(model, chunki)
-    zrodla_val = {p["source"] for p in splity["val"]}
-    maska_val = np.array([zrodla[normalizuj(c)] in zrodla_val for c in chunki])
+    vectors = encode_chunks(model, chunks)
+    val_sources = {p["source"] for p in splits["val"]}
+    val_mask = np.array([sources[normalize(c)] in val_sources for c in chunks])
 
-    for nazwa, maska in (("train", ~maska_val), ("val", maska_val)):
-        wybrane = [c for c, m in zip(chunki, maska) if m]
-        splity[nazwa] = dodaj_zle_konteksty(splity[nazwa], wybrane, wektory[maska], zrodla, model)
-        random.Random(SEED).shuffle(splity[nazwa])
+    for name, mask in (("train", ~val_mask), ("val", val_mask)):
+        selected = [c for c, m in zip(chunks, mask) if m]
+        splits[name] = add_wrong_contexts(splits[name], selected, vectors[mask], sources, model)
+        random.Random(SEED).shuffle(splits[name])
 
-    for nazwa, zbior in splity.items():
-        liczby = {r: sum(p["rodzaj"] == r for p in zbior) for r in (MERYTORYCZNE, ODMOWA, ZLY_KONTEKST)}
-        logger.info(f"  {nazwa:<5} {len(zbior):>5} rekordów, {len({p['source'] for p in zbior})} fragmentów PDF, {liczby}")
-    return splity
+    for name, records in splits.items():
+        counts = {r: sum(p["rodzaj"] == r for p in records) for r in (ANSWERABLE, REFUSAL, WRONG_CONTEXT)}
+        logger.info(f"  {name:<5} {len(records):>5} records, {len({p['source'] for p in records})} PDF fragments, {counts}")
+    return splits

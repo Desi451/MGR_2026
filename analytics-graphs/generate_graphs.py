@@ -55,14 +55,14 @@ def parse_training_file(filepath):
         content = f.read()
 
     fields = {
-        "lora_r": (r"Ranga LoRA \(r\):\s*(\d+)", int),
-        "lora_alpha": (r"Alpha LoRA:\s*(\d+)", int),
-        "max_seq_len": (r"Maksymalna długość sekwencji:\s*(\d+)", int),
-        "epochs": (r"Liczba epok:\s*(\d+)", int),
-        "batch_size": (r"Rozmiar batcha \(trening\):\s*(\d+)", int),
-        "grad_accum": (r"Kroki akumulacji gradientu:\s*(\d+)", int),
-        "weight_decay": (r"Zanikanie wagi \(weight decay\):\s*([\d.]+)", float),
-        "lr": (r"Współczynnik uczenia:\s*([\d.e\-]+)", str),
+        "lora_r": (r"(?:LoRA rank|Ranga LoRA) \(r\):\s*(\d+)", int),
+        "lora_alpha": (r"(?:LoRA alpha|Alpha LoRA):\s*(\d+)", int),
+        "max_seq_len": (r"(?:Maximum sequence length|Maksymalna długość sekwencji):\s*(\d+)", int),
+        "epochs": (r"(?:Number of epochs|Liczba epok):\s*(\d+)", int),
+        "batch_size": (r"(?:Batch size \(training\)|Rozmiar batcha \(trening\)):\s*(\d+)", int),
+        "grad_accum": (r"(?:Gradient accumulation steps|Kroki akumulacji gradientu):\s*(\d+)", int),
+        "weight_decay": (r"(?:Weight decay|Zanikanie wagi \(weight decay\)):\s*([\d.]+)", float),
+        "lr": (r"(?:Learning rate|Współczynnik uczenia):\s*([\d.e\-]+)", str),
     }
 
     result = {"path": filepath, "domain": None, "output_dir": None, "run_tag": None}
@@ -74,7 +74,7 @@ def parse_training_file(filepath):
     if m:
         result["domain"] = m.group(1)
 
-    m = re.search(r"Katalog wyjściowy:\s*(.+)", content)
+    m = re.search(r"(?:Output directory|Katalog wyjściowy):\s*(.+)", content)
     if m:
         result["output_dir"] = m.group(1).strip().replace("\\", "/")
         result["run_tag"] = os.path.basename(result["output_dir"].rstrip("/"))

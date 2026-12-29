@@ -52,35 +52,35 @@ def verify_domain(domain: str, cfg: dict, embed_model, top_k: int, n_samples: in
     import faiss
 
     print(f"\n{'='*60}")
-    print(f"  DOMENA: {domain.upper()}")
+    print(f"  DOMAIN: {domain.upper()}")
     print(f"{'='*60}")
 
-    print(f"\n[1] Chunki: {cfg['chunks_dst']}")
+    print(f"\n[1] Chunks: {cfg['chunks_dst']}")
     chunks = load_chunks(cfg["chunks_dst"])
     lengths = [len(c) for c in chunks]
-    print(f"    Liczba:   {len(chunks)}")
-    print(f"    Dlugosc:  min={min(lengths)}, max={max(lengths)}, avg={np.mean(lengths):.0f}")
+    print(f"    Count:    {len(chunks)}")
+    print(f"    Length:   min={min(lengths)}, max={max(lengths)}, avg={np.mean(lengths):.0f}")
     dupes = len(chunks) - len(set(chunks))
-    print(f"    Duplikaty: {dupes}" + ("  [!!]" if dupes else "  [OK]"))
+    print(f"    Duplicates: {dupes}" + ("  [!!]" if dupes else "  [OK]"))
 
-    print(f"\n[2] Indeks FAISS: {cfg['index_dst']}")
+    print(f"\n[2] FAISS index: {cfg['index_dst']}")
     index = faiss.read_index(str(cfg["index_dst"]))
-    print(f"    Typ:      {type(index).__name__}")
-    print(f"    Wymiar:   {index.d}")
-    print(f"    Wektory:  {index.ntotal}")
-    match_str = "[OK]" if index.ntotal == len(chunks) else "[ERR] NIEZGODNOSC!"
-    print(f"    Zgodnosc z chunkami: {match_str}")
+    print(f"    Type:     {type(index).__name__}")
+    print(f"    Dim:      {index.d}")
+    print(f"    Vectors:  {index.ntotal}")
+    match_str = "[OK]" if index.ntotal == len(chunks) else "[ERR] MISMATCH!"
+    print(f"    Matches chunks: {match_str}")
 
     dim_model = embed_model.get_sentence_embedding_dimension()
     dim_match = "[OK]" if dim_model == index.d else f"[ERR] model={dim_model} vs index={index.d}"
-    print(f"    Wymiar modelu vs indeksu: {dim_match}")
+    print(f"    Model vs index dimension: {dim_match}")
 
     if index.ntotal != len(chunks) or dim_model != index.d:
         return False
 
-    print(f"\n[3] Weryfikacja Hit Rate@{top_k} na {n_samples} probkach...")
+    print(f"\n[3] Verifying Hit Rate@{top_k} on {n_samples} samples...")
     if not cfg["dataset"].exists():
-        print(f"    [WARN] Dataset nie znaleziony: {cfg['dataset']} — pomijam.")
+        print(f"    [WARN] Dataset not found: {cfg['dataset']} — skipping.")
         return False
 
     dataset = load_dataset(cfg["dataset"])
@@ -126,25 +126,25 @@ def verify_domain(domain: str, cfg: dict, embed_model, top_k: int, n_samples: in
     n_tested  = len(samples)
     hit_rate = hits_total / n_tested if n_tested else 0.0
 
-    print(f"\n    Zbadano:          {n_tested}")
-    print(f"    Trafienia (hit):  {hits_total}")
-    print(f"    Chybienia (miss): {n_tested - hits_total}")
+    print(f"\n    Tested:           {n_tested}")
+    print(f"    Hits:             {hits_total}")
+    print(f"    Misses:           {n_tested - hits_total}")
     print(f"    Hit Rate@{top_k}:    {hit_rate:.4f}  ({hits_total}/{n_tested})")
-    print(f"    Rozklad rang:     {dict(rank_dist)}")
+    print(f"    Rank counts:      {dict(rank_dist)}")
 
     if hit_rate >= 0.85:
-        print(f"\n    [OK] RAG dobrze skonfigurowany! Hit Rate@{top_k} = {hit_rate:.2%}")
+        print(f"\n    [OK] RAG is configured well! Hit Rate@{top_k} = {hit_rate:.2%}")
     elif hit_rate >= 0.65:
-        print(f"\n    [!!] RAG dziala czesciowo. Hit Rate@{top_k} = {hit_rate:.2%}")
+        print(f"\n    [!!] RAG works partially. Hit Rate@{top_k} = {hit_rate:.2%}")
     else:
-        print(f"\n    [ERR] RAG ma niska skutecznosc! Hit Rate@{top_k} = {hit_rate:.2%}")
+        print(f"\n    [ERR] RAG has low effectiveness! Hit Rate@{top_k} = {hit_rate:.2%}")
 
     if miss_examples:
-        print(f"\n    Przyklady chybien (pierwsze 3):")
+        print(f"\n    Miss examples (first 3):")
         for ex in miss_examples[:3]:
-            print(f"      Pytanie:        {ex['question']}")
-            print(f"      Oczekiwany ctx: {ex['expected_prefix']}")
-            print(f"      Pobrany top-1:  {ex['top1_chunk']}")
+            print(f"      Question:       {ex['question']}")
+            print(f"      Expected ctx:   {ex['expected_prefix']}")
+            print(f"      Retrieved top-1: {ex['top1_chunk']}")
             print()
 
     return True
@@ -158,14 +158,14 @@ def main():
     domains = {args.domain: DOMAINS[args.domain]} if args.domain else DOMAINS
 
     print("=" * 60)
-    print("WERYFIKACJA RAG_NEW")
+    print("RAG_NEW VERIFICATION")
     print(f"Model: {EMBED_MODEL_NAME}")
     print("=" * 60)
 
-    print(f"\nLadowanie modelu embeddingów: {EMBED_MODEL_NAME}...")
+    print(f"\nLoading embedding model: {EMBED_MODEL_NAME}...")
     from sentence_transformers import SentenceTransformer
     embed_model = SentenceTransformer(EMBED_MODEL_NAME)
-    print(f"Wymiar: {embed_model.get_sentence_embedding_dimension()}d")
+    print(f"Dimension: {embed_model.get_sentence_embedding_dimension()}d")
 
     failed = []
     for domain, cfg in domains.items():
@@ -178,11 +178,11 @@ def main():
             failed.append(domain)
 
     print(f"\n{'='*60}")
-    print("WERYFIKACJA ZAKONCZONA")
+    print("VERIFICATION COMPLETE")
     print("=" * 60)
 
     if failed:
-        sys.exit(f"Nieudane domeny: {', '.join(failed)}")
+        sys.exit(f"Failed domains: {', '.join(failed)}")
 
 
 if __name__ == "__main__":

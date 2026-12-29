@@ -5,23 +5,23 @@ import logging
 import argparse
 from tqdm import tqdm
 
-KATALOG_BAZOWY = os.path.dirname(__file__)
-KATALOG_QA = os.path.join(KATALOG_BAZOWY, 'output')
+BASE_DIR = os.path.dirname(__file__)
+QA_DIR = os.path.join(BASE_DIR, 'output')
 
-DOMENY = {
+DOMAINS = {
     "opieka_v2": "dataset_opieka_v2.txt",
     "rynek":  "dataset_rynek.txt",
     "uokik": "dataset_uokik.txt",
 }
 
-PROG_JACCARD = 0.75
+JACCARD_THRESHOLD = 0.75
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
     handlers=[
         logging.FileHandler(
-            os.path.join(KATALOG_BAZOWY, "delete_duplicates.log"),
+            os.path.join(BASE_DIR, "delete_duplicates.log"),
             encoding="utf-8"
         ),
         logging.StreamHandler()
@@ -30,40 +30,40 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-def parsuj_argumenty():
+def parse_arguments():
     parser = argparse.ArgumentParser(
-        description="Usuwanie zduplikowanych par QA z datasetu"
+        description="Removes duplicate QA pairs from a dataset"
     )
     parser.add_argument(
-        "domena",
-        choices=DOMENY.keys(),
-        help="Domena do przetworzenia (opieka_v2 / rynek / uokik)"
+        "domain",
+        choices=DOMAINS.keys(),
+        help="Domain to process (opieka_v2 / rynek / uokik)"
     )
     parser.add_argument(
-        "--prog",
+        "--threshold",
         type=float,
-        default=PROG_JACCARD,
-        help=f"Próg Jaccard do uznania za duplikat (domyślnie: {PROG_JACCARD})"
+        default=JACCARD_THRESHOLD,
+        help=f"Jaccard threshold for treating a pair as a duplicate (default: {JACCARD_THRESHOLD})"
     )
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Tylko raportuj duplikaty, nie nadpisuj pliku"
+        help="Only report duplicates, do not overwrite the file"
     )
     return parser.parse_args()
 
 
-def wyodrebnij_pytanie(blok):
-    match = re.search(r'Pytanie:\s*(.*?)(?:\n\n|\nOdpowied)', blok, re.DOTALL)
+def extract_question(block):
+    match = re.search(r'Pytanie:\s*(.*?)(?:\n\n|\nOdpowied)', block, re.DOTALL)
     if match:
         return match.group(1).strip()
     return ""
 
 
-def normalizuj(tekst):
-    tekst = tekst.lower()
-    tekst = re.sub(r'[^\w\s]', '', tekst)
-    return set(tekst.split())
+def normalize(text):
+    text = text.lower()
+    text = re.sub(r'[^\w\s]', '', text)
+    return set(text.split())
 
 
 def jaccard(set_a, set_b):
@@ -72,84 +72,84 @@ def jaccard(set_a, set_b):
     return len(set_a & set_b) / len(set_a | set_b)
 
 
-def wyodrebnij_kontekst(blok):
-    return blok.split('\nPytanie:')[0] if '\nPytanie:' in blok else ""
+def extract_context(block):
+    return block.split('\nPytanie:')[0] if '\nPytanie:' in block else ""
 
 
-def rozni_sie_negacja(set_a, set_b):
-    roznica = set_a ^ set_b
-    return "nie" in roznica or "bez" in roznica or any("nie" + slowo in roznica for slowo in roznica)
+def differ_by_negation(set_a, set_b):
+    difference = set_a ^ set_b
+    return "nie" in difference or "bez" in difference or any("nie" + word in difference for word in difference)
 
 
-def deduplikuj_bloki(bloki, prog):
-    unikalne_bloki = []
-    sety_wg_kontekstu = {}
-    duplikaty = []
+def deduplicate_blocks(blocks, threshold):
+    unique_blocks = []
+    sets_by_context = {}
+    duplicates = []
 
-    for blok in tqdm(bloki, desc="Deduplikacja"):
-        pytanie = wyodrebnij_pytanie(blok)
-        if not pytanie:
-            unikalne_bloki.append(blok)
+    for block in tqdm(blocks, desc="Deduplication"):
+        question = extract_question(block)
+        if not question:
+            unique_blocks.append(block)
             continue
 
-        zbior_slow = normalizuj(pytanie)
+        word_set = normalize(question)
 
-        unikalne_sety = sety_wg_kontekstu.setdefault(wyodrebnij_kontekst(blok), [])
+        unique_sets = sets_by_context.setdefault(extract_context(block), [])
 
-        jest_dup = False
-        for widziany_set in unikalne_sety:
-            if jaccard(zbior_slow, widziany_set) >= prog and not rozni_sie_negacja(zbior_slow, widziany_set):
-                jest_dup = True
-                duplikaty.append(pytanie)
+        is_duplicate = False
+        for seen_set in unique_sets:
+            if jaccard(word_set, seen_set) >= threshold and not differ_by_negation(word_set, seen_set):
+                is_duplicate = True
+                duplicates.append(question)
                 break
 
-        if not jest_dup:
-            unikalne_bloki.append(blok)
-            unikalne_sety.append(zbior_slow)
+        if not is_duplicate:
+            unique_blocks.append(block)
+            unique_sets.append(word_set)
 
-    return unikalne_bloki, duplikaty
+    return unique_blocks, duplicates
 
 
 def main():
-    args = parsuj_argumenty()
+    args = parse_arguments()
 
-    nazwa_pliku = DOMENY[args.domena]
-    sciezka = os.path.join(KATALOG_QA, nazwa_pliku)
+    file_name = DOMAINS[args.domain]
+    path = os.path.join(QA_DIR, file_name)
 
-    if not os.path.exists(sciezka):
-        logger.error(f"Plik nie istnieje: {sciezka}")
+    if not os.path.exists(path):
+        logger.error(f"File does not exist: {path}")
         sys.exit(1)
 
-    with open(sciezka, 'r', encoding='utf-8') as f:
+    with open(path, 'r', encoding='utf-8') as f:
         content = f.read()
 
-    logger.info(f"=== Deduplikacja: {nazwa_pliku} ===")
-    logger.info(f"Próg Jaccard: {args.prog}")
+    logger.info(f"=== Deduplication: {file_name} ===")
+    logger.info(f"Jaccard threshold: {args.threshold}")
 
-    bloki = [b.strip() for b in re.split(r'\n---\n', content) if b.strip()]
-    logger.info(f"Bloków przed deduplikacją: {len(bloki)}")
+    blocks = [b.strip() for b in re.split(r'\n---\n', content) if b.strip()]
+    logger.info(f"Blocks before deduplication: {len(blocks)}")
 
-    unikalne, duplikaty = deduplikuj_bloki(bloki, args.prog)
+    unique, duplicates = deduplicate_blocks(blocks, args.threshold)
 
     logger.info("")
     logger.info("=" * 50)
-    logger.info(f"  Przed:    {len(bloki)} par QA")
-    logger.info(f"  Po:       {len(unikalne)} par QA")
-    logger.info(f"  Usunięto: {len(duplikaty)} duplikatów ({len(duplikaty)/len(bloki)*100:.1f}%)")
+    logger.info(f"  Before:  {len(blocks)} QA pairs")
+    logger.info(f"  After:   {len(unique)} QA pairs")
+    logger.info(f"  Removed: {len(duplicates)} duplicates ({len(duplicates)/len(blocks)*100:.1f}%)")
     logger.info("=" * 50)
 
-    if duplikaty:
-        logger.info("\nPrzykłady usuniętych duplikatów (max 10):")
-        for i, dup in enumerate(duplikaty[:10]):
+    if duplicates:
+        logger.info("\nExamples of removed duplicates (max 10):")
+        for i, dup in enumerate(duplicates[:10]):
             logger.info(f"  {i+1}. {dup[:120]}...")
 
     if args.dry_run:
-        logger.info("\n[DRY RUN] Plik nie został zmieniony.")
+        logger.info("\n[DRY RUN] The file was not modified.")
     else:
-        wynik = "".join(f"{blok}\n\n---\n" for blok in unikalne)
-        with open(sciezka, 'w', encoding='utf-8') as f:
-            f.write(wynik)
-        logger.info(f"\nNadpisano plik: {sciezka}")
+        output = "".join(f"{block}\n\n---\n" for block in unique)
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(output)
+        logger.info(f"\nOverwrote file: {path}")
 
 
 if __name__ == "__main__":

@@ -47,17 +47,17 @@ def generate_chunks_from_req(path: Path) -> list[str]:
     with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
         for item in data:
-            historyjka = item.get("historia_uzytkownika", "").strip()
-            kryteria = item.get("kryteria_akceptacji", [])
+            user_story = item.get("historia_uzytkownika", "").strip()
+            criteria = item.get("kryteria_akceptacji", [])
 
             parts = []
-            if historyjka:
-                parts.append(f"Historyjka użytkownika: {historyjka}")
+            if user_story:
+                parts.append(f"Historyjka użytkownika: {user_story}")
 
-            if kryteria:
-                valid_kryteria = [k.strip() for k in kryteria if k.strip()]
-                if valid_kryteria:
-                    parts.append("Kryteria akceptacji:\n" + "\n".join([f"- {k}" for k in valid_kryteria]))
+            if criteria:
+                valid_criteria = [k.strip() for k in criteria if k.strip()]
+                if valid_criteria:
+                    parts.append("Kryteria akceptacji:\n" + "\n".join([f"- {k}" for k in valid_criteria]))
 
             if parts:
                 chunks.append("\n".join(parts))
@@ -203,7 +203,7 @@ def main():
                   ensure_ascii=False, indent=2)
 
     if failed:
-        sys.exit(f"Nieudane domeny: {', '.join(failed)}")
+        sys.exit(f"Failed domains: {', '.join(failed)}")
 
 
 if __name__ == "__main__":

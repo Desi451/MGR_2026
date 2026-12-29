@@ -58,9 +58,9 @@ class RAGRetriever:
             self.doc_chunks = json.load(f)
         if self.index.ntotal != len(self.doc_chunks):
             raise ValueError(
-                f"Indeks ({self.index.ntotal} wektorów) niezgodny z chunkami ({len(self.doc_chunks)}): {index_path}"
+                f"Index ({self.index.ntotal} vectors) does not match chunks ({len(self.doc_chunks)}): {index_path}"
             )
-        print(f"Retriever: {len(self.doc_chunks)} chunków, indeks {self.index.ntotal} wektorów")
+        print(f"Retriever: {len(self.doc_chunks)} chunks, index of {self.index.ntotal} vectors")
 
     def retrieve(self, query: str) -> list:
         embedding = self.embedding_model.encode(
@@ -112,14 +112,14 @@ def sample_questions(dataset: list, num_questions: int = NUM_QUESTIONS) -> list:
     n_answerable = num_questions - n_refusal
     if len(refusals) < n_refusal or len(answerable) < n_answerable:
         raise ValueError(
-            f"Zbiór testowy nie utrzyma kwoty {REFUSAL_QUOTA:.0%}: potrzeba {n_refusal} "
-            f"odmów i {n_answerable} merytorycznych, dostępne {len(refusals)} i {len(answerable)}."
+            f"Test set cannot meet the {REFUSAL_QUOTA:.0%} quota: need {n_refusal} "
+            f"refusals and {n_answerable} answerable, available {len(refusals)} and {len(answerable)}."
         )
 
     sampled = random.sample(refusals, n_refusal) + random.sample(answerable, n_answerable)
     sampled.sort(key=lambda x: x["dataset_index"])
-    print(f"Zbiór testowy: {len(answerable)} merytorycznych, {len(refusals)} odmów")
-    print(f"Wylosowano warstwowo: {n_answerable} + {n_refusal} = {num_questions} pytań (seed={SEED})")
+    print(f"Test set: {len(answerable)} answerable, {len(refusals)} refusals")
+    print(f"Stratified sample: {n_answerable} + {n_refusal} = {num_questions} questions (seed={SEED})")
     return sampled
 
 
@@ -187,7 +187,7 @@ def run_evaluation(base_model_name: str, adapter_path: str, output_dir: str, dom
     doc_chunks_path = os.path.join(PROJECT_ROOT, "RAG_NEW", domain, "preprocessing_doc_chunks.json")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"Urządzenie: {device}")
+    print(f"Device: {device}")
 
     system_message, user_prefix = read_prompt_parts(dataset_path)
     retriever = RAGRetriever(faiss_index_path, doc_chunks_path, device)
@@ -211,7 +211,7 @@ def run_evaluation(base_model_name: str, adapter_path: str, output_dir: str, dom
     if extra_model_kwargs:
         model_kwargs.update(extra_model_kwargs)
 
-    print(f"Ładowanie {base_model_name} + adapter {adapter_path}")
+    print(f"Loading {base_model_name} + adapter {adapter_path}")
     model = PeftModel.from_pretrained(
         AutoModelForCausalLM.from_pretrained(base_model_name, **model_kwargs), adapter_path
     )
@@ -220,7 +220,7 @@ def run_evaluation(base_model_name: str, adapter_path: str, output_dir: str, dom
     test_samples = sample_questions(load_jsonl(dataset_path))
 
     results_list = []
-    for i, sample in enumerate(tqdm(test_samples, desc="Testowanie RAG"), 1):
+    for i, sample in enumerate(tqdm(test_samples, desc="Testing RAG"), 1):
         messages = sample["messages"]
         user_content = next((m["content"] for m in messages if m["role"] == "user"), "").strip()
         expected_answer = next((m["content"] for m in messages if m["role"] == "assistant"), "").strip()
@@ -256,11 +256,11 @@ def run_evaluation(base_model_name: str, adapter_path: str, output_dir: str, dom
     n_hits = sum(r["rag_context_hit"] for r in results_list)
     refusal_rate = float(np.mean([r["generated_is_refusal"] for r in results_list]))
 
-    print(f"\n--- Podsumowanie ({domain}) ---")
-    print(f"Przetestowano pytań:                {n}")
-    print(f"Średnie podobieństwo semantyczne:   {avg_similarity:.4f}")
-    print(f"Odsetek odmów w wygenerowanych:     {refusal_rate:.4f}")
-    print(f"RAG Precision@{TOP_K}:                   {n_hits / n:.4f}  ({n_hits}/{n} trafień)")
+    print(f"\n--- Summary ({domain}) ---")
+    print(f"Questions tested:                   {n}")
+    print(f"Mean semantic similarity:           {avg_similarity:.4f}")
+    print(f"Refusal rate in generated answers:  {refusal_rate:.4f}")
+    print(f"RAG Precision@{TOP_K}:                   {n_hits / n:.4f}  ({n_hits}/{n} hits)")
 
     os.makedirs(output_dir, exist_ok=True)
     output_file = os.path.join(
@@ -285,7 +285,7 @@ def run_evaluation(base_model_name: str, adapter_path: str, output_dir: str, dom
             "results": results_list,
         }, f, ensure_ascii=False, indent=4)
 
-    print(f"\nWyniki rag zapisano w: {output_file}")
+    print(f"\nRAG results saved to: {output_file}")
     return output_file
 
 
@@ -297,7 +297,7 @@ def select_adapter(model_dir: str, domain: str) -> str:
     if not states:
         return ""
     for adapter, loss in sorted(states.items(), key=lambda item: item[1]):
-        print(f"{os.path.basename(adapter)}: strata walidacyjna {loss:.4f}")
+        print(f"{os.path.basename(adapter)}: validation loss {loss:.4f}")
     return min(states, key=states.get)
 
 
@@ -312,7 +312,7 @@ def run_cli(description: str, base_model: str, model_dir: str, domain: str = Non
     domain = domain or args.domain
     adapter_path = select_adapter(model_dir, domain)
     if not adapter_path:
-        parser.error(f"Brak ukończonych adapterów model_{domain}_lr* w {model_dir}")
+        parser.error(f"No completed model_{domain}_lr* adapters in {model_dir}")
 
     run_evaluation(
         base_model_name=base_model,

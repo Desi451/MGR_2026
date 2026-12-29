@@ -12,33 +12,33 @@ from dotenv import load_dotenv
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', '..', '.env'))
 
 API_KEY = os.getenv("OPENAI_API_KEY", "")
-NAZWA_MODELU = os.getenv("OPENAI_MODEL_NAME", "")
-NAZWA_MODELU_GENERACJI = os.getenv("OPENAI_MODEL_NAME_GENERATION", "gpt-4o-mini")
+MODEL_NAME = os.getenv("OPENAI_MODEL_NAME", "")
+GENERATION_MODEL_NAME = os.getenv("OPENAI_MODEL_NAME_GENERATION", "gpt-4o-mini")
 
-KATALOG_BAZOWY = os.path.dirname(__file__)
-KATALOG_WEJSCIOWY = os.path.join(KATALOG_BAZOWY, '..', '2.requirements', 'output')
-KATALOG_WYNIKOWY = os.path.join(KATALOG_BAZOWY, 'output')
+BASE_DIR = os.path.dirname(__file__)
+INPUT_DIR = os.path.join(BASE_DIR, '..', '2.requirements', 'output')
+OUTPUT_DIR = os.path.join(BASE_DIR, 'output')
 
-DOMENY = {
+DOMAINS = {
     "opieka_v2": {"input": "req_opieka_v2.json", "output": "dataset_opieka_v2.txt"},
     "rynek":  {"input": "req_rynek.json",  "output": "dataset_rynek.txt"},
     "uokik": {"input": "req_uokik.json",  "output": "dataset_uokik.txt"},
 }
 
-BLEDY_DO_PONOWIENIA = (APIConnectionError, RateLimitError, APIStatusError)
+RETRYABLE_ERRORS = (APIConnectionError, RateLimitError, APIStatusError)
 
-ETYKIETA_PYTANIA = r"\bpytanie(?:\s*\(?\s*rejekcyjne\s*\)?)?"
+QUESTION_LABEL = r"\bpytanie(?:\s*\(?\s*rejekcyjne\s*\)?)?"
 
-WZORZEC_ETYKIETY = re.compile(rf"^\W*{ETYKIETA_PYTANIA}\s*\**\s*:", re.IGNORECASE | re.MULTILINE)
+LABEL_PATTERN = re.compile(rf"^\W*{QUESTION_LABEL}\s*\**\s*:", re.IGNORECASE | re.MULTILINE)
 
-WZORZEC_QA = re.compile(
-    rf"\*?\*?\s*{ETYKIETA_PYTANIA}\s*\*?\*?\s*:(?:\*\*(?=\s))?\s*(.*?)\s*\n"
+QA_PATTERN = re.compile(
+    rf"\*?\*?\s*{QUESTION_LABEL}\s*\*?\*?\s*:(?:\*\*(?=\s))?\s*(.*?)\s*\n"
     rf"\s*\*?\*?\s*odpowied[zź]\s*\*?\*?\s*:(?:\*\*(?=\s))?\s*(.*?)"
-    rf"(?=\n\s*\*?\*?\s*{ETYKIETA_PYTANIA}\s*\*?\*?\s*:|\n\s*---|$)",
+    rf"(?=\n\s*\*?\*?\s*{QUESTION_LABEL}\s*\*?\*?\s*:|\n\s*---|$)",
     re.IGNORECASE | re.DOTALL
 )
 
-WZORZEC_WYCIEKU = re.compile(
+LEAK_PATTERN = re.compile(
     r"\bpytanie\s*\**\s*:|^\W*pytani[ea]\b[^:\n]{0,30}(?::|$)",
     re.IGNORECASE | re.MULTILINE
 )
@@ -48,7 +48,7 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(message)s",
     handlers=[
         logging.FileHandler(
-            os.path.join(KATALOG_BAZOWY, "gen_qa.log"),
+            os.path.join(BASE_DIR, "gen_qa.log"),
             encoding="utf-8"
         ),
         logging.StreamHandler()
@@ -56,7 +56,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-PROMPT_SYSTEMOWY = (
+SYSTEM_PROMPT = (
     "Jesteś czołowym ekspertem od inżynierii wymagań oraz tworzenia wysokiej jakości "
     "danych treningowych (Instruction Tuning) dla modeli językowych 7-11B w architekturze RAG. "
     "Odpowiadasz WYŁĄCZNIE w języku polskim. "
@@ -67,61 +67,61 @@ PROMPT_SYSTEMOWY = (
     "nie ograniczasz się sztucznie, ale też nie generujesz pytań niskiej jakości tylko dla ilości."
 )
 
-def parsuj_argumenty():
+def parse_arguments():
     parser = argparse.ArgumentParser(
-        description="Generator par Pytanie-Odpowiedz z wymagan funkcjonalnych"
+        description="Question-answer pair generator from functional requirements"
     )
     parser.add_argument(
-        "domena",
-        choices=DOMENY.keys(),
-        help="Domena do przetworzenia (opieka_v2 / rynek / uokik)"
+        "domain",
+        choices=DOMAINS.keys(),
+        help="Domain to process (opieka_v2 / rynek / uokik)"
     )
     parser.add_argument(
-        "--temperatura",
+        "--temperature",
         type=float,
         default=1.0,
-        help="Temperatura generacji (domyslnie: 1.0, modele o1 nie obsluguja innej)"
+        help="Generation temperature (default: 1.0, o1 models support no other)"
     )
     parser.add_argument(
-        "--max-prob",
+        "--max-attempts",
         type=int,
         default=3,
-        help="Maksymalna liczba ponownych prob przy bledzie API (domyslnie: 3)"
+        help="Maximum number of attempts on an API error (default: 3)"
     )
     return parser.parse_args()
 
 
-def pobierz_fragmenty_z_json(sciezka_pliku):
-    if not os.path.exists(sciezka_pliku):
-        logger.error(f"Plik '{sciezka_pliku}' nie został znaleziony.")
+def load_fragments_from_json(file_path):
+    if not os.path.exists(file_path):
+        logger.error(f"File '{file_path}' not found.")
         return []
 
-    logger.info(f"Przetwarzam plik JSON: {sciezka_pliku}")
+    logger.info(f"Processing JSON file: {file_path}")
 
     try:
-        with open(sciezka_pliku, 'r', encoding='utf-8') as f:
-            dane = json.load(f)
+        with open(file_path, 'r', encoding='utf-8') as f:
+            data = json.load(f)
     except json.JSONDecodeError:
-        logger.error(f"Plik '{sciezka_pliku}' nie jest poprawnym plikiem JSON.")
+        logger.error(f"File '{file_path}' is not a valid JSON file.")
         return []
 
-    wszystkie_fragmenty = []
+    all_fragments = []
 
-    for item in tqdm(dane, desc="Przetwarzanie historyjek użytkownika"):
+    for item in tqdm(data, desc="Processing user stories"):
         user_story = item.get("historia_uzytkownika", "")
         acceptance_criteria = item.get("kryteria_akceptacji", [])
 
         if not user_story or not acceptance_criteria:
             continue
 
-        kryteria_str = "\n".join([f"- {c}" for c in acceptance_criteria])
-        fragment = f"Historyjka użytkownika: {user_story}\nKryteria akceptacji:\n{kryteria_str}"
-        wszystkie_fragmenty.append(fragment)
+        criteria_str = "\n".join([f"- {c}" for c in acceptance_criteria])
+        fragment = f"Historyjka użytkownika: {user_story}\nKryteria akceptacji:\n{criteria_str}"
+        all_fragments.append(fragment)
 
-    return wszystkie_fragmenty
+    return all_fragments
 
 
-def stworz_prompt_generujacy(fragment_tekstu: str) -> str:
+def build_generation_prompt(text_fragment: str) -> str:
     return f"""\
 Jesteś wybitnym ekspertem od inżynierii wymagań oraz analizy systemowej. 
 Twoim zadaniem jest stworzenie zestawu wartościowych par Pytanie-Odpowiedź (QA) na podstawie dostarczonego fragmentu wymagań funkcjonalnych (historyjka użytkownika oraz pełna lista kryteriów akceptacji). 
@@ -203,103 +203,103 @@ POWÓD: Jeśli kontekst mówi o "języku polskim i angielskim", takie pytanie ni
 
 ### ZADANIE DO WYKONANIA
 **Fragment do analizy:**
-{fragment_tekstu}
+{text_fragment}
 
 **Twoja odpowiedź (od 3 do 6 par merytorycznych + 1 rejekcyjna, w języku polskim, bez komentarzy i markdown):**
 """
 
 
-def zapisz_surowa_odpowiedz(sciezka, fragment, odpowiedz):
-    os.makedirs(os.path.dirname(sciezka), exist_ok=True)
-    wybor = odpowiedz.choices[0]
-    rekord = {
+def save_raw_response(path, fragment, response):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    choice = response.choices[0]
+    record = {
         "fragment": fragment,
-        "odpowiedz": wybor.message.content,
-        "finish_reason": wybor.finish_reason,
-        "model": odpowiedz.model,
+        "odpowiedz": choice.message.content,
+        "finish_reason": choice.finish_reason,
+        "model": response.model,
     }
-    with open(sciezka, 'a', encoding='utf-8') as f:
-        f.write(json.dumps(rekord, ensure_ascii=False) + '\n')
+    with open(path, 'a', encoding='utf-8') as f:
+        f.write(json.dumps(record, ensure_ascii=False) + '\n')
 
 
-def generuj_qa_z_fragmentu(klient, fragment_tekstu, plik_surowych, temperatura=1.0, max_prob=3):
-    for proba in range(max_prob):
+def generate_qa_from_fragment(client, text_fragment, raw_file, temperature=1.0, max_attempts=3):
+    for attempt in range(max_attempts):
         try:
             kwargs = {
-                "model": NAZWA_MODELU_GENERACJI,
+                "model": GENERATION_MODEL_NAME,
                 "messages": [
-                    {"role": "system", "content": PROMPT_SYSTEMOWY},
-                    {"role": "user", "content": stworz_prompt_generujacy(fragment_tekstu)}
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": build_generation_prompt(text_fragment)}
                 ]
             }
 
-            if "o1" not in NAZWA_MODELU_GENERACJI.lower() and temperatura != 1.0:
-                kwargs["temperature"] = temperatura
+            if "o1" not in GENERATION_MODEL_NAME.lower() and temperature != 1.0:
+                kwargs["temperature"] = temperature
 
-            odpowiedz = klient.chat.completions.create(**kwargs)
+            response = client.chat.completions.create(**kwargs)
 
-            if not odpowiedz.choices:
-                logger.warning("API zwróciło pustą listę 'choices'.")
+            if not response.choices:
+                logger.warning("API returned an empty 'choices' list.")
                 return None
 
-            zapisz_surowa_odpowiedz(plik_surowych, fragment_tekstu, odpowiedz)
-            tresc = odpowiedz.choices[0].message.content
+            save_raw_response(raw_file, text_fragment, response)
+            content = response.choices[0].message.content
 
-            if odpowiedz.choices[0].finish_reason == "length":
-                logger.warning("Odpowiedź została obcięta (limit tokenów) — odrzucam ostatnią parę.")
-                etykiety = list(WZORZEC_ETYKIETY.finditer(tresc))
-                tresc = tresc[:etykiety[-1].start()] if etykiety else ""
+            if response.choices[0].finish_reason == "length":
+                logger.warning("Response was truncated (token limit) — dropping the last pair.")
+                labels = list(LABEL_PATTERN.finditer(content))
+                content = content[:labels[-1].start()] if labels else ""
 
-            return tresc
+            return content
 
         except AuthenticationError as e:
-            logger.error(f"Błąd uwierzytelniania (nie ponawiam): {e}")
+            logger.error(f"Authentication error (not retrying): {e}")
             return None
 
-        except BLEDY_DO_PONOWIENIA as e:
-            czas_oczekiwania = 20 * (2 ** proba)
-            logger.warning(f"Błąd API: {e}")
-            if proba < max_prob - 1:
-                logger.info(f"Ponawiam próbę {proba + 2}/{max_prob} za {czas_oczekiwania}s...")
-                time.sleep(czas_oczekiwania)
+        except RETRYABLE_ERRORS as e:
+            wait_time = 20 * (2 ** attempt)
+            logger.warning(f"API error: {e}")
+            if attempt < max_attempts - 1:
+                logger.info(f"Retrying, attempt {attempt + 2}/{max_attempts} in {wait_time}s...")
+                time.sleep(wait_time)
             else:
-                logger.error(f"Wyczerpano {max_prob} prób dla fragmentu.")
+                logger.error(f"All {max_attempts} attempts used up for the fragment.")
 
         except Exception as e:
-            logger.error(f"Nieoczekiwany błąd ({type(e).__name__}): {e}")
+            logger.error(f"Unexpected error ({type(e).__name__}): {e}")
             return None
 
     return None
 
 
-def oczysc_i_waliduj_odpowiedz(pytanie: str, odpowiedz: str) -> str:
-    odpowiedz_clean = odpowiedz.strip()
+def clean_and_validate_answer(question: str, answer: str) -> str:
+    cleaned_answer = answer.strip()
     
-    odpowiedz_clean = re.sub(r'\n?\s*-+\s*$', '', odpowiedz_clean).strip()
+    cleaned_answer = re.sub(r'\n?\s*-+\s*$', '', cleaned_answer).strip()
     
-    if not odpowiedz_clean or len(odpowiedz_clean.split()) < 2:
-        logger.warning(f"[FILTR QA] Odrzucono zbyt krótką odpowiedź: '{odpowiedz_clean}'")
+    if not cleaned_answer or len(cleaned_answer.split()) < 2:
+        logger.warning(f"[QA FILTER] Rejected too short answer: '{cleaned_answer}'")
         return ""
 
-    caly_tekst_odp_l = odpowiedz_clean.lower()
+    answer_lower = cleaned_answer.lower()
 
-    if WZORZEC_WYCIEKU.search(odpowiedz_clean):
-        logger.warning(f"[FILTR QA] Odrzucono odpowiedź zawierającą słowo 'pytanie' (prawdopodobny wyciek parsera): '{odpowiedz_clean}'")
+    if LEAK_PATTERN.search(cleaned_answer):
+        logger.warning(f"[QA FILTER] Rejected answer containing the word 'pytanie' (likely parser leak): '{cleaned_answer}'")
         return ""
 
-    jest_odmowa = any(ref_pat in caly_tekst_odp_l for ref_pat in ["nie precyzują", "nie precyzuje", "nie zawiera", "brak informacji", "nie zostało opisane"])
+    is_refusal = any(ref_pat in answer_lower for ref_pat in ["nie precyzują", "nie precyzuje", "nie zawiera", "brak informacji", "nie zostało opisane"])
     
-    if not jest_odmowa:
-        if "?" in odpowiedz_clean:
-            logger.warning(f"[FILTR QA] Odrzucono odpowiedź merytoryczną zawierającą znak zapytania: '{odpowiedz_clean}'")
+    if not is_refusal:
+        if "?" in cleaned_answer:
+            logger.warning(f"[QA FILTER] Rejected non-refusal answer containing a question mark: '{cleaned_answer}'")
             return ""
         
-        zaimki_pytajne = ["czy ", "jak ", "dlaczego ", "kiedy ", "kto ", "co ", "który ", "które ", "jaki ", "jakie "]
-        if any(caly_tekst_odp_l.startswith(zaimek) for zaimek in zaimki_pytajne) and not caly_tekst_odp_l.startswith("jak wynika"):
-            logger.warning(f"[FILTR QA] Odrzucono odpowiedź merytoryczną sformułowaną jako pytanie: '{odpowiedz_clean}'")
+        interrogative_pronouns = ["czy ", "jak ", "dlaczego ", "kiedy ", "kto ", "co ", "który ", "które ", "jaki ", "jakie "]
+        if any(answer_lower.startswith(pronoun) for pronoun in interrogative_pronouns) and not answer_lower.startswith("jak wynika"):
+            logger.warning(f"[QA FILTER] Rejected non-refusal answer phrased as a question: '{cleaned_answer}'")
             return ""
 
-    wzorce_slopu = [
+    slop_patterns = [
         r"^(?:tak,\s*|nie,\s*)?(?:na\s+podstawie\s+dostarczon\w+\s+(?:fragmentu|dokumentacji|kontekstu|wymagań(?:\s+funkcjonalnych)?|wymogu|kryteriów(?:\s+akceptacji)?)(?:,\s*|\s+))",
         r"^(?:tak,\s*|nie,\s*)?(?:na\s+podstawie\s+(?:fragmentu|dokumentacji|kontekstu|wymagań(?:\s+funkcjonalnych)?|wymogu|kryteriów(?:\s+akceptacji)?)(?:,\s*|\s+))",
         r"^(?:tak,\s*|nie,\s*)?(?:zgodnie\s+z\s+(?:dostarczonymi|dostarczonym|dostarczoną)\s+(?:kryteriami|kryterium|wymaganiem|wymaganiami|wymogami|wymogiem|kontekstem|specyfikacją)(?:\s+(?:akceptacji|funkcjonaln\w+))?(?:,\s*|\s+))",
@@ -309,137 +309,137 @@ def oczysc_i_waliduj_odpowiedz(pytanie: str, odpowiedz: str) -> str:
         r"^(?:dostarczony\s+)?(?:kontekst|dokumentacja|wymaganie|kryterium|wymóg)(?:\s+(?:akceptacji|funkcjonaln\w+))?\s+(?:wskazuje|określa|mówi|zakłada|informuje|precyzuje),\s+że\s+",
     ]
     
-    for wzorzec in wzorce_slopu:
-        match = re.match(wzorzec, odpowiedz_clean, re.IGNORECASE)
+    for pattern in slop_patterns:
+        match = re.match(pattern, cleaned_answer, re.IGNORECASE)
         
         if match:
-            odpowiedz_clean = odpowiedz_clean[match.end():].strip()
+            cleaned_answer = cleaned_answer[match.end():].strip()
             
-            if odpowiedz_clean:
-                odpowiedz_clean = odpowiedz_clean[0].upper() + odpowiedz_clean[1:]
+            if cleaned_answer:
+                cleaned_answer = cleaned_answer[0].upper() + cleaned_answer[1:]
             break
 
-    if not jest_odmowa:
-        slogany = ["estetycz", "intuicyjn", "czytelny", "klarown", "wysokiej jakośc", "atrakcyjn"]
-        caly_tekst_l = (pytanie + " " + odpowiedz_clean).lower()
-        for slogan in slogany:
-            if slogan in caly_tekst_l:
-                logger.warning(f"[FILTR QA] Odrzucono parę QA z powodu niefunkcjonalnego sloganu: '{slogan}'")
+    if not is_refusal:
+        slogans = ["estetycz", "intuicyjn", "czytelny", "klarown", "wysokiej jakośc", "atrakcyjn"]
+        pair_lower = (question + " " + cleaned_answer).lower()
+        for slogan in slogans:
+            if slogan in pair_lower:
+                logger.warning(f"[QA FILTER] Rejected QA pair due to a non-functional slogan: '{slogan}'")
                 return ""
             
-    ZAKAZANE = {
+    BANNED_TERMS = {
         "react", "angular", "vue", "html", "css", "postgres", "mysql", "redis",
         "mongodb", "jwt", "ldap", "rest api", "webhook", "active directory"
     }
     
-    caly_tekst = (pytanie + " " + odpowiedz_clean).lower()
-    for termin in ZAKAZANE:
-        if re.search(r"(?<!\w)" + re.escape(termin), caly_tekst):
-            if "nie precyzują" in odpowiedz_clean or "nie zawiera" in odpowiedz_clean:
+    full_text = (question + " " + cleaned_answer).lower()
+    for term in BANNED_TERMS:
+        if re.search(r"(?<!\w)" + re.escape(term), full_text):
+            if "nie precyzują" in cleaned_answer or "nie zawiera" in cleaned_answer:
                 continue
-            logger.warning(f"[FILTR QA] Odrzucono parę QA z powodu słowa technicznego: '{termin}'")
+            logger.warning(f"[QA FILTER] Rejected QA pair due to a technical term: '{term}'")
             return ""
             
-    return odpowiedz_clean
+    return cleaned_answer
 
 
 def main():
-    args = parsuj_argumenty()
+    args = parse_arguments()
 
     if not API_KEY:
-        logger.error("Brak klucza API")
+        logger.error("Missing API key")
         sys.exit(1)
 
-    if not NAZWA_MODELU:
-        logger.error("Brak nazwy modelu")
+    if not MODEL_NAME:
+        logger.error("Missing model name")
         sys.exit(1)
 
-    konfiguracja = DOMENY[args.domena]
-    plik_wejsciowy = os.path.join(KATALOG_WEJSCIOWY, konfiguracja["input"])
-    plik_wynikowy = os.path.join(KATALOG_WYNIKOWY, konfiguracja["output"])
-    plik_surowych = os.path.join(KATALOG_WYNIKOWY, "surowe", f"qa_{args.domena}_{time.strftime('%Y%m%d_%H%M%S')}.jsonl")
+    config = DOMAINS[args.domain]
+    input_file = os.path.join(INPUT_DIR, config["input"])
+    output_file = os.path.join(OUTPUT_DIR, config["output"])
+    raw_file = os.path.join(OUTPUT_DIR, "surowe", f"qa_{args.domain}_{time.strftime('%Y%m%d_%H%M%S')}.jsonl")
 
-    logger.info(f"=== Pipeline QA: domena '{args.domena}' ===")
-    logger.info(f"Model generacji: {NAZWA_MODELU_GENERACJI} | Temperatura: {args.temperatura}")
-    logger.info(f"Wejście:  {plik_wejsciowy}")
-    logger.info(f"Wyjście:  {plik_wynikowy}")
+    logger.info(f"=== QA pipeline: domain '{args.domain}' ===")
+    logger.info(f"Generation model: {GENERATION_MODEL_NAME} | Temperature: {args.temperature}")
+    logger.info(f"Input:   {input_file}")
+    logger.info(f"Output:  {output_file}")
 
-    klient = OpenAI(api_key=API_KEY)
-    fragmenty = pobierz_fragmenty_z_json(plik_wejsciowy)
+    client = OpenAI(api_key=API_KEY)
+    fragments = load_fragments_from_json(input_file)
     
-    if not fragmenty:
-        logger.error("Nie znaleziono żadnych fragmentów do przetworzenia.")
+    if not fragments:
+        logger.error("No fragments to process.")
         sys.exit(1)
 
-    logger.info(f"\nZnaleziono {len(fragmenty)} fragmentów do przetworzenia.\n")
+    logger.info(f"\nFound {len(fragments)} fragments to process.\n")
 
-    os.makedirs(KATALOG_WYNIKOWY, exist_ok=True)
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-    stat_par_qa = 0
-    stat_fragmentow = 0
-    stat_bledy_api = 0
-    stat_bledy_parsowania = 0
+    stat_qa_pairs = 0
+    stat_fragments = 0
+    stat_api_errors = 0
+    stat_parse_errors = 0
 
-    for i, fragment in enumerate(tqdm(fragmenty, desc="Generowanie par Pytanie-Odpowiedź")):
-        wynik_generacji = generuj_qa_z_fragmentu(
-            klient, fragment, plik_surowych,
-            temperatura=args.temperatura,
-            max_prob=args.max_prob
+    for i, fragment in enumerate(tqdm(fragments, desc="Generating question-answer pairs")):
+        generation_result = generate_qa_from_fragment(
+            client, fragment, raw_file,
+            temperature=args.temperature,
+            max_attempts=args.max_attempts
         )
 
-        if not wynik_generacji:
-            stat_bledy_api += 1
+        if not generation_result:
+            stat_api_errors += 1
             time.sleep(2)
             continue
 
-        oczyszczony_wynik = wynik_generacji.strip()
+        stripped_result = generation_result.strip()
 
-        dopasowania = WZORZEC_QA.findall(oczyszczony_wynik)
-        pary_do_zapisu = []
+        matches = QA_PATTERN.findall(stripped_result)
+        pairs_to_save = []
         
-        for tekst_pytania, tekst_odpowiedzi in dopasowania:
-            tekst_pytania = tekst_pytania.strip()
-            tekst_odpowiedzi = tekst_odpowiedzi.strip()
+        for question_text, answer_text in matches:
+            question_text = question_text.strip()
+            answer_text = answer_text.strip()
 
-            oczyszczona_odp = oczysc_i_waliduj_odpowiedz(tekst_pytania, tekst_odpowiedzi)
-            if not oczyszczona_odp:
+            cleaned_answer = clean_and_validate_answer(question_text, answer_text)
+            if not cleaned_answer:
                 continue 
 
-            sformatowany_tekst = (
+            formatted_text = (
                 f"Na podstawie poniższego kontekstu, odpowiedz na pytanie.\n\n"
                 f"Kontekst:\n{fragment}\n\n"
-                f"Pytanie: {tekst_pytania}\n\n"
-                f"Odpowiedź: {oczyszczona_odp}\n\n"
+                f"Pytanie: {question_text}\n\n"
+                f"Odpowiedź: {cleaned_answer}\n\n"
                 f"---\n"
             )
-            pary_do_zapisu.append(sformatowany_tekst)
-            stat_par_qa += 1
+            pairs_to_save.append(formatted_text)
+            stat_qa_pairs += 1
             
-        if not dopasowania:
-            stat_bledy_parsowania += 1
+        if not matches:
+            stat_parse_errors += 1
 
-        if pary_do_zapisu:
-            tryb = 'w' if stat_fragmentow == 0 else 'a'
-            with open(plik_wynikowy, tryb, encoding='utf-8') as f_out:
-                for tekst in pary_do_zapisu:
-                    f_out.write(tekst)
-            stat_fragmentow += 1
+        if pairs_to_save:
+            mode = 'w' if stat_fragments == 0 else 'a'
+            with open(output_file, mode, encoding='utf-8') as f_out:
+                for text in pairs_to_save:
+                    f_out.write(text)
+            stat_fragments += 1
 
         if (i + 1) % 10 == 0:
-            logger.info(f"  Zapisano progres: {stat_par_qa} par QA ({i + 1}/{len(fragmenty)} fragmentów)")
+            logger.info(f"  Progress saved: {stat_qa_pairs} QA pairs ({i + 1}/{len(fragments)} fragments)")
 
         time.sleep(2)
 
     logger.info("")
     logger.info("=" * 60)
-    logger.info("RAPORT KOŃCOWY")
+    logger.info("FINAL REPORT")
     logger.info("=" * 60)
-    logger.info(f"  Fragmentów przetworzonych:     {len(fragmenty)}")
-    logger.info(f"  Fragmentów z wynikami:          {stat_fragmentow}")
-    logger.info(f"  Par QA wygenerowanych:          {stat_par_qa}")
-    logger.info(f"  Błędów parsowania par:          {stat_bledy_parsowania}")
-    logger.info(f"  Błędów API:                     {stat_bledy_api}")
-    logger.info(f"  Dane zapisano do: {plik_wynikowy}")
+    logger.info(f"  Fragments processed:            {len(fragments)}")
+    logger.info(f"  Fragments with results:         {stat_fragments}")
+    logger.info(f"  QA pairs generated:             {stat_qa_pairs}")
+    logger.info(f"  Pair parsing errors:            {stat_parse_errors}")
+    logger.info(f"  API errors:                     {stat_api_errors}")
+    logger.info(f"  Data saved to: {output_file}")
     logger.info("=" * 60)
 
 

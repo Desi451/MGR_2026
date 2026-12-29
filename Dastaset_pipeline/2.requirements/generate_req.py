@@ -12,22 +12,22 @@ from dotenv import load_dotenv
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', '..', '.env'))
 
 API_KEY = os.getenv("OPENAI_API_KEY", "")
-NAZWA_MODELU = os.getenv("OPENAI_MODEL_NAME", "")
-NAZWA_MODELU_GENERACJI = os.getenv("OPENAI_MODEL_NAME_GENERATION", "gpt-4o-mini")
+MODEL_NAME = os.getenv("OPENAI_MODEL_NAME", "")
+GENERATION_MODEL_NAME = os.getenv("OPENAI_MODEL_NAME_GENERATION", "gpt-4o-mini")
 
-KATALOG_BAZOWY = os.path.dirname(__file__)
-KATALOG_WEJSCIOWY = os.path.join(KATALOG_BAZOWY, '..', '1.pdf', 'output')
-KATALOG_WYNIKOWY = os.path.join(KATALOG_BAZOWY, 'output')
+BASE_DIR = os.path.dirname(__file__)
+INPUT_DIR = os.path.join(BASE_DIR, '..', '1.pdf', 'output')
+OUTPUT_DIR = os.path.join(BASE_DIR, 'output')
 
-DOMENY = {
+DOMAINS = {
     "opieka_v2": {"input": "opieka_v2.txt", "output": "req_opieka_v2.json"},
     "rynek":  {"input": "rynek.txt",  "output": "req_rynek.json"},
     "uokik": {"input": "uokik.txt",  "output": "req_uokik.json"},
 }
 
-BLEDY_DO_PONOWIENIA = (APIConnectionError, RateLimitError, APIStatusError)
+RETRYABLE_ERRORS = (APIConnectionError, RateLimitError, APIStatusError)
 
-ZAKAZANE_TERMINY = {
+BANNED_TERMS = {
     "react", "angular", "vue", "svelte", "next.js", "nuxt",
     "spring", "spring boot", "django", "flask", "fastapi", "express",
     "laravel", "rails", "ruby on rails", ".net", "asp.net", "blazor",
@@ -55,7 +55,7 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(message)s",
     handlers=[
         logging.FileHandler(
-            os.path.join(KATALOG_BAZOWY, "generate_req.log"),
+            os.path.join(BASE_DIR, "generate_req.log"),
             encoding="utf-8"
         ),
         logging.StreamHandler()
@@ -64,7 +64,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-PROMPT_SYSTEMOWY = (
+SYSTEM_PROMPT = (
     "Jesteś ekspertem od inżynierii wymagań funkcjonalnych. "
     "Odpowiadasz WYŁĄCZNIE w języku polskim — nie używasz żadnych angielskich słów ani zwrotów. "
     "ABSOLUTNIE ZABRONIONE jest wspominanie jakichkolwiek technologii, frameworków, "
@@ -77,59 +77,59 @@ PROMPT_SYSTEMOWY = (
     "Zawsze zwracasz wyłącznie poprawny JSON — bez komentarzy, bez znaczników Markdown."
 )
 
-def parsuj_argumenty():
+def parse_arguments():
     parser = argparse.ArgumentParser(
-        description="Generator wymagań funkcjonalnych z dokumentacji PDF→TXT"
+        description="Functional requirements generator from PDF→TXT documentation"
     )
     parser.add_argument(
-        "domena",
-        choices=DOMENY.keys(),
-        help="Domena dokumentacji do przetworzenia (opieka_v2 / rynek / uokik)"
+        "domain",
+        choices=DOMAINS.keys(),
+        help="Documentation domain to process (opieka_v2 / rynek / uokik)"
     )
     parser.add_argument(
-        "--temperatura",
+        "--temperature",
         type=float,
         default=1.0,
-        help="Temperatura generacji (domyslnie: 1.0, modele typu o1 nie obsluguja innej)"
+        help="Generation temperature (default: 1.0, o1-type models support no other)"
     )
     parser.add_argument(
-        "--max-prob",
+        "--max-attempts",
         type=int,
         default=3,
-        help="Maksymalna liczba ponownych prob przy bledzie API (domyslnie: 3)"
+        help="Maximum number of attempts on an API error (default: 3)"
     )
     return parser.parse_args()
 
 
-def pobierz_fragmenty_z_txt(sciezka_pliku):
-    if not os.path.exists(sciezka_pliku):
-        logger.error(f"Plik '{sciezka_pliku}' nie został znaleziony.")
+def load_fragments_from_txt(file_path):
+    if not os.path.exists(file_path):
+        logger.error(f"File '{file_path}' not found.")
         return []
 
-    logger.info(f"Przetwarzam plik tekstowy: {sciezka_pliku}")
-    with open(sciezka_pliku, 'r', encoding='utf-8') as f:
-        tresc = f.read()
+    logger.info(f"Processing text file: {file_path}")
+    with open(file_path, 'r', encoding='utf-8') as f:
+        content = f.read()
 
-    czesci = tresc.split('=============== KONIEC CZĘŚCI ===============')
+    parts = content.split('=============== END OF PART ===============')
 
-    wszystkie_oczyszczone_fragmenty = []
-    wzorzec_zrodla = re.compile(r'<źródło>.*?</źródło>', re.DOTALL)
+    cleaned_fragments = []
+    source_pattern = re.compile(r'<źródło>.*?</źródło>', re.DOTALL)
 
-    for czesc in tqdm(czesci, desc="Czyszczenie fragmentów tekstu"):
-        oczyszczona_czesc = re.sub(r'=============== STRONA.*===============', '', czesc)
-        oczyszczona_czesc = re.sub(r'=============== CZĘŚĆ \d+/\d+ ===============', '', oczyszczona_czesc)
-        oczyszczona_czesc = wzorzec_zrodla.sub('', oczyszczona_czesc)
+    for part in tqdm(parts, desc="Cleaning text fragments"):
+        cleaned_part = re.sub(r'=============== STRONA.*===============', '', part)
+        cleaned_part = re.sub(r'=============== PART \d+/\d+ ===============', '', cleaned_part)
+        cleaned_part = source_pattern.sub('', cleaned_part)
 
-        oczyszczona_czesc = oczyszczona_czesc.replace('\n', ' ').strip()
-        oczyszczona_czesc = re.sub(r'\s+', ' ', oczyszczona_czesc)
+        cleaned_part = cleaned_part.replace('\n', ' ').strip()
+        cleaned_part = re.sub(r'\s+', ' ', cleaned_part)
 
-        if oczyszczona_czesc:
-            wszystkie_oczyszczone_fragmenty.append(oczyszczona_czesc)
+        if cleaned_part:
+            cleaned_fragments.append(cleaned_part)
 
-    return wszystkie_oczyszczone_fragmenty
+    return cleaned_fragments
 
 
-def stworz_prompt_generujacy(fragment_tekstu):
+def build_generation_prompt(text_fragment):
     return f"""
 Twoje zadanie: Na podstawie poniższego fragmentu dokumentacji stwórz listę profesjonalnych wymagań funkcjonalnych.
 
@@ -225,247 +225,247 @@ ZAKAZANE — deklaratywny slogan o jakości:
 
 ### Fragment do analizy:
 >>>
-{fragment_tekstu}
+{text_fragment}
 >>>
 
 Odpowiedź (wyłącznie poprawny JSON, tylko po polsku):
 """
 
 
-def wyczysc_i_parsuj_json(surowy_tekst):
-    if not surowy_tekst:
+def clean_and_parse_json(raw_text):
+    if not raw_text:
         return None
 
-    tekst = surowy_tekst.strip()
+    text = raw_text.strip()
 
-    tekst = re.sub(r'^```(?:json|JSON)?\s*\n?', '', tekst)
-    tekst = re.sub(r'\n?```\s*$', '', tekst)
-    tekst = tekst.strip()
+    text = re.sub(r'^```(?:json|JSON)?\s*\n?', '', text)
+    text = re.sub(r'\n?```\s*$', '', text)
+    text = text.strip()
 
-    tekst = tekst.lstrip('\ufeff')
+    text = text.lstrip('\ufeff')
 
-    if not tekst.startswith('[') and not tekst.startswith('{'):
-        match = re.search(r'(\[.*\])', tekst, re.DOTALL)
+    if not text.startswith('[') and not text.startswith('{'):
+        match = re.search(r'(\[.*\])', text, re.DOTALL)
         if match:
-            tekst = match.group(1)
+            text = match.group(1)
 
     try:
-        return json.loads(tekst)
+        return json.loads(text)
     except json.JSONDecodeError:
-        tekst_naprawiony = re.sub(r',\s*([\]}])', r'\1', tekst)
+        repaired_text = re.sub(r',\s*([\]}])', r'\1', text)
         try:
-            return json.loads(tekst_naprawiony)
+            return json.loads(repaired_text)
         except json.JSONDecodeError as e:
-            logger.warning(f"Nie udało się sparsować JSON: {e}")
-            logger.warning(f"Otrzymano: {surowy_tekst[:200]}...")
+            logger.warning(f"Failed to parse JSON: {e}")
+            logger.warning(f"Received: {raw_text[:200]}...")
             return None
 
 
-def waliduj_wymaganie(wymaganie):
-    if not isinstance(wymaganie, dict):
+def validate_requirement(requirement):
+    if not isinstance(requirement, dict):
         return False
 
-    wymagane_klucze = {"historia_uzytkownika", "kryteria_akceptacji"}
-    if not wymagane_klucze.issubset(wymaganie.keys()):
-        if "user_story" in wymaganie and "historia_uzytkownika" not in wymaganie:
-            wymaganie["historia_uzytkownika"] = wymaganie.pop("user_story")
-        if "acceptance_criteria" in wymaganie and "kryteria_akceptacji" not in wymaganie:
-            wymaganie["kryteria_akceptacji"] = wymaganie.pop("acceptance_criteria")
+    required_keys = {"historia_uzytkownika", "kryteria_akceptacji"}
+    if not required_keys.issubset(requirement.keys()):
+        if "user_story" in requirement and "historia_uzytkownika" not in requirement:
+            requirement["historia_uzytkownika"] = requirement.pop("user_story")
+        if "acceptance_criteria" in requirement and "kryteria_akceptacji" not in requirement:
+            requirement["kryteria_akceptacji"] = requirement.pop("acceptance_criteria")
 
-        if not wymagane_klucze.issubset(wymaganie.keys()):
-            logger.warning(f"Odrzucono wymaganie — brak kluczy: {wymaganie.keys()}")
+        if not required_keys.issubset(requirement.keys()):
+            logger.warning(f"Requirement rejected — missing keys: {requirement.keys()}")
             return False
 
-    if not isinstance(wymaganie["historia_uzytkownika"], str):
+    if not isinstance(requirement["historia_uzytkownika"], str):
         return False
-    if not isinstance(wymaganie["kryteria_akceptacji"], list):
+    if not isinstance(requirement["kryteria_akceptacji"], list):
         return False
-    if len(wymaganie["kryteria_akceptacji"]) < 1:
+    if len(requirement["kryteria_akceptacji"]) < 1:
         return False
-    if not all(isinstance(k, str) for k in wymaganie["kryteria_akceptacji"]):
+    if not all(isinstance(k, str) for k in requirement["kryteria_akceptacji"]):
         return False
 
-    caly_tekst = (
-        wymaganie["historia_uzytkownika"] + " " +
-        " ".join(wymaganie["kryteria_akceptacji"])
+    full_text = (
+        requirement["historia_uzytkownika"] + " " +
+        " ".join(requirement["kryteria_akceptacji"])
     ).lower()
 
-    for termin in ZAKAZANE_TERMINY:
-        if re.search(r"(?<!\w)" + re.escape(termin), caly_tekst):
+    for term in BANNED_TERMS:
+        if re.search(r"(?<!\w)" + re.escape(term), full_text):
             logger.warning(
-                f"[FILTR] Odrzucono wymaganie — wykryto termin techniczny: '{termin}' "
-                f"w: \"{wymaganie['historia_uzytkownika'][:80]}...\""
+                f"[FILTER] Requirement rejected — technical term detected: '{term}' "
+                f"in: \"{requirement['historia_uzytkownika'][:80]}...\""
             )
             return False
 
     return True
 
 
-def zapisz_surowa_odpowiedz(sciezka, fragment, odpowiedz):
-    os.makedirs(os.path.dirname(sciezka), exist_ok=True)
-    wybor = odpowiedz.choices[0]
-    rekord = {
+def save_raw_response(path, fragment, response):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    choice = response.choices[0]
+    record = {
         "fragment": fragment,
-        "odpowiedz": wybor.message.content,
-        "finish_reason": wybor.finish_reason,
-        "model": odpowiedz.model,
+        "odpowiedz": choice.message.content,
+        "finish_reason": choice.finish_reason,
+        "model": response.model,
     }
-    with open(sciezka, 'a', encoding='utf-8') as f:
-        f.write(json.dumps(rekord, ensure_ascii=False) + '\n')
+    with open(path, 'a', encoding='utf-8') as f:
+        f.write(json.dumps(record, ensure_ascii=False) + '\n')
 
 
-def generuj_wymagania_z_fragmentu(klient, fragment_tekstu, plik_surowych, temperatura=1.0, max_prob=3):
-    for proba in range(max_prob):
+def generate_requirements_from_fragment(client, text_fragment, raw_file, temperature=1.0, max_attempts=3):
+    for attempt in range(max_attempts):
         try:
             kwargs = {
-                "model": NAZWA_MODELU_GENERACJI,
+                "model": GENERATION_MODEL_NAME,
                 "messages": [
-                    {"role": "system", "content": PROMPT_SYSTEMOWY},
-                    {"role": "user", "content": stworz_prompt_generujacy(fragment_tekstu)}
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": build_generation_prompt(text_fragment)}
                 ]
             }
             
-            if temperatura != 1.0:
-                kwargs["temperature"] = temperatura
+            if temperature != 1.0:
+                kwargs["temperature"] = temperature
 
-            odpowiedz = klient.chat.completions.create(**kwargs)
+            response = client.chat.completions.create(**kwargs)
 
-            if not odpowiedz.choices:
-                logger.warning("API zwróciło pustą listę 'choices'.")
+            if not response.choices:
+                logger.warning("API returned an empty 'choices' list.")
                 return None
 
-            zapisz_surowa_odpowiedz(plik_surowych, fragment_tekstu, odpowiedz)
-            tresc = odpowiedz.choices[0].message.content
+            save_raw_response(raw_file, text_fragment, response)
+            content = response.choices[0].message.content
 
-            if odpowiedz.choices[0].finish_reason == "length":
-                logger.warning("Odpowiedź została obcięta (limit tokenów).")
+            if response.choices[0].finish_reason == "length":
+                logger.warning("Response was truncated (token limit).")
 
-            return tresc
+            return content
 
         except AuthenticationError as e:
-            logger.error(f"Błąd uwierzytelniania (nie ponawiam): {e}")
+            logger.error(f"Authentication error (not retrying): {e}")
             return None
 
-        except BLEDY_DO_PONOWIENIA as e:
-            czas_oczekiwania = 20 * (2 ** proba)
-            logger.warning(f"Błąd API: {e}")
-            if proba < max_prob - 1:
-                logger.info(f"Ponawiam próbę {proba + 2}/{max_prob} za {czas_oczekiwania}s...")
-                time.sleep(czas_oczekiwania)
+        except RETRYABLE_ERRORS as e:
+            wait_time = 20 * (2 ** attempt)
+            logger.warning(f"API error: {e}")
+            if attempt < max_attempts - 1:
+                logger.info(f"Retrying, attempt {attempt + 2}/{max_attempts} in {wait_time}s...")
+                time.sleep(wait_time)
             else:
-                logger.error(f"Wyczerpano {max_prob} prób dla fragmentu.")
+                logger.error(f"All {max_attempts} attempts used up for the fragment.")
 
         except Exception as e:
-            logger.error(f"Nieoczekiwany błąd ({type(e).__name__}): {e}")
+            logger.error(f"Unexpected error ({type(e).__name__}): {e}")
             return None
 
     return None
 
 
 def main():
-    args = parsuj_argumenty()
+    args = parse_arguments()
 
     if not API_KEY:
-        logger.error("Brak klucza API — ustaw OPENAI_API_KEY w pliku .env")
+        logger.error("Missing API key — set OPENAI_API_KEY in the .env file")
         sys.exit(1)
 
-    if not NAZWA_MODELU:
-        logger.error("Brak nazwy modelu — ustaw OPENAI_MODEL_NAME w pliku .env")
+    if not MODEL_NAME:
+        logger.error("Missing model name — set OPENAI_MODEL_NAME in the .env file")
         sys.exit(1)
 
-    konfiguracja = DOMENY[args.domena]
-    plik_wejsciowy = os.path.join(KATALOG_WEJSCIOWY, konfiguracja["input"])
-    plik_wynikowy = os.path.join(KATALOG_WYNIKOWY, konfiguracja["output"])
-    plik_surowych = os.path.join(KATALOG_WYNIKOWY, "surowe", f"req_{args.domena}_{time.strftime('%Y%m%d_%H%M%S')}.jsonl")
+    config = DOMAINS[args.domain]
+    input_file = os.path.join(INPUT_DIR, config["input"])
+    output_file = os.path.join(OUTPUT_DIR, config["output"])
+    raw_file = os.path.join(OUTPUT_DIR, "surowe", f"req_{args.domain}_{time.strftime('%Y%m%d_%H%M%S')}.jsonl")
 
-    logger.info(f"=== Pipeline wymagań: domena '{args.domena}' ===")
-    logger.info(f"Model generacji: {NAZWA_MODELU_GENERACJI} | Temperatura: {args.temperatura}")
-    logger.info(f"Wejście:  {plik_wejsciowy}")
-    logger.info(f"Wyjście:  {plik_wynikowy}")
+    logger.info(f"=== Requirements pipeline: domain '{args.domain}' ===")
+    logger.info(f"Generation model: {GENERATION_MODEL_NAME} | Temperature: {args.temperature}")
+    logger.info(f"Input:   {input_file}")
+    logger.info(f"Output:  {output_file}")
 
-    klient = OpenAI(api_key=API_KEY)
-    fragmenty = pobierz_fragmenty_z_txt(plik_wejsciowy)
+    client = OpenAI(api_key=API_KEY)
+    fragments = load_fragments_from_txt(input_file)
 
-    if not fragmenty:
-        logger.error("Nie znaleziono żadnych fragmentów tekstu do przetworzenia.")
+    if not fragments:
+        logger.error("No text fragments to process.")
         sys.exit(1)
 
-    logger.info(f"\nZnaleziono {len(fragmenty)} fragmentów do przetworzenia.\n")
+    logger.info(f"\nFound {len(fragments)} fragments to process.\n")
 
-    stat_wygenerowano = 0
-    stat_odrzucono_schemat = 0
-    stat_odrzucono_filtr = 0
-    stat_bledy_json = 0
-    stat_bledy_api = 0
+    stat_generated = 0
+    stat_rejected_schema = 0
+    stat_rejected_filter = 0
+    stat_json_errors = 0
+    stat_api_errors = 0
 
-    wszystkie_wymagania = []
+    all_requirements = []
 
-    os.makedirs(os.path.dirname(plik_wynikowy), exist_ok=True)
+    os.makedirs(os.path.dirname(output_file), exist_ok=True)
 
-    for i, fragment in enumerate(tqdm(fragmenty, desc="Generowanie wymagań z fragmentów")):
-        surowy_wynik = generuj_wymagania_z_fragmentu(
-            klient, fragment, plik_surowych,
-            temperatura=args.temperatura,
-            max_prob=args.max_prob
+    for i, fragment in enumerate(tqdm(fragments, desc="Generating requirements from fragments")):
+        raw_result = generate_requirements_from_fragment(
+            client, fragment, raw_file,
+            temperature=args.temperature,
+            max_attempts=args.max_attempts
         )
 
-        if not surowy_wynik:
-            stat_bledy_api += 1
+        if not raw_result:
+            stat_api_errors += 1
             time.sleep(2)
             continue
 
-        sparsowany = wyczysc_i_parsuj_json(surowy_wynik)
+        parsed = clean_and_parse_json(raw_result)
 
-        if sparsowany is None:
-            stat_bledy_json += 1
+        if parsed is None:
+            stat_json_errors += 1
             time.sleep(2)
             continue
 
-        if isinstance(sparsowany, dict):
-            if "wymagania" in sparsowany and isinstance(sparsowany["wymagania"], list):
-                elementy = sparsowany["wymagania"]
+        if isinstance(parsed, dict):
+            if "wymagania" in parsed and isinstance(parsed["wymagania"], list):
+                items = parsed["wymagania"]
             else:
-                elementy = [sparsowany]
-        elif isinstance(sparsowany, list):
-            elementy = sparsowany
+                items = [parsed]
+        elif isinstance(parsed, list):
+            items = parsed
         else:
-            stat_bledy_json += 1
+            stat_json_errors += 1
             time.sleep(2)
             continue
 
-        for wymaganie in elementy:
-            if waliduj_wymaganie(wymaganie):
-                rekord = {
-                    "historia_uzytkownika": wymaganie["historia_uzytkownika"],
-                    "kryteria_akceptacji": wymaganie["kryteria_akceptacji"],
+        for requirement in items:
+            if validate_requirement(requirement):
+                record = {
+                    "historia_uzytkownika": requirement["historia_uzytkownika"],
+                    "kryteria_akceptacji": requirement["kryteria_akceptacji"],
                     "kontekst_zrodlowy": fragment[:2000]
                 }
-                wszystkie_wymagania.append(rekord)
-                stat_wygenerowano += 1
+                all_requirements.append(record)
+                stat_generated += 1
             else:
-                stat_odrzucono_filtr += 1
+                stat_rejected_filter += 1
 
-        with open(plik_wynikowy, 'w', encoding='utf-8') as f_out:
-            json.dump(wszystkie_wymagania, f_out, ensure_ascii=False, indent=2)
+        with open(output_file, 'w', encoding='utf-8') as f_out:
+            json.dump(all_requirements, f_out, ensure_ascii=False, indent=2)
             
         if (i + 1) % 5 == 0:
-            logger.info(f"  Zapisano progres: {len(wszystkie_wymagania)} wymagań ({i + 1}/{len(fragmenty)} fragmentów)")
+            logger.info(f"  Progress saved: {len(all_requirements)} requirements ({i + 1}/{len(fragments)} fragments)")
 
         time.sleep(2)
 
-    with open(plik_wynikowy, 'w', encoding='utf-8') as f_out:
-        json.dump(wszystkie_wymagania, f_out, ensure_ascii=False, indent=2)
+    with open(output_file, 'w', encoding='utf-8') as f_out:
+        json.dump(all_requirements, f_out, ensure_ascii=False, indent=2)
 
     logger.info("")
     logger.info("=" * 60)
-    logger.info("RAPORT KOŃCOWY")
+    logger.info("FINAL REPORT")
     logger.info("=" * 60)
-    logger.info(f"  Fragmentów przetworzonych:        {len(fragmenty)}")
-    logger.info(f"  Wymagań wygenerowanych:         {stat_wygenerowano}")
-    logger.info(f"  Odrzuconych (filtr technologiczny/schemat): {stat_odrzucono_filtr}")
-    logger.info(f"  Błędów parsowania JSON:        {stat_bledy_json}")
-    logger.info(f"  Błędów API:                     {stat_bledy_api}")
-    logger.info(f"  Dane zapisano do: {plik_wynikowy}")
+    logger.info(f"  Fragments processed:            {len(fragments)}")
+    logger.info(f"  Requirements generated:         {stat_generated}")
+    logger.info(f"  Rejected (technology filter/schema): {stat_rejected_filter}")
+    logger.info(f"  JSON parsing errors:            {stat_json_errors}")
+    logger.info(f"  API errors:                     {stat_api_errors}")
+    logger.info(f"  Data saved to: {output_file}")
     logger.info("=" * 60)
 
 

@@ -9,12 +9,12 @@ if sys.platform.startswith('win'):
     except AttributeError:
         pass
 
-KATALOG_BAZOWY = os.path.dirname(__file__)
-REQUIREMENTS_DIR = os.path.join(KATALOG_BAZOWY, 'output')
+BASE_DIR = os.path.dirname(__file__)
+REQUIREMENTS_DIR = os.path.join(BASE_DIR, 'output')
 
-PLIKI = ['req_opieka_v2.json', 'req_rynek.json', 'req_uokik.json']
+FILES = ['req_opieka_v2.json', 'req_rynek.json', 'req_uokik.json']
 
-ZABRONIONE = [
+BANNED_PATTERNS = [
     r"jwt", 
     r"oauth", 
     r"react", 
@@ -44,12 +44,12 @@ ZABRONIONE = [
 def audit_file(filepath):
     filename = os.path.basename(filepath)
     print("=" * 60)
-    print(f"AUDYT CZYSTOŚCI: {filename}")
-    print(f"   Ścieżka: {filepath}")
+    print(f"PURITY AUDIT: {filename}")
+    print(f"   Path: {filepath}")
     print("=" * 60)
     
     if not os.path.exists(filepath):
-        print(f"Plik nie istnieje: {filepath}")
+        print(f"File does not exist: {filepath}")
         print("\n")
         return
         
@@ -57,7 +57,7 @@ def audit_file(filepath):
         try:
             data = json.load(f)
         except json.JSONDecodeError as e:
-            print(f"Błąd wczytywania JSON: {e}")
+            print(f"JSON loading error: {e}")
             print("\n")
             return
             
@@ -73,7 +73,7 @@ def audit_file(filepath):
         full_text = (story + " " + " ".join(criteria)).lower()
         
         item_leaks = []
-        for pattern in ZABRONIONE:
+        for pattern in BANNED_PATTERNS:
             matches = re.findall(pattern, full_text)
             if matches:
                 item_leaks.extend(set(matches))
@@ -87,32 +87,32 @@ def audit_file(filepath):
             
     avg_criteria = total_criteria / total_stories if total_stories > 0 else 0
     
-    print(f"OGÓLNE STATYSTYKI:")
-    print(f"   Liczba historyjek użytkownika   : {total_stories}")
-    print(f"   Liczba kryteriów akceptacji     : {total_criteria}")
-    print(f"   Średnia liczba kryteriów / story: {avg_criteria:.2f} (zalecane: ≥ 3.0)")
+    print(f"GENERAL STATISTICS:")
+    print(f"   Number of user stories          : {total_stories}")
+    print(f"   Number of acceptance criteria   : {total_criteria}")
+    print(f"   Average criteria per story      : {avg_criteria:.2f} (recommended: ≥ 3.0)")
     print("-" * 60)
     
     if leaks:
-        print(f"WYKRYTO WYCIEKI TECHNOLOGICZNE ({len(leaks)} wymagań zawiera błędy):")
+        print(f"TECHNOLOGY LEAKS DETECTED ({len(leaks)} requirements contain errors):")
         for leak in leaks:
-            print(f"   [Wymaganie #{leak['index']}]")
+            print(f"   [Requirement #{leak['index']}]")
             print(f"   Story: {leak['story']}")
-            print(f"   Wykryte technologie: {', '.join(leak['technologies']).upper()}")
+            print(f"   Detected technologies: {', '.join(leak['technologies']).upper()}")
             print("-" * 40)
     else:
-        print("SUKCES: Wymagania są w 100% agnostyczne technologicznie!")
+        print("SUCCESS: Requirements are 100% technology-agnostic!")
         
     print("\n")
 
 
 def main():
-    pliki_do_audytu = PLIKI
+    files_to_audit = FILES
     if len(sys.argv) > 1:
-        pliki_do_audytu = [f"req_{sys.argv[1]}.json"]
+        files_to_audit = [f"req_{sys.argv[1]}.json"]
         
-    for plik in pliki_do_audytu:
-        filepath = os.path.join(REQUIREMENTS_DIR, plik)
+    for file_name in files_to_audit:
+        filepath = os.path.join(REQUIREMENTS_DIR, file_name)
         audit_file(filepath)
 
 if __name__ == "__main__":

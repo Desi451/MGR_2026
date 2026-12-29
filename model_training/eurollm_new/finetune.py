@@ -124,13 +124,13 @@ class LossMonitorCallback(TrainerCallback):
         self.logged_metrics.append(current_log)
 
         if 'loss' in logs:
-            print(f"\nKrok {state.global_step} - Strata treningowa: {logs['loss']:.4f}")
+            print(f"\nStep {state.global_step} - Training loss: {logs['loss']:.4f}")
         if 'eval_loss' in logs:
             val_loss = logs['eval_loss']
-            print(f"Krok {state.global_step} - Strata walidacyjna: {val_loss:.4f}")
+            print(f"Step {state.global_step} - Validation loss: {val_loss:.4f}")
             if val_loss < self.best_valid_loss:
                 self.best_valid_loss = val_loss
-                print(f"Nowa najlepsza strata walidacyjna: {val_loss:.4f}")
+                print(f"New best validation loss: {val_loss:.4f}")
 
 def save_training_results(metrics, config, model_name, loss_monitor: LossMonitorCallback, trainer_state, trainable_params, all_params):
     system_prompt_used = ""
@@ -145,7 +145,7 @@ def save_training_results(metrics, config, model_name, loss_monitor: LossMonitor
                         system_prompt_used = msg.get('content', '')
                         break
     except Exception as e:
-        system_prompt_used = f"Błąd odczytu: {e}"
+        system_prompt_used = f"Read error: {e}"
 
     os.makedirs(config["results_dir"], exist_ok=True)
 
@@ -199,64 +199,64 @@ def save_training_results(metrics, config, model_name, loss_monitor: LossMonitor
             })
             current_percentage_index += 1
 
-    results_content = f"""Wyniki treningu dla {model_name} (Domena: {domain})
-Data i czas: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
+    results_content = f"""Training results for {model_name} (Domain: {domain})
+Date and time: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
 
-Metryki treningu:
+Training metrics:
 ----------------
-Końcowa strata treningowa: {metrics['train_loss']:.4f}
-Czas trwania treningu: {metrics['train_runtime']:.2f} sekund
-Próbki na sekundę: {metrics['train_samples_per_second']:.2f}
+Final training loss: {metrics['train_loss']:.4f}
+Training duration: {metrics['train_runtime']:.2f} seconds
+Samples per second: {metrics['train_samples_per_second']:.2f}
 
-Straty w interwałach:
+Losses at intervals:
 --------------------
 """
     if interval_losses:
         for entry in interval_losses:
             train_loss_str = f"{entry['train_loss']:.4f}" if entry['train_loss'] is not None else "N/A"
             eval_loss_str = f"{entry['eval_loss']:.4f}" if entry['eval_loss'] is not None else "N/A"
-            results_content += f"{entry['percentage']}% (Krok {entry['step']}): Strata treningowa = {train_loss_str}, Strata walidacyjna = {eval_loss_str}\n"
+            results_content += f"{entry['percentage']}% (Step {entry['step']}): Training loss = {train_loss_str}, Validation loss = {eval_loss_str}\n"
     else:
-        results_content += "Brak danych o stratach w interwałach.\n"
+        results_content += "No interval loss data.\n"
 
     results_content += f"""
-Parametry modelu LoRA:
+LoRA model parameters:
 --------------------------
-Trainowalnych parametrów: {trainable_params:,} ({100 * trainable_params / all_params:.2f}% wszystkich)
-Wszystkich parametrów: {all_params:,}
+Trainable parameters: {trainable_params:,} ({100 * trainable_params / all_params:.2f}% of all)
+All parameters: {all_params:,}
 
-Konfiguracja modelu:
+Model configuration:
 --------------------
 Model: {BASE_MODEL}
-Ranga LoRA (r): {LORA_R}
-Alpha LoRA: {LORA_ALPHA}
-Dropout LoRA: {LORA_DROPOUT}
-Moduły docelowe: {', '.join(LORA_TARGET_MODULES)}
-Zbiór danych: {config["dataset_path"]}
+LoRA rank (r): {LORA_R}
+LoRA alpha: {LORA_ALPHA}
+LoRA dropout: {LORA_DROPOUT}
+Target modules: {', '.join(LORA_TARGET_MODULES)}
+Dataset: {config["dataset_path"]}
 
-System prompt z datasetu:
+System prompt from the dataset:
 -------------------------
 {system_prompt_used}
 """
     results_content += f"""
-Konfiguracja treningu:
+Training configuration:
 ---------------------
-Rozmiar batcha (trening): {BATCH_SIZE}
-Rozmiar batcha (ewaluacja): {EVAL_BATCH_SIZE}
-Współczynnik uczenia: {LEARNING_RATE}
-Liczba epok: {NUM_EPOCHS}
-Kroki akumulacji gradientu: {GRADIENT_ACCUMULATION_STEPS}
-Stosunek rozgrzewki (warmup ratio): {WARMUP_RATIO}
-Zanikanie wagi (weight decay): {WEIGHT_DECAY}
-Maksymalna długość sekwencji: {MAX_SEQ_LENGTH}
+Batch size (training): {BATCH_SIZE}
+Batch size (evaluation): {EVAL_BATCH_SIZE}
+Learning rate: {LEARNING_RATE}
+Number of epochs: {NUM_EPOCHS}
+Gradient accumulation steps: {GRADIENT_ACCUMULATION_STEPS}
+Warmup ratio: {WARMUP_RATIO}
+Weight decay: {WEIGHT_DECAY}
+Maximum sequence length: {MAX_SEQ_LENGTH}
 
-Katalog wyjściowy: {config["output_dir"]}
+Output directory: {config["output_dir"]}
 """
 
     with open(results_file, 'w', encoding='utf-8') as f:
         f.write(results_content)
 
-    print(f"\nWyniki treningu zapisano w: {results_file}")
+    print(f"\nTraining results saved to: {results_file}")
     return results_file
 
 import ctypes
@@ -267,14 +267,14 @@ def prevent_windows_sleep():
         ES_SYSTEM_REQUIRED = 0x00000001
         ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
     except Exception as e:
-        print(f"\n[Windows API] Nie udało się zablokować uśpienia systemu: {e}")
+        print(f"\n[Windows API] Failed to block system sleep: {e}")
 
 def restore_windows_sleep():
     try:
         ES_CONTINUOUS = 0x80000000
         ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS)
     except Exception as e:
-        print(f"\n[Windows API] Nie udało się przywrócić uśpienia systemu: {e}")
+        print(f"\n[Windows API] Failed to restore system sleep: {e}")
 
 def train(config: dict, dry_run: bool = False):
     if not dry_run:
@@ -284,29 +284,29 @@ def train(config: dict, dry_run: bool = False):
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(SEED)
 
-    print(f"\nŁadowanie datasetu: {config['dataset_path']}")
+    print(f"\nLoading dataset: {config['dataset_path']}")
     dataset = load_dataset('json', data_files={'train': config["dataset_path"], 'val': config["val_path"]}, download_mode="force_redownload")
     tokenizer = load_tokenizer()
     dataset = dataset.map(format_instruction, fn_kwargs={"tokenizer": tokenizer}, remove_columns=dataset["train"].column_names)
 
     if dry_run:
-        print("\n=== TRYB DRY-RUN: podgląd 3 sformatowanych próbek ===")
+        print("\n=== DRY-RUN MODE: preview of 3 formatted samples ===")
         raw_sample = dataset['train'].select(range(min(3, len(dataset['train']))))
         for i, item in enumerate(raw_sample):
-            print(f"\n--- PRÓBKA {i+1} ---")
+            print(f"\n--- SAMPLE {i+1} ---")
             print("PROMPT:")
             print(item['prompt'])
             print("\nRESPONSE:")
             print(item['response'][:300] + "..." if len(item['response']) > 300 else item['response'])
-        print("\n=== KONIEC DRY-RUN. Po weryfikacji uruchom bez flagi --dry-run ===")
+        print("\n=== END OF DRY-RUN. After checking, run without the --dry-run flag ===")
         return
 
     model = load_model()
 
     trainable_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
     all_params = sum(p.numel() for p in model.parameters())
-    print(f"\nTrainowalnych parametrów: {trainable_params:,} ({100 * trainable_params / all_params:.2f}%)")
-    print(f"Wszystkich parametrów:     {all_params:,}")
+    print(f"\nTrainable parameters: {trainable_params:,} ({100 * trainable_params / all_params:.2f}%)")
+    print(f"All parameters:       {all_params:,}")
 
     tokenized_datasets = dataset.map(
         lambda example: tokenize_example(tokenizer, example["prompt"], example["response"], MAX_SEQ_LENGTH),
@@ -315,7 +315,7 @@ def train(config: dict, dry_run: bool = False):
 
     train_count = len(tokenized_datasets['train'])
     val_count = len(tokenized_datasets['val'])
-    print(f"\nZbiór treningowy: {train_count} próbek | Walidacyjny: {val_count} próbek")
+    print(f"\nTraining set: {train_count} samples | Validation set: {val_count} samples")
 
     loss_monitor = LossMonitorCallback()
 
@@ -377,7 +377,7 @@ def train(config: dict, dry_run: bool = False):
         ],
     )
 
-    print("\n--- Rozpoczęcie treningu ---\n")
+    print("\n--- Training started ---\n")
     
     resume_from_checkpoint = None
     output_dir = config["output_dir"]
@@ -393,25 +393,25 @@ def train(config: dict, dry_run: bool = False):
             if os.path.exists(state_file):
                 valid_checkpoints.append(cp)
             else:
-                print(f"[Trainer] Ignorowanie niekompletnego checkpointu: {cp} (brak trainer_state.json)")
+                print(f"[Trainer] Ignoring incomplete checkpoint: {cp} (no trainer_state.json)")
                 
         if valid_checkpoints:
             valid_checkpoints.sort(key=lambda x: int(x.split("-")[-1]))
             latest_checkpoint = valid_checkpoints[-1]
             resume_from_checkpoint = latest_checkpoint
-            print(f"[Trainer] Znaleziono kompletne punkty kontrolne. Wznawianie treningu z: {latest_checkpoint}\n")
+            print(f"[Trainer] Complete checkpoints found. Resuming training from: {latest_checkpoint}\n")
         else:
-            print("[Trainer] Brak kompletnych punktów kontrolnych (lub są niekompletne). Rozpoczynanie treningu od zera (krok 0).\n")
+            print("[Trainer] No complete checkpoints. Starting training from scratch (step 0).\n")
 
     try:
         train_result = trainer.train(resume_from_checkpoint=resume_from_checkpoint)
-        print("\n--- Trening zakończony ---\n")
-        print(f"Najlepsza strata walidacyjna: {loss_monitor.best_valid_loss:.4f}")
+        print("\n--- Training finished ---\n")
+        print(f"Best validation loss: {loss_monitor.best_valid_loss:.4f}")
 
         trainer.save_model(config["output_dir"])
         trainer.save_state()
         tokenizer.save_pretrained(config["output_dir"])
-        print(f"Model zapisany w katalogu: {config['output_dir']}")
+        print(f"Model saved to: {config['output_dir']}")
 
         model_name = BASE_MODEL.split('/')[-1]
         save_training_results(train_result.metrics, config, model_name, loss_monitor, trainer.state, trainable_params, all_params)
@@ -421,9 +421,9 @@ def train(config: dict, dry_run: bool = False):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Fine-tuning EuroLLM QLoRA - Uniwersalny skrypt dla nowych datasetów")
-    parser.add_argument("--domain", type=str, choices=["rynek", "uokik", "opieka_v2"], required=True, help="Domena dla której trenujemy model: [rynek|uokik|opieka_v2]")
-    parser.add_argument("--dry-run", action="store_true", help="Weryfikacja formatu danych bez uruchamiania treningu")
+    parser = argparse.ArgumentParser(description="Fine-tuning EuroLLM QLoRA - universal script for the new datasets")
+    parser.add_argument("--domain", type=str, choices=["rynek", "uokik", "opieka_v2"], required=True, help="Domain to train the model for: [rynek|uokik|opieka_v2]")
+    parser.add_argument("--dry-run", action="store_true", help="Check the data format without running training")
     args = parser.parse_args()
 
 
@@ -440,9 +440,9 @@ if __name__ == "__main__":
     }
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"Używane urządzenie: {device}")
+    print(f"Device in use: {device}")
     if torch.cuda.is_available():
         print(f"GPU: {torch.cuda.get_device_name(0)}")
-        print(f"Pamięć CUDA: {torch.cuda.get_device_properties(0).total_memory / 1024**3:.2f} GB")
+        print(f"CUDA memory: {torch.cuda.get_device_properties(0).total_memory / 1024**3:.2f} GB")
 
     train(config, dry_run=args.dry_run)
