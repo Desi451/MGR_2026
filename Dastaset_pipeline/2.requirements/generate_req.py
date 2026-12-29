@@ -32,7 +32,7 @@ ZAKAZANE_TERMINY = {
     "spring", "spring boot", "django", "flask", "fastapi", "express",
     "laravel", "rails", "ruby on rails", ".net", "asp.net", "blazor",
     "hibernate", "sequelize", "prisma", "typeorm",
-    "sql", "mysql", "postgresql", "postgres", "mongodb", "redis",
+    "sql", "mysql", "mssql", "postgresql", "postgres", "mongodb", "redis",
     "elasticsearch", "cassandra", "oracle", "sqlite", "nosql",
     "javascript", "typescript", "python", "java", "c#", "c++",
     "golang", "rust", "kotlin", "swift", "php", "ruby",
@@ -43,7 +43,7 @@ ZAKAZANE_TERMINY = {
     "backend", "frontend", "full-stack", "fullstack",
     "framework", "library", "sdk",
     "endpoint", "middleware", "load balancer",
-    "html", "html5", "css", "css3", "google analytics", "analytics",
+    "html", "html5", "xhtml", "css", "css3", "google analytics", "analytics",
     "search console", "opengraph", "open graph", "snippets", "google snippets",
     "ldap", "active directory", "jwt", "token jwt",
     "utf-8", "utf8", "unicode", "markup validation", "validation service",
@@ -291,7 +291,7 @@ def waliduj_wymaganie(wymaganie):
     ).lower()
 
     for termin in ZAKAZANE_TERMINY:
-        if termin in caly_tekst:
+        if re.search(r"(?<!\w)" + re.escape(termin), caly_tekst):
             logger.warning(
                 f"[FILTR] Odrzucono wymaganie — wykryto termin techniczny: '{termin}' "
                 f"w: \"{wymaganie['historia_uzytkownika'][:80]}...\""

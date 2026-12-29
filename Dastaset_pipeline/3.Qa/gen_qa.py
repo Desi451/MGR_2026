@@ -28,6 +28,22 @@ DOMENY = {
 
 BLEDY_DO_PONOWIENIA = (APIConnectionError, RateLimitError, APIStatusError)
 
+ETYKIETA_PYTANIA = r"\bpytanie(?:\s*\(?\s*rejekcyjne\s*\)?)?"
+
+WZORZEC_ETYKIETY = re.compile(rf"^\W*{ETYKIETA_PYTANIA}\s*\**\s*:", re.IGNORECASE | re.MULTILINE)
+
+WZORZEC_QA = re.compile(
+    rf"\*?\*?\s*{ETYKIETA_PYTANIA}\s*\*?\*?\s*:(?:\*\*(?=\s))?\s*(.*?)\s*\n"
+    rf"\s*\*?\*?\s*odpowied[zź]\s*\*?\*?\s*:(?:\*\*(?=\s))?\s*(.*?)"
+    rf"(?=\n\s*\*?\*?\s*{ETYKIETA_PYTANIA}\s*\*?\*?\s*:|\n\s*---|$)",
+    re.IGNORECASE | re.DOTALL
+)
+
+WZORZEC_WYCIEKU = re.compile(
+    r"\bpytanie\s*\**\s*:|^\W*pytani[ea]\b[^:\n]{0,30}(?::|$)",
+    re.IGNORECASE | re.MULTILINE
+)
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -205,7 +221,7 @@ def generuj_qa_z_fragmentu(klient, fragment_tekstu, temperatura=1.0, max_prob=3)
                 ]
             }
 
-            if "o1" not in NAZWA_MODELU.lower() and temperatura != 1.0:
+            if "o1" not in NAZWA_MODELU_GENERACJI.lower() and temperatura != 1.0:
                 kwargs["temperature"] = temperatura
 
             odpowiedz = klient.chat.completions.create(**kwargs)
@@ -217,7 +233,9 @@ def generuj_qa_z_fragmentu(klient, fragment_tekstu, temperatura=1.0, max_prob=3)
             tresc = odpowiedz.choices[0].message.content
 
             if odpowiedz.choices[0].finish_reason == "length":
-                logger.warning("Odpowiedź została obcięta (limit tokenów).")
+                logger.warning("Odpowiedź została obcięta (limit tokenów) — odrzucam ostatnią parę.")
+                etykiety = list(WZORZEC_ETYKIETY.finditer(tresc))
+                tresc = tresc[:etykiety[-1].start()] if etykiety else ""
 
             return tresc
 
@@ -252,7 +270,7 @@ def oczysc_i_waliduj_odpowiedz(pytanie: str, odpowiedz: str) -> str:
 
     caly_tekst_odp_l = odpowiedz_clean.lower()
 
-    if "pytanie:" in caly_tekst_odp_l or "pytanie " in caly_tekst_odp_l or "pytania" in caly_tekst_odp_l:
+    if WZORZEC_WYCIEKU.search(odpowiedz_clean):
         logger.warning(f"[FILTR QA] Odrzucono odpowiedź zawierającą słowo 'pytanie' (prawdopodobny wyciek parsera): '{odpowiedz_clean}'")
         return ""
 
@@ -264,18 +282,18 @@ def oczysc_i_waliduj_odpowiedz(pytanie: str, odpowiedz: str) -> str:
             return ""
         
         zaimki_pytajne = ["czy ", "jak ", "dlaczego ", "kiedy ", "kto ", "co ", "który ", "które ", "jaki ", "jakie "]
-        if any(caly_tekst_odp_l.startswith(zaimek) for zaimek in zaimki_pytajne):
+        if any(caly_tekst_odp_l.startswith(zaimek) for zaimek in zaimki_pytajne) and not caly_tekst_odp_l.startswith("jak wynika"):
             logger.warning(f"[FILTR QA] Odrzucono odpowiedź merytoryczną sformułowaną jako pytanie: '{odpowiedz_clean}'")
             return ""
 
     wzorce_slopu = [
-        r"^(?:tak,\s*|nie,\s*)?(?:na\s+podstawie\s+(?:dostarczone[goj]|dostarczonych)\s+(?:fragmentu|dokumentacji|kontekstu|wymagań|wymagań\s+funkcjonalnych|wymogu|kryteriów)(?:,\s*|\s+))",
-        r"^(?:tak,\s*|nie,\s*)?(?:na\s+podstawie\s+(?:fragmentu|dokumentacji|kontekstu|wymagań|wymagań\s+funkcjonalnych|wymogu|kryteriów)(?:,\s*|\s+))",
-        r"^(?:tak,\s*|nie,\s*)?(?:zgodnie\s+z\s+(?:dostarczonymi|dostarczonym|dostarczoną)\s+(?:kryteriami|kryterium|wymaganiem|wymaganiami|wymogami|wymogiem|kontekstem|specyfikacją)(?:,\s*|\s+))",
-        r"^(?:tak,\s*|nie,\s*)?(?:zgodnie\s+z\s+(?:kryteriami|kryterium|wymaganiem|wymaganiami|wymogami|wymogiem|kontekstem|specyfikacją)(?:,\s*|\s+))",
-        r"^(?:tak,\s*|nie,\s*)?(?:w\s+oparciu\s+o\s+(?:dostarczone\s+)?(?:kontekst|kryteria|wymagania|specyfikację)(?:,\s*|\s+))",
-        r"^(?:tak,\s*|nie,\s*)?(?:jak\s+wynika\s+z\s+(?:dostarczone[goj]|dostarczonych\s+)?(?:kontekstu|fragmentu|dokumentacji|wymagań|wymogów)(?:,\s*|\s+))",
-        r"^(?:dostarczony\s+)?(?:kontekst|dokumentacja|wymaganie|kryterium|wymóg)\s+(?:wskazuje|określa|mówi|zakłada|informuje|precyzuje),\s+że\s+",
+        r"^(?:tak,\s*|nie,\s*)?(?:na\s+podstawie\s+dostarczon\w+\s+(?:fragmentu|dokumentacji|kontekstu|wymagań(?:\s+funkcjonalnych)?|wymogu|kryteriów(?:\s+akceptacji)?)(?:,\s*|\s+))",
+        r"^(?:tak,\s*|nie,\s*)?(?:na\s+podstawie\s+(?:fragmentu|dokumentacji|kontekstu|wymagań(?:\s+funkcjonalnych)?|wymogu|kryteriów(?:\s+akceptacji)?)(?:,\s*|\s+))",
+        r"^(?:tak,\s*|nie,\s*)?(?:zgodnie\s+z\s+(?:dostarczonymi|dostarczonym|dostarczoną)\s+(?:kryteriami|kryterium|wymaganiem|wymaganiami|wymogami|wymogiem|kontekstem|specyfikacją)(?:\s+(?:akceptacji|funkcjonaln\w+))?(?:,\s*|\s+))",
+        r"^(?:tak,\s*|nie,\s*)?(?:zgodnie\s+z\s+(?:kryteriami|kryterium|wymaganiem|wymaganiami|wymogami|wymogiem|kontekstem|specyfikacją)(?:\s+(?:akceptacji|funkcjonaln\w+))?(?:,\s*|\s+))",
+        r"^(?:tak,\s*|nie,\s*)?(?:w\s+oparciu\s+o\s+(?:dostarczone\s+)?(?:kontekst|kryteria|wymagania|specyfikację)(?:\s+(?:akceptacji|funkcjonaln\w+))?(?:,\s*|\s+))",
+        r"^(?:tak,\s*|nie,\s*)?(?:jak\s+wynika\s+z\s+(?:dostarczon\w+\s+)?(?:kontekstu|fragmentu|dokumentacji|wymagań|wymogów)(?:\s+(?:akceptacji|funkcjonaln\w+))?(?:,\s*|\s+))",
+        r"^(?:dostarczony\s+)?(?:kontekst|dokumentacja|wymaganie|kryterium|wymóg)(?:\s+(?:akceptacji|funkcjonaln\w+))?\s+(?:wskazuje|określa|mówi|zakłada|informuje|precyzuje),\s+że\s+",
     ]
     
     for wzorzec in wzorce_slopu:
@@ -289,7 +307,7 @@ def oczysc_i_waliduj_odpowiedz(pytanie: str, odpowiedz: str) -> str:
             break
 
     if not jest_odmowa:
-        slogany = ["estetycz", "intuicyjn", "czytelny", "klarown", "spójność", "kompletność", "wysokiej jakośc", "atrakcyjn"]
+        slogany = ["estetycz", "intuicyjn", "czytelny", "klarown", "wysokiej jakośc", "atrakcyjn"]
         caly_tekst_l = (pytanie + " " + odpowiedz_clean).lower()
         for slogan in slogany:
             if slogan in caly_tekst_l:
@@ -303,7 +321,7 @@ def oczysc_i_waliduj_odpowiedz(pytanie: str, odpowiedz: str) -> str:
     
     caly_tekst = (pytanie + " " + odpowiedz_clean).lower()
     for termin in ZAKAZANE:
-        if termin in caly_tekst:
+        if re.search(r"(?<!\w)" + re.escape(termin), caly_tekst):
             if "nie precyzują" in odpowiedz_clean or "nie zawiera" in odpowiedz_clean:
                 continue
             logger.warning(f"[FILTR QA] Odrzucono parę QA z powodu słowa technicznego: '{termin}'")
@@ -362,12 +380,7 @@ def main():
 
         oczyszczony_wynik = wynik_generacji.strip()
 
-        wzorzec_qa = re.compile(
-            r"\*?\*?\s*pytanie\s*\*?\*?\s*:\s*(.*?)\s*\n\s*\*?\*?\s*odpowied[zź]\s*\*?\*?\s*:\s*(.*?)(?=\n\s*\*?\*?\s*pytanie\s*:|\n\s*-+|$)", 
-            re.IGNORECASE | re.DOTALL
-        )
-        
-        dopasowania = wzorzec_qa.findall(oczyszczony_wynik)
+        dopasowania = WZORZEC_QA.findall(oczyszczony_wynik)
         pary_do_zapisu = []
         
         for tekst_pytania, tekst_odpowiedzi in dopasowania:
@@ -392,7 +405,7 @@ def main():
             stat_bledy_parsowania += 1
 
         if pary_do_zapisu:
-            tryb = 'w' if i == 0 and stat_fragmentow == 0 else 'a'
+            tryb = 'w' if stat_fragmentow == 0 else 'a'
             with open(plik_wynikowy, tryb, encoding='utf-8') as f_out:
                 for tekst in pary_do_zapisu:
                     f_out.write(tekst)

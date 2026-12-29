@@ -8,6 +8,7 @@ import numpy as np
 
 SKIP_ANSWERS = {
     "Dostarczone wymagania funkcjonalne nie precyzują tych informacji.",
+    "Dostarczony dokument nie zawiera szczegółów technicznych ani implementacyjnych na ten temat.",
 }
 
 

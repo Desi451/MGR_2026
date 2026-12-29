@@ -1,13 +1,26 @@
 import os
+import sys
 import fitz
 import re
 from tqdm import tqdm
 
+KATALOG_BAZOWY = os.path.dirname(os.path.abspath(__file__))
+
 PDF_CONFIGS = [
     {
-        'input': 'D:/MGR_2026/pdf_pipeline/data/opieka_v2.pdf',
-        'output': 'D:/MGR_2026/xxx_Dataset_analysis/pdf/output/opieka_v2.txt',
+        'input': os.path.join(KATALOG_BAZOWY, 'data', 'opieka_v2.pdf'),
+        'output': os.path.join(KATALOG_BAZOWY, 'output', 'opieka_v2.txt'),
         'start_page': 1,
+    },
+    {
+        'input': os.path.join(KATALOG_BAZOWY, 'data', 'rynek.pdf'),
+        'output': os.path.join(KATALOG_BAZOWY, 'output', 'rynek.txt'),
+        'start_page': 5,
+    },
+    {
+        'input': os.path.join(KATALOG_BAZOWY, 'data', 'uokik.pdf'),
+        'output': os.path.join(KATALOG_BAZOWY, 'output', 'uokik.txt'),
+        'start_page': 3,
     },
 ]
 
@@ -18,7 +31,7 @@ def clean_text(raw_text):
     text = raw_text.replace('\n', ' ')
     text = re.sub(r'\s+', ' ', text)
     text = re.sub(r'\s+([,.:;?!])', r'\1', text)
-    text = re.sub(r'\.(?=[a-zA-ZĄąĆćĘęŁłŃńÓóŚśŹźŻż])', '. ', text)
+    text = re.sub(r'(?<=[a-ząćęłńóśźż0-9)"”])\.(?=[A-ZĄĆĘŁŃÓŚŹŻ])', '. ', text)
     return text.strip()
 
 
@@ -69,7 +82,7 @@ def split_into_sentence_chunks(full_text, num_chunks):
 def process_pdf(pdf_path, output_path, start_page=1):
     if not os.path.exists(pdf_path):
         print(f"BŁĄD: Plik '{pdf_path}' nie został znaleziony.")
-        return
+        return False
 
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
 
@@ -108,20 +121,28 @@ def process_pdf(pdf_path, output_path, start_page=1):
                 )
 
         print(f" zapisano {len(chunks)} chunków -> {output_path}")
+        return True
 
     except Exception as e:
         print(f"\n{e}")
+        return False
 
 if __name__ == "__main__":
     print("pdf => txt")
     print("=" * 60)
 
-    for config in PDF_CONFIGS:
+    wyniki = [
         process_pdf(
             pdf_path=config['input'],
             output_path=config['output'],
             start_page=config['start_page'],
         )
+        for config in PDF_CONFIGS
+    ]
+
+    if not all(wyniki):
+        print("BŁĄD: nie wszystkie pliki txt zostały wygenerowane")
+        sys.exit(1)
 
     print("txt wygenerowany")
     print("=" * 60)

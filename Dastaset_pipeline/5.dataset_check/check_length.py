@@ -109,10 +109,8 @@ def main():
     
     print("\n=== Rekomendacja dla MAX_SEQ_LENGTH ===")
     recommended = 512
-    for p in [512, 1024, 2048, 4096, 8192]:
-        if max_len <= p:
-            recommended = p
-            break
+    while recommended < max_len:
+        recommended *= 2
 
     print(f"Najdłuższy przykład {max_len} tokenów.")
     print(f"Aby uniknąć ucinania, minimalna długość sekwencji musi wynosić co najmniej {max_len}.")

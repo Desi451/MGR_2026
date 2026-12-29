@@ -73,9 +73,18 @@ def jaccard(set_a, set_b):
     return len(set_a & set_b) / len(set_a | set_b)
 
 
+def wyodrebnij_kontekst(blok):
+    return blok.split('\nPytanie:')[0] if '\nPytanie:' in blok else ""
+
+
+def rozni_sie_negacja(set_a, set_b):
+    roznica = set_a ^ set_b
+    return "nie" in roznica or "bez" in roznica or any("nie" + slowo in roznica for slowo in roznica)
+
+
 def deduplikuj_bloki(bloki, prog):
     unikalne_bloki = []
-    unikalne_sety = []
+    sety_wg_kontekstu = {}
     duplikaty = []
 
     for blok in tqdm(bloki, desc="Deduplikacja"):
@@ -86,9 +95,11 @@ def deduplikuj_bloki(bloki, prog):
 
         zbior_slow = normalizuj(pytanie)
 
+        unikalne_sety = sety_wg_kontekstu.setdefault(wyodrebnij_kontekst(blok), [])
+
         jest_dup = False
         for widziany_set in unikalne_sety:
-            if jaccard(zbior_slow, widziany_set) >= prog:
+            if jaccard(zbior_slow, widziany_set) >= prog and not rozni_sie_negacja(zbior_slow, widziany_set):
                 jest_dup = True
                 duplikaty.append(pytanie)
                 break
@@ -136,7 +147,7 @@ def main():
     if args.dry_run:
         logger.info("\n[DRY RUN] Plik nie został zmieniony.")
     else:
-        wynik = "\n\n---\n".join(unikalne) + "\n"
+        wynik = "".join(f"{blok}\n\n---\n" for blok in unikalne)
         with open(sciezka, 'w', encoding='utf-8') as f:
             f.write(wynik)
         logger.info(f"\nNadpisano plik: {sciezka}")
